@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=390">
-<title>Parent: Sign in</title>
+<title>Parent mode: Sign in</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -84,7 +84,7 @@ class Component extends DCLogic {
   state = { step: 1, bn: false };
   renderVals() {
     const st = this.state;
-    const L = {"en": {"langBtn": "বাংলা", "phoneLabel": "Mobile number", "send": "Send me a code", "h2": "Enter the 6-digit code", "p2": "We sent it by SMS to", "auto": "Filled in from your SMS", "verify": "Sign in", "resend": "No SMS? Resend in 0:28", "app": "Sunnydale School · Parent app", "h1": "Welcome. Sign in with your phone.", "p1": "Use the mobile number you gave the school. No password to remember.", "note": "Only numbers registered with the school can sign in. New number? Ask the office to update it.", "h3": "We found your children", "p3": "Everything for both of them is in one place. Switch any time from Home.", "go": "Go to my Home", "stay": "You stay signed in on this phone. Signing in on a new phone needs a new code."}, "bn": {"langBtn": "English", "phoneLabel": "মোবাইল নম্বর", "send": "কোড পাঠান", "h2": "৬ সংখ্যার কোডটি দিন", "p2": "এসএমএস পাঠানো হয়েছে", "auto": "এসএমএস থেকে নিজে থেকেই বসেছে", "verify": "প্রবেশ করুন", "resend": "এসএমএস আসেনি? ০:২৮ পরে আবার পাঠান", "app": "সানিডেল স্কুল · অভিভাবক অ্যাপ", "h1": "স্বাগতম। ফোন নম্বর দিয়ে প্রবেশ করুন।", "p1": "স্কুলে দেওয়া মোবাইল নম্বরটি দিন। কোনো পাসওয়ার্ড মনে রাখতে হবে না।", "note": "শুধু স্কুলে নিবন্ধিত নম্বর দিয়েই প্রবেশ করা যাবে। নম্বর বদলেছে? অফিসকে জানান।", "h3": "আপনার সন্তানদের পাওয়া গেছে", "p3": "দুজনের সব তথ্য এক জায়গায়। হোম থেকে যেকোনো সময় বদলান।", "go": "হোমে যান", "stay": "এই ফোনে আপনি প্রবেশ করা অবস্থায় থাকবেন।"}};
+    const L = {"en": {"langBtn": "বাংলা", "phoneLabel": "Mobile number", "send": "Send me a code", "h2": "Enter the 6-digit code", "p2": "We sent it by SMS to", "auto": "Filled in from your SMS", "verify": "Sign in", "resend": "No SMS? Resend in 0:28", "app": "Sunnydale School", "h1": "Welcome. Sign in with your phone.", "p1": "Use the mobile number you gave the school. No password to remember.", "note": "Only numbers registered with the school can sign in. New number? Ask the office to update it.", "h3": "We found your children", "p3": "Parent mode · everything for both of them is in one place. Switch any time from Home.", "go": "Go to my Home", "stay": "You stay signed in on this phone. Signing in on a new phone needs a new code."}, "bn": {"langBtn": "English", "phoneLabel": "মোবাইল নম্বর", "send": "কোড পাঠান", "h2": "৬ সংখ্যার কোডটি দিন", "p2": "এসএমএস পাঠানো হয়েছে", "auto": "এসএমএস থেকে নিজে থেকেই বসেছে", "verify": "প্রবেশ করুন", "resend": "এসএমএস আসেনি? ০:২৮ পরে আবার পাঠান", "app": "সানিডেল স্কুল", "h1": "স্বাগতম। ফোন নম্বর দিয়ে প্রবেশ করুন।", "p1": "স্কুলে দেওয়া মোবাইল নম্বরটি দিন। কোনো পাসওয়ার্ড মনে রাখতে হবে না।", "note": "শুধু স্কুলে নিবন্ধিত নম্বর দিয়েই প্রবেশ করা যাবে। নম্বর বদলেছে? অফিসকে জানান।", "h3": "আপনার সন্তানদের পাওয়া গেছে", "p3": "দুজনের সব তথ্য এক জায়গায়। হোম থেকে যেকোনো সময় বদলান।", "go": "হোমে যান", "stay": "এই ফোনে আপনি প্রবেশ করা অবস্থায় থাকবেন।"}};
     const t = st.bn ? L.bn : L.en;
     const code = '482915';
     return {

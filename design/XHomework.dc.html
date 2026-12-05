@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>App: Homework</title>
+<title>Parent mode: Homework</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -48,6 +48,7 @@ body{margin:0}
           <span style="font-size: 13px; font-weight: 600; color: {{h.dueColor}}">{{h.due}}</span>
         </div>
         <h2 style="margin: 0; font-size: 16px; line-height: 1.4; font-weight: 700">{{h.task}}</h2>
+        <p style="margin: -4px 0 0; font-size: 12px; color: #5A6482">Posted by {{h.by}}</p>
         <sc-if value="{{h.file}}" hint-placeholder-val="{{ false }}">
           <a href="#" style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; background: #F5F7FC; color: #2F45A0; border-radius: 12px; font-size: 14px; font-weight: 700; text-decoration: none">
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"></path></svg>
@@ -83,9 +84,9 @@ class Component extends DCLogic {
     ].map((t) => ({ ...t, color: t.label === active ? '#2F45A0' : '#5A6482', pill: t.label === active ? '#E9EDFB' : 'transparent' }));
     const done = this.state.done;
     const items = [
-      { subject: 'Mathematics', bg: '#E9EDFB', fg: '#2F45A0', due: 'Due tomorrow', dueColor: '#A8432B', task: 'Fractions worksheet, questions 1 to 10', file: true },
-      { subject: 'Science', bg: '#E2F4EE', fg: '#16705A', due: 'Due Thursday', dueColor: '#5A6482', task: 'Draw and label the water cycle', file: false },
-      { subject: 'Bangla', bg: '#FDF0DA', fg: '#8A5205', due: 'Due today', dueColor: '#5A6482', task: 'Read pages 24 to 26 aloud', file: false }
+      { subject: 'Mathematics', bg: '#E9EDFB', fg: '#2F45A0', due: 'Due Thursday', dueColor: '#5A6482', task: 'Fractions worksheet, questions 1 to 10', file: true, by: 'Ms. Farzana Ahmed' },
+      { subject: 'Science', bg: '#E2F4EE', fg: '#16705A', due: 'Due Thursday', dueColor: '#5A6482', task: 'Draw and label the water cycle', file: false, by: 'the school office' },
+      { subject: 'Bangla', bg: '#FDF0DA', fg: '#8A5205', due: 'Due today', dueColor: '#A8432B', task: 'Read pages 24 to 26 aloud', file: false, by: 'Ms. Sadia Noor' }
     ].map((h) => {
       const isDone = done.includes(h.subject);
       return {

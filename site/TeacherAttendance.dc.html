@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=390">
-<title>Teacher: Attendance</title>
+<title>Staff mode: Attendance</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -86,7 +86,7 @@ class Component extends DCLogic {
       };
     });
     const nA = absent.length;
-    const now = new Date();
+    const now = new Date(2026, 10, 16, 8, 50);
     return {
       tabs, students, nA, nP: 42 - nA,
       parentWord: nA === 1 ? 'parent was' : 'parents were',

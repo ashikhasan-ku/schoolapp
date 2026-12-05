@@ -20,7 +20,7 @@ body{margin:0}
   <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: #FFFFFF; border-right: 1px solid #E3E7F2">
     <p style="margin: 0; padding: 0 12px; font-size: 19px; font-weight: 800">School admin</p>
     <p style="margin: 2px 0 16px; padding: 0 12px; font-size: 12px; font-weight: 600; color: #2F45A0">Concept · Sample data</p>
-    <sc-for list="{{menu}}" as="m" hint-placeholder-count="17">
+    <sc-for list="{{menu}}" as="m" hint-placeholder-count="19">
       <a href="{{m.href}}" style="display: flex; align-items: center; min-height: 38px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none">{{m.label}}</a>
     </sc-for>
   </nav>
@@ -105,9 +105,9 @@ class Component extends DCLogic {
   renderVals() {
     const menu = [
       ['Dashboard', 'AdminDashboard'], ['Emergency alert', 'AEmergency'], ['Communication', 'XAdminComms'], ['Notices', 'AdminNotices'], ['Students and families', 'AFamilies'],
-      ['Attendance', 'AdminAttendance'], ['Safe pickup', 'APickup'], ['Results', 'AResults'], ['Routine and calendar', 'ACalendar'], ['Events', 'AEvents'],
+      ['Attendance', 'AdminAttendance'], ['Homework', 'AHomework'], ['Safe pickup', 'APickup'], ['Results', 'AResults'], ['Routine and calendar', 'ACalendar'], ['Events', 'AEvents'],
       ['Meals', 'AMeals'], ['Fees', 'AdminFees'], ['Fee setup', 'AFeeSetup'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
-      ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles']
+      ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
     ].map(([label, f]) => ({ label, href: f + '.dc.html', bg: label === 'Safe pickup' ? '#E9EDFB' : 'transparent', fg: label === 'Safe pickup' ? '#2F45A0' : '#3E4766' }));
     const st = this.state;
     const code = st.demo === 'One-time code', daily = st.demo === 'Daily pass', wrong = st.demo === 'Wrong code';
@@ -120,10 +120,11 @@ class Component extends DCLogic {
     const canHand = daily || st.idOk;
     const log = [
       { child: 'Rayan Rahman · VII-A', who: 'School bus, route 4', time: '3:05 pm', dot: '#1D5E9C' },
-      { child: 'Labiba Sultana · V-C', who: 'Mother · Shirin Sultana', time: '3:09 pm', dot: '#16705A' },
+      { child: 'Tasnim Ara · IV-B', who: 'Mother · Shirin Ara', time: '3:09 pm', dot: '#16705A' },
       { child: 'Zayan Ahmed · IV-B', who: 'One-time code · Aunt Lubna · ID checked', time: '3:11 pm', dot: '#16705A' },
-      { child: 'Arif Karim · IV-A', who: 'Stopped · wrong code · mother called', time: '3:12 pm', dot: '#A8432B' },
-      { child: 'Samira Islam · IV-B', who: 'Father · Kamal Islam', time: '3:14 pm', dot: '#16705A' }
+      { child: 'Arif Karim · IV-A', who: 'Father · Karim Hossain · daily pass', time: '3:10 pm', dot: '#16705A' },
+      { child: 'Sadman Sakib · V-A', who: 'Stopped · wrong code · mother called', time: '3:12 pm', dot: '#A8432B' },
+      { child: 'Tahsin Rahman · IV-C', who: 'Father · Kamal Rahman', time: '3:14 pm', dot: '#16705A' }
     ];
     if (st.handed && ok) log.push({ child: 'Aanya Rahman · IV-B', who: code ? 'One-time code 482 915 · Salma Begum · ID checked' : 'Daily pass · Uncle Rafiq Hasan', time: '3:15 pm', dot: '#16705A' });
     return {

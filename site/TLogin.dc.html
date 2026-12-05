@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=390">
-<title>Teacher: Sign in</title>
+<title>Staff mode: Sign in</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -27,7 +27,7 @@ body{margin:0}
     </div>
 
     <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 18px; text-align: center">
-      <span aria-hidden="true" style="width: 72px; height: 72px; display: flex; align-items: center; justify-content: center; background: #16705A; border-radius: 22px; color: #FFFFFF">
+      <span aria-hidden="true" style="width: 72px; height: 72px; display: flex; align-items: center; justify-content: center; background: #2F45A0; border-radius: 22px; color: #FFFFFF">
         <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5zM7 11v5c0 1.5 2.5 3 5 3s5-1.5 5-3v-5"></path></svg>
       </span>
       <p style="margin: 0; font-size: 14px; font-weight: 700; color: #5A6482">{{t.app}}</p>
@@ -84,14 +84,14 @@ class Component extends DCLogic {
   state = { step: 1, bn: false };
   renderVals() {
     const st = this.state;
-    const L = {"en": {"langBtn": "বাংলা", "phoneLabel": "Mobile number", "send": "Send me a code", "h2": "Enter the 6-digit code", "p2": "We sent it by SMS to", "auto": "Filled in from your SMS", "verify": "Sign in", "resend": "No SMS? Resend in 0:28", "app": "Sunnydale School · Staff app", "h1": "Good morning. Sign in with your phone.", "p1": "Use the mobile number the school has for you. No password to remember.", "note": "Only staff numbers set up by the office can sign in.", "h3": "Welcome, Ms. Farzana Ahmed", "p3": "These are your classes this term.", "go": "Start my day", "stay": "Parents never see your phone number. Messages go through the app."}, "bn": {"langBtn": "English", "phoneLabel": "মোবাইল নম্বর", "send": "কোড পাঠান", "h2": "৬ সংখ্যার কোডটি দিন", "p2": "এসএমএস পাঠানো হয়েছে", "auto": "এসএমএস থেকে নিজে থেকেই বসেছে", "verify": "প্রবেশ করুন", "resend": "এসএমএস আসেনি? ০:২৮ পরে আবার পাঠান", "app": "সানিডেল স্কুল · স্টাফ অ্যাপ", "h1": "শুভ সকাল। ফোন নম্বর দিয়ে প্রবেশ করুন।", "p1": "স্কুলে দেওয়া আপনার মোবাইল নম্বরটি দিন।", "note": "শুধু অফিসে নিবন্ধিত শিক্ষকের নম্বর দিয়েই প্রবেশ করা যাবে।", "h3": "স্বাগতম, ফারজানা আহমেদ", "p3": "এই টার্মে আপনার ক্লাসগুলো।", "go": "দিন শুরু করুন", "stay": "অভিভাবকরা আপনার ফোন নম্বর দেখতে পান না।"}};
+    const L = {"en": {"langBtn": "বাংলা", "phoneLabel": "Mobile number", "send": "Send me a code", "h2": "Enter the 6-digit code", "p2": "We sent it by SMS to", "auto": "Filled in from your SMS", "verify": "Sign in", "resend": "No SMS? Resend in 0:28", "app": "Sunnydale School", "h1": "Welcome. Sign in with your phone.", "p1": "Use the mobile number you gave the school. No password to remember.", "note": "Only numbers registered with the school can sign in. New number? Ask the office to update it.", "h3": "This number has two roles", "p3": "Ms. Farzana Ahmed · start in staff mode. Switch to parent mode any time from your profile.", "go": "Open staff mode", "stay": "Parents never see your phone number. Staff and parent alerts stay separate."}, "bn": {"langBtn": "English", "phoneLabel": "মোবাইল নম্বর", "send": "কোড পাঠান", "h2": "৬ সংখ্যার কোডটি দিন", "p2": "এসএমএস পাঠানো হয়েছে", "auto": "এসএমএস থেকে নিজে থেকেই বসেছে", "verify": "প্রবেশ করুন", "resend": "এসএমএস আসেনি? ০:২৮ পরে আবার পাঠান", "app": "সানিডেল স্কুল", "h1": "স্বাগতম। ফোন নম্বর দিয়ে প্রবেশ করুন।", "p1": "স্কুলে দেওয়া মোবাইল নম্বরটি দিন। কোনো পাসওয়ার্ড মনে রাখতে হবে না।", "note": "শুধু স্কুলে নিবন্ধিত নম্বর দিয়েই প্রবেশ করা যাবে। নম্বর বদলেছে? অফিসকে জানান।", "h3": "এই নম্বরে দুটি ভূমিকা আছে", "p3": "ফারজানা আহমেদ · স্টাফ মোডে শুরু করুন। প্রোফাইল থেকে যেকোনো সময় অভিভাবক মোডে যান।", "go": "স্টাফ মোড খুলুন", "stay": "অভিভাবকরা আপনার ফোন নম্বর দেখতে পান না।"}};
     const t = st.bn ? L.bn : L.en;
     const code = '482915';
     return {
       t, s1: st.step === 1, s2: st.step === 2, s3: st.step === 3, canBack: st.step > 1, noBack: st.step === 1,
       font: st.bn ? "'Hind Siliguri', 'Plus Jakarta Sans', sans-serif" : "'Plus Jakarta Sans', system-ui, sans-serif",
       digits: code.split('').map((v) => ({ v, line: '#16705A' })),
-      found: [{ ini: 'IV-B', name: 'Class IV-B', sub: 'Class teacher · 42 students', bg: '#E9EDFB', fg: '#2F45A0' }, { ini: 'Ma', name: 'Mathematics', sub: 'IV-A, IV-B, IV-C', bg: '#EEEAFB', fg: '#5940AE' }],
+      found: [{ ini: 'ST', name: 'Staff · class teacher', sub: 'IV-B · Maths for IV-A, IV-B, IV-C', bg: '#E2F4EE', fg: '#16705A' }, { ini: 'PA', name: 'Parent · Tasnim Ahmed', sub: 'Class II-A · your daughter', bg: '#E9EDFB', fg: '#2F45A0' }],
       lang: () => this.setState({ bn: !st.bn }),
       back: () => this.setState({ step: st.step - 1 }),
       send: () => this.setState({ step: 2 }),

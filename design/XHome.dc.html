@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Parent app: Home</title>
+<title>Parent mode: Home</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -64,7 +64,7 @@ a{color:#2F45A0}
       <div style="position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
         <a href="ParentAttendance.dc.html" class="stat" style="text-decoration: none"><p style="font-size: 11px; font-weight: 600; color: #5A6482">Arrived</p><p style="margin-top: 3px; font-size: 15px; font-weight: 800; color: #16705A">{{child.att}}</p></a>
         <a href="XHomework.dc.html" class="stat" style="text-decoration: none"><p style="font-size: 11px; font-weight: 600; color: #5A6482">Homework</p><p style="margin-top: 3px; font-size: 15px; font-weight: 800; color: #172042">{{child.hw}}</p></a>
-        <a href="XBus.dc.html" class="stat" style="text-decoration: none"><p style="font-size: 11px; font-weight: 600; color: #5A6482">Bus home</p><p style="margin-top: 3px; font-size: 15px; font-weight: 800; color: #172042">{{child.bus}}</p></a>
+        <a href="{{child.goHref}}" class="stat" style="text-decoration: none"><p style="font-size: 11px; font-weight: 600; color: #5A6482">{{child.goLabel}}</p><p style="margin-top: 3px; font-size: 15px; font-weight: 800; color: #172042">{{child.bus}}</p></a>
       </div>
     </section>
 
@@ -159,11 +159,11 @@ class Component extends DCLogic {
       { label: 'Fees', href: 'XPay.dc.html', d: 'M3 7h18v12H3zM3 11h18M7 15h3' },
       { label: 'Services', href: 'XServices.dc.html', d: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z' }
     ].map((t) => ({ ...t, color: t.label === active ? '#2F45A0' : '#5A6482', pill: t.label === active ? '#E9EDFB' : 'transparent' }));
-    const now = new Date();
+    const now = new Date(2026, 10, 16, 16, 20);
     const h = now.getHours();
     const kids = [
-      { name: 'Aanya Rahman', girl: true, boy: false, cls: 'Class IV-B', roll: '07', headline: 'A good day so far', att: '8:42 am', hw: '2 due', bus: '3:12 pm', fee: '7,800' },
-      { name: 'Rayan Rahman', girl: false, boy: true, cls: 'Class VII-A', roll: '15', headline: 'Science test tomorrow', att: '8:39 am', hw: '1 due', bus: '3:40 pm', fee: '8,600' }
+      { name: 'Aanya Rahman', girl: true, boy: false, cls: 'Class IV-B', roll: '07', headline: 'Picked up safely at 3:15 pm', att: '8:42 am', hw: '2 due', bus: 'Salma, 3:15', goLabel: 'Picked up', goHref: 'XPickup.dc.html', fee: '7,800' },
+      { name: 'Rayan Rahman', girl: false, boy: true, cls: 'Class VII-A', roll: '15', headline: 'On Bus 4, home at 3:24 pm', att: '8:39 am', hw: '1 due', bus: '3:24 pm', goLabel: 'Bus home', goHref: 'XBus.dc.html', fee: '8,600' }
     ];
     const child = kids[this.state.child];
     const menu = [
@@ -187,8 +187,8 @@ class Component extends DCLogic {
       { label: 'Feedback', href: 'XFeedback.dc.html', bg: '#EEEAFB', fg: '#5940AE', d: 'M4 5h16v11H9l-5 4zM9 10h6' }
     ];
     const all = [
-      { cat: 'School', kind: 'Safe pickup', from: 'Main gate', time: '3:15 pm', bg: '#E2F4EE', fg: '#16705A', d: 'M12 3l8 3v6c0 5-3.5 8-8 9c-4.5-1-8-4-8-9V6zM9 12l2 2 4-4', title: 'Aanya was picked up by Rafiq Hasan', body: 'Uncle · scanned at the main gate with today’s pass.', hasAction: true, action: 'See pickup details', href: 'XPickup.dc.html', photos: false },
-      { cat: 'Class', kind: 'Message from class teacher', from: 'Ms. Farzana Ahmed', time: '5:12 pm', bg: '#E9EDFB', fg: '#2F45A0', d: 'M4 5h16v11H9l-5 4z', title: 'Aanya did very well in today’s maths quiz', body: 'Please help her practise fractions at home this week.', hasAction: true, action: 'Reply', href: 'XChat.dc.html', photos: false },
+      { cat: 'School', kind: 'Safe pickup', from: 'Main gate', time: '3:15 pm', bg: '#E2F4EE', fg: '#16705A', d: 'M12 3l8 3v6c0 5-3.5 8-8 9c-4.5-1-8-4-8-9V6zM9 12l2 2 4-4', title: 'Aanya was picked up by Salma Begum', body: 'Family friend · one-time code you made, checked with her ID at the main gate.', hasAction: true, action: 'See pickup details', href: 'XPickup.dc.html', photos: false },
+      { cat: 'Class', kind: 'Message from class teacher', from: 'Ms. Farzana Ahmed', time: '3:12 pm', bg: '#E9EDFB', fg: '#2F45A0', d: 'M4 5h16v11H9l-5 4z', title: 'Aanya did very well in today’s maths quiz', body: 'Please help her practise fractions at home this week.', hasAction: true, action: 'Reply', href: 'XChat.dc.html', photos: false },
       { cat: 'Class', kind: 'Class moments', from: 'Class IV-B', time: '2:30 pm', bg: '#EEEAFB', fg: '#5940AE', d: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4', title: 'Our science fair practice', body: '12 new photos from today’s class.', hasAction: false, photos: true },
       { cat: 'School', kind: 'Your answer needed', from: 'School office', time: '11:00 am', bg: '#FDF0DA', fg: '#8A5205', d: 'M12 8v5M12 17h.01M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0', title: 'Can Aanya join the science fair trip on 18 November?', body: 'Please reply by 17 November.', hasAction: true, action: 'Answer yes or no', href: 'XEvents.dc.html', photos: false },
       { cat: 'Class', kind: 'Homework', from: 'Mr. Imran Hossain', time: '10:15 am', bg: '#E2F4EE', fg: '#16705A', d: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z', title: 'Science: draw the water cycle', body: 'Due Thursday.', hasAction: true, action: 'View homework', href: 'XHomework.dc.html', photos: false },

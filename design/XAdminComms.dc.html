@@ -22,7 +22,7 @@ td{padding:12px;font-size:14px;border-bottom:1px solid #EEF1F8}
   <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 6px; background: #FFFFFF; border-right: 1px solid #E3E7F2">
     <p style="margin: 0; padding: 0 12px; font-size: 19px; font-weight: 800">School admin</p>
     <p style="margin: 2px 0 18px; padding: 0 12px; font-size: 12px; font-weight: 600; color: #2F45A0">Concept · Sample data</p>
-    <sc-for list="{{menu}}" as="m" hint-placeholder-count="17">
+    <sc-for list="{{menu}}" as="m" hint-placeholder-count="19">
       <a href="{{m.href}}" style="display: flex; align-items: center; min-height: 38px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 15px; font-weight: 600; text-decoration: none">{{m.label}}</a>
     </sc-for>
   </nav>
@@ -73,25 +73,62 @@ td{padding:12px;font-size:14px;border-bottom:1px solid #EEF1F8}
         <section class="panel" style="gap: 0">
           <h2 style="margin: 0 0 10px; font-size: 18px; font-weight: 800">Messaging rules</h2>
           <div class="rule"><span>Teachers reply between</span><b>8 am – 4 pm</b></div>
-          <div class="rule"><span>Parents can message</span><b>Class teacher and office</b></div>
+          <div class="rule"><span>Parents can message</span><b>Office teams · class teacher with Teacher tools</b></div>
           <div class="rule"><span>Class groups</span><b>Announcements only</b></div>
           <div class="rule"><span>Bangla translation</span><b style="color: #16705A">On</b></div>
         </section>
       </div>
     </div>
+    <section class="panel" style="gap: 12px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px">
+        <div>
+          <h2 style="margin: 0; font-size: 18px; font-weight: 800">Parent messages to the office</h2>
+          <p style="margin: 3px 0 0; font-size: 13px; color: #5A6482">Parents message an office team from the app. Each team sees its own inbox and replies here.</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px">
+          <sc-for list="{{teams}}" as="f" hint-placeholder-count="4"><button onClick="{{f.pick}}" style="min-height: 36px; padding: 0 12px; background: {{f.bg}}; color: {{f.fg}}; border: 1px solid #D5DBEE; border-radius: 18px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">{{f.label}}</button></sc-for>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+        <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 8px">
+          <sc-for list="{{threads}}" as="m" hint-placeholder-count="4">
+            <button onClick="{{m.pick}}" style="display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; background: {{m.bg}}; border: 2px solid {{m.line}}; border-radius: 14px; font: inherit; text-align: left; cursor: pointer">
+              <span style="display: flex; justify-content: space-between; gap: 8px; width: 100%"><b style="font-size: 14px; color: #172042">{{m.who}}</b><span style="font-size: 12px; color: #5A6482">{{m.time}}</span></span>
+              <span style="font-size: 12px; color: #5A6482">{{m.team}} · {{m.child}}</span>
+              <span style="font-size: 13px; color: #3E4766">{{m.preview}}</span>
+              <span style="align-self: flex-start; padding: 3px 8px; background: {{m.sbg}}; color: {{m.sfg}}; border-radius: 8px; font-size: 11px; font-weight: 800">{{m.status}}</span>
+            </button>
+          </sc-for>
+        </div>
+        <div style="flex: 1.4 1 380px; display: flex; flex-direction: column; gap: 10px; padding: 16px; background: #F5F7FC; border-radius: 16px">
+          <p style="margin: 0; font-size: 12px; font-weight: 800; color: #5A6482">{{cur.team}} · {{cur.who}} · {{cur.child}}</p>
+          <div style="align-self: flex-start; max-width: 85%; padding: 10px 12px; background: #FFFFFF; border: 1px solid #E3E7F2; border-radius: 14px; font-size: 14px; line-height: 1.45">{{cur.text}}<span style="display: block; margin-top: 4px; font-size: 11px; color: #5A6482">{{cur.time}}</span></div>
+          <sc-if value="{{cur.hasReply}}" hint-placeholder-val="{{ false }}">
+            <div style="align-self: flex-end; max-width: 85%; padding: 10px 12px; background: #2F45A0; color: #FFFFFF; border-radius: 14px; font-size: 14px; line-height: 1.45">{{cur.reply}}<span style="display: block; margin-top: 4px; font-size: 11px; color: #DDE3F8">{{cur.replyMeta}}</span></div>
+          </sc-if>
+          <sc-if value="{{cur.canReply}}" hint-placeholder-val="{{ true }}">
+            <textarea rows="2" value="{{cur.draft}}" onChange="{{setDraft}}" style="box-sizing: border-box; padding: 10px 12px; border: 1px solid #C9D2EE; border-radius: 12px; font: inherit; font-size: 14px; line-height: 1.45; resize: vertical; background: #FFFFFF"></textarea>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px">
+              <span style="font-size: 12px; color: #5A6482">The parent gets a notification and sees the reply in Messages.</span>
+              <button onClick="{{sendReply}}" style="flex-shrink: 0; min-height: 42px; padding: 0 18px; background: #2F45A0; color: #FFFFFF; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer">Reply</button>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </section>
   </main>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1263}}'>
 class Component extends DCLogic {
-  state = { audience: 'Whole school', sms: true, sent: false };
+  state = { audience: 'Whole school', sms: true, sent: false, team: 'All teams', sel: 't1', replied: {}, drafts: {} };
   renderVals() {
     const active = 'Communication';
     const menu = [
       ['Dashboard', 'AdminDashboard'], ['Emergency alert', 'AEmergency'], ['Communication', 'XAdminComms'], ['Notices', 'AdminNotices'], ['Students and families', 'AFamilies'],
-      ['Attendance', 'AdminAttendance'], ['Safe pickup', 'APickup'], ['Results', 'AResults'], ['Routine and calendar', 'ACalendar'], ['Events', 'AEvents'],
+      ['Attendance', 'AdminAttendance'], ['Homework', 'AHomework'], ['Safe pickup', 'APickup'], ['Results', 'AResults'], ['Routine and calendar', 'ACalendar'], ['Events', 'AEvents'],
       ['Meals', 'AMeals'], ['Fees', 'AdminFees'], ['Fee setup', 'AFeeSetup'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
-      ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles']
+      ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
     ].map(([label, f]) => ({ label, href: f + '.dc.html', bg: label === active ? '#E9EDFB' : 'transparent', fg: label === active ? '#2F45A0' : '#3E4766' }));
     const counts = { 'Whole school': 1240, 'Class IV': 126, 'Class IV-B': 42, 'One family': 1 };
     const audiences = Object.keys(counts).map((label) => ({
@@ -101,7 +138,29 @@ class Component extends DCLogic {
       pick: () => this.setState({ audience: label, sent: false })
     }));
     const n = counts[this.state.audience];
+    const ts = this.state;
+    const look = { New: { sbg: '#FCE7E1', sfg: '#7E3220' }, Replied: { sbg: '#E2F4EE', sfg: '#12503F' } };
+    const tdata = [
+      { id: 't1', who: 'Karim Hossain', child: 'father of Arif, IV-A', team: 'Transport desk', time: '2:55 pm', text: 'Arif will go home with me today, not on Bus 4. I am at the main gate.', draft: 'Thank you. Bus 4’s attendant and the gate have been told. Please collect Arif from the main gate.' },
+      { id: 't2', who: 'Nadia Rahman', child: 'mother of Aanya, IV-B', team: 'Accounts office', time: '10:40 am', text: 'Can I get the October receipt as a PDF? My office needs it.', draft: 'Yes. The October receipt is under Fees and receipts in the app. Tap Download to get the PDF.' },
+      { id: 't3', who: 'Farhana Islam', child: 'mother of Samira, IV-B', team: 'School office', time: 'Yesterday', text: 'Can I change Samira’s photo consent in the app?', draft: '', reply: 'Not yet in the app. Please sign the new form at the office and we will update it the same day.', replyMeta: 'Office · yesterday 1:20 pm' },
+      { id: 't4', who: 'Sabina Yasmin', child: 'mother of Riya, III-A', team: 'Transport desk', time: 'Sun', text: 'Can Riya’s stop change to Road 11, Banani from next month?', draft: '', reply: 'Yes, from 1 December. We have updated her stop on Bus 4.', replyMeta: 'Transport desk · Sun 2:10 pm' }
+    ].map((m) => {
+      const mine = ts.replied[m.id];
+      const done = !!m.reply || !!mine;
+      return { ...m, status: done ? 'Replied' : 'New', ...look[done ? 'Replied' : 'New'], preview: m.text.length > 60 ? m.text.slice(0, 58) + '…' : m.text,
+        hasReply: done, reply: m.reply || mine, replyMeta: m.replyMeta || 'You · just now',
+        canReply: !done, draft: ts.drafts[m.id] !== undefined ? ts.drafts[m.id] : m.draft };
+    });
+    const teamNames = ['All teams', 'Accounts office', 'Transport desk', 'School office'];
+    const shown = tdata.filter((m) => ts.team === 'All teams' || m.team === ts.team);
+    const cur = shown.find((m) => m.id === ts.sel) || shown[0] || tdata[0];
     return {
+      teams: teamNames.map((label) => ({ label, bg: label === ts.team ? '#172042' : '#FFFFFF', fg: label === ts.team ? '#FFFFFF' : '#172042', pick: () => this.setState({ team: label }) })),
+      threads: shown.map((m) => ({ ...m, bg: m.id === cur.id ? '#F6F8FE' : '#FFFFFF', line: m.id === cur.id ? '#2F45A0' : '#E3E7F2', pick: () => this.setState({ sel: m.id }) })),
+      cur,
+      setDraft: (e) => this.setState({ drafts: { ...ts.drafts, [cur.id]: e.target.value } }),
+      sendReply: () => this.setState({ replied: { ...ts.replied, [cur.id]: cur.draft } }),
       menu,
       audiences,
       reach: 'Reaches ' + n.toLocaleString('en-US') + (n === 1 ? ' family' : ' families') + (this.state.sms ? ' · SMS backup on' : ' · App only'),

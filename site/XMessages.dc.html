@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=390">
-<title>App: Messages</title>
+<title>Parent mode: Messages</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -80,11 +80,11 @@ class Component extends DCLogic {
       { label: 'Services', href: 'XServices.dc.html', d: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z' }
     ].map((t) => ({ ...t, color: t.label === active ? '#2F45A0' : '#5A6482', pill: t.label === active ? '#E9EDFB' : 'transparent' }));
     const all = [
-      { type: 'Teachers', name: 'Ms. Farzana Ahmed', role: 'Class teacher · Aanya', initial: 'F', bg: '#E9EDFB', fg: '#2F45A0', preview: 'Aanya did very well in today’s maths quiz…', time: '5:12 pm', unread: true, count: '2', href: 'XChat.dc.html' },
+      { type: 'Teachers', name: 'Ms. Farzana Ahmed', role: 'Class teacher · Aanya', initial: 'F', bg: '#E9EDFB', fg: '#2F45A0', preview: 'Aanya did very well in today’s maths quiz…', time: '3:12 pm', unread: true, count: '2', href: 'XChat.dc.html' },
       { type: 'School', name: 'Class IV-B updates', role: 'Announcements only', initial: 'IV', bg: '#EEEAFB', fg: '#5940AE', preview: 'Sports uniform is needed on Thursday', time: '1:40 pm', unread: true, count: '1', href: '#' },
-      { type: 'School', name: 'Accounts office', role: 'Fees and receipts', initial: 'A', bg: '#FDF0DA', fg: '#8A5205', preview: 'Your June receipt is ready to download', time: 'Mon', unread: false, href: '#' },
+      { type: 'School', name: 'Accounts office', role: 'Fees and receipts', initial: 'A', bg: '#FDF0DA', fg: '#8A5205', preview: 'Your October receipt is ready to download', time: 'Mon', unread: false, href: '#' },
       { type: 'Teachers', name: 'Mr. Shahed Rahim', role: 'Class teacher · Rayan', initial: 'S', bg: '#E2F4EE', fg: '#16705A', preview: 'Voice message · 0:24', time: 'Sun', unread: false, href: '#' },
-      { type: 'School', name: 'Transport desk', role: 'Bus 3', initial: 'B', bg: '#FCE7E1', fg: '#A8432B', preview: 'Bus 3 will leave 10 minutes late today', time: 'Sun', unread: false, href: '#' }
+      { type: 'School', name: 'Transport desk', role: 'Bus 4 · Rayan', initial: 'B', bg: '#FCE7E1', fg: '#A8432B', preview: 'Bus 4 will leave 10 minutes late today', time: 'Sun', unread: false, href: '#' }
     ];
     const tabsTop = ['All', 'Teachers', 'School'].map((label) => ({
       label,

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Parent app: Routine</title>
+<title>Parent mode: Routine</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -71,7 +71,7 @@ class Component extends DCLogic {
       { label: 'Fees', href: 'XPay.dc.html', d: 'M3 7h18v12H3zM3 11h18M7 15h3' },
       { label: 'Services', href: 'XServices.dc.html', d: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z' }
     ].map((t) => ({ ...t, color: t.label === active ? '#2F45A0' : '#5A6482', pill: t.label === active ? '#E9EDFB' : 'transparent' }));
-    const today = new Date().getDay();
+    const today = new Date(2026, 10, 16, 8, 0).getDay();
     const def = today <= 4 ? today : 0;
     const sel = this.state.day == null ? def : this.state.day;
     const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu'].map((label, i) => ({

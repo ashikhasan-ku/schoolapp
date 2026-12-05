@@ -86,7 +86,7 @@
    "x": 4560,
    "y": 0,
    "w": 1440,
-   "h": 900,
+   "h": 1263,
    "title": "Communication centre",
    "page": "admin",
    "is_interactive": true,
@@ -94,9 +94,9 @@
   },
   "AdminNotices.dc.html": {
    "x": 0,
-   "y": 1280,
+   "y": 1643,
    "w": 1440,
-   "h": 900,
+   "h": 956,
    "title": "Notices",
    "page": "admin",
    "is_interactive": true,
@@ -104,17 +104,17 @@
   },
   "AdminAttendance.dc.html": {
    "x": 1520,
-   "y": 1280,
+   "y": 1643,
    "w": 1440,
-   "h": 1260,
-   "title": "Attendance \u00b7 class \u2192 section \u2192 day",
+   "h": 1727,
+   "title": "Attendance · class → section → day",
    "page": "admin",
    "is_interactive": true,
    "expand": "fill"
   },
   "APickup.dc.html": {
-   "x": 3040,
-   "y": 1280,
+   "x": 4560,
+   "y": 1643,
    "w": 1440,
    "h": 900,
    "title": "Safe pickup at the gate",
@@ -123,18 +123,18 @@
    "expand": "fill"
   },
   "AResults.dc.html": {
-   "x": 4560,
-   "y": 1280,
+   "x": 6080,
+   "y": 1643,
    "w": 1440,
    "h": 1000,
-   "title": "Results \u00b7 enter marks and release",
+   "title": "Results · enter marks and release",
    "page": "admin",
    "is_interactive": true,
    "expand": "fill"
   },
   "ACalendar.dc.html": {
    "x": 0,
-   "y": 2920,
+   "y": 3750,
    "w": 1440,
    "h": 900,
    "title": "Routine and calendar",
@@ -144,7 +144,7 @@
   },
   "AEvents.dc.html": {
    "x": 1520,
-   "y": 2920,
+   "y": 3750,
    "w": 1440,
    "h": 900,
    "title": "Events and consent",
@@ -154,7 +154,7 @@
   },
   "AFamilies.dc.html": {
    "x": 3040,
-   "y": 2920,
+   "y": 3750,
    "w": 1440,
    "h": 900,
    "title": "Students and families",
@@ -164,7 +164,7 @@
   },
   "AMeals.dc.html": {
    "x": 4560,
-   "y": 2920,
+   "y": 3750,
    "w": 1440,
    "h": 900,
    "title": "Meal planner",
@@ -174,9 +174,9 @@
   },
   "AdminFees.dc.html": {
    "x": 0,
-   "y": 4200,
+   "y": 5030,
    "w": 1440,
-   "h": 1000,
+   "h": 1036,
    "title": "Fee collection dashboard",
    "page": "admin",
    "is_interactive": true,
@@ -184,7 +184,7 @@
   },
   "AFeeSetup.dc.html": {
    "x": 1520,
-   "y": 4200,
+   "y": 5030,
    "w": 1440,
    "h": 900,
    "title": "Fee setup",
@@ -194,17 +194,17 @@
   },
   "ATransport.dc.html": {
    "x": 3040,
-   "y": 4200,
+   "y": 5030,
    "w": 1440,
-   "h": 900,
-   "title": "Transport",
+   "h": 1500,
+   "title": "Transport · live buses, trip log and delays",
    "page": "admin",
    "is_interactive": true,
    "expand": "fill"
   },
   "AFeedback.dc.html": {
    "x": 4560,
-   "y": 4200,
+   "y": 5030,
    "w": 1440,
    "h": 900,
    "title": "Feedback inbox",
@@ -214,9 +214,9 @@
   },
   "ARoles.dc.html": {
    "x": 0,
-   "y": 5580,
+   "y": 6910,
    "w": 1440,
-   "h": 1120,
+   "h": 1081,
    "title": "Roles and access",
    "page": "admin",
    "is_interactive": true,
@@ -224,7 +224,7 @@
   },
   "AApprovals.dc.html": {
    "x": 1520,
-   "y": 5580,
+   "y": 6910,
    "w": 1440,
    "h": 900,
    "title": "Approvals inbox",
@@ -519,6 +519,26 @@
    "title": "Emergency alert",
    "page": "parent",
    "is_interactive": true
+  },
+  "AHomework.dc.html": {
+   "x": 3040,
+   "y": 1643,
+   "w": 1440,
+   "h": 1280,
+   "title": "Homework · post from the office",
+   "page": "admin",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "APlan.dc.html": {
+   "x": 3040,
+   "y": 6910,
+   "w": 1440,
+   "h": 1410,
+   "title": "Plan and modules",
+   "page": "admin",
+   "is_interactive": true,
+   "expand": "fill"
   }
  },
  "order": [
@@ -531,6 +551,7 @@
   "XAdminComms.dc.html",
   "AdminNotices.dc.html",
   "AdminAttendance.dc.html",
+  "AHomework.dc.html",
   "APickup.dc.html",
   "AResults.dc.html",
   "ACalendar.dc.html",
@@ -543,6 +564,7 @@
   "AFeedback.dc.html",
   "ARoles.dc.html",
   "AApprovals.dc.html",
+  "APlan.dc.html",
   "TLogin.dc.html",
   "TeacherToday.dc.html",
   "TeacherAttendance.dc.html",
@@ -589,7 +611,7 @@
   "admin0": {
    "x": 0,
    "y": -260,
-   "text": "Admin panel \u00b7 Sign in, daily work and alerts",
+   "text": "Admin panel · Sign in, daily work and alerts",
    "kind": "title1",
    "maxW": 4480,
    "page": "admin",
@@ -597,8 +619,8 @@
   },
   "admin1": {
    "x": 0,
-   "y": 1020,
-   "text": "Admin panel \u00b7 Attendance, pickup and results",
+   "y": 1383,
+   "text": "Admin panel · Attendance, homework, pickup and results",
    "kind": "title1",
    "maxW": 4480,
    "page": "admin",
@@ -606,8 +628,8 @@
   },
   "admin2": {
    "x": 0,
-   "y": 2660,
-   "text": "Admin panel \u00b7 Calendar, events, families and meals",
+   "y": 3490,
+   "text": "Admin panel · Calendar, events, families and meals",
    "kind": "title1",
    "maxW": 4480,
    "page": "admin",
@@ -615,8 +637,8 @@
   },
   "admin3": {
    "x": 0,
-   "y": 3940,
-   "text": "Admin panel \u00b7 Fees, transport and feedback",
+   "y": 4770,
+   "text": "Admin panel · Fees, transport and trip delays, feedback",
    "kind": "title1",
    "maxW": 4480,
    "page": "admin",
@@ -624,8 +646,8 @@
   },
   "admin4": {
    "x": 0,
-   "y": 5320,
-   "text": "Admin panel \u00b7 Roles, access and approvals",
+   "y": 6650,
+   "text": "Admin panel · Roles, approvals, plan and modules",
    "kind": "title1",
    "maxW": 4480,
    "page": "admin",
@@ -634,7 +656,7 @@
   "teacher0": {
    "x": 0,
    "y": -260,
-   "text": "Staff app \u00b7 Teachers: sign in and every school day",
+   "text": "Staff mode · Teachers: sign in and every school day",
    "kind": "title1",
    "maxW": 4480,
    "page": "teacher",
@@ -643,7 +665,7 @@
   "teacher1": {
    "x": 0,
    "y": 964,
-   "text": "Staff app \u00b7 Bus drivers and attendants",
+   "text": "Staff mode · Bus drivers and attendants",
    "kind": "title1",
    "maxW": 4480,
    "page": "teacher",
@@ -652,7 +674,7 @@
   "parent0": {
    "x": 0,
    "y": -260,
-   "text": "Parent app \u00b7 Sign in, home, messages, calendar, fees, services",
+   "text": "Parent mode · Sign in, home, messages, calendar, fees, services",
    "kind": "title1",
    "maxW": 4480,
    "page": "parent",
@@ -661,7 +683,7 @@
   "parent1": {
    "x": 0,
    "y": 2660,
-   "text": "Parent app \u00b7 My child's school day",
+   "text": "Parent mode · My child's school day",
    "kind": "title1",
    "maxW": 4480,
    "page": "parent",
@@ -670,7 +692,7 @@
   "parent2": {
    "x": 0,
    "y": 4160,
-   "text": "Parent app \u00b7 Requests, payments, bus and meetings",
+   "text": "Parent mode · Requests, payments, bus and meetings",
    "kind": "title1",
    "maxW": 4480,
    "page": "parent",
@@ -679,7 +701,7 @@
   "parent3": {
    "x": 0,
    "y": 5740,
-   "text": "Parent app \u00b7 Safety: pickup and emergency alerts",
+   "text": "Parent mode · Safety: pickup and emergency alerts",
    "kind": "title1",
    "maxW": 4480,
    "page": "parent",

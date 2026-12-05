@@ -21,7 +21,7 @@ body{margin:0}
   <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: #FFFFFF; border-right: 1px solid #E3E7F2">
     <p style="margin: 0; padding: 0 12px; font-size: 19px; font-weight: 800">School admin</p>
     <p style="margin: 2px 0 16px; padding: 0 12px; font-size: 12px; font-weight: 600; color: #2F45A0">Concept · Sample data</p>
-    <sc-for list="{{menu}}" as="m" hint-placeholder-count="17">
+    <sc-for list="{{menu}}" as="m" hint-placeholder-count="19">
       <a href="{{m.href}}" style="display: flex; align-items: center; min-height: 38px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none">{{m.label}}</a>
     </sc-for>
   </nav>
@@ -41,7 +41,7 @@ body{margin:0}
 
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px">
       <a href="AdminAttendance.dc.html" class="kpi"><p style="font-size: 13px; font-weight: 600; color: #5A6482">Attendance today</p><p style="font-size: 28px; font-weight: 800">95%</p><p style="font-size: 12px; color: #5A6482">38 of 42 sections marked</p></a>
-      <a href="AdminFees.dc.html" class="kpi"><p style="font-size: 13px; font-weight: 600; color: #5A6482">November fees collected</p><p style="font-size: 28px; font-weight: 800">68%</p><p style="font-size: 12px; color: #5A6482">3 payments to check</p></a>
+      <a href="AdminFees.dc.html" class="kpi"><p style="font-size: 13px; font-weight: 600; color: #5A6482">November fees collected</p><p style="font-size: 28px; font-weight: 800">68%</p><p style="font-size: 12px; color: #5A6482">6 payments to check</p></a>
       <a href="AMeals.dc.html" class="kpi"><p style="font-size: 13px; font-weight: 600; color: #5A6482">Lunches today</p><p style="font-size: 28px; font-weight: 800">652</p><p style="font-size: 12px; color: #5A6482">82% of parents liked this week</p></a>
       <a href="AFeedback.dc.html" class="kpi"><p style="font-size: 13px; font-weight: 600; color: #5A6482">Feedback to answer</p><p style="font-size: 28px; font-weight: 800">4</p><p style="font-size: 12px; color: #5A6482">Average reply in 5 hours</p></a>
     </div>
@@ -77,11 +77,11 @@ class Component extends DCLogic {
     const active = 'Dashboard';
     const menu = [
       ['Dashboard', 'AdminDashboard'], ['Emergency alert', 'AEmergency'], ['Communication', 'XAdminComms'], ['Notices', 'AdminNotices'], ['Students and families', 'AFamilies'],
-      ['Attendance', 'AdminAttendance'], ['Safe pickup', 'APickup'], ['Results', 'AResults'], ['Routine and calendar', 'ACalendar'], ['Events', 'AEvents'],
+      ['Attendance', 'AdminAttendance'], ['Homework', 'AHomework'], ['Safe pickup', 'APickup'], ['Results', 'AResults'], ['Routine and calendar', 'ACalendar'], ['Events', 'AEvents'],
       ['Meals', 'AMeals'], ['Fees', 'AdminFees'], ['Fee setup', 'AFeeSetup'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
-      ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles']
+      ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
     ].map(([label, f]) => ({ label, href: f + '.dc.html', bg: label === active ? '#E9EDFB' : 'transparent', fg: label === active ? '#2F45A0' : '#3E4766' }));
-    const now = new Date(); const h = now.getHours();
+    const now = new Date(2026, 10, 16, 9, 20); const h = now.getHours();
     return {
       menu,
       dateLabel: now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }),
@@ -93,7 +93,8 @@ class Component extends DCLogic {
         { title: '6 card payments need checking', action: 'Check', href: 'AdminFees.dc.html', dot: '#B86A06' },
         { title: 'Jamal Mia added as a pickup person for Aanya', action: 'Check photo', href: 'AApprovals.dc.html', dot: '#2F45A0' },
         { title: 'Karim Rahman asks to join as a guardian', action: 'Review', href: 'AFamilies.dc.html', dot: '#2F45A0' },
-        { title: '11 families have not answered the trip consent', action: 'Remind', href: 'AEvents.dc.html', dot: '#2F45A0' }
+        { title: '11 families have not answered the trip consent', action: 'Remind', href: 'AEvents.dc.html', dot: '#2F45A0' },
+        { title: 'Bus 4 started its morning trip 6 minutes late', action: 'See trip log', href: 'ATransport.dc.html', dot: '#B86A06' }
       ],
       upcoming: [
         { date: '18 Nov', title: 'Science fair trip · IV-B', note: '28 yes so far', href: 'AEvents.dc.html' },

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=390">
-<title>Parent app: Meals</title>
+<title>Parent mode: Meals</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -59,7 +59,7 @@ body{margin:0}
       <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px">
         <div>
           <p style="margin: 0; font-size: 16px; font-weight: 800">Monthly lunch and snack plan</p>
-          <p style="margin: 3px 0 0; font-size: 13px; color: #5A6482">BDT 1,800 a month · added to the monthly fee</p>
+          <p style="margin: 3px 0 0; font-size: 13px; color: #5A6482">BDT 1,800 a month · billed separately, with its own receipt</p>
         </div>
         <span style="flex-shrink: 0; padding: 5px 10px; background: {{subBg}}; color: {{subFg}}; border-radius: 10px; font-size: 12px; font-weight: 800">{{subStatus}}</span>
       </div>
@@ -118,7 +118,7 @@ class Component extends DCLogic {
       { day: 'Wednesday', short: 'Wed', lunch: 'Rice, chicken curry and salad', snack: 'Seasonal fruit', tags: ['Mild spice'] },
       { day: 'Thursday', short: 'Thu', lunch: 'Vegetable pulao with egg', snack: 'Milk and biscuits', tags: ['Contains: egg, milk, wheat'] }
     ];
-    const today = new Date().getDay();
+    const today = new Date(2026, 10, 16, 12, 0).getDay();
     const def = today <= 4 ? today : 0;
     const di = this.state.day == null ? def : this.state.day;
     const days = menu.map((m, i) => ({

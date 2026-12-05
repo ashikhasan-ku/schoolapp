@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=390">
-<title>Parent app: Attendance</title>
+<title>Parent mode: Attendance</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -29,7 +29,7 @@ body{margin:0}
     </div>
 
     <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
-      <div style="padding: 14px 12px; background: #E2F4EE; border-radius: 16px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #12503F">Present</p><p style="margin: 3px 0 0; font-size: 22px; font-weight: 800; color: #0E4436">6</p></div>
+      <div style="padding: 14px 12px; background: #E2F4EE; border-radius: 16px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #12503F">Present</p><p style="margin: 3px 0 0; font-size: 22px; font-weight: 800; color: #0E4436">10</p></div>
       <div style="padding: 14px 12px; background: #FCE7E1; border-radius: 16px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #7E3220">Absent</p><p style="margin: 3px 0 0; font-size: 22px; font-weight: 800; color: #6A2A1A">1</p></div>
       <div style="padding: 14px 12px; background: #FDF0DA; border-radius: 16px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #6B4004">On leave</p><p style="margin: 3px 0 0; font-size: 22px; font-weight: 800; color: #5C3703">1</p></div>
     </div>
@@ -89,7 +89,7 @@ class Component extends DCLogic {
       { label: 'Fees', href: 'XPay.dc.html', d: 'M3 7h18v12H3zM3 11h18M7 15h3' },
       { label: 'Services', href: 'XServices.dc.html', d: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z' }
     ].map((t) => ({ ...t, color: t.label === active ? '#2F45A0' : '#5A6482', pill: t.label === active ? '#E9EDFB' : 'transparent' }));
-    const present = [1, 2, 4, 5, 8, 10];
+    const present = [1, 2, 4, 5, 8, 10, 11, 12, 15, 16];
     const cells = [];
     for (let day = 1; day <= 30; day++) {
       if (present.includes(day)) cells.push({ day, mark: 'Present', bg: '#E2F4EE', fg: '#0E4436' });

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=390">
-<title>Staff app: Homework</title>
+<title>Staff mode: Homework</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -12,10 +12,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
+.scroll>*{flex-shrink:0}
 </style>
 </helmet>
 <div style="width: 390px; height: 100vh; height: 100dvh; box-sizing: border-box; display: flex; flex-direction: column; background: #F5F7FC; color: #172042; font-family: 'Plus Jakarta Sans', system-ui, sans-serif">
-  <div style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 22px 20px; display: flex; flex-direction: column; gap: 14px">
+  <div class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 22px 20px; display: flex; flex-direction: column; gap: 14px">
     <p style="margin: 0; font-size: 12px; font-weight: 600; color: #2F45A0">Concept · Sample data</p>
     <h1 style="margin: 0; font-size: 26px; font-weight: 700">Post homework</h1>
 
@@ -28,16 +29,25 @@ body{margin:0}
     </label>
 
     <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Homework
-      <textarea rows="4" style="box-sizing: border-box; padding: 12px; background: #FFFFFF; border: 1px solid #C9D2EE; border-radius: 10px; font: inherit; font-size: 15px; font-weight: 400; line-height: 1.5">Complete fractions worksheet, questions 1 to 10.</textarea>
+      <textarea rows="4" style="box-sizing: border-box; padding: 12px; background: #FFFFFF; border: 1px solid #C9D2EE; border-radius: 10px; font: inherit; font-size: 15px; font-weight: 400; line-height: 1.5">Maths textbook page 43, exercises 6 to 10.</textarea>
     </label>
 
     <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Due date
-      <input value="Thursday, 19 November" style="min-height: 46px; box-sizing: border-box; padding: 0 12px; background: #FFFFFF; border: 1px solid #C9D2EE; border-radius: 10px; font: inherit; font-size: 15px; font-weight: 400">
+      <input value="Sunday, 22 November" style="min-height: 46px; box-sizing: border-box; padding: 0 12px; background: #FFFFFF; border: 1px solid #C9D2EE; border-radius: 10px; font: inherit; font-size: 15px; font-weight: 400">
     </label>
 
     <button style="min-height: 46px; background: #E8ECF9; color: #2F45A0; border: 0; border-radius: 12px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Attach worksheet</button>
     <button onClick="{{post}}" style="min-height: 50px; background: #2F45A0; color: #FFFFFF; border: 0; border-radius: 12px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">{{postLabel}}</button>
-    <p style="margin: 0; font-size: 13px; text-align: center; color: #5A6482">Parents of 42 students will see this in the parent app</p>
+    <p style="margin: 0; font-size: 13px; text-align: center; color: #5A6482">Parents of 42 students see this in the app</p>
+    <h2 style="margin: 8px 0 0; font-size: 18px; font-weight: 800">This week in IV-B</h2>
+    <sc-for list="{{posted}}" as="h" hint-placeholder-count="3">
+      <div style="display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; background: #FFFFFF; border: 1px solid #E3E7F2; border-radius: 14px">
+        <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 700"><span style="color: #2F45A0">{{h.subject}}</span><span style="color: #5A6482">Due {{h.due}}</span></div>
+        <p style="margin: 0; font-size: 14px; font-weight: 700">{{h.task}}</p>
+        <p style="margin: 0; font-size: 12px; color: #5A6482">{{h.by}} · {{h.done}} of 42 families marked done</p>
+        <span aria-hidden="true" style="display: block; height: 6px; background: #EEF1F8; border-radius: 3px; overflow: hidden"><span style="display: block; width: {{h.pct}}%; height: 6px; background: #16705A"></span></span>
+      </div>
+    </sc-for>
   </div>
 
   <nav aria-label="Main" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 8px 6px 12px; background: #FFFFFF; border-top: 1px solid #E3E7F2">
@@ -63,6 +73,11 @@ class Component extends DCLogic {
     ].map((t) => ({ ...t, color: t.label === active ? '#2F45A0' : '#5A6482' }));
     return {
       tabs,
+      posted: [
+        { subject: 'Mathematics', due: 'Thu 19 Nov', task: 'Fractions worksheet, questions 1 to 10', by: 'You', done: 31 },
+        { subject: 'Science', due: 'Thu 19 Nov', task: 'Draw and label the water cycle', by: 'School office', done: 12 },
+        { subject: 'Bangla', due: 'today', task: 'Read pages 24 to 26 aloud', by: 'Ms. Sadia Noor', done: 38 }
+      ].map((h) => ({ ...h, pct: Math.round(h.done / 42 * 100) })),
       postLabel: this.state.posted ? 'Posted to parents' : 'Post homework',
       post: () => this.setState({ posted: true })
     };

@@ -21,7 +21,7 @@ body{margin:0}
   <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: #FFFFFF; border-right: 1px solid #E3E7F2">
     <p style="margin: 0; padding: 0 12px; font-size: 19px; font-weight: 800">School admin</p>
     <p style="margin: 2px 0 16px; padding: 0 12px; font-size: 12px; font-weight: 600; color: #2F45A0">Concept · Sample data</p>
-    <sc-for list="{{menu}}" as="m" hint-placeholder-count="17">
+    <sc-for list="{{menu}}" as="m" hint-placeholder-count="19">
       <a href="{{m.href}}" style="display: flex; align-items: center; min-height: 38px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none">{{m.label}}</a>
     </sc-for>
   </nav>
@@ -30,7 +30,7 @@ body{margin:0}
     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
       <div>
         <h1 style="margin: 0; font-size: 30px; font-weight: 800">Students and families</h1>
-        <p style="margin: 4px 0 0; font-size: 15px; color: #5A6482">1,240 students · 1,198 families on the app</p>
+        <p style="margin: 4px 0 0; font-size: 15px; color: #5A6482">1,312 students · 1,240 families · 1,198 families on the app</p>
       </div>
       <div style="display: flex; gap: 8px">
         <button style="min-height: 44px; padding: 0 16px; background: #FFFFFF; color: #2F45A0; border: 1px solid #C9D3F3; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Import from Excel</button>
@@ -47,7 +47,7 @@ body{margin:0}
         </label>
         <div style="overflow-x: auto">
           <div role="table" style="width: 100%; min-width: 440px; display: flex; flex-direction: column">
-            <div role="row" style="display: grid; grid-template-columns: 1.5fr 0.7fr 0.9fr 1fr; align-items: center; border-bottom: 1px solid #E8EBF4"><div role="columnheader" class="th">Student</div><div role="columnheader" class="th">Class</div><div role="columnheader" class="th">Guardians</div><div role="columnheader" class="th">Parent app</div></div>
+            <div role="row" style="display: grid; grid-template-columns: 1.5fr 0.7fr 0.9fr 1fr; align-items: center; border-bottom: 1px solid #E8EBF4"><div role="columnheader" class="th">Student</div><div role="columnheader" class="th">Class</div><div role="columnheader" class="th">Guardians</div><div role="columnheader" class="th">On the app</div></div>
             
               <sc-for list="{{students}}" as="s" hint-placeholder-count="6">
                 <div role="row" style="display: grid; grid-template-columns: 1.5fr 0.7fr 0.9fr 1fr; align-items: center; border-bottom: 1px solid #E8EBF4; background: {{s.rowBg}}">
@@ -104,9 +104,9 @@ class Component extends DCLogic {
     const active = 'Students and families';
     const menu = [
       ['Dashboard', 'AdminDashboard'], ['Emergency alert', 'AEmergency'], ['Communication', 'XAdminComms'], ['Notices', 'AdminNotices'], ['Students and families', 'AFamilies'],
-      ['Attendance', 'AdminAttendance'], ['Safe pickup', 'APickup'], ['Results', 'AResults'], ['Routine and calendar', 'ACalendar'], ['Events', 'AEvents'],
+      ['Attendance', 'AdminAttendance'], ['Homework', 'AHomework'], ['Safe pickup', 'APickup'], ['Results', 'AResults'], ['Routine and calendar', 'ACalendar'], ['Events', 'AEvents'],
       ['Meals', 'AMeals'], ['Fees', 'AdminFees'], ['Fee setup', 'AFeeSetup'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
-      ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles']
+      ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
     ].map(([label, f]) => ({ label, href: f + '.dc.html', bg: label === active ? '#E9EDFB' : 'transparent', fg: label === active ? '#2F45A0' : '#3E4766' }));
     const on = { bg: '#E2F4EE', fg: '#12503F' };
     const off = { bg: '#FDF0DA', fg: '#7A4904' };

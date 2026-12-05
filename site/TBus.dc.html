@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=390">
-<title>Staff app: Bus trip</title>
+<title>Staff mode: Bus trip</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -21,9 +21,22 @@ body{margin:0}
     <div style="display: flex; flex-wrap: wrap; gap: 6px">
       <sc-for list="{{roles}}" as="c" hint-placeholder-count="2"><button onClick="{{c.pick}}" style="min-height: 36px; padding: 0 12px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid #D5DBEE; border-radius: 18px; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer">{{c.label}}</button></sc-for>
     </div>
+    <section aria-label="Your profile" style="display: flex; align-items: center; gap: 12px; padding: 14px; background: #FFFFFF; border: 1px solid #E3E7F2; border-radius: 18px">
+      <span aria-hidden="true" style="flex-shrink: 0; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: #E2F4EE; color: #12503F; border-radius: 50%; font-size: 15px; font-weight: 800">{{me.ini}}</span>
+      <span style="flex: 1; min-width: 0">
+        <span style="display: block; font-size: 16px; font-weight: 800">{{me.name}}</span>
+        <span style="display: block; font-size: 12px; color: #5A6482">{{me.role}} · staff mode · Sunnydale School</span>
+      </span>
+      <span style="padding: 4px 8px; background: #E9EDFB; color: #2F45A0; border-radius: 8px; font-size: 11px; font-weight: 800">Bus 4</span>
+    </section>
     <div>
-      <h1 style="margin: 0; font-size: 26px; font-weight: 800">Route 4 · home trip</h1>
-      <p style="margin: 2px 0 0; font-size: 14px; color: #5A6482">Bus DHA-11-2045 · driver Abdul Karim · attendant Rupa Akter</p>
+      <h1 style="margin: 0; font-size: 24px; font-weight: 800">Route 4 · home trip</h1>
+      <p style="margin: 2px 0 0; font-size: 13px; color: #5A6482">Bus DHA-11-2045 · with {{partner}}</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 0; padding: 4px 14px; background: #FFFFFF; border: 1px solid #E3E7F2; border-radius: 16px">
+      <p style="margin: 8px 0 2px; font-size: 12px; font-weight: 800; color: #5A6482">TODAY’S TRIPS · MON 16 NOV</p>
+      <div style="display: flex; justify-content: space-between; gap: 8px; min-height: 40px; align-items: center; border-bottom: 1px solid #EEF1F8; font-size: 13px"><span><b>Morning</b> · plan 7:00</span><span style="font-weight: 700; color: #8A5205">7:06–7:52 · 6 min late</span></div>
+      <div style="display: flex; justify-content: space-between; gap: 8px; min-height: 40px; align-items: center; font-size: 13px"><span><b>Home</b> · plan 3:05</span><span style="font-weight: 700; color: {{homeFg}}">{{homeLine}}</span></div>
     </div>
 
     <section style="display: flex; flex-direction: column; gap: 10px; padding: 16px; background: {{tripBg}}; color: #FFFFFF; border-radius: 18px">
@@ -31,6 +44,12 @@ body{margin:0}
       <p style="margin: 0; font-size: 20px; font-weight: 800">{{tripHead}}</p>
       <sc-if value="{{isDriver}}" hint-placeholder-val="{{ true }}">
         <button onClick="{{tripBtn}}" style="min-height: 50px; background: #FFFFFF; color: #172042; border: 0; border-radius: 12px; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer">{{tripLabel}}</button>
+        <sc-if value="{{canDelay}}" hint-placeholder-val="{{ true }}">
+          <button onClick="{{delayBtn}}" style="min-height: 44px; background: transparent; color: #FFFFFF; border: 1px solid #8C9BD6; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">{{delayLabel}}</button>
+        </sc-if>
+        <sc-if value="{{delayed}}" hint-placeholder-val="{{ false }}">
+          <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #E9EDFB">Delay reported: heavy traffic on Gulshan Avenue, about 10 minutes. Parents on Route 4 and the transport office were told.</p>
+        </sc-if>
       </sc-if>
       <sc-if value="{{isAtt}}" hint-placeholder-val="{{ false }}">
         <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #E9EDFB">The driver starts the trip. Live location goes to parents and the transport manager.</p>
@@ -60,7 +79,7 @@ body{margin:0}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-  state = { role: 'Bus attendant', trip: 'started', st: { 'Rayan Rahman': 'on', 'Labiba Sultana': 'on', 'Nafis Ahmed': 'on', 'Tahmid Hasan': 'off' } };
+  state = { role: 'Bus attendant', trip: 'started', delayed: false, st: { 'Rayan Rahman': 'on', 'Labiba Sultana': 'on', 'Nafis Ahmed': 'on', 'Tahmid Hasan': 'off', 'Riya Das': 'on' } };
   renderVals() {
     const s = this.state;
     const kids = [
@@ -80,13 +99,20 @@ class Component extends DCLogic {
         avBg: v === 'on' ? '#2F45A0' : v === 'off' ? '#E2F4EE' : '#EEF1F8', avFg: v === 'on' ? '#FFFFFF' : v === 'off' ? '#16705A' : '#5A6482',
         canAct: att && v !== 'off', readOnly: !att || v === 'off',
         btn: v === 'wait' ? 'Boarded' : 'Dropped off', btnBg: v === 'wait' ? '#2F45A0' : '#FFFFFF', btnFg: v === 'wait' ? '#FFFFFF' : '#2F45A0',
-        status: v === 'on' ? 'On board' : v === 'off' ? 'Dropped · parent told' : 'Waiting', stFg: v === 'off' ? '#16705A' : v === 'on' ? '#2F45A0' : '#8A5205',
+        status: v === 'on' ? 'On board' : v === 'off' ? 'Dropped · parent told' : (s.trip === 'notstarted' ? 'Waiting' : 'Not on board · office told'), stFg: v === 'off' ? '#16705A' : v === 'on' ? '#2F45A0' : '#A8432B',
         act: () => this.setState({ st: { ...s.st, [name]: next } })
       };
     });
     const onCount = Object.values(s.st).filter((v) => v === 'on').length;
     const started = s.trip === 'started', ended = s.trip === 'ended';
     return {
+      me: att ? { ini: 'RA', name: 'Rupa Akter', role: 'Bus attendant' } : { ini: 'AK', name: 'Abdul Karim', role: 'Bus driver' },
+      partner: att ? 'driver Abdul Karim' : 'attendant Rupa Akter',
+      homeLine: ended ? '3:05–3:52 · on time' : started ? 'Started 3:05 · on the way' : 'Not started',
+      homeFg: ended ? '#16705A' : started ? '#2F45A0' : '#5A6482',
+      canDelay: started && !s.delayed, delayed: started && s.delayed,
+      delayLabel: 'Report a delay',
+      delayBtn: () => this.setState({ delayed: true }),
       roles: ['Bus attendant', 'Bus driver'].map((label) => ({ label, bg: label === s.role ? '#172042' : '#FFFFFF', fg: label === s.role ? '#FFFFFF' : '#172042', pick: () => this.setState({ role: label }) })),
       kids: list, onCount,
       isDriver: !att, isAtt: att,
@@ -95,8 +121,8 @@ class Component extends DCLogic {
       tripSub: '#C9D3F3',
       tripState: ended ? 'TRIP ENDED · 3:52 PM' : started ? 'TRIP STARTED · 3:05 PM · LIVE LOCATION ON' : 'NOT STARTED',
       tripHead: ended ? 'All students dropped off' : started ? 'Next stop: Road 11, Banani · about 9 min' : 'Leaves school at 3:05 pm',
-      tripLabel: ended ? 'Trip ended' : started ? 'End trip' : 'Start trip',
-      tripBtn: () => this.setState({ trip: started ? 'ended' : ended ? 'ended' : 'started' })
+      tripLabel: ended ? 'Trip ended · tap to replay the demo' : started ? 'End trip' : 'Start trip',
+      tripBtn: () => this.setState(ended ? { trip: 'notstarted', delayed: false, st: {} } : started ? { trip: 'ended', delayed: false, st: Object.fromEntries(Object.entries(s.st).map(([k, v]) => [k, v === 'on' ? 'off' : v])) } : { trip: 'started' })
     };
   }
 }

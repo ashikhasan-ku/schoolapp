@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=390">
-<title>App: Bus tracking</title>
+<title>Parent mode: Bus tracking</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -19,40 +19,52 @@ body{margin:0}
 </helmet>
 <div style="width: 390px; height: 100vh; height: 100dvh; box-sizing: border-box; display: flex; flex-direction: column; background: #F5F7FC; color: #172042; font-family: 'Plus Jakarta Sans', 'Hind Siliguri', system-ui, sans-serif">
   <div class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 18px 18px 24px; display: flex; flex-direction: column; gap: 12px">
-    <p style="margin: 0; font-size: 12px; font-weight: 600; color: #5A6482">Concept · Sample data</p>
-    <h1 style="margin: 0; font-size: 26px; font-weight: 800">Bus 3 · Going home</h1>
+    <p style="margin: 0; font-size: 12px; font-weight: 600; color: #5A6482">Concept · Sample data · Tap to preview each stage of the trip</p>
+    <div style="display: flex; gap: 6px">
+      <sc-for list="{{stages}}" as="s" hint-placeholder-count="3"><button onClick="{{s.pick}}" style="flex: 1; min-height: 34px; padding: 0 8px; background: {{s.bg}}; color: {{s.fg}}; border: 1px solid #D5DBEE; border-radius: 17px; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer">{{s.label}}</button></sc-for>
+    </div>
+    <div>
+      <h1 style="margin: 0; font-size: 26px; font-weight: 800">Rayan’s bus home</h1>
+      <p style="margin: 2px 0 0; font-size: 13px; color: #5A6482">Bus 4 · Route 4 · driver Abdul Karim · attendant Rupa Akter</p>
+    </div>
 
-    <div style="position: relative; height: 250px; overflow: hidden; background: #E9EFEA; border-radius: 22px">
-      <svg role="img" aria-label="Map showing Bus 3 two stops away from your stop" width="100%" height="250" viewBox="0 0 354 250" preserveAspectRatio="xMidYMid slice">
-        <path d="M0 60H354M0 150H354M0 215H354M70 0V250M180 0V250M290 0V250" stroke="#FFFFFF" stroke-width="12"></path>
-        <rect x="88" y="78" width="74" height="54" rx="8" fill="#D5E6D8"></rect>
-        <rect x="198" y="168" width="74" height="30" rx="8" fill="#D5E6D8"></rect>
-        <path d="M70 230V150H180V60H290V20" fill="none" stroke="#2F45A0" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round"></path>
-        <path d="M70 230V150H150" fill="none" stroke="#2F45A0" stroke-width="5" stroke-linecap="round"></path>
-        <circle cx="70" cy="230" r="8" fill="#FFFFFF" stroke="#2F45A0" stroke-width="3"></circle>
-        <circle cx="180" cy="150" r="7" fill="#FFFFFF" stroke="#2F45A0" stroke-width="3"></circle>
-        <circle cx="180" cy="60" r="7" fill="#FFFFFF" stroke="#2F45A0" stroke-width="3"></circle>
-        <rect x="134" y="134" width="34" height="32" rx="9" fill="#2F45A0"></rect>
-        <path d="M141 142h20v11h-20zM141 148h20" stroke="#FFFFFF" stroke-width="2" fill="none"></path>
-        <path d="M290 34c-10 0-16-8-16-16a16 16 0 0 1 32 0c0 8-6 16-16 16z" fill="#A8432B"></path>
-        <circle cx="290" cy="18" r="6" fill="#FFFFFF"></circle>
+    <div style="position: relative; height: 240px; overflow: hidden; background: #E9EFEA; border-radius: 22px">
+      <svg role="img" aria-label="{{mapLabel}}" width="100%" height="240" viewBox="0 0 354 240" preserveAspectRatio="xMidYMid slice">
+        <path d="M0 70H354M0 150H354M0 215H354M60 0V240M170 0V240M280 0V240" stroke="#FFFFFF" stroke-width="12"></path>
+        <rect x="78" y="88" width="74" height="44" rx="8" fill="#D5E6D8"></rect>
+        <rect x="188" y="164" width="74" height="36" rx="8" fill="#D5E6D8"></rect>
+        <path d="M60 215V150H170V70H280V20" fill="none" stroke="{{routeColor}}" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round"></path>
+        <path d="{{doneD}}" fill="none" stroke="#2F45A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <rect x="44" y="200" width="32" height="30" rx="8" fill="#172042"></rect>
+        <path d="M51 222v-9l9-6 9 6v9z" fill="#FFFFFF"></path>
+        <circle cx="170" cy="150" r="7" fill="#FFFFFF" stroke="#2F45A0" stroke-width="3"></circle>
+        <circle cx="280" cy="70" r="7" fill="#FFFFFF" stroke="#2F45A0" stroke-width="3"></circle>
+        <circle cx="280" cy="20" r="7" fill="#FFFFFF" stroke="#2F45A0" stroke-width="3"></circle>
+        <path d="M170 86c-10 0-16-8-16-16a16 16 0 0 1 32 0c0 8-6 16-16 16z" fill="#A8432B"></path>
+        <circle cx="170" cy="70" r="6" fill="#FFFFFF"></circle>
+        <g transform="translate({{bx}} {{by}})">
+          <rect x="-17" y="-16" width="34" height="32" rx="9" fill="{{busFill}}"></rect>
+          <path d="M-10 -8h20v11h-20zM-10 -2h20" stroke="#FFFFFF" stroke-width="2" fill="none"></path>
+          <circle cx="-6" cy="9" r="2" fill="#FFFFFF"></circle><circle cx="6" cy="9" r="2" fill="#FFFFFF"></circle>
+        </g>
       </svg>
-      <span style="position: absolute; right: 12px; top: 40px; padding: 4px 8px; background: #FFFFFF; border-radius: 8px; font-size: 11px; font-weight: 800; color: #A8432B">Your stop</span>
+      <span style="position: absolute; left: 186px; top: 48px; padding: 4px 8px; background: #FFFFFF; border-radius: 8px; font-size: 11px; font-weight: 800; color: #A8432B">Your stop</span>
+      <span style="position: absolute; left: 12px; top: 12px; padding: 5px 9px; background: {{liveBg}}; color: {{liveFg}}; border-radius: 9px; font-size: 11px; font-weight: 800">{{liveLabel}}</span>
     </div>
 
     <section style="display: flex; flex-direction: column; gap: 12px; padding: 18px; background: #FFFFFF; border: 1px solid #E3E7F2; border-radius: 20px">
       <div style="display: flex; align-items: center; gap: 12px">
         <div style="flex: 1">
-          <p style="margin: 0; font-size: 13px; font-weight: 700; color: #16705A">Aanya boarded at 2:56 pm</p>
-          <p style="margin: 3px 0 0; font-size: 24px; font-weight: 800">Arrives in 12 min</p>
+          <p style="margin: 0; font-size: 13px; font-weight: 700; color: {{subFg}}">{{sub}}</p>
+          <p style="margin: 3px 0 0; font-size: 22px; line-height: 1.25; font-weight: 800">{{head}}</p>
         </div>
-        <span style="padding: 6px 10px; background: #E2F4EE; color: #12503F; border-radius: 10px; font-size: 12px; font-weight: 800">On time</span>
+        <span style="padding: 6px 10px; background: {{badgeBg}}; color: {{badgeFg}}; border-radius: 10px; font-size: 12px; font-weight: 800">{{badge}}</span>
       </div>
+      <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #5A6482">{{note}}</p>
       <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 4px">
-        <div class="stop"><i style="background: #2F45A0"></i><span style="flex: 1">School</span><span style="color: #5A6482">Left 2:58</span></div>
-        <div class="stop"><i style="background: #FFFFFF; border: 3px solid #2F45A0; box-sizing: border-box"></i><span style="flex: 1">Lake Road</span><span style="color: #5A6482">3:05</span></div>
-        <div class="stop"><i style="background: #FFFFFF; border: 3px solid #2F45A0; box-sizing: border-box"></i><span style="flex: 1">Green Avenue</span><span style="color: #5A6482">3:09</span></div>
-        <div class="stop" style="font-weight: 800"><i style="background: #A8432B"></i><span style="flex: 1">Your stop · Park Lane</span><span>3:12</span></div>
+        <sc-for list="{{stops}}" as="x" hint-placeholder-count="5">
+          <div class="stop" style="font-weight: {{x.weight}}"><i style="background: {{x.fill}}; border: 3px solid {{x.ring}}; box-sizing: border-box"></i><span style="flex: 1">{{x.name}}</span><span style="color: {{x.timeFg}}">{{x.time}}</span></div>
+        </sc-for>
       </div>
     </section>
 
@@ -79,7 +91,7 @@ body{margin:0}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-  state = { alert: true };
+  state = { alert: true, stage: 'way' };
   renderVals() {
     const active = 'Services';
     const tabs = [
@@ -89,7 +101,36 @@ class Component extends DCLogic {
       { label: 'Fees', href: 'XPay.dc.html', d: 'M3 7h18v12H3zM3 11h18M7 15h3' },
       { label: 'Services', href: 'XServices.dc.html', d: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z' }
     ].map((t) => ({ ...t, color: t.label === active ? '#2F45A0' : '#5A6482', pill: t.label === active ? '#E9EDFB' : 'transparent' }));
+    const sg = this.state.stage;
+    const way = sg === 'way', done = sg === 'done', wait = sg === 'wait';
+    const stopDefs = [
+      ['School', wait ? 'Leaves 3:05' : 'Left 3:05', 'past'],
+      ['Stop 1 · Road 27, Gulshan', '3:14', way || done ? 'past' : 'next'],
+      ['Your stop · Road 11, Banani', done ? 'Dropped 3:24' : '3:24', 'mine'],
+      ['Stop 3 · Kamal Ataturk Ave', '3:31', 'next'],
+      ['Stop 4 · Mohakhali DOHS', '3:42', 'next']
+    ];
+    const stops = stopDefs.map(([name, time, k]) => ({
+      name, time,
+      fill: k === 'mine' ? '#A8432B' : (k === 'past' && !wait) || (k === 'past' && name === 'School' && !wait) ? '#2F45A0' : '#FFFFFF',
+      ring: k === 'mine' ? '#A8432B' : '#2F45A0',
+      weight: k === 'mine' ? '800' : '500', timeFg: k === 'mine' ? '#172042' : '#5A6482'
+    }));
+    const stageDefs = [['wait', 'Not started'], ['way', 'On the way'], ['done', 'Dropped off']];
     return {
+      stages: stageDefs.map(([k, label]) => ({ label, bg: k === sg ? '#172042' : '#FFFFFF', fg: k === sg ? '#FFFFFF' : '#172042', pick: () => this.setState({ stage: k }) })),
+      stops,
+      bx: wait ? 60 : way ? 170 : 225, by: wait ? 215 : way ? 112 : 70,
+      doneD: wait ? 'M60 215V215' : way ? 'M60 215V150H170V112' : 'M60 215V150H170V70H225',
+      routeColor: wait ? '#9AA3BD' : '#2F45A0', busFill: wait ? '#5A6482' : '#2F45A0',
+      liveLabel: wait ? 'Not live yet' : way ? '● Live · updated just now' : 'Trip ended for Rayan',
+      liveBg: way ? '#16705A' : '#FFFFFF', liveFg: way ? '#FFFFFF' : '#5A6482',
+      mapLabel: wait ? 'Map: Bus 4 is still at school' : way ? 'Map: Bus 4 is between Stop 1 and your stop' : 'Map: Bus 4 has passed your stop',
+      sub: wait ? 'Rayan has not boarded yet' : way ? 'Rayan boarded at 3:02 pm' : 'Marked by attendant Rupa Akter',
+      subFg: wait ? '#5A6482' : '#16705A',
+      head: wait ? 'Leaves school at 3:05 pm' : way ? 'Arrives in 9 min · 3:24 pm' : 'Rayan was dropped off at 3:24 pm',
+      badge: wait ? 'Not started' : way ? 'On time' : 'Home', badgeBg: wait ? '#EEF1F8' : '#E2F4EE', badgeFg: wait ? '#3E4766' : '#12503F',
+      note: wait ? 'The map goes live when the driver taps Start trip in staff mode. You will get an alert when Rayan boards.' : way ? 'Trip started at 3:05 pm by driver Abdul Karim. The map follows the driver’s phone, so it stays live without a GPS box on the bus.' : 'You got an alert at 3:24 pm. If Rayan had not been marked off at his stop, the transport office would have been told at once.',
       tabs,
       track: this.state.alert ? '#16705A' : '#C5CBDC',
       knob: this.state.alert ? 'flex-end' : 'flex-start',

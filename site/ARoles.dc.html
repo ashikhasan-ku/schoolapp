@@ -21,7 +21,7 @@ body{margin:0}
   <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: #FFFFFF; border-right: 1px solid #E3E7F2">
     <p style="margin: 0; padding: 0 12px; font-size: 19px; font-weight: 800">School admin</p>
     <p style="margin: 2px 0 16px; padding: 0 12px; font-size: 12px; font-weight: 600; color: #2F45A0">Concept · Sample data</p>
-    <sc-for list="{{menu}}" as="m" hint-placeholder-count="17">
+    <sc-for list="{{menu}}" as="m" hint-placeholder-count="19">
       <a href="{{m.href}}" style="display: flex; align-items: center; min-height: 38px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none">{{m.label}}</a>
     </sc-for>
   </nav>
@@ -75,26 +75,26 @@ class Component extends DCLogic {
   renderVals() {
     const menu = [
       ['Dashboard', 'AdminDashboard'], ['Emergency alert', 'AEmergency'], ['Communication', 'XAdminComms'], ['Notices', 'AdminNotices'], ['Students and families', 'AFamilies'],
-      ['Attendance', 'AdminAttendance'], ['Safe pickup', 'APickup'], ['Results', 'AResults'], ['Routine and calendar', 'ACalendar'], ['Events', 'AEvents'],
+      ['Attendance', 'AdminAttendance'], ['Homework', 'AHomework'], ['Safe pickup', 'APickup'], ['Results', 'AResults'], ['Routine and calendar', 'ACalendar'], ['Events', 'AEvents'],
       ['Meals', 'AMeals'], ['Fees', 'AdminFees'], ['Fee setup', 'AFeeSetup'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
-      ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles']
+      ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
     ].map(([label, f]) => ({ label, href: f + '.dc.html', bg: label === 'Roles and access' ? '#E9EDFB' : 'transparent', fg: label === 'Roles and access' ? '#2F45A0' : '#3E4766' }));
     const R = [
       ['School leadership', 'Principal', 'Admin panel', 'email, password and SMS code', '1', ['See everything', 'Send emergency alerts', 'Release results', 'Publish fees'], ['Whole-school notices', 'Results release', 'Event fees'], 'Can hand any approval to the vice principal while away.'],
-      ['School leadership', 'Section head', 'Admin panel and Staff app', 'email, password and SMS code', '4', ['Their section’s attendance, notices and results', 'Message any parent in the section'], ['Leave over 3 days', 'Attendance changes after the day closes', 'Section notices'], 'One per section: Junior, Middle, Senior and Early years.'],
+      ['School leadership', 'Section head', 'Admin panel and staff mode', 'email, password and SMS code', '4', ['Their section’s attendance, notices and results', 'Message any parent in the section'], ['Leave over 3 days', 'Attendance changes after the day closes', 'Section notices'], 'One per section: Junior, Middle, Senior and Early years.'],
       ['Office', 'School admin', 'Admin panel', 'email, password and SMS code', '1', ['Add staff and set roles', 'Change approval rules', 'Import students and families'], ['New staff accounts'], 'The only role that can change who has access.'],
       ['Office', 'Office staff', 'Admin panel', 'email, password and SMS code', '3', ['Families and guardians', 'Draft notices and emergency alerts', 'Events', 'Feedback replies'], ['New guardians and pickup people'], 'Drafts alerts and school-wide notices; leadership sends them.'],
-      ['Academic', 'Class teacher', 'Staff app', 'phone and SMS code', '38', ['Attendance', 'Homework and diary', 'Class photos', 'Parent messages', 'Meeting slots'], ['Leave up to 3 days'], 'Sees one-time pickup codes made for their class.'],
-      ['Academic', 'Subject teacher', 'Staff app', 'phone and SMS code', '24', ['Marks for their subjects', 'Homework', 'Parent messages'], [], 'Marks go to the exam coordinator before release.'],
+      ['Academic', 'Class teacher', 'Staff mode in the app', 'phone and SMS code', '38', ['Attendance', 'Homework and diary', 'Class photos', 'Parent messages', 'Meeting slots'], ['Leave up to 3 days'], 'Sees one-time pickup codes made for their class.'],
+      ['Academic', 'Subject teacher', 'Staff mode in the app', 'phone and SMS code', '24', ['Marks for their subjects', 'Homework', 'Parent messages'], [], 'Marks go to the exam coordinator before release.'],
       ['Academic', 'Exam coordinator', 'Admin panel', 'email, password and SMS code', '1', ['Results entry for any class', 'Remind teachers about missing marks'], ['Marks before they go to the principal'], 'Checks marks, then sends them for release.'],
       ['Finance', 'Accounts officer', 'Admin panel', 'email, password and SMS code', '2', ['Fee setup drafts', 'Payment checks and receipts', 'Reminders and exports'], [], 'Cannot publish fees or give discounts alone.'],
       ['Finance', 'Accounts head', 'Admin panel', 'email, password and SMS code', '1', ['Everything accounts can do', 'Publish fees'], ['Fee plans', 'Discounts, waivers and refunds', 'Event fees'], 'Final say on money; the principal sees a monthly summary.'],
       ['Operations', 'Transport manager', 'Admin panel', 'email, password and SMS code', '1', ['Routes, stops and buses', 'Live bus map', 'Missing-child alerts'], ['Route changes for a student'], 'Gets an alert if a child is not on the bus as expected.'],
-      ['Operations', 'Bus driver', 'Staff app', 'phone and SMS code', '15', ['Start and end the trip', 'Share live location'], [], 'Sees only their own route. Cannot see parent details.'],
-      ['Operations', 'Bus attendant', 'Staff app', 'phone and SMS code', '15', ['Mark who boards and gets off', 'Call the office'], [], 'Each drop-off tells the parent straight away.'],
+      ['Operations', 'Bus driver', 'Staff mode in the app', 'phone and SMS code', '15', ['Start and end the trip', 'Share live location'], [], 'Sees only their own route. Cannot see parent details.'],
+      ['Operations', 'Bus attendant', 'Staff mode in the app', 'phone and SMS code', '15', ['Mark who boards and gets off', 'Call the office'], [], 'Each drop-off tells the parent straight away.'],
       ['Operations', 'Gate guard', 'Admin panel, Safe pickup page only', 'phone and SMS code', '4', ['Scan daily passes', 'Check one-time codes and ID', 'Hand over a child'], [], 'Sees only the child and the person collecting.'],
       ['Operations', 'Canteen manager', 'Admin panel, Meals page only', 'email, password and SMS code', '1', ['Weekly menu', 'Meal counts and ratings'], [], 'Menus go live after the office checks them.'],
-      ['Families', 'Parent or guardian', 'Parent app', 'phone and SMS code', '1,240 families', ['Everything for their own children', 'Make one-time pickup codes', 'Add a guardian'], ['One-time pickup codes for their child'], 'A second guardian has the same access once the office approves them.'],
+      ['Families', 'Parent or guardian', 'Parent mode in the app', 'phone and SMS code', '1,240 families', ['Everything for their own children', 'Make one-time pickup codes', 'Add a guardian'], ['One-time pickup codes for their child'], 'A second guardian has the same access once the office approves them.'],
       ['Families', 'One-time pickup person', 'No app', 'a 6-digit code and their ID at the gate', 'Per day', ['Collect the named child once, today'], [], 'Created by a parent before the cut-off; the code works once.']
     ];
     const st = this.state;

@@ -1,6 +1,6 @@
 # School app concept
 
-A clickable concept for a connected school app: a parent app, a staff app and an admin panel. Every screen uses fictional sample data.
+A clickable concept for a connected school app: one mobile app (parent mode and staff mode) and a web admin panel. Every screen uses fictional sample data. The demo is pinned to Monday 16 November 2026, so all screens tell the same story.
 
 Live site: https://schoolapp.ashikhasan-work.workers.dev/ (hosted on Cloudflare Workers).
 
@@ -20,7 +20,15 @@ Live site: https://schoolapp.ashikhasan-work.workers.dev/ (hosted on Cloudflare 
 
 ## Screens
 
-- **Parent app (22):** sign in, home, emergency alert, messages, chat, calendar, pay fees, payment status, fees, services, attendance, homework, results, routine, meals, notices, safe pickup, leave, feedback, bus, meetings, settings.
-- **Staff app (10):** sign in, today, attendance, messages, homework, marks, leave, class moments, meeting slots, bus trip (drivers and attendants).
-- **Admin panel (18):** sign in, dashboard, emergency alert, communication, notices, students and families, attendance, safe pickup, results, routine and calendar, events, meals, fee collection, fee setup, transport, feedback, approvals, roles and access.
+- **Parent mode (22):** sign in, home, emergency alert, messages, chat, calendar, pay fees, payment status, fees, services, attendance, homework, results, routine, meals, notices, safe pickup, leave, feedback, bus, meetings, settings.
+- **Staff mode (10):** sign in (a teacher who is also a parent), today, attendance, messages, homework, marks, leave, class moments, meeting slots, bus staff profile and trip (drivers and attendants).
+- **Admin panel (20):** sign in, dashboard, emergency alert, communication (with the office inbox), notices, students and families, attendance (with absence reasons), homework, safe pickup, results, routine and calendar, events, meals, fee collection, fee setup, transport (with trip log and delays), feedback, approvals, roles and access, plan and modules.
 - **Overview (3):** system overview, how every feature connects, design rules.
+
+## One app, modules per school
+
+Everyone installs the same app and signs in with their phone number. The app opens in parent mode, staff mode or both, depending on the person's roles. Staff features come in modules that each school switches on (Teacher tools, Transport, Safe pickup, Meals, Online fee payment). The admin page **Plan and modules** shows what each module adds. Homework can be posted from the admin panel even without Teacher tools.
+
+## Going back to an earlier version
+
+The version before the one-app changes is kept on the branch `v1-before-changes`.

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin: Plan and modules</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.panel{display:flex;flex-direction:column;gap:14px;padding:22px;background:#FFFFFF;border:1px solid #E3E7F2;border-radius:20px}
+.chip{display:inline-block;padding:4px 9px;border-radius:9px;font-size:12px;font-weight:800}
+.lbl{margin:0;font-size:12px;font-weight:800;color:#5A6482;letter-spacing:.02em}
+.li{margin:0;font-size:13px;line-height:1.5;color:#3E4766}
+</style>
+</helmet>
+<div style="min-height: 1240px; display: flex; flex-wrap: wrap; align-items: stretch; background: #F5F7FC; color: #172042; font-family: 'Plus Jakarta Sans', system-ui, sans-serif">
+  <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: #FFFFFF; border-right: 1px solid #E3E7F2">
+    <p style="margin: 0; padding: 0 12px; font-size: 19px; font-weight: 800">School admin</p>
+    <p style="margin: 2px 0 16px; padding: 0 12px; font-size: 12px; font-weight: 600; color: #2F45A0">Concept · Sample data</p>
+    <sc-for list="{{menu}}" as="m" hint-placeholder-count="19">
+      <a href="{{m.href}}" style="display: flex; align-items: center; min-height: 38px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none">{{m.label}}</a>
+    </sc-for>
+  </nav>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px clamp(16px, 3vw, 36px); display: flex; flex-direction: column; gap: 18px">
+    <div>
+      <h1 style="margin: 0; font-size: 30px; font-weight: 800">Plan and modules</h1>
+      <p style="margin: 4px 0 0; font-size: 15px; color: #5A6482">One app for parents and staff. The school chooses modules, not separate apps. What is switched off never appears for anyone.</p>
+    </div>
+
+    <div style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; background: #FDF0DA; border-radius: 14px">
+      <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #5C3703"><b>For the demo:</b> switch modules on or off to show a school what each choice includes. In the live product the app provider sets the plan in its super admin, and school admins can only view it here.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+      <div class="panel" style="gap: 4px; padding: 18px">
+        <p class="lbl">SCHOOL</p>
+        <p style="margin: 0; font-size: 18px; font-weight: 800">Sunnydale School</p>
+        <p style="margin: 0; font-size: 13px; color: #5A6482">{{onCount}} of 5 modules on · renews 1 Jan 2027</p>
+      </div>
+      <sc-for list="{{usage}}" as="u" hint-placeholder-count="3">
+        <div class="panel" style="gap: 6px; padding: 18px">
+          <p class="lbl">{{u.label}}</p>
+          <p style="margin: 0; font-size: 18px; font-weight: 800">{{u.used}} <span style="font-size: 13px; font-weight: 600; color: #5A6482">of {{u.limit}}</span></p>
+          <span aria-hidden="true" style="display: block; height: 6px; background: #EEF1F8; border-radius: 3px; overflow: hidden"><span style="display: block; width: {{u.pct}}%; height: 6px; background: {{u.bar}}"></span></span>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
+      <div style="flex: 1 1 560px; display: flex; flex-direction: column; gap: 12px">
+        <section class="panel" style="gap: 10px; background: #F9FAFD">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px">
+            <div>
+              <h2 style="margin: 0; font-size: 18px; font-weight: 800">Core</h2>
+              <p style="margin: 2px 0 0; font-size: 13px; color: #5A6482">Always included. Run by the office from this admin panel.</p>
+            </div>
+            <span class="chip" style="background: #E2F4EE; color: #12503F">Always on</span>
+          </div>
+          <p class="li">Parent mode of the app · Attendance (office marks or uploads the register) · Homework from the admin panel · Notices, messages to the office and emergency alerts with SMS · Results and report cards · Routine, calendar, events and consent · Feedback · Fee plans, reminders and receipts · Students, families and roles</p>
+        </section>
+
+        <sc-for list="{{mods}}" as="m" hint-placeholder-count="5">
+          <section class="panel" style="gap: 12px; border-color: {{m.line}}">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+              <div style="min-width: 0">
+                <h2 style="margin: 0; font-size: 18px; font-weight: 800; color: {{m.title}}">{{m.name}}</h2>
+                <p style="margin: 2px 0 0; font-size: 13px; color: #5A6482">{{m.what}}</p>
+              </div>
+              <button onClick="{{m.toggle}}" aria-label="Switch {{m.name}} {{m.next}}" style="flex-shrink: 0; display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 6px 0 12px; background: #FFFFFF; border: 1px solid #D5DBEE; border-radius: 20px; font: inherit; font-size: 13px; font-weight: 800; color: {{m.stateFg}}; cursor: pointer">{{m.state}}
+                <span aria-hidden="true" style="width: 44px; height: 26px; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: {{m.knob}}; background: {{m.track}}; border-radius: 13px"><span style="width: 20px; height: 20px; background: #FFFFFF; border-radius: 50%"></span></span>
+              </button>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; opacity: {{m.fade}}">
+              <div><p class="lbl">PARENTS GET</p><p class="li">{{m.parents}}</p></div>
+              <div><p class="lbl">STAFF MODE</p><p class="li">{{m.staff}}</p></div>
+              <div><p class="lbl">ADMIN PANEL</p><p class="li">{{m.admin}}</p></div>
+            </div>
+            <sc-if value="{{m.isOff}}" hint-placeholder-val="{{ false }}">
+              <p style="margin: 0; padding: 10px 12px; background: #F5F7FC; border-radius: 10px; font-size: 13px; line-height: 1.45; color: #3E4766"><b>When off:</b> {{m.off}}</p>
+            </sc-if>
+          </section>
+        </sc-for>
+      </div>
+
+      <aside class="panel" style="flex: 0 1 340px; gap: 14px; position: sticky; top: 20px">
+        <h2 style="margin: 0; font-size: 18px; font-weight: 800">With this selection</h2>
+        <div>
+          <p class="lbl">PARENT MODE · {{parentCount}} SERVICES</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px">
+            <sc-for list="{{parentList}}" as="p" hint-placeholder-count="12"><span class="chip" style="background: {{p.bg}}; color: {{p.fg}}; font-weight: 700">{{p.label}}</span></sc-for>
+          </div>
+        </div>
+        <div>
+          <p class="lbl">STAFF MODE IN THE APP</p>
+          <sc-for list="{{staffRoles}}" as="s" hint-placeholder-count="3">
+            <div style="display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid #EEF1F8; font-size: 14px"><span style="font-weight: 600">{{s.label}}</span><span style="font-weight: 800; color: {{s.fg}}">{{s.state}}</span></div>
+          </sc-for>
+        </div>
+        <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #5A6482">Everyone downloads the same app and signs in with their phone number. The app shows parent mode, staff mode or both, depending on the person’s roles and the modules above.</p>
+      </aside>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1410}}'>
+class Component extends DCLogic {
+  state = { on: { teacher: true, transport: true, pickup: true, meals: true, pay: true } };
+  renderVals() {
+    const on = this.state.on;
+    const active = 'Plan and modules';
+    const menu = [
+      ['Dashboard', 'AdminDashboard'], ['Emergency alert', 'AEmergency'], ['Communication', 'XAdminComms'], ['Notices', 'AdminNotices'], ['Students and families', 'AFamilies'],
+      ['Attendance', 'AdminAttendance'], ['Homework', 'AHomework'], ['Safe pickup', 'APickup'], ['Results', 'AResults'], ['Routine and calendar', 'ACalendar'], ['Events', 'AEvents'],
+      ['Meals', 'AMeals'], ['Fees', 'AdminFees'], ['Fee setup', 'AFeeSetup'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
+      ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
+    ].map(([label, f]) => ({ label, href: f + '.dc.html', bg: label === active ? '#E9EDFB' : 'transparent', fg: label === active ? '#2F45A0' : '#3E4766' }));
+    const defs = [
+      { k: 'teacher', name: 'Teacher tools', what: 'Teachers use staff mode on their phone.',
+        parents: 'Chat with teachers · Leave requests · Book a meeting · Class photos and diary',
+        staff: 'Teachers: attendance in a minute, homework and diary, class photos, marks entry, parent messages, leave approvals, meeting slots',
+        admin: 'Sees everything teachers post. Office can still post homework and take attendance.',
+        off: 'teachers have no staff mode. The office posts homework and takes attendance here. Parents can still message the office, but not teachers.' },
+      { k: 'transport', name: 'Transport', what: 'Drivers and attendants use staff mode on the bus.',
+        parents: 'Live bus map · Boarded and dropped-off alerts · Alert 10 minutes before the stop',
+        staff: 'Driver starts and ends each trip. Attendant marks who boards and gets off.',
+        admin: 'Live buses, who is on board, trip log with delays and on-time rate per route',
+        off: 'no bus screens anywhere. Parents get bus news through notices.' },
+      { k: 'pickup', name: 'Safe pickup', what: 'The gate guard uses the gate screen on a tablet.',
+        parents: 'Daily gate pass · One-time pickup codes · Picked-up alerts',
+        staff: 'Class teachers see codes made for their class (if Teacher tools is on).',
+        admin: 'Gate screen, today’s handovers, approval of new pickup people',
+        off: 'the gate works as it does today, without passes or alerts.' },
+      { k: 'meals', name: 'Meals', what: 'For schools that run a canteen or lunch plan.',
+        parents: 'Daily menu on Home · Monthly lunch plan · Meal ratings',
+        staff: 'None',
+        admin: 'Weekly meal planner, lunch counts, ratings and allergy notes',
+        off: 'no menu or lunch plan in the app.' },
+      { k: 'pay', name: 'Online fee payment', what: 'Card and internet banking into the school’s own bank account.',
+        parents: 'Pay by card or internet banking in two taps · Payment status · Receipts',
+        staff: 'None',
+        admin: 'Payments to check, confirmations, export for the accountant',
+        off: 'parents still see fees due and receipts, but pay at the bank or office. Accounts records the payment here.' }
+    ];
+    const mods = defs.map((d) => {
+      const isOn = on[d.k];
+      return {
+        ...d, isOff: !isOn,
+        state: isOn ? 'On' : 'Off', next: isOn ? 'off' : 'on', stateFg: isOn ? '#12503F' : '#5A6482',
+        track: isOn ? '#16705A' : '#C5CBDC', knob: isOn ? 'flex-end' : 'flex-start',
+        line: isOn ? '#E3E7F2' : '#E3E7F2', title: isOn ? '#172042' : '#5A6482', fade: isOn ? '1' : '0.45',
+        toggle: () => this.setState({ on: { ...on, [d.k]: !isOn } })
+      };
+    });
+    const core = ['Home', 'Attendance', 'Homework', 'Results', 'Routine', 'Notices', 'Calendar and consent', 'Emergency alerts', 'Messages to the office', 'Fees and receipts', 'Feedback'];
+    const extra = [
+      ['teacher', ['Chat with teachers', 'Leave', 'Meetings', 'Class photos']],
+      ['transport', ['Bus']], ['pickup', ['Safe pickup']], ['meals', ['Meals']], ['pay', ['Pay online']]
+    ];
+    const parentList = core.map((label) => ({ label, bg: '#F0F2F8', fg: '#3E4766' }));
+    extra.forEach(([k, list]) => { if (on[k]) list.forEach((label) => parentList.push({ label, bg: '#E2F4EE', fg: '#12503F' })); });
+    const role = (label, isOn) => ({ label, state: isOn ? 'On' : 'Not in plan', fg: isOn ? '#16705A' : '#5A6482' });
+    const usage = [
+      { label: 'STUDENTS', used: '1,312', limit: '1,500', pct: 87 },
+      { label: 'SMS THIS MONTH', used: '8,420', limit: '10,000', pct: 84 },
+      { label: 'STAFF ACCOUNTS', used: '86', limit: '120', pct: 72 }
+    ].map((u) => ({ ...u, bar: u.pct >= 85 ? '#C98A1B' : '#2F45A0' }));
+    return {
+      menu, mods, usage, parentList,
+      parentCount: parentList.length,
+      onCount: Object.values(on).filter(Boolean).length,
+      staffRoles: [role('Teachers', on.teacher), role('Bus drivers and attendants', on.transport), role('Gate guard (gate screen)', on.pickup)]
+    };
+  }
+}
+</script>
+<a href="index.html" id="allscreens" style="position:fixed;right:18px;bottom:18px;z-index:99;display:flex;align-items:center;min-height:42px;padding:0 16px;background:#172042;color:#fff;border-radius:21px;font:700 13px 'Plus Jakarta Sans',system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 20px rgba(23,32,66,.25)">← All screens</a>
+</body>
+</html>
