@@ -1,0 +1,10 @@
+// Cloudflare settings: publish the site/ folder as the "schoolapp" Worker
+// (https://schoolapp.ashikhasan-work.workers.dev). No build step: site/ is
+// built locally with python3 tools/build_site.py and committed.
+{
+  "name": "schoolapp",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./site"
+  }
+}

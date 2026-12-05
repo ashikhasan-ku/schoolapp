@@ -2,11 +2,13 @@
 
 A clickable concept for a connected school app: a parent app, a staff app and an admin panel. Every screen uses fictional sample data.
 
+Live site: https://schoolapp.ashikhasan-work.workers.dev/ (hosted on Cloudflare Workers).
+
 ## Folders
 
 | Folder | What it holds |
 |---|---|
-| `site/` | The website people open. Netlify publishes this folder. |
+| `site/` | The website people open. Cloudflare publishes this folder (settings in `wrangler.jsonc`). |
 | `design/` | The source screens (one `.dc.html` file per screen) and `canvas.json`, the board layout used in the design canvas. |
 | `tools/` | The start page, the phone-frame viewer, the screen list and the build script. |
 
@@ -14,7 +16,7 @@ A clickable concept for a connected school app: a parent app, a staff app and an
 
 1. Edit the screen in `design/`, or the start page and screen list in `tools/`.
 2. Run `python3 tools/build_site.py` to rebuild `site/`.
-3. Commit and push. Netlify publishes the new version within about a minute.
+3. Commit and push to `main`. When the Cloudflare Worker is connected to this GitHub repo, it publishes the new version within about a minute.
 
 ## Screens
 
