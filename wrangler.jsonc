@@ -6,5 +6,7 @@
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./site"
-  }
+  },
+  // Needed for test builds of non-main branches (npx wrangler preview)
+  "previews": {}
 }
