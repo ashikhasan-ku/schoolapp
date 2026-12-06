@@ -9,48 +9,49 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&amp;family=Hind+Siliguri:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
-.panel{display:flex;flex-direction:column;gap:14px;padding:22px;background:#FFFFFF;border:1px solid #E3E7F2;border-radius:20px}
+.panel{display:flex;flex-direction:column;gap:14px;padding:22px;background:#FFFFFF;border:0;box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.04);border-radius:20px}
 .step{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.num{width:28px;height:28px;display:flex;align-items:center;justify-content:center;background:#172042;color:#FFFFFF;border-radius:50%;font-size:13px;font-weight:800}
-.sl{width:80px;font-size:14px;font-weight:800}
+.num{width:28px;height:28px;display:flex;align-items:center;justify-content:center;background:#1D1D1F;color:#FFFFFF;border-radius:50%;font-size:13px;font-weight:600}
+.sl{width:80px;font-size:14px;font-weight:600}
 .tile{position:relative;display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 10px;border-radius:14px;font:inherit;text-align:left;cursor:pointer}
-.av{flex-shrink:0;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:13px;font-weight:800}
+.av{flex-shrink:0;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:13px;font-weight:600}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(0,113,227,.18);border-color:#0071E3!important}
 </style>
 </helmet>
-<div style="min-height: 900px; display: flex; flex-wrap: wrap; align-items: stretch; background: #F5F7FC; color: #172042; font-family: 'Plus Jakarta Sans', system-ui, sans-serif">
-  <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: #FFFFFF; border-right: 1px solid #E3E7F2">
-    <p style="margin: 0; padding: 0 12px; font-size: 19px; font-weight: 800">School admin</p>
-    <p style="margin: 2px 0 16px; padding: 0 12px; font-size: 12px; font-weight: 600; color: #2F45A0">Concept · Sample data</p>
+<div style="min-height: 900px; display: flex; flex-wrap: wrap; align-items: stretch; background: #F2F2F7; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
+  <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: #FFFFFF; border-right: 1px solid #E5E5EA">
+    <p style="margin: 0; padding: 0 12px; font-size: 19px; font-weight: 600">School admin</p>
+    <p style="margin: 2px 0 16px; padding: 0 12px; font-size: 13px; font-weight: 500; color: #AEAEB2">Concept · Sample data</p>
     <sc-for list="{{menu}}" as="m" hint-placeholder-count="20">
-      <a href="{{m.href}}" style="display: flex; align-items: center; min-height: 38px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none">{{m.label}}</a>
+      <a href="{{m.href}}" style="display: flex; align-items: center; min-height: 38px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: 500; text-decoration: none">{{m.label}}</a>
     </sc-for>
   </nav>
 
   <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px clamp(16px, 3vw, 36px); display: flex; flex-direction: column; gap: 18px">
     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
       <div>
-        <h1 style="margin: 0; font-size: 30px; font-weight: 800">Attendance</h1>
-        <p style="margin: 4px 0 0; font-size: 15px; color: #5A6482">Taken automatically from the gate scanners. Decide only the exceptions, or mark by hand if a scanner is down.</p>
+        <h1 style="margin: 0; font-size: 30px; font-weight: 700">Attendance</h1>
+        <p style="margin: 4px 0 0; font-size: 15px; color: #6E6E73">Taken automatically from the gate scanners. Decide only the exceptions, or mark by hand if a scanner is down.</p>
       </div>
-      <div role="tablist" style="display: flex; padding: 4px; background: #E9ECF5; border-radius: 14px">
+      <div role="tablist" style="display: flex; padding: 4px; background: #E9E9EE; border-radius: 14px">
         <sc-for list="{{modes}}" as="t" hint-placeholder-count="3">
-          <button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="min-height: 40px; padding: 0 16px; background: {{t.bg}}; color: {{t.fg}}; border: 0; border-radius: 10px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer">{{t.label}}</button>
+          <button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="min-height: 40px; padding: 0 16px; background: {{t.bg}}; color: {{t.fg}}; border: 0; border-radius: 10px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{t.label}}</button>
         </sc-for>
       </div>
     </div>
 
     <section class="panel" style="gap: 12px">
       <div class="step"><span class="num">1</span><span class="sl">Class</span>
-        <sc-for list="{{classes}}" as="c" hint-placeholder-count="6"><button onClick="{{c.pick}}" style="min-width: 56px; min-height: 42px; padding: 0 14px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid #D5DBEE; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer">{{c.label}}</button></sc-for>
+        <sc-for list="{{classes}}" as="c" hint-placeholder-count="6"><button onClick="{{c.pick}}" style="min-width: 56px; min-height: 42px; padding: 0 14px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{c.label}}</button></sc-for>
       </div>
       <div class="step"><span class="num">2</span><span class="sl">Section</span>
-        <sc-for list="{{sections}}" as="c" hint-placeholder-count="3"><button onClick="{{c.pick}}" style="min-width: 56px; min-height: 42px; padding: 0 14px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid #D5DBEE; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer">{{c.label}}</button></sc-for>
+        <sc-for list="{{sections}}" as="c" hint-placeholder-count="3"><button onClick="{{c.pick}}" style="min-width: 56px; min-height: 42px; padding: 0 14px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{c.label}}</button></sc-for>
       </div>
       <div class="step"><span class="num">3</span><span class="sl">Day</span>
-        <sc-for list="{{days}}" as="c" hint-placeholder-count="3"><button onClick="{{c.pick}}" style="min-height: 42px; padding: 0 14px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid #D5DBEE; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">{{c.label}}</button></sc-for>
+        <sc-for list="{{days}}" as="c" hint-placeholder-count="3"><button onClick="{{c.pick}}" style="min-height: 42px; padding: 0 14px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{c.label}}</button></sc-for>
       </div>
     </section>
 
@@ -66,45 +67,45 @@ body{margin:0}
         <section class="panel" style="flex: 2 1 520px; min-width: 0">
           <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px">
             <div>
-              <p style="margin: 0; font-size: 18px; font-weight: 800">Class {{cls}}-{{sec}} · {{dayLabel}} · from the gate scanners</p>
-              <p style="margin: 2px 0 0; font-size: 13px; color: #5A6482">Students scan a fingerprint or ID card at the gate. Only exceptions need a decision.</p>
+              <p style="margin: 0; font-size: 18px; font-weight: 600">Class {{cls}}-{{sec}} · {{dayLabel}} · from the gate scanners</p>
+              <p style="margin: 2px 0 0; font-size: 13px; color: #6E6E73">Students scan a fingerprint or ID card at the gate. Only exceptions need a decision.</p>
             </div>
           </div>
           <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
-            <div style="padding: 12px; background: #E2F4EE; border-radius: 12px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #12503F">Scanned on time</p><p style="margin: 2px 0 0; font-size: 22px; font-weight: 800; color: #0E4436">38</p></div>
-            <div style="padding: 12px; background: #FDF0DA; border-radius: 12px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #6B4004">Late</p><p style="margin: 2px 0 0; font-size: 22px; font-weight: 800; color: #5C3703">1</p></div>
-            <div style="padding: 12px; background: #FCE7E1; border-radius: 12px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #7E3220">No scan</p><p style="margin: 2px 0 0; font-size: 22px; font-weight: 800; color: #6A2A1A">2</p></div>
-            <div style="padding: 12px; background: #EEF1F8; border-radius: 12px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #3E4766">Unknown card</p><p style="margin: 2px 0 0; font-size: 22px; font-weight: 800">1</p></div>
+            <div style="padding: 12px; background: #E8F6EC; border-radius: 12px"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #1B6B30">Scanned on time</p><p style="margin: 2px 0 0; font-size: 22px; font-weight: 700; color: #1B6B30">38</p></div>
+            <div style="padding: 12px; background: #FFF4E5; border-radius: 12px"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #8A3B00">Late</p><p style="margin: 2px 0 0; font-size: 22px; font-weight: 700; color: #8A3B00">1</p></div>
+            <div style="padding: 12px; background: #FFEFEE; border-radius: 12px"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #B3261E">No scan</p><p style="margin: 2px 0 0; font-size: 22px; font-weight: 700; color: #B3261E">2</p></div>
+            <div style="padding: 12px; background: #EFEFF4; border-radius: 12px"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #3A3A3C">Unknown card</p><p style="margin: 2px 0 0; font-size: 22px; font-weight: 700">1</p></div>
           </div>
-          <p style="margin: 4px 0 0; font-size: 15px; font-weight: 800">Needs a decision</p>
+          <p style="margin: 4px 0 0; font-size: 15px; font-weight: 600">Needs a decision</p>
           <sc-for list="{{excs}}" as="x" hint-placeholder-count="3">
             <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; background: {{x.bg}}; border: 1px solid {{x.line}}; border-radius: 12px">
-              <span style="min-width: 0"><span style="display: block; font-size: 14px; font-weight: 800">{{x.name}} <span style="font-weight: 500; color: #5A6482">· Roll {{x.roll}}</span></span><span style="display: block; margin-top: 2px; font-size: 12px; color: #5A6482">{{x.why}}</span></span>
+              <span style="min-width: 0"><span style="display: block; font-size: 14px; font-weight: 600">{{x.name}} <span style="font-weight: 500; color: #6E6E73">· Roll {{x.roll}}</span></span><span style="display: block; margin-top: 2px; font-size: 13px; color: #6E6E73">{{x.why}}</span></span>
               <span style="display: flex; flex-wrap: wrap; gap: 6px">
-                <sc-for list="{{x.opts}}" as="o" hint-placeholder-count="2"><button onClick="{{o.pick}}" style="min-height: 34px; padding: 0 12px; background: {{o.bg}}; color: {{o.fg}}; border: 1px solid #D5DBEE; border-radius: 9px; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer">{{o.label}}</button></sc-for>
+                <sc-for list="{{x.opts}}" as="o" hint-placeholder-count="2"><button onClick="{{o.pick}}" style="min-height: 34px; padding: 0 12px; background: {{o.bg}}; color: {{o.fg}}; border: 1px solid #D1D1D6; border-radius: 9px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{o.label}}</button></sc-for>
               </span>
             </div>
           </sc-for>
-          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; background: #F5F7FC; border-radius: 12px">
-            <span style="min-width: 0"><span style="display: block; font-size: 14px; font-weight: 800">Card 0047 · not linked to a student</span><span style="display: block; margin-top: 2px; font-size: 12px; color: #5A6482">Scanned at the main gate at 8:02 am. Probably a new or replaced card.</span></span>
-            <button onClick="{{linkCard}}" style="min-height: 34px; padding: 0 12px; background: {{cardBg}}; color: {{cardFg}}; border: 1px solid #D5DBEE; border-radius: 9px; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer">{{cardLabel}}</button>
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; background: #F2F2F7; border-radius: 12px">
+            <span style="min-width: 0"><span style="display: block; font-size: 14px; font-weight: 600">Card 0047 · not linked to a student</span><span style="display: block; margin-top: 2px; font-size: 13px; color: #6E6E73">Scanned at the main gate at 8:02 am. Probably a new or replaced card.</span></span>
+            <button onClick="{{linkCard}}" style="min-height: 34px; padding: 0 12px; background: {{cardBg}}; color: {{cardFg}}; border: 1px solid #D1D1D6; border-radius: 9px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{cardLabel}}</button>
           </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 16px; padding-top: 12px; border-top: 1px solid #EEF1F8">
+          <div style="display: flex; flex-wrap: wrap; gap: 16px; padding-top: 12px; border-top: 1px solid #EFEFF4">
             <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px">
-              <p style="margin: 0; font-size: 13px; font-weight: 800">Scanners</p>
-              <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 13px"><span>Main gate · fingerprint and card</span><b style="color: #16705A">Synced 9:18 am</b></div>
-              <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 13px"><span>Side gate · card reader</span><b style="color: #8A5205">{{sideStatus}}</b></div>
-              <sc-if value="{{sideOffline}}" hint-placeholder-val="{{ true }}"><button onClick="{{uploadCsv}}" style="align-self: flex-start; min-height: 34px; padding: 0 12px; background: #FFFFFF; color: #2F45A0; border: 1px solid #C9D3F3; border-radius: 9px; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer">Upload the scanner’s export file</button></sc-if>
+              <p style="margin: 0; font-size: 13px; font-weight: 600">Scanners</p>
+              <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 13px"><span>Main gate · fingerprint and card</span><b style="color: #248A3D">Synced 9:18 am</b></div>
+              <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 13px"><span>Side gate · card reader</span><b style="color: #B25000">{{sideStatus}}</b></div>
+              <sc-if value="{{sideOffline}}" hint-placeholder-val="{{ true }}"><button onClick="{{uploadCsv}}" style="align-self: flex-start; min-height: 34px; padding: 0 12px; background: #FFFFFF; color: #0071E3; border: 1px solid #D1D1D6; border-radius: 9px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Upload the scanner’s export file</button></sc-if>
             </div>
-            <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #3E4766">
-              <p style="margin: 0; font-size: 13px; font-weight: 800; color: #172042">School rules</p>
+            <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #3A3A3C">
+              <p style="margin: 0; font-size: 13px; font-weight: 600; color: #1D1D1F">School rules</p>
               <p style="margin: 0">Scan before 8:15 am · present</p>
               <p style="margin: 0">8:15 to 9:00 am · late</p>
               <p style="margin: 0">No scan by 9:00 am · absent, and the parent is asked why</p>
-              <a href="#" style="font-weight: 700; color: #2F45A0">Change rules</a>
+              <a href="#" style="font-weight: 600; color: #0071E3">Change rules</a>
             </div>
           </div>
-          <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #5A6482">No scanners yet? Students can tap an RFID or QR card on one tablet at the gate. Ask your app provider about the hardware add-on.</p>
+          <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #6E6E73">No scanners yet? Students can tap an RFID or QR card on one tablet at the gate. Ask your app provider about the hardware add-on.</p>
         </section>
       </sc-if>
 
@@ -112,95 +113,95 @@ body{margin:0}
         <section class="panel" style="flex: 2 1 520px; min-width: 0">
           <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px">
             <div>
-              <p style="margin: 0; font-size: 18px; font-weight: 800">Class {{cls}}-{{sec}} · {{dayLabel}}</p>
-              <p style="margin: 2px 0 0; font-size: 13px; color: #5A6482">Tap a student to mark absent. Tap “Late” for late arrivals. Everyone else is present.</p>
+              <p style="margin: 0; font-size: 18px; font-weight: 600">Class {{cls}}-{{sec}} · {{dayLabel}}</p>
+              <p style="margin: 2px 0 0; font-size: 13px; color: #6E6E73">Tap a student to mark absent. Tap “Late” for late arrivals. Everyone else is present.</p>
             </div>
-            <button onClick="{{allPresent}}" style="min-height: 40px; padding: 0 14px; background: #E2F4EE; color: #0E4436; border: 0; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer">Everyone is present</button>
+            <button onClick="{{allPresent}}" style="min-height: 40px; padding: 0 14px; background: #E8F6EC; color: #1B6B30; border: 0; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Everyone is present</button>
           </div>
           <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 8px">
             <sc-for list="{{students}}" as="s" hint-placeholder-count="16">
               <div class="tile" style="background: {{s.bg}}; border: 2px solid {{s.line}}">
-                <button onClick="{{s.toggle}}" aria-pressed="{{s.isAbs}}" style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 0; background: transparent; border: 0; font: inherit; text-align: left; cursor: pointer; color: #172042">
+                <button onClick="{{s.toggle}}" aria-pressed="{{s.isAbs}}" style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 0; background: transparent; border: 0; font: inherit; text-align: left; cursor: pointer; color: #1D1D1F">
                   <span class="av" style="background: {{s.avBg}}; color: {{s.avFg}}">{{s.ini}}</span>
                   <span style="min-width: 0">
-                    <span style="display: block; font-size: 14px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{s.name}}</span>
-                    <span style="display: block; font-size: 12px; font-weight: 700; color: {{s.stFg}}">Roll {{s.roll}} · {{s.status}}</span>
+                    <span style="display: block; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{s.name}}</span>
+                    <span style="display: block; font-size: 13px; font-weight: 600; color: {{s.stFg}}">Roll {{s.roll}} · {{s.status}}</span>
                   </span>
                 </button>
-                <button onClick="{{s.late}}" style="flex-shrink: 0; min-height: 30px; padding: 0 8px; background: {{s.lateBg}}; color: {{s.lateFg}}; border: 1px solid #E3D3B5; border-radius: 8px; font: inherit; font-size: 11px; font-weight: 800; cursor: pointer">Late</button>
+                <button onClick="{{s.late}}" style="flex-shrink: 0; min-height: 30px; padding: 0 8px; background: {{s.lateBg}}; color: {{s.lateFg}}; border: 1px solid #F5D9A8; border-radius: 8px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Late</button>
               </div>
             </sc-for>
           </div>
-          <p style="margin: 0; font-size: 13px; color: #5A6482">Showing 16 of 42 students. The other 26 are present.</p>
+          <p style="margin: 0; font-size: 13px; color: #6E6E73">Showing 16 of 42 students. The other 26 are present.</p>
         </section>
       </sc-if>
 
       <sc-if value="{{isUpload}}" hint-placeholder-val="{{ false }}">
         <section class="panel" style="flex: 2 1 520px; min-width: 0">
           <sc-if value="{{upIdle}}" hint-placeholder-val="{{ true }}">
-            <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 36px 20px; border: 2px dashed #C9D3F3; border-radius: 18px; background: #F8F9FE; text-align: center">
-              <span aria-hidden="true" style="width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; background: #E9EDFB; color: #2F45A0; border-radius: 50%">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 36px 20px; border: 2px dashed #D1D1D6; border-radius: 18px; background: #F7F7FA; text-align: center">
+              <span aria-hidden="true" style="width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; background: #E8F1FD; color: #0071E3; border-radius: 50%">
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"></path></svg>
               </span>
-              <p style="margin: 0; font-size: 18px; font-weight: 800">Upload the class register</p>
-              <p style="margin: 0; max-width: 420px; font-size: 14px; line-height: 1.5; color: #5A6482">An Excel sheet, or a clear photo of the paper register. We read it and fill in the attendance for Class {{cls}}-{{sec}}. You check it before saving.</p>
+              <p style="margin: 0; font-size: 18px; font-weight: 600">Upload the class register</p>
+              <p style="margin: 0; max-width: 420px; font-size: 14px; line-height: 1.5; color: #6E6E73">An Excel sheet, or a clear photo of the paper register. We read it and fill in the attendance for Class {{cls}}-{{sec}}. You check it before saving.</p>
               <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px">
-                <button onClick="{{upPhoto}}" style="min-height: 46px; padding: 0 18px; background: #2F45A0; color: #FFFFFF; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer">Upload a photo</button>
-                <button onClick="{{upExcel}}" style="min-height: 46px; padding: 0 18px; background: #FFFFFF; color: #2F45A0; border: 1px solid #C9D3F3; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer">Upload Excel</button>
+                <button onClick="{{upPhoto}}" style="min-height: 46px; padding: 0 18px; background: #0071E3; color: #FFFFFF; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Upload a photo</button>
+                <button onClick="{{upExcel}}" style="min-height: 46px; padding: 0 18px; background: #FFFFFF; color: #0071E3; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Upload Excel</button>
               </div>
-              <a href="#" style="font-size: 13px; font-weight: 700; color: #2F45A0">Download the Excel template</a>
+              <a href="#" style="font-size: 13px; font-weight: 600; color: #0071E3">Download the Excel template</a>
             </div>
           </sc-if>
           <sc-if value="{{upDone}}" hint-placeholder-val="{{ false }}">
-            <div style="display: flex; align-items: center; gap: 12px; padding: 12px; background: #F5F7FC; border-radius: 14px">
-              <span aria-hidden="true" style="flex-shrink: 0; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: #FFFFFF; border: 1px solid #E3E7F2; border-radius: 10px; font-size: 11px; font-weight: 800; color: #2F45A0">{{fileKind}}</span>
-              <div style="flex: 1; min-width: 0"><p style="margin: 0; font-size: 14px; font-weight: 800">{{fileName}}</p><p style="margin: 2px 0 0; font-size: 12px; color: #5A6482">Read 42 students · Class {{cls}}-{{sec}}</p></div>
-              <button onClick="{{upReset}}" style="min-height: 36px; padding: 0 12px; background: transparent; color: #2F45A0; border: 1px solid #C9D3F3; border-radius: 10px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer">Replace</button>
+            <div style="display: flex; align-items: center; gap: 12px; padding: 12px; background: #F2F2F7; border-radius: 14px">
+              <span aria-hidden="true" style="flex-shrink: 0; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: #FFFFFF; border: 0; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04); border-radius: 10px; font-size: 13px; font-weight: 600; color: #0071E3">{{fileKind}}</span>
+              <div style="flex: 1; min-width: 0"><p style="margin: 0; font-size: 14px; font-weight: 600">{{fileName}}</p><p style="margin: 2px 0 0; font-size: 13px; color: #6E6E73">Read 42 students · Class {{cls}}-{{sec}}</p></div>
+              <button onClick="{{upReset}}" style="min-height: 36px; padding: 0 12px; background: transparent; color: #0071E3; border: 1px solid #D1D1D6; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Replace</button>
             </div>
-            <p style="margin: 0; font-size: 16px; font-weight: 800">What we found</p>
+            <p style="margin: 0; font-size: 16px; font-weight: 600">What we found</p>
             <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
-              <div style="padding: 12px; background: #E2F4EE; border-radius: 12px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #12503F">Present</p><p style="margin: 2px 0 0; font-size: 22px; font-weight: 800; color: #0E4436">38</p></div>
-              <div style="padding: 12px; background: #FCE7E1; border-radius: 12px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #7E3220">Absent</p><p style="margin: 2px 0 0; font-size: 22px; font-weight: 800; color: #6A2A1A">3</p></div>
-              <div style="padding: 12px; background: #FDF0DA; border-radius: 12px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #6B4004">Please check</p><p style="margin: 2px 0 0; font-size: 22px; font-weight: 800; color: #5C3703">1</p></div>
+              <div style="padding: 12px; background: #E8F6EC; border-radius: 12px"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #1B6B30">Present</p><p style="margin: 2px 0 0; font-size: 22px; font-weight: 700; color: #1B6B30">38</p></div>
+              <div style="padding: 12px; background: #FFEFEE; border-radius: 12px"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #B3261E">Absent</p><p style="margin: 2px 0 0; font-size: 22px; font-weight: 700; color: #B3261E">3</p></div>
+              <div style="padding: 12px; background: #FFF4E5; border-radius: 12px"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #8A3B00">Please check</p><p style="margin: 2px 0 0; font-size: 22px; font-weight: 700; color: #8A3B00">1</p></div>
             </div>
             <div style="display: flex; flex-direction: column; gap: 6px">
-              <div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid #EEF1F8; border-radius: 12px; font-size: 14px"><span><b>Mahir Chowdhury</b> · Roll 21</span><span style="font-weight: 800; color: #A8432B">Absent</span></div>
-              <div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid #EEF1F8; border-radius: 12px; font-size: 14px"><span><b>Nusrat Jahan</b> · Roll 24</span><span style="font-weight: 800; color: #A8432B">Absent</span></div>
-              <div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid #EEF1F8; border-radius: 12px; font-size: 14px"><span><b>Rafsan Kabir</b> · Roll 31</span><span style="font-weight: 800; color: #A8432B">Absent</span></div>
-              <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; background: #FFF8EC; border: 1px solid #F1DDB8; border-radius: 12px; font-size: 14px">
+              <div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid #EFEFF4; border-radius: 12px; font-size: 14px"><span><b>Mahir Chowdhury</b> · Roll 21</span><span style="font-weight: 600; color: #D70015">Absent</span></div>
+              <div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid #EFEFF4; border-radius: 12px; font-size: 14px"><span><b>Nusrat Jahan</b> · Roll 24</span><span style="font-weight: 600; color: #D70015">Absent</span></div>
+              <div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid #EFEFF4; border-radius: 12px; font-size: 14px"><span><b>Rafsan Kabir</b> · Roll 31</span><span style="font-weight: 600; color: #D70015">Absent</span></div>
+              <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; background: #FFF9F0; border: 1px solid #F5D9A8; border-radius: 12px; font-size: 14px">
                 <span><b>Samira Islam</b> · Roll 29 · mark not clear</span>
                 <span style="display: flex; gap: 6px">
-                  <sc-for list="{{unclear}}" as="u" hint-placeholder-count="2"><button onClick="{{u.pick}}" style="min-height: 34px; padding: 0 12px; background: {{u.bg}}; color: {{u.fg}}; border: 1px solid #E3D3B5; border-radius: 9px; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer">{{u.label}}</button></sc-for>
+                  <sc-for list="{{unclear}}" as="u" hint-placeholder-count="2"><button onClick="{{u.pick}}" style="min-height: 34px; padding: 0 12px; background: {{u.bg}}; color: {{u.fg}}; border: 1px solid #F5D9A8; border-radius: 9px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{u.label}}</button></sc-for>
                 </span>
               </div>
             </div>
-            <button onClick="{{applyUpload}}" style="align-self: flex-start; min-height: 46px; padding: 0 18px; background: {{applyBg}}; color: #FFFFFF; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer">Use this and review</button>
+            <button onClick="{{applyUpload}}" style="align-self: flex-start; min-height: 46px; padding: 0 18px; background: {{applyBg}}; color: #FFFFFF; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Use this and review</button>
           </sc-if>
         </section>
       </sc-if>
 
       <section class="panel" style="flex: 1 1 280px">
-        <h2 style="margin: 0; font-size: 18px; font-weight: 800">Summary</h2>
+        <h2 style="margin: 0; font-size: 18px; font-weight: 600">Summary</h2>
         <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
-          <div style="padding: 12px; background: #E2F4EE; border-radius: 12px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #12503F">Present</p><p style="margin: 2px 0 0; font-size: 24px; font-weight: 800; color: #0E4436">{{nP}}</p></div>
-          <div style="padding: 12px; background: #FCE7E1; border-radius: 12px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #7E3220">Absent</p><p style="margin: 2px 0 0; font-size: 24px; font-weight: 800; color: #6A2A1A">{{nA}}</p></div>
-          <div style="padding: 12px; background: #FDF0DA; border-radius: 12px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #6B4004">Late</p><p style="margin: 2px 0 0; font-size: 24px; font-weight: 800; color: #5C3703">{{nL}}</p></div>
+          <div style="padding: 12px; background: #E8F6EC; border-radius: 12px"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #1B6B30">Present</p><p style="margin: 2px 0 0; font-size: 24px; font-weight: 700; color: #1B6B30">{{nP}}</p></div>
+          <div style="padding: 12px; background: #FFEFEE; border-radius: 12px"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #B3261E">Absent</p><p style="margin: 2px 0 0; font-size: 24px; font-weight: 700; color: #B3261E">{{nA}}</p></div>
+          <div style="padding: 12px; background: #FFF4E5; border-radius: 12px"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #8A3B00">Late</p><p style="margin: 2px 0 0; font-size: 24px; font-weight: 700; color: #8A3B00">{{nL}}</p></div>
         </div>
         <sc-if value="{{absentNames}}" hint-placeholder-val="{{ true }}">
-          <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #3E4766"><b>Absent:</b> {{absentNames}}</p>
+          <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #3A3A3C"><b>Absent:</b> {{absentNames}}</p>
         </sc-if>
         <sc-if value="{{notSaved}}" hint-placeholder-val="{{ true }}">
-          <button onClick="{{save}}" style="min-height: 50px; background: #2F45A0; color: #FFFFFF; border: 0; border-radius: 14px; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer">Save and notify parents</button>
+          <button onClick="{{save}}" style="min-height: 50px; background: #0071E3; color: #FFFFFF; border: 0; border-radius: 14px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Save and notify parents</button>
         </sc-if>
         <sc-if value="{{saved}}" hint-placeholder-val="{{ false }}">
-          <div style="display: flex; flex-direction: column; gap: 6px; padding: 14px; background: #E2F4EE; border-radius: 14px">
-            <p style="margin: 0; font-size: 15px; font-weight: 800; color: #0E4436">Saved at {{time}}</p>
-            <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #12503F">{{resultText}}</p>
+          <div style="display: flex; flex-direction: column; gap: 6px; padding: 14px; background: #E8F6EC; border-radius: 14px">
+            <p style="margin: 0; font-size: 15px; font-weight: 600; color: #1B6B30">Saved at {{time}}</p>
+            <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #1B6B30">{{resultText}}</p>
           </div>
-          <button onClick="{{edit}}" style="min-height: 42px; background: #FFFFFF; color: #2F45A0; border: 1px solid #C9D3F3; border-radius: 12px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">Make a change</button>
+          <button onClick="{{edit}}" style="min-height: 42px; background: #FFFFFF; color: #0071E3; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Make a change</button>
         </sc-if>
-        <div style="display: flex; flex-direction: column; gap: 6px; padding-top: 12px; border-top: 1px solid #EEF1F8; font-size: 12px; line-height: 1.45; color: #5A6482">
-          <p style="margin: 0"><b style="color: #172042">Where this goes</b></p>
+        <div style="display: flex; flex-direction: column; gap: 6px; padding-top: 12px; border-top: 1px solid #EFEFF4; font-size: 13px; line-height: 1.45; color: #6E6E73">
+          <p style="margin: 0"><b style="color: #1D1D1F">Where this goes</b></p>
           <p style="margin: 0">Staff mode: the same register, kept in step both ways.</p>
           <p style="margin: 0">Parent mode: arrival time on Home, or an absence note asking for a reason.</p>
           <p style="margin: 0">Approved leave shows as “Leave”, not absent.</p>
@@ -210,19 +211,19 @@ body{margin:0}
     <section class="panel">
       <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px">
         <div>
-          <h2 style="margin: 0; font-size: 18px; font-weight: 800">Absence reasons from parents</h2>
-          <p style="margin: 3px 0 0; font-size: 13px; color: #5A6482">Parents answer in one tap from the app. The office sees every answer here, with or without Teacher tools.</p>
+          <h2 style="margin: 0; font-size: 18px; font-weight: 600">Absence reasons from parents</h2>
+          <p style="margin: 3px 0 0; font-size: 13px; color: #6E6E73">Parents answer in one tap from the app. The office sees every answer here, with or without Teacher tools.</p>
         </div>
-        <span class="chip" style="padding: 6px 10px; background: #FCE7E1; color: #7E3220; border-radius: 10px; font-size: 12px; font-weight: 800">{{waitingReasons}} waiting for a reason</span>
+        <span class="chip" style="padding: 6px 10px; background: #FFEFEE; color: #B3261E; border-radius: 10px; font-size: 13px; font-weight: 600">{{waitingReasons}} waiting for a reason</span>
       </div>
       <sc-for list="{{reasons}}" as="r" hint-placeholder-count="5">
-        <div style="display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1.6fr) 150px; gap: 12px; align-items: center; padding: 10px 4px; border-top: 1px solid #EEF1F8; font-size: 14px">
-          <span><b>{{r.name}}</b> <span style="color: #5A6482">· {{r.cls}}</span></span>
-          <span style="color: #3E4766">{{r.day}}</span>
+        <div style="display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1.6fr) 150px; gap: 12px; align-items: center; padding: 10px 4px; border-top: 1px solid #EFEFF4; font-size: 14px">
+          <span><b>{{r.name}}</b> <span style="color: #6E6E73">· {{r.cls}}</span></span>
+          <span style="color: #3A3A3C">{{r.day}}</span>
           <span style="color: {{r.fg}}; font-weight: {{r.weight}}">{{r.reason}}</span>
           <span>
-            <sc-if value="{{r.canRemind}}" hint-placeholder-val="{{ false }}"><button onClick="{{r.remind}}" style="min-height: 36px; padding: 0 12px; background: #FFFFFF; color: #2F45A0; border: 1px solid #C9D3F3; border-radius: 10px; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer">Ask again</button></sc-if>
-            <sc-if value="{{r.asked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 700; color: #16705A">Asked again</span></sc-if>
+            <sc-if value="{{r.canRemind}}" hint-placeholder-val="{{ false }}"><button onClick="{{r.remind}}" style="min-height: 36px; padding: 0 12px; background: #FFFFFF; color: #0071E3; border: 1px solid #D1D1D6; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Ask again</button></sc-if>
+            <sc-if value="{{r.asked}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; font-weight: 600; color: #248A3D">Asked again</span></sc-if>
           </span>
         </div>
       </sc-for>
@@ -240,9 +241,9 @@ class Component extends DCLogic {
       ['Attendance', 'AdminAttendance'], ['Homework', 'AHomework'], ['Safe pickup', 'APickup'], ['Results', 'AResults'], ['Routine and calendar', 'ACalendar'], ['Events', 'AEvents'],
       ['Meals', 'AMeals'], ['Fees', 'AdminFees'], ['Fee setup', 'AFeeSetup'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
       ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
-    ].map(([label, f]) => ({ label, href: f + '.dc.html', bg: label === active ? '#E9EDFB' : 'transparent', fg: label === active ? '#2F45A0' : '#3E4766' }));
+    ].map(([label, f]) => ({ label, href: f + '.dc.html', bg: label === active ? '#E8F1FD' : 'transparent', fg: label === active ? '#0071E3' : '#3A3A3C' }));
     const st = this.state;
-    const chip = (list, key) => list.map((label) => ({ label, bg: label === st[key] ? '#172042' : '#FFFFFF', fg: label === st[key] ? '#FFFFFF' : '#172042', pick: () => this.setState({ [key]: label, saved: false }) }));
+    const chip = (list, key) => list.map((label) => ({ label, bg: label === st[key] ? '#1D1D1F' : '#FFFFFF', fg: label === st[key] ? '#FFFFFF' : '#1D1D1F', pick: () => this.setState({ [key]: label, saved: false }) }));
     const names = ['Aanya Rahman', 'Arif Karim', 'Fahim Uddin', 'Ishrat Jahan', 'Labiba Sultana', 'Mahir Chowdhury', 'Maliha Akter', 'Nafis Ahmed', 'Nusrat Jahan', 'Rafsan Kabir', 'Riya Das', 'Samira Islam', 'Sadman Sakib', 'Tahmid Hasan', 'Tasnim Ara', 'Zayan Ahmed'];
     const rolls = ['07', '02', '09', '13', '18', '21', '22', '23', '24', '31', '26', '29', '27', '11', '33', '35'];
     const m = st.marks;
@@ -252,10 +253,10 @@ class Component extends DCLogic {
       const set = (v) => { const n = { ...m }; if (n[name] === v) delete n[name]; else n[name] = v; this.setState({ marks: n, saved: false }); };
       return {
         name, roll: rolls[i], ini: name.split(' ').map((w) => w[0]).join(''), status: cur, isAbs: abs ? 'true' : 'false',
-        bg: abs ? '#FCE7E1' : late ? '#FFF8EC' : '#FFFFFF', line: abs ? '#A8432B' : late ? '#E3B868' : '#EEF1F8',
-        avBg: abs ? '#A8432B' : late ? '#B86A06' : '#E2F4EE', avFg: abs || late ? '#FFFFFF' : '#16705A',
-        stFg: abs ? '#A8432B' : late ? '#8A5205' : '#16705A',
-        lateBg: late ? '#B86A06' : '#FFFFFF', lateFg: late ? '#FFFFFF' : '#8A5205',
+        bg: abs ? '#FFEFEE' : late ? '#FFF9F0' : '#FFFFFF', line: abs ? '#D70015' : late ? '#F5D9A8' : '#EFEFF4',
+        avBg: abs ? '#D70015' : late ? '#B25000' : '#E8F6EC', avFg: abs || late ? '#FFFFFF' : '#248A3D',
+        stFg: abs ? '#D70015' : late ? '#B25000' : '#248A3D',
+        lateBg: late ? '#B25000' : '#FFFFFF', lateFg: late ? '#FFFFFF' : '#B25000',
         toggle: () => set('Absent'), late: () => set('Late')
       };
     });
@@ -266,11 +267,11 @@ class Component extends DCLogic {
     const dayLabel = st.day === 'Today' ? now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' }) : st.day;
     const teacherDid = st.cls === 'IV' && st.sec === 'B' && st.day === 'Today';
     const sync = st.mode === 'scan'
-      ? { bg: '#E2F4EE', fg: '#12503F', icon: 'M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 1 0 1 6', title: 'Taken from the gate scanners.', text: 'Last sync 9:18 am. Class teachers see the same exceptions in staff mode, and a decision made by either side shows in both.' }
+      ? { bg: '#E8F6EC', fg: '#1B6B30', icon: 'M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 1 0 1 6', title: 'Taken from the gate scanners.', text: 'Last sync 9:18 am. Class teachers see the same exceptions in staff mode, and a decision made by either side shows in both.' }
       : teacherDid
-      ? { bg: '#E2EFFB', fg: '#1D5E9C', icon: 'M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 1 0 1 6', title: 'Marked in staff mode.', text: 'Ms. Farzana Ahmed took this register at 8:52 am. Any change you make here goes back to her app.' }
-      : { bg: '#FDF0DA', fg: '#8A5205', icon: 'M12 8v5M12 16v.5M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6A2 2 0 0 0 22 18L13.7 3.9a2 2 0 0 0-3.4 0z', title: 'Not marked yet.', text: 'The class teacher was reminded at 9:15 am. You can mark it here or upload the register.' };
-    const mode = (k, label) => ({ label, on: st.mode === k ? 'true' : 'false', bg: st.mode === k ? '#FFFFFF' : 'transparent', fg: st.mode === k ? '#172042' : '#5A6482', pick: () => this.setState({ mode: k }) });
+      ? { bg: '#E6F4FA', fg: '#0071A4', icon: 'M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 1 0 1 6', title: 'Marked in staff mode.', text: 'Ms. Farzana Ahmed took this register at 8:52 am. Any change you make here goes back to her app.' }
+      : { bg: '#FFF4E5', fg: '#B25000', icon: 'M12 8v5M12 16v.5M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6A2 2 0 0 0 22 18L13.7 3.9a2 2 0 0 0-3.4 0z', title: 'Not marked yet.', text: 'The class teacher was reminded at 9:15 am. You can mark it here or upload the register.' };
+    const mode = (k, label) => ({ label, on: st.mode === k ? 'true' : 'false', bg: st.mode === k ? '#FFFFFF' : 'transparent', fg: st.mode === k ? '#1D1D1F' : '#6E6E73', pick: () => this.setState({ mode: k }) });
     const absentNames = names.filter((n) => m[n] === 'Absent').join(', ');
     const reasonData = [
       ['Mahir Chowdhury', 'IV-B', 'Today', ''],
@@ -281,7 +282,7 @@ class Component extends DCLogic {
     ];
     const reasons = reasonData.filter(([name, , day]) => !(day === 'Today' && st.dec[name] && st.dec[name].startsWith('Present'))).map(([name, cls, day, why]) => {
       const was = st.asked.includes(name);
-      return { name, cls, day, reason: why || 'No reason yet · parent was asked', fg: why ? '#172042' : '#A8432B', weight: why ? '500' : '700',
+      return { name, cls, day, reason: why || 'No reason yet · parent was asked', fg: why ? '#1D1D1F' : '#D70015', weight: why ? '500' : '700',
         canRemind: !why && !was, asked: !why && was, remind: () => this.setState({ asked: [...st.asked, name] }) };
     });
     return {
@@ -296,21 +297,21 @@ class Component extends DCLogic {
       ].map(([name, roll, why, opts]) => {
         const picked = st.dec[name] || (name === 'Samira Islam' && st.side === 'synced' ? 'Present' : '');
         return { name, roll, why: name === 'Samira Islam' && st.side === 'synced' ? 'Side gate scans arrived: she scanned at 8:06 am, so she is present.' : why,
-          bg: picked ? '#FFFFFF' : '#FFF8EC', line: picked ? '#E3E7F2' : '#F1DDB8',
-          opts: opts.map(([label, val]) => ({ label, bg: picked === label ? '#172042' : '#FFFFFF', fg: picked === label ? '#FFFFFF' : '#172042',
+          bg: picked ? '#FFFFFF' : '#FFF9F0', line: picked ? '#E5E5EA' : '#F5D9A8',
+          opts: opts.map(([label, val]) => ({ label, bg: picked === label ? '#1D1D1F' : '#FFFFFF', fg: picked === label ? '#FFFFFF' : '#1D1D1F',
             pick: () => { const n = { ...st.marks }; if (val) n[name] = val; else delete n[name]; this.setState({ marks: n, dec: { ...st.dec, [name]: label }, saved: false }); } })) };
       }),
       sideStatus: st.side === 'synced' ? 'Synced from export file' : 'Offline since 8:05 am',
       sideOffline: st.side === 'offline',
       uploadCsv: () => this.setState({ side: 'synced' }),
-      cardLabel: st.card ? 'Linked to Zayan Ahmed' : 'Link to a student', cardBg: st.card ? '#E2F4EE' : '#FFFFFF', cardFg: st.card ? '#12503F' : '#2F45A0',
+      cardLabel: st.card ? 'Linked to Zayan Ahmed' : 'Link to a student', cardBg: st.card ? '#E8F6EC' : '#FFFFFF', cardFg: st.card ? '#1B6B30' : '#0071E3',
       linkCard: () => this.setState({ card: true }),
       upIdle: !st.up, upDone: !!st.up,
       fileName: st.up === 'photo' ? 'Register IV-B, ' + now.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + '.jpg' : 'Attendance IV-B.xlsx',
       fileKind: st.up === 'photo' ? 'JPG' : 'XLSX',
       upPhoto: () => this.setState({ up: 'photo', unclear: '' }), upExcel: () => this.setState({ up: 'excel', unclear: '' }), upReset: () => this.setState({ up: '', unclear: '' }),
-      unclear: ['Present', 'Absent'].map((label) => ({ label, bg: st.unclear === label ? '#172042' : '#FFFFFF', fg: st.unclear === label ? '#FFFFFF' : '#172042', pick: () => this.setState({ unclear: label }) })),
-      applyBg: st.unclear ? '#2F45A0' : '#9AA6CF',
+      unclear: ['Present', 'Absent'].map((label) => ({ label, bg: st.unclear === label ? '#1D1D1F' : '#FFFFFF', fg: st.unclear === label ? '#FFFFFF' : '#1D1D1F', pick: () => this.setState({ unclear: label }) })),
+      applyBg: st.unclear ? '#0071E3' : '#AEAEB2',
       applyUpload: () => {
         if (!st.unclear) return;
         const n = { 'Mahir Chowdhury': 'Absent', 'Nusrat Jahan': 'Absent', 'Rafsan Kabir': 'Absent' };

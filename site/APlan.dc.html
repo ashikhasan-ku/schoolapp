@@ -9,58 +9,59 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&amp;family=Hind+Siliguri:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
-.panel{display:flex;flex-direction:column;gap:14px;padding:22px;background:#FFFFFF;border:1px solid #E3E7F2;border-radius:20px}
-.chip{display:inline-block;padding:4px 9px;border-radius:9px;font-size:12px;font-weight:800}
-.lbl{margin:0;font-size:12px;font-weight:800;color:#5A6482;letter-spacing:.02em}
-.li{margin:0;font-size:13px;line-height:1.5;color:#3E4766}
+.panel{display:flex;flex-direction:column;gap:14px;padding:22px;background:#FFFFFF;border:0;box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.04);border-radius:20px}
+.chip{display:inline-block;padding:4px 9px;border-radius:9px;font-size: 13px;font-weight:600}
+.lbl{margin:0;font-size: 13px;font-weight:600;color:#6E6E73}
+.li{margin:0;font-size:13px;line-height:1.5;color:#3A3A3C}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(0,113,227,.18);border-color:#0071E3!important}
 </style>
 </helmet>
-<div style="min-height: 1240px; display: flex; flex-wrap: wrap; align-items: stretch; background: #F5F7FC; color: #172042; font-family: 'Plus Jakarta Sans', system-ui, sans-serif">
-  <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: #FFFFFF; border-right: 1px solid #E3E7F2">
-    <p style="margin: 0; padding: 0 12px; font-size: 19px; font-weight: 800">School admin</p>
-    <p style="margin: 2px 0 16px; padding: 0 12px; font-size: 12px; font-weight: 600; color: #2F45A0">Concept · Sample data</p>
+<div style="min-height: 1240px; display: flex; flex-wrap: wrap; align-items: stretch; background: #F2F2F7; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
+  <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: #FFFFFF; border-right: 1px solid #E5E5EA">
+    <p style="margin: 0; padding: 0 12px; font-size: 19px; font-weight: 600">School admin</p>
+    <p style="margin: 2px 0 16px; padding: 0 12px; font-size: 13px; font-weight: 500; color: #AEAEB2">Concept · Sample data</p>
     <sc-for list="{{menu}}" as="m" hint-placeholder-count="20">
-      <a href="{{m.href}}" style="display: flex; align-items: center; min-height: 38px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none">{{m.label}}</a>
+      <a href="{{m.href}}" style="display: flex; align-items: center; min-height: 38px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: 500; text-decoration: none">{{m.label}}</a>
     </sc-for>
   </nav>
 
   <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px clamp(16px, 3vw, 36px); display: flex; flex-direction: column; gap: 18px">
     <div>
-      <h1 style="margin: 0; font-size: 30px; font-weight: 800">Plan and modules</h1>
-      <p style="margin: 4px 0 0; font-size: 15px; color: #5A6482">One app for parents and staff. The school chooses modules, not separate apps. What is switched off never appears for anyone.</p>
+      <h1 style="margin: 0; font-size: 30px; font-weight: 700">Plan and modules</h1>
+      <p style="margin: 4px 0 0; font-size: 15px; color: #6E6E73">One app for parents and staff. The school chooses modules, not separate apps. What is switched off never appears for anyone.</p>
     </div>
 
-    <div style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; background: #FDF0DA; border-radius: 14px">
-      <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #5C3703"><b>For the demo:</b> switch modules on or off to show a school what each choice includes. In the live product the app provider sets the plan in its super admin, and school admins can only view it here.</p>
+    <div style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; background: #FFF4E5; border-radius: 14px">
+      <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #8A3B00"><b>For the demo:</b> switch modules on or off to show a school what each choice includes. In the live product the app provider sets the plan in its super admin, and school admins can only view it here.</p>
     </div>
 
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
       <div class="panel" style="gap: 4px; padding: 18px">
-        <p class="lbl">SCHOOL</p>
-        <p style="margin: 0; font-size: 18px; font-weight: 800">Sunnydale School</p>
-        <p style="margin: 0; font-size: 13px; color: #5A6482">{{onCount}} of 5 modules on · renews 1 Jan 2027</p>
+        <p class="lbl">School</p>
+        <p style="margin: 0; font-size: 18px; font-weight: 600">Sunnydale School</p>
+        <p style="margin: 0; font-size: 13px; color: #6E6E73">{{onCount}} of 5 modules on · renews 1 Jan 2027</p>
       </div>
       <sc-for list="{{usage}}" as="u" hint-placeholder-count="3">
         <div class="panel" style="gap: 6px; padding: 18px">
           <p class="lbl">{{u.label}}</p>
-          <p style="margin: 0; font-size: 18px; font-weight: 800">{{u.used}} <span style="font-size: 13px; font-weight: 600; color: #5A6482">of {{u.limit}}</span></p>
-          <span aria-hidden="true" style="display: block; height: 6px; background: #EEF1F8; border-radius: 3px; overflow: hidden"><span style="display: block; width: {{u.pct}}%; height: 6px; background: {{u.bar}}"></span></span>
+          <p style="margin: 0; font-size: 18px; font-weight: 600">{{u.used}} <span style="font-size: 13px; font-weight: 500; color: #6E6E73">of {{u.limit}}</span></p>
+          <span aria-hidden="true" style="display: block; height: 6px; background: #EFEFF4; border-radius: 3px; overflow: hidden"><span style="display: block; width: {{u.pct}}%; height: 6px; background: {{u.bar}}"></span></span>
         </div>
       </sc-for>
     </div>
 
     <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
       <div style="flex: 1 1 560px; display: flex; flex-direction: column; gap: 12px">
-        <section class="panel" style="gap: 10px; background: #F9FAFD">
+        <section class="panel" style="gap: 10px; background: #FAFAFC">
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px">
             <div>
-              <h2 style="margin: 0; font-size: 18px; font-weight: 800">Core</h2>
-              <p style="margin: 2px 0 0; font-size: 13px; color: #5A6482">Always included. Run by the office from this admin panel.</p>
+              <h2 style="margin: 0; font-size: 18px; font-weight: 600">Core</h2>
+              <p style="margin: 2px 0 0; font-size: 13px; color: #6E6E73">Always included. Run by the office from this admin panel.</p>
             </div>
-            <span class="chip" style="background: #E2F4EE; color: #12503F">Always on</span>
+            <span class="chip" style="background: #E8F6EC; color: #1B6B30">Always on</span>
           </div>
           <p class="li">Parent mode of the app · Attendance from gate scanners (or by hand) · Routine and results imported from Excel · Homework and class photos from the admin panel · Notices, messages to the office and emergency alerts with SMS · Results and report cards · Routine, calendar, events and consent · Feedback · Fee plans, reminders and receipts · Students, families and roles</p>
         </section>
@@ -69,40 +70,40 @@ body{margin:0}
           <section class="panel" style="gap: 12px; border-color: {{m.line}}">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
               <div style="min-width: 0">
-                <h2 style="margin: 0; font-size: 18px; font-weight: 800; color: {{m.title}}">{{m.name}}</h2>
-                <p style="margin: 2px 0 0; font-size: 13px; color: #5A6482">{{m.what}}</p>
+                <h2 style="margin: 0; font-size: 18px; font-weight: 600; color: {{m.title}}">{{m.name}}</h2>
+                <p style="margin: 2px 0 0; font-size: 13px; color: #6E6E73">{{m.what}}</p>
               </div>
-              <button onClick="{{m.toggle}}" aria-label="Switch {{m.name}} {{m.next}}" style="flex-shrink: 0; display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 6px 0 12px; background: #FFFFFF; border: 1px solid #D5DBEE; border-radius: 20px; font: inherit; font-size: 13px; font-weight: 800; color: {{m.stateFg}}; cursor: pointer">{{m.state}}
+              <button onClick="{{m.toggle}}" aria-label="Switch {{m.name}} {{m.next}}" style="flex-shrink: 0; display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 6px 0 12px; background: #FFFFFF; border: 1px solid #D1D1D6; border-radius: 20px; font: inherit; font-size: 13px; font-weight: 600; color: {{m.stateFg}}; cursor: pointer">{{m.state}}
                 <span aria-hidden="true" style="width: 44px; height: 26px; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: {{m.knob}}; background: {{m.track}}; border-radius: 13px"><span style="width: 20px; height: 20px; background: #FFFFFF; border-radius: 50%"></span></span>
               </button>
             </div>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; opacity: {{m.fade}}">
-              <div><p class="lbl">PARENTS GET</p><p class="li">{{m.parents}}</p></div>
-              <div><p class="lbl">STAFF MODE</p><p class="li">{{m.staff}}</p></div>
-              <div><p class="lbl">ADMIN PANEL</p><p class="li">{{m.admin}}</p></div>
+              <div><p class="lbl">Parents get</p><p class="li">{{m.parents}}</p></div>
+              <div><p class="lbl">Staff mode</p><p class="li">{{m.staff}}</p></div>
+              <div><p class="lbl">Admin panel</p><p class="li">{{m.admin}}</p></div>
             </div>
             <sc-if value="{{m.isOff}}" hint-placeholder-val="{{ false }}">
-              <p style="margin: 0; padding: 10px 12px; background: #F5F7FC; border-radius: 10px; font-size: 13px; line-height: 1.45; color: #3E4766"><b>When off:</b> {{m.off}}</p>
+              <p style="margin: 0; padding: 10px 12px; background: #F2F2F7; border-radius: 10px; font-size: 13px; line-height: 1.45; color: #3A3A3C"><b>When off:</b> {{m.off}}</p>
             </sc-if>
           </section>
         </sc-for>
       </div>
 
       <aside class="panel" style="flex: 0 1 340px; gap: 14px; position: sticky; top: 20px">
-        <h2 style="margin: 0; font-size: 18px; font-weight: 800">With this selection</h2>
+        <h2 style="margin: 0; font-size: 18px; font-weight: 600">With this selection</h2>
         <div>
-          <p class="lbl">PARENT MODE · {{parentCount}} SERVICES</p>
+          <p class="lbl">Parent mode · {{parentCount}} services</p>
           <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px">
-            <sc-for list="{{parentList}}" as="p" hint-placeholder-count="12"><span class="chip" style="background: {{p.bg}}; color: {{p.fg}}; font-weight: 700">{{p.label}}</span></sc-for>
+            <sc-for list="{{parentList}}" as="p" hint-placeholder-count="12"><span class="chip" style="background: {{p.bg}}; color: {{p.fg}}; font-weight: 600">{{p.label}}</span></sc-for>
           </div>
         </div>
         <div>
-          <p class="lbl">STAFF MODE IN THE APP</p>
+          <p class="lbl">Staff mode in the app</p>
           <sc-for list="{{staffRoles}}" as="s" hint-placeholder-count="3">
-            <div style="display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid #EEF1F8; font-size: 14px"><span style="font-weight: 600">{{s.label}}</span><span style="font-weight: 800; color: {{s.fg}}">{{s.state}}</span></div>
+            <div style="display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid #EFEFF4; font-size: 14px"><span style="font-weight: 500">{{s.label}}</span><span style="font-weight: 600; color: {{s.fg}}">{{s.state}}</span></div>
           </sc-for>
         </div>
-        <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #5A6482">Everyone downloads the same app and signs in with their phone number. The app shows parent mode, staff mode or both, depending on the person’s roles and the modules above.</p>
+        <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #6E6E73">Everyone downloads the same app and signs in with their phone number. The app shows parent mode, staff mode or both, depending on the person’s roles and the modules above.</p>
       </aside>
     </div>
   </main>
@@ -119,7 +120,7 @@ class Component extends DCLogic {
       ['Attendance', 'AdminAttendance'], ['Homework', 'AHomework'], ['Safe pickup', 'APickup'], ['Results', 'AResults'], ['Routine and calendar', 'ACalendar'], ['Events', 'AEvents'],
       ['Meals', 'AMeals'], ['Fees', 'AdminFees'], ['Fee setup', 'AFeeSetup'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
       ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
-    ].map(([label, f]) => ({ label, href: f + '.dc.html', bg: label === active ? '#E9EDFB' : 'transparent', fg: label === active ? '#2F45A0' : '#3E4766' }));
+    ].map(([label, f]) => ({ label, href: f + '.dc.html', bg: label === active ? '#E8F1FD' : 'transparent', fg: label === active ? '#0071E3' : '#3A3A3C' }));
     const defs = [
       { k: 'teacher', name: 'Teacher tools', what: 'Teachers use staff mode on their phone.',
         parents: 'Chat with teachers · Leave requests · Book a meeting · Class notices and diary from the teacher',
@@ -151,9 +152,9 @@ class Component extends DCLogic {
       const isOn = on[d.k];
       return {
         ...d, isOff: !isOn,
-        state: isOn ? 'On' : 'Off', next: isOn ? 'off' : 'on', stateFg: isOn ? '#12503F' : '#5A6482',
-        track: isOn ? '#16705A' : '#C5CBDC', knob: isOn ? 'flex-end' : 'flex-start',
-        line: isOn ? '#E3E7F2' : '#E3E7F2', title: isOn ? '#172042' : '#5A6482', fade: isOn ? '1' : '0.45',
+        state: isOn ? 'On' : 'Off', next: isOn ? 'off' : 'on', stateFg: isOn ? '#1B6B30' : '#6E6E73',
+        track: isOn ? '#248A3D' : '#E3E3E8', knob: isOn ? 'flex-end' : 'flex-start',
+        line: isOn ? '#E5E5EA' : '#E5E5EA', title: isOn ? '#1D1D1F' : '#6E6E73', fade: isOn ? '1' : '0.45',
         toggle: () => this.setState({ on: { ...on, [d.k]: !isOn } })
       };
     });
@@ -162,14 +163,14 @@ class Component extends DCLogic {
       ['teacher', ['Chat with teachers', 'Leave', 'Meetings', 'Class notices']],
       ['transport', ['Bus']], ['pickup', ['Safe pickup']], ['meals', ['Meals']], ['pay', ['Pay online']]
     ];
-    const parentList = core.map((label) => ({ label, bg: '#F0F2F8', fg: '#3E4766' }));
-    extra.forEach(([k, list]) => { if (on[k]) list.forEach((label) => parentList.push({ label, bg: '#E2F4EE', fg: '#12503F' })); });
-    const role = (label, isOn) => ({ label, state: isOn ? 'On' : 'Not in plan', fg: isOn ? '#16705A' : '#5A6482' });
+    const parentList = core.map((label) => ({ label, bg: '#F2F2F7', fg: '#3A3A3C' }));
+    extra.forEach(([k, list]) => { if (on[k]) list.forEach((label) => parentList.push({ label, bg: '#E8F6EC', fg: '#1B6B30' })); });
+    const role = (label, isOn) => ({ label, state: isOn ? 'On' : 'Not in plan', fg: isOn ? '#248A3D' : '#6E6E73' });
     const usage = [
-      { label: 'STUDENTS', used: '1,312', limit: '1,500', pct: 87 },
-      { label: 'SMS THIS MONTH', used: '8,420', limit: '10,000', pct: 84 },
-      { label: 'STAFF ACCOUNTS', used: '86', limit: '120', pct: 72 }
-    ].map((u) => ({ ...u, bar: u.pct >= 85 ? '#C98A1B' : '#2F45A0' }));
+      { label: 'Students', used: '1,312', limit: '1,500', pct: 87 },
+      { label: 'SMS this month', used: '8,420', limit: '10,000', pct: 84 },
+      { label: 'Staff accounts', used: '86', limit: '120', pct: 72 }
+    ].map((u) => ({ ...u, bar: u.pct >= 85 ? '#C27C00' : '#0071E3' }));
     return {
       menu, mods, usage, parentList,
       parentCount: parentList.length,

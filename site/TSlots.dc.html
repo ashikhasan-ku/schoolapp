@@ -9,43 +9,44 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&amp;family=Hind+Siliguri:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
 .scroll>*{flex-shrink:0}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(0,113,227,.18);border-color:#0071E3!important}
 </style>
 </helmet>
-<div style="width: 390px; height: 100vh; height: 100dvh; box-sizing: border-box; display: flex; flex-direction: column; background: #F5F7FC; color: #172042; font-family: 'Plus Jakarta Sans', system-ui, sans-serif">
+<div style="width: 390px; height: 100vh; height: 100dvh; box-sizing: border-box; display: flex; flex-direction: column; background: #F2F2F7; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
   <div class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 22px 18px; display: flex; flex-direction: column; gap: 12px">
-    <p style="margin: 0; font-size: 12px; font-weight: 600; color: #2F45A0">Concept · Sample data</p>
+    <p style="margin: 0; font-size: 13px; font-weight: 500; color: #AEAEB2">Concept · Sample data</p>
     <div style="display: flex; align-items: center; gap: 8px">
-      <a href="TeacherToday.dc.html" aria-label="Back to today" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: -10px; color: #172042">
+      <a href="TeacherToday.dc.html" aria-label="Back to today" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: -10px; color: #1D1D1F">
         <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>
       </a>
-      <h1 style="margin: 0; font-size: 26px; font-weight: 800">Meeting slots</h1>
+      <h1 style="margin: 0; font-size: 26px; font-weight: 700">Meeting slots</h1>
     </div>
-    <div style="padding: 14px 16px; background: #EEEAFB; border-radius: 16px">
-      <p style="margin: 0; font-size: 13px; font-weight: 700; color: #45318C">Parent-teacher meeting · Sat 28 Nov</p>
-      <p style="margin: 3px 0 0; font-size: 18px; font-weight: 800; color: #2E2163">{{booked}} booked · {{open}} open</p>
+    <div style="padding: 14px 16px; background: #F4ECFA; border-radius: 16px">
+      <p style="margin: 0; font-size: 13px; font-weight: 600; color: #6B2F8A">Parent-teacher meeting · Sat 28 Nov</p>
+      <p style="margin: 3px 0 0; font-size: 18px; font-weight: 600; color: #6B2F8A">{{booked}} booked · {{open}} open</p>
     </div>
-    <p style="margin: 0; font-size: 13px; color: #5A6482">Tap an open slot to block it, for example for a break.</p>
+    <p style="margin: 0; font-size: 13px; color: #6E6E73">Tap an open slot to block it, for example for a break.</p>
 
     <sc-for list="{{slots}}" as="s" hint-placeholder-count="6">
       <button onClick="{{s.toggle}}" disabled="{{s.isBooked}}" style="display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 14px; background: {{s.bg}}; border: 1px solid {{s.line}}; border-radius: 14px; font: inherit; text-align: left; cursor: pointer">
-        <span style="width: 70px; font-size: 14px; font-weight: 800; color: #172042">{{s.time}}</span>
+        <span style="width: 70px; font-size: 14px; font-weight: 600; color: #1D1D1F">{{s.time}}</span>
         <span style="flex: 1">
-          <span style="display: block; font-size: 14px; font-weight: 700; color: {{s.fg}}">{{s.title}}</span>
-          <span style="display: block; font-size: 12px; color: #5A6482">{{s.sub}}</span>
+          <span style="display: block; font-size: 14px; font-weight: 600; color: {{s.fg}}">{{s.title}}</span>
+          <span style="display: block; font-size: 13px; color: #6E6E73">{{s.sub}}</span>
         </span>
       </button>
     </sc-for>
 
-    <button style="min-height: 48px; background: #FFFFFF; color: #5940AE; border: 1px solid #CFC6F2; border-radius: 14px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Add more slots</button>
+    <button style="min-height: 48px; background: #FFFFFF; color: #8944AB; border: 1px solid #E2CFF0; border-radius: 14px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Add more slots</button>
   </div>
 
-  <nav aria-label="Main" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 8px 6px 12px; background: #FFFFFF; border-top: 1px solid #E3E7F2">
+  <nav aria-label="Main" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 8px 6px 12px; background: rgba(250,250,252,0.94); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-top: 0.5px solid rgba(60,60,67,0.2)">
     <sc-for list="{{tabs}}" as="tab" hint-placeholder-count="4">
-      <a href="{{tab.href}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 52px; color: {{tab.color}}; font-size: 11px; font-weight: 600; text-decoration: none">
+      <a href="{{tab.href}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 52px; color: {{tab.color}}; font-size: 13px; font-weight: 500; text-decoration: none">
         <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{tab.d}}"></path></svg>
         {{tab.label}}
       </a>
@@ -63,7 +64,7 @@ class Component extends DCLogic {
       { label: 'Attendance', href: 'TeacherAttendance.dc.html', d: 'M4 5h16v14H4zM8 12l3 3 5-6' },
       { label: 'Messages', href: 'TMessages.dc.html', d: 'M4 5h16v11H9l-5 4z' },
       { label: 'Homework', href: 'TeacherHomework.dc.html', d: 'M6 3h9l4 4v14H6zM9 12h7M9 16h7' }
-    ].map((t) => ({ ...t, color: t.label === active ? '#2F45A0' : '#5A6482' }));
+    ].map((t) => ({ ...t, color: t.label === active ? '#0071E3' : '#6E6E73' }));
     const bookings = {
       '10:00 am': 'Karim Hossain · Arif’s father · In person',
       '10:30 am': 'Nadia Rahman · Aanya’s mother · In person',
@@ -76,13 +77,13 @@ class Component extends DCLogic {
       const isBlocked = bl.includes(time);
       if (b) {
         const [name, ...rest] = b.split(' · ');
-        return { time, isBooked: true, title: name, sub: rest.join(' · '), bg: '#F6F4FE', line: '#CFC6F2', fg: '#45318C', toggle: () => {} };
+        return { time, isBooked: true, title: name, sub: rest.join(' · '), bg: '#F8F3FC', line: '#E2CFF0', fg: '#6B2F8A', toggle: () => {} };
       }
       return {
         time, isBooked: false,
         title: isBlocked ? 'Blocked' : 'Open for booking',
         sub: isBlocked ? 'Tap to open again' : 'Tap to block',
-        bg: isBlocked ? '#F0F2F8' : '#FFFFFF', line: '#E3E7F2', fg: isBlocked ? '#5A6482' : '#16705A',
+        bg: isBlocked ? '#F2F2F7' : '#FFFFFF', line: '#E5E5EA', fg: isBlocked ? '#6E6E73' : '#248A3D',
         toggle: () => this.setState({ blocked: isBlocked ? bl.filter((t) => t !== time) : [...bl, time] })
       };
     });

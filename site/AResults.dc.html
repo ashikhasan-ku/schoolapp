@@ -9,36 +9,37 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&amp;family=Hind+Siliguri:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
-.panel{display:flex;flex-direction:column;gap:14px;padding:22px;background:#FFFFFF;border:1px solid #E3E7F2;border-radius:20px}
+.panel{display:flex;flex-direction:column;gap:14px;padding:22px;background:#FFFFFF;border:0;box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.04);border-radius:20px}
 .step{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.num{width:28px;height:28px;display:flex;align-items:center;justify-content:center;background:#172042;color:#FFFFFF;border-radius:50%;font-size:13px;font-weight:800}
-.sl{width:80px;font-size:14px;font-weight:800}
-.th{padding:10px 14px;font-size:12px;font-weight:700;color:#5A6482}
+.num{width:28px;height:28px;display:flex;align-items:center;justify-content:center;background:#1D1D1F;color:#FFFFFF;border-radius:50%;font-size:13px;font-weight:600}
+.sl{width:80px;font-size:14px;font-weight:600}
+.th{padding:10px 14px;font-size: 13px;font-weight:600;color:#6E6E73}
 .td{padding:12px 14px;font-size:14px}
-.chip{display:inline-block;padding:4px 9px;border-radius:9px;font-size:12px;font-weight:800}
+.chip{display:inline-block;padding:4px 9px;border-radius:9px;font-size: 13px;font-weight:600}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(0,113,227,.18);border-color:#0071E3!important}
 </style>
 </helmet>
-<div style="min-height: 1000px; display: flex; flex-wrap: wrap; align-items: stretch; background: #F5F7FC; color: #172042; font-family: 'Plus Jakarta Sans', system-ui, sans-serif">
-  <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: #FFFFFF; border-right: 1px solid #E3E7F2">
-    <p style="margin: 0; padding: 0 12px; font-size: 19px; font-weight: 800">School admin</p>
-    <p style="margin: 2px 0 16px; padding: 0 12px; font-size: 12px; font-weight: 600; color: #2F45A0">Concept · Sample data</p>
+<div style="min-height: 1000px; display: flex; flex-wrap: wrap; align-items: stretch; background: #F2F2F7; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
+  <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: #FFFFFF; border-right: 1px solid #E5E5EA">
+    <p style="margin: 0; padding: 0 12px; font-size: 19px; font-weight: 600">School admin</p>
+    <p style="margin: 2px 0 16px; padding: 0 12px; font-size: 13px; font-weight: 500; color: #AEAEB2">Concept · Sample data</p>
     <sc-for list="{{menu}}" as="m" hint-placeholder-count="20">
-      <a href="{{m.href}}" style="display: flex; align-items: center; min-height: 38px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none">{{m.label}}</a>
+      <a href="{{m.href}}" style="display: flex; align-items: center; min-height: 38px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: 500; text-decoration: none">{{m.label}}</a>
     </sc-for>
   </nav>
 
   <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px clamp(16px, 3vw, 36px); display: flex; flex-direction: column; gap: 18px">
     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
       <div>
-        <h1 style="margin: 0; font-size: 30px; font-weight: 800">Results</h1>
-        <p style="margin: 4px 0 0; font-size: 15px; color: #5A6482">Import marks from Excel, or enter a few by hand. Check them, then release. Parents see nothing until you release.</p>
+        <h1 style="margin: 0; font-size: 30px; font-weight: 700">Results</h1>
+        <p style="margin: 4px 0 0; font-size: 15px; color: #6E6E73">Import marks from Excel, or enter a few by hand. Check them, then release. Parents see nothing until you release.</p>
       </div>
-      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 4px; background: #E7EBF6; border-radius: 14px">
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 4px; background: #E9E9EE; border-radius: 14px">
         <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
-          <button onClick="{{t.pick}}" style="min-height: 42px; padding: 0 18px; background: {{t.bg}}; color: #172042; border: 0; border-radius: 11px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer">{{t.label}}</button>
+          <button onClick="{{t.pick}}" style="min-height: 42px; padding: 0 18px; background: {{t.bg}}; color: #1D1D1F; border: 0; border-radius: 11px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{t.label}}</button>
         </sc-for>
       </div>
     </div>
@@ -46,44 +47,44 @@ body{margin:0}
     <sc-if value="{{isImport}}" hint-placeholder-val="{{ true }}">
       <section class="panel" style="gap: 14px">
         <div>
-          <h2 style="margin: 0; font-size: 20px; font-weight: 800">Import results from Excel</h2>
-          <p style="margin: 3px 0 0; font-size: 14px; color: #5A6482">For class tests and final exams. Use the school’s own result sheet. Subject teachers can also upload their part from staff mode.</p>
+          <h2 style="margin: 0; font-size: 20px; font-weight: 600">Import results from Excel</h2>
+          <p style="margin: 3px 0 0; font-size: 14px; color: #6E6E73">For class tests and final exams. Use the school’s own result sheet. Subject teachers can also upload their part from staff mode.</p>
         </div>
-        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 16px; background: #F5F7FC; border-radius: 14px">
-          <span style="width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; background: #172042; color: #FFFFFF; border-radius: 50%; font-size: 13px; font-weight: 800">1</span>
-          <span style="flex: 1 1 260px; font-size: 14px"><b>Download the result template for Class IV</b><br><span style="color: #5A6482">Student names, rolls and subjects are already filled in. Add the marks, or paste them from your own sheet.</span></span>
-          <button style="min-height: 42px; padding: 0 16px; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; background: #FFFFFF; color: #2F45A0; border: 1px solid #C9D3F3">Download template</button>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 16px; background: #F2F2F7; border-radius: 14px">
+          <span style="width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; background: #1D1D1F; color: #FFFFFF; border-radius: 50%; font-size: 13px; font-weight: 600">1</span>
+          <span style="flex: 1 1 260px; font-size: 14px"><b>Download the result template for Class IV</b><br><span style="color: #6E6E73">Student names, rolls and subjects are already filled in. Add the marks, or paste them from your own sheet.</span></span>
+          <button style="min-height: 42px; padding: 0 16px; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; background: #FFFFFF; color: #0071E3; border: 1px solid #D1D1D6">Download template</button>
         </div>
-        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 16px; background: #F5F7FC; border-radius: 14px">
-          <span style="width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; background: #172042; color: #FFFFFF; border-radius: 50%; font-size: 13px; font-weight: 800">2</span>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 16px; background: #F2F2F7; border-radius: 14px">
+          <span style="width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; background: #1D1D1F; color: #FFFFFF; border-radius: 50%; font-size: 13px; font-weight: 600">2</span>
           <sc-if value="{{impIdle}}" hint-placeholder-val="{{ true }}">
-            <span style="flex: 1 1 260px; font-size: 14px"><b>Upload the filled result sheet</b><br><span style="color: #5A6482">Excel (.xlsx) or CSV. Uploading the same file again updates rows. It never makes duplicates.</span></span>
-            <button onClick="{{impUpload}}" style="min-height: 42px; padding: 0 16px; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; background: #2F45A0; color: #FFFFFF; border: 0">Upload filled sheet</button>
+            <span style="flex: 1 1 260px; font-size: 14px"><b>Upload the filled result sheet</b><br><span style="color: #6E6E73">Excel (.xlsx) or CSV. Uploading the same file again updates rows. It never makes duplicates.</span></span>
+            <button onClick="{{impUpload}}" style="min-height: 42px; padding: 0 16px; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; background: #0071E3; color: #FFFFFF; border: 0">Upload filled sheet</button>
           </sc-if>
           <sc-if value="{{impHasFile}}" hint-placeholder-val="{{ false }}">
-            <span style="flex: 1 1 260px; font-size: 14px"><b>{{impFile}}</b><br><span style="color: #5A6482">{{impFileNote}}</span></span>
-            <button onClick="{{impReset}}" style="min-height: 42px; padding: 0 16px; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; background: transparent; color: #2F45A0; border: 1px solid #C9D3F3">Replace file</button>
+            <span style="flex: 1 1 260px; font-size: 14px"><b>{{impFile}}</b><br><span style="color: #6E6E73">{{impFileNote}}</span></span>
+            <button onClick="{{impReset}}" style="min-height: 42px; padding: 0 16px; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; background: transparent; color: #0071E3; border: 1px solid #D1D1D6">Replace file</button>
           </sc-if>
         </div>
         <sc-if value="{{impChecked}}" hint-placeholder-val="{{ false }}">
           <div style="display: flex; flex-wrap: wrap; gap: 10px">
-            <div style="flex: 1 1 160px; padding: 12px 14px; background: #E2F4EE; border-radius: 12px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #12503F">Ready</p><p style="margin: 2px 0 0; font-size: 22px; font-weight: 800; color: #0E4436">{{impReady}}</p></div>
-            <div style="flex: 1 1 160px; padding: 12px 14px; background: {{impFixBg}}; border-radius: 12px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #6B4004">Need a fix</p><p style="margin: 2px 0 0; font-size: 22px; font-weight: 800; color: #5C3703">{{impFixCount}}</p></div>
+            <div style="flex: 1 1 160px; padding: 12px 14px; background: #E8F6EC; border-radius: 12px"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #1B6B30">Ready</p><p style="margin: 2px 0 0; font-size: 22px; font-weight: 700; color: #1B6B30">{{impReady}}</p></div>
+            <div style="flex: 1 1 160px; padding: 12px 14px; background: {{impFixBg}}; border-radius: 12px"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #8A3B00">Need a fix</p><p style="margin: 2px 0 0; font-size: 22px; font-weight: 700; color: #8A3B00">{{impFixCount}}</p></div>
           </div>
           <sc-for list="{{impProblems}}" as="x" hint-placeholder-count="4">
             <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; background: {{x.bg}}; border: 1px solid {{x.line}}; border-radius: 12px">
-              <span style="flex: 1 1 320px; min-width: 0"><span style="display: block; font-size: 12px; font-weight: 800; color: #5A6482">{{x.where}}</span><span style="display: block; margin-top: 2px; font-size: 14px">{{x.what}}</span></span>
-              <sc-if value="{{x.open}}" hint-placeholder-val="{{ true }}"><button onClick="{{x.fix}}" style="min-height: 36px; padding: 0 12px; background: #FFFFFF; color: #2F45A0; border: 1px solid #C9D3F3; border-radius: 10px; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer">{{x.action}}</button></sc-if>
-              <sc-if value="{{x.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 800; color: #16705A">✓ {{x.doneText}}</span></sc-if>
+              <span style="flex: 1 1 320px; min-width: 0"><span style="display: block; font-size: 13px; font-weight: 600; color: #6E6E73">{{x.where}}</span><span style="display: block; margin-top: 2px; font-size: 14px">{{x.what}}</span></span>
+              <sc-if value="{{x.open}}" hint-placeholder-val="{{ true }}"><button onClick="{{x.fix}}" style="min-height: 36px; padding: 0 12px; background: #FFFFFF; color: #0071E3; border: 1px solid #D1D1D6; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{x.action}}</button></sc-if>
+              <sc-if value="{{x.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; font-weight: 600; color: #248A3D">✓ {{x.doneText}}</span></sc-if>
             </div>
           </sc-for>
           <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
-            <span style="font-size: 13px; color: #5A6482">{{impSaveNote}}</span>
-            <button onClick="{{impSave}}" style="min-height: 42px; padding: 0 16px; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; min-height: 48px; background: #2F45A0; color: #FFFFFF; border: 0">{{impSaveLabel}}</button>
+            <span style="font-size: 13px; color: #6E6E73">{{impSaveNote}}</span>
+            <button onClick="{{impSave}}" style="min-height: 42px; padding: 0 16px; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; min-height: 48px; background: #0071E3; color: #FFFFFF; border: 0">{{impSaveLabel}}</button>
           </div>
         </sc-if>
         <sc-if value="{{impSaved}}" hint-placeholder-val="{{ false }}">
-          <div style="padding: 14px 16px; background: #E2F4EE; border-radius: 14px"><p style="margin: 0; font-size: 15px; font-weight: 800; color: #0E4436">{{impDoneHead}}</p><p style="margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: #12503F">{{impDoneText}}</p></div>
+          <div style="padding: 14px 16px; background: #E8F6EC; border-radius: 14px"><p style="margin: 0; font-size: 15px; font-weight: 600; color: #1B6B30">{{impDoneHead}}</p><p style="margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: #1B6B30">{{impDoneText}}</p></div>
         </sc-if>
       </section>
     </sc-if>
@@ -91,44 +92,44 @@ body{margin:0}
     <sc-if value="{{isEnter}}" hint-placeholder-val="{{ false }}">
       <section class="panel" style="gap: 12px">
         <div class="step"><span class="num">1</span><span class="sl">Exam</span>
-          <sc-for list="{{exams}}" as="c" hint-placeholder-count="3"><button onClick="{{c.pick}}" style="min-height: 42px; padding: 0 14px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid #D5DBEE; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">{{c.label}}</button></sc-for>
+          <sc-for list="{{exams}}" as="c" hint-placeholder-count="3"><button onClick="{{c.pick}}" style="min-height: 42px; padding: 0 14px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{c.label}}</button></sc-for>
         </div>
         <div class="step"><span class="num">2</span><span class="sl">Class</span>
-          <sc-for list="{{classes}}" as="c" hint-placeholder-count="6"><button onClick="{{c.pick}}" style="min-width: 56px; min-height: 42px; padding: 0 14px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid #D5DBEE; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer">{{c.label}}</button></sc-for>
+          <sc-for list="{{classes}}" as="c" hint-placeholder-count="6"><button onClick="{{c.pick}}" style="min-width: 56px; min-height: 42px; padding: 0 14px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{c.label}}</button></sc-for>
         </div>
         <div class="step"><span class="num">3</span><span class="sl">Section</span>
-          <sc-for list="{{sections}}" as="c" hint-placeholder-count="3"><button onClick="{{c.pick}}" style="min-width: 56px; min-height: 42px; padding: 0 14px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid #D5DBEE; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer">{{c.label}}</button></sc-for>
+          <sc-for list="{{sections}}" as="c" hint-placeholder-count="3"><button onClick="{{c.pick}}" style="min-width: 56px; min-height: 42px; padding: 0 14px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{c.label}}</button></sc-for>
         </div>
         <div class="step"><span class="num">4</span><span class="sl">Subject</span>
-          <sc-for list="{{subjects}}" as="c" hint-placeholder-count="5"><button onClick="{{c.pick}}" style="min-height: 42px; padding: 0 14px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid #D5DBEE; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">{{c.label}}</button></sc-for>
+          <sc-for list="{{subjects}}" as="c" hint-placeholder-count="5"><button onClick="{{c.pick}}" style="min-height: 42px; padding: 0 14px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{c.label}}</button></sc-for>
         </div>
       </section>
 
       <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
         <section class="panel" style="flex: 2 1 460px; min-width: 0; gap: 0; padding: 8px 0">
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 22px">
-            <p style="margin: 0; font-size: 17px; font-weight: 800">{{exam}} · Class {{cls}}-{{sec}} · {{subject}}</p>
-            <span style="font-size: 13px; color: #5A6482">Out of 100</span>
+            <p style="margin: 0; font-size: 17px; font-weight: 600">{{exam}} · Class {{cls}}-{{sec}} · {{subject}}</p>
+            <span style="font-size: 13px; color: #6E6E73">Out of 100</span>
           </div>
           <sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
-            <label style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 22px; border-top: 1px solid #EEF1F8">
-              <span style="font-size: 15px; font-weight: 700"><span style="display: inline-block; width: 28px; color: #8A93AE; font-weight: 600">{{r.roll}}</span>{{r.name}}</span>
+            <label style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 22px; border-top: 1px solid #EFEFF4">
+              <span style="font-size: 15px; font-weight: 600"><span style="display: inline-block; width: 28px; color: #8E8E93; font-weight: 500">{{r.roll}}</span>{{r.name}}</span>
               <span style="display: flex; align-items: center; gap: 10px">
-                <span style="width: 32px; font-size: 13px; font-weight: 800; color: #5940AE; text-align: right">{{r.grade}}</span>
-                <input value="{{r.val}}" onChange="{{r.set}}" inputmode="numeric" placeholder="—" style="width: 76px; min-height: 40px; box-sizing: border-box; text-align: center; border: 1px solid {{r.line}}; border-radius: 10px; background: {{r.bg}}; font: inherit; font-size: 16px; font-weight: 800; color: #172042">
+                <span style="width: 32px; font-size: 13px; font-weight: 600; color: #8944AB; text-align: right">{{r.grade}}</span>
+                <input value="{{r.val}}" onChange="{{r.set}}" inputmode="numeric" placeholder="—" style="width: 76px; min-height: 40px; box-sizing: border-box; text-align: center; border: 1px solid {{r.line}}; border-radius: 10px; background: {{r.bg}}; font: inherit; font-size: 16px; font-weight: 600; color: #1D1D1F">
               </span>
             </label>
           </sc-for>
         </section>
         <section class="panel" style="flex: 1 1 260px">
-          <h2 style="margin: 0; font-size: 18px; font-weight: 800">Check before saving</h2>
+          <h2 style="margin: 0; font-size: 18px; font-weight: 600">Check before saving</h2>
           <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
-            <div style="padding: 12px; background: #F5F7FC; border-radius: 12px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #5A6482">Entered</p><p style="margin: 2px 0 0; font-size: 22px; font-weight: 800">{{count}} of 8</p></div>
-            <div style="padding: 12px; background: #F5F7FC; border-radius: 12px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #5A6482">Class average</p><p style="margin: 2px 0 0; font-size: 22px; font-weight: 800">{{avg}}</p></div>
+            <div style="padding: 12px; background: #F2F2F7; border-radius: 12px"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #6E6E73">Entered</p><p style="margin: 2px 0 0; font-size: 22px; font-weight: 700">{{count}} of 8</p></div>
+            <div style="padding: 12px; background: #F2F2F7; border-radius: 12px"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #6E6E73">Class average</p><p style="margin: 2px 0 0; font-size: 22px; font-weight: 700">{{avg}}</p></div>
           </div>
-          <sc-if value="{{hasBad}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 10px 12px; background: #FCE7E1; border-radius: 10px; font-size: 13px; font-weight: 700; color: #6A2A1A">A mark is outside 0–100. Please fix it.</p></sc-if>
-          <button onClick="{{saveMarks}}" style="min-height: 50px; background: {{saveBg}}; color: #FFFFFF; border: 0; border-radius: 14px; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer">{{saveLabel}}</button>
-          <p style="margin: 0; font-size: 12px; line-height: 1.45; color: #5A6482">Teachers can enter the same marks from staff mode. Grades use the school’s grading scale.</p>
+          <sc-if value="{{hasBad}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 10px 12px; background: #FFEFEE; border-radius: 10px; font-size: 13px; font-weight: 600; color: #B3261E">A mark is outside 0–100. Please fix it.</p></sc-if>
+          <button onClick="{{saveMarks}}" style="min-height: 50px; background: {{saveBg}}; color: #FFFFFF; border: 0; border-radius: 14px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{saveLabel}}</button>
+          <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #6E6E73">Teachers can enter the same marks from staff mode. Grades use the school’s grading scale.</p>
         </section>
       </div>
     </sc-if>
@@ -136,23 +137,23 @@ body{margin:0}
     <sc-if value="{{isRelease}}" hint-placeholder-val="{{ false }}">
       <section class="panel">
         <div role="table" style="display: flex; flex-direction: column; overflow-x: auto">
-          <div role="row" style="display: grid; grid-template-columns: 0.7fr 1.4fr 1.6fr 1.1fr 0.9fr; min-width: 640px; border-bottom: 1px solid #E3E7F2">
+          <div role="row" style="display: grid; grid-template-columns: 0.7fr 1.4fr 1.6fr 1.1fr 0.9fr; min-width: 640px; border-bottom: 1px solid #E5E5EA">
             <div role="columnheader" class="th">Section</div><div role="columnheader" class="th">Marks entered</div><div role="columnheader" class="th">Missing</div><div role="columnheader" class="th">Status</div><div role="columnheader" class="th"></div>
           </div>
           <sc-for list="{{relRows}}" as="r" hint-placeholder-count="4">
-            <div role="row" style="display: grid; grid-template-columns: 0.7fr 1.4fr 1.6fr 1.1fr 0.9fr; min-width: 640px; align-items: center; border-bottom: 1px solid #EEF1F8">
-              <div role="cell" class="td" style="font-weight: 800">{{r.sec}}</div>
-              <div role="cell" class="td"><div style="display: flex; align-items: center; gap: 10px"><div style="width: 110px; height: 8px; background: #EEF1F8; border-radius: 4px; overflow: hidden"><div style="width: {{r.pct}}%; height: 8px; background: {{r.bar}}"></div></div><b>{{r.pct}}%</b></div></div>
-              <div role="cell" class="td" style="color: #5A6482">{{r.missing}}</div>
+            <div role="row" style="display: grid; grid-template-columns: 0.7fr 1.4fr 1.6fr 1.1fr 0.9fr; min-width: 640px; align-items: center; border-bottom: 1px solid #EFEFF4">
+              <div role="cell" class="td" style="font-weight: 600">{{r.sec}}</div>
+              <div role="cell" class="td"><div style="display: flex; align-items: center; gap: 10px"><div style="width: 110px; height: 8px; background: #EFEFF4; border-radius: 4px; overflow: hidden"><div style="width: {{r.pct}}%; height: 8px; background: {{r.bar}}"></div></div><b>{{r.pct}}%</b></div></div>
+              <div role="cell" class="td" style="color: #6E6E73">{{r.missing}}</div>
               <div role="cell" class="td"><span class="chip" style="background: {{r.cbg}}; color: {{r.cfg}}">{{r.status}}</span></div>
               <div role="cell" class="td" style="text-align: right">
-                <sc-if value="{{r.canRelease}}" hint-placeholder-val="{{ false }}"><button onClick="{{r.release}}" style="min-height: 38px; padding: 0 14px; background: #2F45A0; color: #FFFFFF; border: 0; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">Release</button></sc-if>
-                <sc-if value="{{r.canRemind}}" hint-placeholder-val="{{ false }}"><button style="min-height: 38px; padding: 0 12px; background: #FDF0DA; color: #6B4004; border: 0; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">Remind teacher</button></sc-if>
+                <sc-if value="{{r.canRelease}}" hint-placeholder-val="{{ false }}"><button onClick="{{r.release}}" style="min-height: 38px; padding: 0 14px; background: #0071E3; color: #FFFFFF; border: 0; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Release</button></sc-if>
+                <sc-if value="{{r.canRemind}}" hint-placeholder-val="{{ false }}"><button style="min-height: 38px; padding: 0 12px; background: #FFF4E5; color: #8A3B00; border: 0; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Remind teacher</button></sc-if>
               </div>
             </div>
           </sc-for>
         </div>
-        <p style="margin: 0; padding: 12px 14px; background: #F5F7FC; border-radius: 12px; font-size: 13px; color: #3E4766">When you release a section, its parents get an alert and the report card appears in their app. Parents can reply to the teacher or book a meeting from there.</p>
+        <p style="margin: 0; padding: 12px 14px; background: #F2F2F7; border-radius: 12px; font-size: 13px; color: #3A3A3C">When you release a section, its parents get an alert and the report card appears in their app. Parents can reply to the teacher or book a meeting from there.</p>
       </section>
     </sc-if>
   </main>
@@ -168,8 +169,8 @@ class Component extends DCLogic {
       ['Attendance', 'AdminAttendance'], ['Homework', 'AHomework'], ['Safe pickup', 'APickup'], ['Results', 'AResults'], ['Routine and calendar', 'ACalendar'], ['Events', 'AEvents'],
       ['Meals', 'AMeals'], ['Fees', 'AdminFees'], ['Fee setup', 'AFeeSetup'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
       ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
-    ].map(([label, f]) => ({ label, href: f + '.dc.html', bg: label === active ? '#E9EDFB' : 'transparent', fg: label === active ? '#2F45A0' : '#3E4766' }));
-    const chip = (list, key) => list.map((label) => ({ label, bg: label === this.state[key] ? '#172042' : '#FFFFFF', fg: label === this.state[key] ? '#FFFFFF' : '#172042', pick: () => this.setState({ [key]: label, savedMarks: false }) }));
+    ].map(([label, f]) => ({ label, href: f + '.dc.html', bg: label === active ? '#E8F1FD' : 'transparent', fg: label === active ? '#0071E3' : '#3A3A3C' }));
+    const chip = (list, key) => list.map((label) => ({ label, bg: label === this.state[key] ? '#1D1D1F' : '#FFFFFF', fg: label === this.state[key] ? '#FFFFFF' : '#1D1D1F', pick: () => this.setState({ [key]: label, savedMarks: false }) }));
     const m = this.state.marks;
     const rolls = ['07', '02', '18', '21', '24', '29', '11', '35'];
     const grade = (n) => n >= 80 ? 'A+' : n >= 70 ? 'A' : n >= 60 ? 'A-' : n >= 50 ? 'B' : n >= 40 ? 'C' : n >= 33 ? 'D' : 'F';
@@ -178,7 +179,7 @@ class Component extends DCLogic {
       const v = m[name]; const n = Number(v);
       const isBad = v !== '' && (isNaN(n) || n < 0 || n > 100); if (isBad) bad = true;
       return {
-      name, roll: rolls[i], val: v, grade: v === '' || isBad ? '' : grade(n), line: isBad ? '#A8432B' : v === '' ? '#F2C98A' : '#D5DBEE', bg: v === '' ? '#FFFBF3' : '#FFFFFF', set: (e) => this.setState({ marks: { ...m, [name]: e.target.value }, savedMarks: false }) };
+      name, roll: rolls[i], val: v, grade: v === '' || isBad ? '' : grade(n), line: isBad ? '#D70015' : v === '' ? '#F5D9A8' : '#D1D1D6', bg: v === '' ? '#FFF9F0' : '#FFFFFF', set: (e) => this.setState({ marks: { ...m, [name]: e.target.value }, savedMarks: false }) };
     });
     const nums = Object.values(m).filter((v) => v !== '' && !isNaN(Number(v))).map(Number);
     const count = nums.length;
@@ -191,17 +192,17 @@ class Component extends DCLogic {
     ];
     const relRows = relData.map((r) => {
       const done = r.pct === 100; const isRel = rel.includes(r.sec);
-      const look = isRel ? { status: 'Released', cbg: '#E2F4EE', cfg: '#12503F' } : done ? { status: 'Ready', cbg: '#E9EDFB', cfg: '#22347F' } : { status: 'Marks missing', cbg: '#FDF0DA', cfg: '#6B4004' };
-      return { ...r, ...look, bar: done ? '#16705A' : '#B86A06', canRelease: done && !isRel, canRemind: !done, release: () => this.setState({ released: [...rel, r.sec] }) };
+      const look = isRel ? { status: 'Released', cbg: '#E8F6EC', cfg: '#1B6B30' } : done ? { status: 'Ready', cbg: '#E8F1FD', cfg: '#0B4FA8' } : { status: 'Marks missing', cbg: '#FFF4E5', cfg: '#8A3B00' };
+      return { ...r, ...look, bar: done ? '#248A3D' : '#B25000', canRelease: done && !isRel, canRemind: !done, release: () => this.setState({ released: [...rel, r.sec] }) };
     });
     const IMP = {"file": "Half-yearly 2026 · Class IV.xlsx", "fileNote": "Class IV, sections A, B and C · 126 students · 6 subjects · checked just now", "total": 756, "problems": [{"where": "IV-C · Rafsan Kabir · Roll 31 · Mathematics", "what": "Mark 105 is over the full mark of 100. Probably a typing mistake.", "action": "Open the row to correct it", "doneText": "Corrected to 95 by you"}, {"where": "IV-A · Roll 47", "what": "Roll 47 is not in Class IV-A’s student list.", "action": "Skip this row", "doneText": "Skipped"}, {"where": "IV-B · Nusrat Jahan · Roll 24 · Science", "what": "The cell is empty.", "action": "Mark as absent from this exam", "doneText": "Absent from the exam"}, {"where": "IV-B · Zayan Ahmed · Roll 40 · Bangla", "what": "The cell says “AB”.", "action": "Treat “AB” as absent", "doneText": "Absent from the exam"}], "savePartial": "Save N marks and send for checking", "saveAll": "Save all marks and send for checking", "notePartial": "Rows with a problem stay out until you fix them. Parents see nothing until results are released.", "noteAll": "Next, the exam coordinator checks the marks, then the principal releases them to parents.", "doneHeadPartial": "Saved. N marks still need a fix.", "doneHead": "All 756 marks saved and sent to the exam coordinator", "doneText": "Grades were worked out with the school’s grading scale. You will see the status under Release. Parents see nothing until the principal releases the results."};
     const ist = this.state;
-    const impProblems = IMP.problems.map((x, i) => { const done = (ist.impFixed || []).includes(i); return { ...x, open: !done, done, bg: done ? '#FFFFFF' : '#FFF8EC', line: done ? '#E3E7F2' : '#F1DDB8', fix: () => this.setState({ impFixed: [...(ist.impFixed || []), i] }) }; });
+    const impProblems = IMP.problems.map((x, i) => { const done = (ist.impFixed || []).includes(i); return { ...x, open: !done, done, bg: done ? '#FFFFFF' : '#FFF9F0', line: done ? '#E5E5EA' : '#F5D9A8', fix: () => this.setState({ impFixed: [...(ist.impFixed || []), i] }) }; });
     const impLeft = impProblems.filter((x) => x.open).length;
     const impVals = {
       impIdle: (ist.impStage || 'idle') === 'idle', impHasFile: (ist.impStage || 'idle') !== 'idle', impChecked: ist.impStage === 'checked', impSaved: ist.impStage === 'saved',
       impFile: IMP.file, impFileNote: IMP.fileNote, impProblems,
-      impReady: (IMP.total - impLeft).toLocaleString('en-GB'), impFixCount: impLeft, impFixBg: impLeft ? '#FDF0DA' : '#EEF1F8',
+      impReady: (IMP.total - impLeft).toLocaleString('en-GB'), impFixCount: impLeft, impFixBg: impLeft ? '#FFF4E5' : '#EFEFF4',
       impSaveLabel: impLeft ? IMP.savePartial.replace('N', (IMP.total - impLeft).toLocaleString('en-GB')) : IMP.saveAll,
       impSaveNote: impLeft ? IMP.notePartial : IMP.noteAll,
       impDoneHead: impLeft ? IMP.doneHeadPartial.replace('N', impLeft) : IMP.doneHead, impDoneText: IMP.doneText,
@@ -221,7 +222,7 @@ class Component extends DCLogic {
       exam: this.state.exam, cls: this.state.cls, sec: this.state.sec, subject: this.state.subject,
       avg: count ? Math.round(nums.reduce((a, b) => a + b, 0) / count) : '—',
       saveLabel: this.state.savedMarks ? 'Saved · ready to release' : ready ? 'Save marks' : 'Enter all 8 marks to save',
-      saveBg: this.state.savedMarks ? '#16705A' : ready ? '#2F45A0' : '#9AA0B8',
+      saveBg: this.state.savedMarks ? '#248A3D' : ready ? '#0071E3' : '#8E8E93',
       saveMarks: () => { if (ready) this.setState({ savedMarks: true }); }
     };
   }

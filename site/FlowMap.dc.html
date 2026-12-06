@@ -9,26 +9,27 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&amp;family=Hind+Siliguri:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
-.th{padding:12px 14px;font-size:13px;font-weight:800;color:#FFFFFF}
+.th{padding:12px 14px;font-size:13px;font-weight:600;color:#FFFFFF}
 .td{padding:12px 14px;font-size:14px;line-height:1.4}
-.td b{display:block;font-size:12px;font-weight:700;color:#5A6482;margin-top:3px}
+.td b{display:block;font-size: 13px;font-weight:600;color:#6E6E73;margin-top:3px}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(0,113,227,.18);border-color:#0071E3!important}
 </style>
 </helmet>
-<div style="width: 1440px; height: 1580px; box-sizing: border-box; padding: 52px 64px; display: flex; flex-direction: column; gap: 24px; background: #F5F7FC; color: #172042; font-family: 'Plus Jakarta Sans', system-ui, sans-serif">
+<div style="width: 1440px; height: 1580px; box-sizing: border-box; padding: 52px 64px; display: flex; flex-direction: column; gap: 24px; background: #F2F2F7; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
   <div style="display: flex; flex-direction: column; gap: 8px">
-    <h1 style="margin: 0; font-size: 40px; font-weight: 800; letter-spacing: -0.02em">How every feature connects</h1>
-    <p style="margin: 0; font-size: 18px; color: #5A6482">Each row is one full loop: who enters it, what parents see, how they reply, and what the school gets back.</p>
+    <h1 style="margin: 0; font-size: 40px; font-weight: 700; letter-spacing: -0.02em">How every feature connects</h1>
+    <p style="margin: 0; font-size: 18px; color: #6E6E73">Each row is one full loop: who enters it, what parents see, how they reply, and what the school gets back.</p>
   </div>
-  <div role="table" style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E3E7F2; border-radius: 18px; overflow: hidden">
-    <div role="row" style="display: grid; grid-template-columns: 1fr 1.6fr 1.6fr 1.6fr 1.7fr; background: #172042">
+  <div role="table" style="display: flex; flex-direction: column; background: #FFFFFF; border: 0; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04); border-radius: 18px; overflow: hidden">
+    <div role="row" style="display: grid; grid-template-columns: 1fr 1.6fr 1.6fr 1.6fr 1.7fr; background: #1D1D1F">
       <div role="columnheader" class="th">Feature</div><div role="columnheader" class="th">1 · School enters</div><div role="columnheader" class="th">2 · Parent sees</div><div role="columnheader" class="th">3 · Parent replies</div><div role="columnheader" class="th">4 · School gets back</div>
     </div>
     <sc-for list="{{rows}}" as="r" hint-placeholder-count="17">
-      <div role="row" style="display: grid; grid-template-columns: 1fr 1.6fr 1.6fr 1.6fr 1.7fr; background: {{r.bg}}; border-top: 1px solid #EEF1F8">
-        <div role="cell" class="td" style="font-weight: 800">{{r.f}}</div>
+      <div role="row" style="display: grid; grid-template-columns: 1fr 1.6fr 1.6fr 1.6fr 1.7fr; background: {{r.bg}}; border-top: 1px solid #EFEFF4">
+        <div role="cell" class="td" style="font-weight: 600">{{r.f}}</div>
         <div role="cell" class="td">{{r.a}}<b>{{r.as}}</b></div>
         <div role="cell" class="td">{{r.b}}<b>{{r.bs}}</b></div>
         <div role="cell" class="td">{{r.c}}<b>{{r.cs}}</b></div>
@@ -60,7 +61,7 @@ class Component extends DCLogic {
       ['Emergency alert', 'Office picks a ready-made alert and sends', 'Admin: Emergency alert', 'Loud alert in the app, SMS if offline', 'Parent mode: Emergency alert', 'Taps “I have seen this”', 'Parent mode: Emergency alert', 'Live count of who has seen it; call list for the rest', 'Admin: Emergency alert · Staff mode'],
       ['Family and guardians', 'Office imports students and families', 'Admin: Students and families', 'All children under one login', 'Parent mode: Home', 'Adds a guardian', 'Parent mode: Settings', 'Office checks and approves, with pickup rights', 'Admin: Students and families']
     ];
-    return { rows: rows.map((r, i) => ({ f: r[0], a: r[1], as: r[2], b: r[3], bs: r[4], c: r[5], cs: r[6], d: r[7], ds: r[8], bg: i % 2 ? '#FAFBFE' : '#FFFFFF' })) };
+    return { rows: rows.map((r, i) => ({ f: r[0], a: r[1], as: r[2], b: r[3], bs: r[4], c: r[5], cs: r[6], d: r[7], ds: r[8], bg: i % 2 ? '#FAFAFC' : '#FFFFFF' })) };
   }
 }
 </script>

@@ -8,24 +8,25 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&amp;family=Hind+Siliguri:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
 .scroll>*{flex-shrink:0}
-.card{background:#FFFFFF;border:1px solid #E3E7F2;border-radius:20px}
-.lbl{margin:0;font-size:14px;font-weight:800}
-select,textarea{box-sizing:border-box;border:1px solid #D5DBEE;border-radius:12px;background:#FFFFFF;font:inherit;font-size:15px;color:#172042}
+.card{background:#FFFFFF;border:0;box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.04);border-radius:20px}
+.lbl{margin:0;font-size:14px;font-weight:600}
+select,textarea{box-sizing:border-box;border:1px solid #D1D1D6;border-radius:12px;background:#FFFFFF;font:inherit;font-size:15px;color:#1D1D1F}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(0,113,227,.18);border-color:#0071E3!important}
 </style>
 </helmet>
-<div style="width: 390px; height: 1200px; box-sizing: border-box; display: flex; flex-direction: column; background: #F5F7FC; color: #172042; font-family: 'Plus Jakarta Sans', 'Hind Siliguri', system-ui, sans-serif">
+<div style="width: 390px; height: 1200px; box-sizing: border-box; display: flex; flex-direction: column; background: #F2F2F7; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
   <div class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 18px 18px 24px; display: flex; flex-direction: column; gap: 14px">
     <div style="display: flex; align-items: center; gap: 8px">
-      <a href="XServices.dc.html" aria-label="Back to services" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: -10px; color: #172042">
+      <a href="XServices.dc.html" aria-label="Back to services" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: -10px; color: #1D1D1F">
         <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>
       </a>
       <div>
-        <h1 style="margin: 0; font-size: 26px; font-weight: 800">Feedback</h1>
-        <p style="margin: 0; font-size: 12px; font-weight: 600; color: #8A93AE">Concept · Sample data</p>
+        <h1 style="margin: 0; font-size: 26px; font-weight: 700">Feedback</h1>
+        <p style="margin: 0; font-size: 13px; font-weight: 500; color: #8E8E93">Concept · Sample data</p>
       </div>
     </div>
 
@@ -45,48 +46,48 @@ select,textarea{box-sizing:border-box;border:1px solid #D5DBEE;border-radius:12p
           <span class="lbl">Quick choices</span>
           <div style="display: flex; flex-wrap: wrap; gap: 8px">
             <sc-for list="{{quick}}" as="q" hint-placeholder-count="3">
-              <button onClick="{{q.pick}}" style="min-height: 40px; padding: 0 12px; background: {{q.bg}}; color: {{q.fg}}; border: 1px solid #D5DBEE; border-radius: 20px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">{{q.t}}</button>
+              <button onClick="{{q.pick}}" style="min-height: 40px; padding: 0 12px; background: {{q.bg}}; color: {{q.fg}}; border: 1px solid #D1D1D6; border-radius: 20px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{q.t}}</button>
             </sc-for>
           </div>
         </div>
         <label style="display: flex; flex-direction: column; gap: 8px">
-          <span class="lbl">Tell us more <span style="font-weight: 500; color: #5A6482">(optional)</span></span>
+          <span class="lbl">Tell us more <span style="font-weight: 500; color: #6E6E73">(optional)</span></span>
           <textarea rows="3" placeholder="Write in English or বাংলা" style="padding: 12px; line-height: 1.5"></textarea>
         </label>
-        <button onClick="{{send}}" style="min-height: 52px; background: #2F45A0; color: #FFFFFF; border: 0; border-radius: 14px; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer">Send to the school</button>
-        <p style="margin: 0; font-size: 12px; color: #5A6482; text-align: center">The right team sees it. You will get a reply here.</p>
+        <button onClick="{{send}}" style="min-height: 52px; background: #0071E3; color: #FFFFFF; border: 0; border-radius: 14px; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Send to the school</button>
+        <p style="margin: 0; font-size: 13px; color: #6E6E73; text-align: center">The right team sees it. You will get a reply here.</p>
       </section>
     </sc-if>
 
     <sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
       <section class="card" style="display: flex; flex-direction: column; gap: 10px; padding: 20px 18px">
-        <div style="width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; background: #E2F4EE; color: #16705A; border-radius: 50%">
+        <div style="width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; background: #E8F6EC; color: #248A3D; border-radius: 50%">
           <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-11"></path></svg>
         </div>
-        <h2 style="margin: 0; font-size: 20px; font-weight: 800">Sent to the {{team}}</h2>
-        <p style="margin: 0; font-size: 14px; color: #5A6482">Usual reply time: within 1 school day. Reference FB-2041.</p>
-        <button onClick="{{reset}}" style="min-height: 44px; background: #E9EDFB; color: #2F45A0; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Send another</button>
+        <h2 style="margin: 0; font-size: 20px; font-weight: 600">Sent to the {{team}}</h2>
+        <p style="margin: 0; font-size: 14px; color: #6E6E73">Usual reply time: within 1 school day. Reference FB-2041.</p>
+        <button onClick="{{reset}}" style="min-height: 44px; background: #E8F1FD; color: #0071E3; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Send another</button>
       </section>
     </sc-if>
 
-    <h2 style="margin: 6px 0 0; font-size: 16px; font-weight: 800">Your feedback</h2>
+    <h2 style="margin: 6px 0 0; font-size: 16px; font-weight: 600">Your feedback</h2>
     <sc-for list="{{history}}" as="h" hint-placeholder-count="3">
       <article class="card" style="display: flex; flex-direction: column; gap: 8px; padding: 14px 16px">
         <div style="display: flex; justify-content: space-between; gap: 8px; align-items: center">
-          <span style="font-size: 12px; font-weight: 700; color: #5A6482">{{h.cat}} · {{h.date}}</span>
-          <span style="padding: 4px 9px; background: {{h.bg}}; color: {{h.fg}}; border-radius: 9px; font-size: 12px; font-weight: 800">{{h.status}}</span>
+          <span style="font-size: 13px; font-weight: 600; color: #6E6E73">{{h.cat}} · {{h.date}}</span>
+          <span style="padding: 4px 9px; background: {{h.bg}}; color: {{h.fg}}; border-radius: 9px; font-size: 13px; font-weight: 600">{{h.status}}</span>
         </div>
-        <p style="margin: 0; font-size: 15px; font-weight: 700">{{h.text}}</p>
+        <p style="margin: 0; font-size: 15px; font-weight: 600">{{h.text}}</p>
         <sc-if value="{{h.hasReply}}" hint-placeholder-val="{{ false }}">
-          <p style="margin: 0; padding: 10px 12px; background: #F5F7FC; border-radius: 12px; font-size: 13px; line-height: 1.45; color: #3E4766"><b>{{h.who}}:</b> {{h.reply}}</p>
+          <p style="margin: 0; padding: 10px 12px; background: #F2F2F7; border-radius: 12px; font-size: 13px; line-height: 1.45; color: #3A3A3C"><b>{{h.who}}:</b> {{h.reply}}</p>
         </sc-if>
       </article>
     </sc-for>
   </div>
 
-  <nav aria-label="Main" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 8px 4px 14px; background: #FFFFFF; border-top: 1px solid #E3E7F2">
+  <nav aria-label="Main" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 8px 4px 14px; background: rgba(250,250,252,0.94); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-top: 0.5px solid rgba(60,60,67,0.2)">
     <sc-for list="{{tabs}}" as="tab" hint-placeholder-count="5">
-      <a href="{{tab.href}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 54px; color: {{tab.color}}; font-size: 11px; font-weight: 700; text-decoration: none">
+      <a href="{{tab.href}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 54px; color: {{tab.color}}; font-size: 13px; font-weight: 600; text-decoration: none">
         <span style="display: flex; align-items: center; justify-content: center; width: 56px; height: 30px; background: {{tab.pill}}; border-radius: 15px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{tab.d}}"></path></svg></span>
         {{tab.label}}
       </a>
@@ -105,7 +106,7 @@ class Component extends DCLogic {
       { label: 'Calendar', href: 'XEvents.dc.html', d: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4' },
       { label: 'Fees', href: 'XPay.dc.html', d: 'M3 7h18v12H3zM3 11h18M7 15h3' },
       { label: 'Services', href: 'XServices.dc.html', d: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z' }
-    ].map((t) => ({ ...t, color: t.label === active ? '#2F45A0' : '#5A6482', pill: t.label === active ? '#E9EDFB' : 'transparent' }));
+    ].map((t) => ({ ...t, color: t.label === active ? '#0071E3' : '#6E6E73', pill: 'transparent' }));
     const map = {
       'Meals and canteen': { team: 'kitchen team', q: ['Food was cold', 'Portion too small', 'Allergy or food need', 'Loved the menu'] },
       'Transport': { team: 'transport desk', q: ['Bus was late', 'Driving safety', 'Change pickup stop'] },
@@ -117,9 +118,9 @@ class Component extends DCLogic {
     };
     const cat = this.state.cat;
     const look = {
-      Resolved: { bg: '#E2F4EE', fg: '#0E4436' },
-      'In progress': { bg: '#FDF0DA', fg: '#5C3703' },
-      Received: { bg: '#E9EDFB', fg: '#22347F' }
+      Resolved: { bg: '#E8F6EC', fg: '#1B6B30' },
+      'In progress': { bg: '#FFF4E5', fg: '#8A3B00' },
+      Received: { bg: '#E8F1FD', fg: '#0B4FA8' }
     };
     const history = [
       { cat: 'Meals and canteen', date: '10 Nov', status: 'Resolved', text: 'Lunch was cold on Monday', hasReply: true, who: 'Kitchen team', reply: 'Sorry about that. We now serve Class IV first, at 12:30 pm sharp.' },
@@ -130,7 +131,7 @@ class Component extends DCLogic {
       tabs, history,
       cats: Object.keys(map).map((v) => ({ v, sel: v === cat })),
       setCat: (e) => this.setState({ cat: e.target.value, q: null }),
-      quick: map[cat].q.map((t) => ({ t, bg: t === this.state.q ? '#172042' : '#FFFFFF', fg: t === this.state.q ? '#FFFFFF' : '#172042', pick: () => this.setState({ q: t }) })),
+      quick: map[cat].q.map((t) => ({ t, bg: t === this.state.q ? '#1D1D1F' : '#FFFFFF', fg: t === this.state.q ? '#FFFFFF' : '#1D1D1F', pick: () => this.setState({ q: t }) })),
       team: map[cat].team,
       notSent: !this.state.sent, sent: this.state.sent,
       send: () => this.setState({ sent: true }),
