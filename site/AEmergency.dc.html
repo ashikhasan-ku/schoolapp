@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin: Emergency alert</title>
 <script src="./support.js"></script>
+<script src="./motion.js"></script>
 </head>
 <body>
 <x-dc>
@@ -15,10 +16,10 @@ body{margin:0}
 .panel{display:flex;flex-direction:column;gap:14px;padding:22px;background:#FFFFFF;border:0;box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.04);border-radius:20px}
 .lbl{margin:0;font-size:14px;font-weight:600}
 
-html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(0,113,227,.18);border-color:#0071E3!important}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:#4F46E5!important}
 </style>
 </helmet>
-<div style="min-height: 900px; display: flex; flex-wrap: wrap; align-items: stretch; background: #F2F2F7; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
+<div style="min-height: 900px; display: flex; flex-wrap: wrap; align-items: stretch; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
   <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: #FFFFFF; border-right: 1px solid #E5E5EA">
     <p style="margin: 0; padding: 0 12px; font-size: 19px; font-weight: 600">School admin</p>
     <p style="margin: 2px 0 16px; padding: 0 12px; font-size: 13px; font-weight: 500; color: #AEAEB2">Concept · Sample data</p>
@@ -47,7 +48,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
             <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #6E6E73">English<textarea style="min-height: 130px; box-sizing: border-box; padding: 12px; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 500; line-height: 1.5; color: #1D1D1F; resize: vertical" value="{{msg.en}}" onChange="{{noop}}"></textarea></label>
             <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #6E6E73">বাংলা<textarea style="min-height: 130px; box-sizing: border-box; padding: 12px; border: 1px solid #D1D1D6; border-radius: 12px; font-family: 'Hind Siliguri', -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif; font-size: 15px; font-weight: 500; line-height: 1.6; color: #1D1D1F; resize: vertical" value="{{msg.bn}}" onChange="{{noop}}"></textarea></label>
           </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 14px; padding: 12px 14px; background: #F2F2F7; border-radius: 14px; font-size: 13px; color: #3A3A3C">
+          <div style="display: flex; flex-wrap: wrap; gap: 14px; padding: 12px 14px; background: #F6F6F9; border-radius: 14px; font-size: 13px; color: #3A3A3C">
             <span><b style="color: #1D1D1F">App alert</b> · rings even on silent</span><span><b style="color: #1D1D1F">SMS</b> · to every number, always</span><span><b style="color: #1D1D1F">Teachers</b> · get a copy</span>
           </div>
           <sc-if value="{{notConfirm}}" hint-placeholder-val="{{ true }}">
@@ -64,21 +65,21 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
         <sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
           <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px">
             <div><p style="margin: 0; font-size: 13px; font-weight: 600; color: #D70015">Sent at 4:10 pm · {{typeLabel}}</p><h2 style="margin: 4px 0 0; font-size: 22px; font-weight: 700">{{msg.title}}</h2></div>
-            <button onClick="{{reset}}" style="min-height: 42px; padding: 0 14px; background: #FFFFFF; color: #0071E3; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">New alert</button>
+            <button onClick="{{reset}}" style="min-height: 42px; padding: 0 14px; background: #FFFFFF; color: #4F46E5; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">New alert</button>
           </div>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px">
             <div style="padding: 14px; background: #E8F6EC; border-radius: 14px"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #1B6B30">Reached</p><p style="margin: 4px 0 0; font-size: 26px; font-weight: 700; color: #1B6B30">1,238</p><p style="margin: 2px 0 0; font-size: 13px; color: #1B6B30">of 1,240 families</p></div>
-            <div style="padding: 14px; background: #E8F1FD; border-radius: 14px"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #0B4FA8">Tapped “I have seen this”</p><p style="margin: 4px 0 0; font-size: 26px; font-weight: 700; color: #1D1D1F">1,012</p><p style="margin: 2px 0 0; font-size: 13px; color: #0B4FA8">82% in 20 minutes</p></div>
+            <div style="padding: 14px; background: #EEF0FF; border-radius: 14px"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #3730A3">Tapped “I have seen this”</p><p style="margin: 4px 0 0; font-size: 26px; font-weight: 700; color: #1D1D1F">1,012</p><p style="margin: 2px 0 0; font-size: 13px; color: #3730A3">82% in 20 minutes</p></div>
             <div style="padding: 14px; background: #FFF4E5; border-radius: 14px"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #8A3B00">Got it by SMS only</p><p style="margin: 4px 0 0; font-size: 26px; font-weight: 700; color: #8A3B00">226</p><p style="margin: 2px 0 0; font-size: 13px; color: #8A3B00">no internet or app</p></div>
           </div>
-          <div style="display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: #EFEFF4"><div style="width: 82%; background: #0071E3"></div><div style="width: 18%; background: #F5D9A8"></div></div>
-          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 16px; background: #F2F2F7; border-radius: 14px">
+          <div style="display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: #F0F0F4"><div style="width: 82%; background: #4F46E5"></div><div style="width: 18%; background: #F5D9A8"></div></div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 16px; background: #F6F6F9; border-radius: 14px">
             <p style="margin: 0; flex: 1; min-width: 220px; font-size: 14px; color: #3A3A3C"><b style="color: #1D1D1F">2 families not reached.</b> Their numbers may be wrong. Class teachers have been asked to call them.</p>
             <button onClick="{{callList}}" style="min-height: 42px; padding: 0 14px; background: {{clBg}}; color: #FFFFFF; border: 0; border-radius: 12px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{clLabel}}</button>
           </div>
         </sc-if>
       </section>
-      <section class="panel" style="flex: 2 1 300px; min-width: 0; align-items: center; background: #EFEFF4; border: 0">
+      <section class="panel" style="flex: 2 1 300px; min-width: 0; align-items: center; background: #F0F0F4; border: 0">
         <p class="lbl" style="align-self: flex-start">What parents see</p>
         <div style="width: 100%; max-width: 300px; overflow: hidden; background: #FFFFFF; border-radius: 22px; box-shadow: 0 10px 30px rgba(23,32,66,.12)">
           <div style="padding: 16px; background: #D70015; color: #FFFFFF">
@@ -90,13 +91,13 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
             <span style="display: flex; align-items: center; justify-content: center; min-height: 42px; background: #1D1D1F; color: #FFFFFF; border-radius: 12px; font-size: 14px; font-weight: 600">I have seen this</span>
           </div>
         </div>
-        <a href="XAlert.dc.html" style="font-size: 13px; font-weight: 600; color: #0071E3">Open the parent screen</a>
+        <a href="XAlert.dc.html" style="font-size: 13px; font-weight: 600; color: #4F46E5">Open the parent screen</a>
       </section>
     </div>
     <section class="panel" style="gap: 6px">
       <p class="lbl">Recent alerts</p>
-      <div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid #EFEFF4; font-size: 14px"><span><b>Early dismissal at 11 am</b> · heat</span><span style="color: #6E6E73">21 Oct · 94% seen</span></div>
-      <div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid #EFEFF4; font-size: 14px"><span><b>Bus route 4 running 30 minutes late</b> · route 4 only</span><span style="color: #6E6E73">2 Oct · 100% seen</span></div>
+      <div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid #F0F0F4; font-size: 14px"><span><b>Early dismissal at 11 am</b> · heat</span><span style="color: #6E6E73">21 Oct · 94% seen</span></div>
+      <div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid #F0F0F4; font-size: 14px"><span><b>Bus route 4 running 30 minutes late</b> · route 4 only</span><span style="color: #6E6E73">2 Oct · 100% seen</span></div>
     </section>
   </main>
 </div>
@@ -110,7 +111,7 @@ class Component extends DCLogic {
       ['Attendance', 'AdminAttendance'], ['Homework', 'AHomework'], ['Safe pickup', 'APickup'], ['Results', 'AResults'], ['Routine and calendar', 'ACalendar'], ['Events', 'AEvents'],
       ['Meals', 'AMeals'], ['Fees', 'AdminFees'], ['Fee setup', 'AFeeSetup'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
       ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
-    ].map(([label, f]) => ({ label, href: f + '.dc.html', bg: label === 'Emergency alert' ? '#E8F1FD' : 'transparent', fg: label === 'Emergency alert' ? '#0071E3' : '#3A3A3C' }));
+    ].map(([label, f]) => ({ label, href: f + '.dc.html', bg: label === 'Emergency alert' ? '#EEF0FF' : 'transparent', fg: label === 'Emergency alert' ? '#4F46E5' : '#3A3A3C' }));
     const st = this.state;
     const msgs = {
       'School closed': { title: 'School closed tomorrow, Tuesday 17 November', en: 'Because of heavy rain and waterlogging on roads near the school, classes are cancelled tomorrow. Homework will be posted in the app by 9 am.', bn: 'ভারী বৃষ্টি ও জলাবদ্ধতার কারণে আগামীকাল ক্লাস বন্ধ থাকবে। বাড়ির কাজ সকাল ৯টার মধ্যে অ্যাপে দেওয়া হবে।' },
@@ -128,13 +129,13 @@ class Component extends DCLogic {
       editing: st.step !== 'sent', sent: st.step === 'sent', confirm: st.step === 'confirm', notConfirm: st.step === 'edit',
       ask: () => this.setState({ step: 'confirm' }), cancel: () => this.setState({ step: 'edit' }), send: () => this.setState({ step: 'sent' }),
       reset: () => this.setState({ step: 'edit', called: false }),
-      clLabel: st.called ? 'Teachers notified' : 'Send call list to teachers', clBg: st.called ? '#248A3D' : '#0071E3',
+      clLabel: st.called ? 'Teachers notified' : 'Send call list to teachers', clBg: st.called ? '#248A3D' : '#4F46E5',
       callList: () => this.setState({ called: true }),
       noop: () => {}
     };
   }
 }
 </script>
-<a href="index.html" id="allscreens" style="position:fixed;right:18px;bottom:18px;z-index:99;display:flex;align-items:center;min-height:42px;padding:0 16px;background:#172042;color:#fff;border-radius:21px;font:700 13px 'Plus Jakarta Sans',system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 20px rgba(23,32,66,.25)">← All screens</a>
+<a href="index.html" id="allscreens" style="position:fixed;right:18px;bottom:18px;z-index:99;display:flex;align-items:center;min-height:40px;padding:0 16px;background:rgba(29,29,31,.88);color:#fff;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-radius:20px;font:500 13px -apple-system,BlinkMacSystemFont,Inter,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.18)">← All screens</a>
 </body>
 </html>

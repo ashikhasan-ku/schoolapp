@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Parent mode: Homework</title>
 <script src="./support.js"></script>
+<script src="./motion.js"></script>
 </head>
 <body>
 <x-dc>
@@ -12,10 +13,10 @@
 <style>
 body{margin:0}
 .scroll>*{flex-shrink:0}
-html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(0,113,227,.18);border-color:#0071E3!important}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:#4F46E5!important}
 </style>
 </helmet>
-<div style="width: 390px; height: 920px; box-sizing: border-box; display: flex; flex-direction: column; background: #F2F2F7; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
+<div style="width: 390px; height: 920px; box-sizing: border-box; display: flex; flex-direction: column; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
   <div class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 18px 18px 24px; display: flex; flex-direction: column; gap: 14px">
     <p style="margin: 0; font-size: 13px; font-weight: 500; color: #AEAEB2">Concept · Sample data</p>
     <div style="display: flex; align-items: center; gap: 8px">
@@ -38,7 +39,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
     </div>
 
     <div style="padding: 14px 16px; background: #FFFFFF; border: 0; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04); border-radius: 18px">
-      <p style="margin: 0; font-size: 13px; font-weight: 600; color: #8944AB">Teacher’s diary · Today</p>
+      <p style="margin: 0; font-size: 13px; font-weight: 600; color: #BE185D">Teacher’s diary · Today</p>
       <p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: #3A3A3C">We started fractions in maths. Please bring an empty bottle for science on Thursday.</p>
     </div>
 
@@ -51,7 +52,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
         <h2 style="margin: 0; font-size: 16px; line-height: 1.4; font-weight: 600">{{h.task}}</h2>
         <p style="margin: -4px 0 0; font-size: 13px; color: #6E6E73">Posted by {{h.by}}</p>
         <sc-if value="{{h.file}}" hint-placeholder-val="{{ false }}">
-          <a href="#" style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; background: #F2F2F7; color: #0071E3; border-radius: 12px; font-size: 14px; font-weight: 600; text-decoration: none">
+          <a href="#" style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; background: #F6F6F9; color: #4F46E5; border-radius: 12px; font-size: 14px; font-weight: 600; text-decoration: none">
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"></path></svg>
             Worksheet.pdf · 240 KB
           </a>
@@ -82,10 +83,10 @@ class Component extends DCLogic {
       { label: 'Calendar', href: 'XEvents.dc.html', d: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4' },
       { label: 'Fees', href: 'XPay.dc.html', d: 'M3 7h18v12H3zM3 11h18M7 15h3' },
       { label: 'Services', href: 'XServices.dc.html', d: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z' }
-    ].map((t) => ({ ...t, color: t.label === active ? '#0071E3' : '#6E6E73', pill: 'transparent' }));
+    ].map((t) => ({ ...t, color: t.label === active ? '#4F46E5' : '#6E6E73', pill: 'transparent' }));
     const done = this.state.done;
     const items = [
-      { subject: 'Mathematics', bg: '#E8F1FD', fg: '#0071E3', due: 'Due Thursday', dueColor: '#6E6E73', task: 'Fractions worksheet, questions 1 to 10', file: true, by: 'Ms. Farzana Ahmed' },
+      { subject: 'Mathematics', bg: '#EEF0FF', fg: '#4F46E5', due: 'Due Thursday', dueColor: '#6E6E73', task: 'Fractions worksheet, questions 1 to 10', file: true, by: 'Ms. Farzana Ahmed' },
       { subject: 'Science', bg: '#E8F6EC', fg: '#248A3D', due: 'Due Thursday', dueColor: '#6E6E73', task: 'Draw and label the water cycle', file: false, by: 'the school office' },
       { subject: 'Bangla', bg: '#FFF4E5', fg: '#B25000', due: 'Due today', dueColor: '#D70015', task: 'Read pages 24 to 26 aloud', file: false, by: 'Ms. Sadia Noor' }
     ].map((h) => {

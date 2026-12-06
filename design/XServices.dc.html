@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Parent mode: All services</title>
 <script src="./support.js"></script>
+<script src="./motion.js"></script>
 </head>
 <body>
 <x-dc>
@@ -15,10 +16,10 @@ body{margin:0}
 .tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;min-height:96px;color:#1D1D1F;font-size: 13px;font-weight:600;text-decoration:none;text-align:center}
 .ic{width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:16px}
 .bn{font-family:'Hind Siliguri',sans-serif;font-size: 13px;font-weight:500;color:#6E6E73;line-height:1.1}
-html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(0,113,227,.18);border-color:#0071E3!important}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:#4F46E5!important}
 </style>
 </helmet>
-<div style="width: 390px; height: 1180px; box-sizing: border-box; display: flex; flex-direction: column; background: #F2F2F7; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
+<div style="width: 390px; height: 1180px; box-sizing: border-box; display: flex; flex-direction: column; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
   <div class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 18px 18px 24px; display: flex; flex-direction: column; gap: 16px">
     <p style="margin: 0; font-size: 13px; font-weight: 500; color: #AEAEB2">Concept · Sample data</p>
     <h1 style="margin: 0; font-size: 26px; font-weight: 700">All services</h1>
@@ -68,15 +69,15 @@ class Component extends DCLogic {
       { label: 'Calendar', href: 'XEvents.dc.html', d: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4' },
       { label: 'Fees', href: 'XPay.dc.html', d: 'M3 7h18v12H3zM3 11h18M7 15h3' },
       { label: 'Services', href: 'XServices.dc.html', d: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z' }
-    ].map((t) => ({ ...t, color: t.label === active ? '#0071E3' : '#6E6E73', pill: 'transparent' }));
+    ].map((t) => ({ ...t, color: t.label === active ? '#4F46E5' : '#6E6E73', pill: 'transparent' }));
     const raw = [
-      { title: 'Every day', bg: '#E8F1FD', fg: '#0071E3', items: [
+      { title: 'Every day', bg: '#EEF0FF', fg: '#4F46E5', items: [
         { label: 'Notices', bn: 'নোটিশ', href: 'ParentNotices.dc.html', d: 'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0' },
         { label: 'Attendance', bn: 'উপস্থিতি', href: 'ParentAttendance.dc.html', d: 'M4 5h16v14H4zM8 12l3 3 5-6' },
         { label: 'Routine', bn: 'রুটিন', href: 'ParentRoutine.dc.html', d: 'M12 7v5l3 3M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0' },
         { label: 'Meals', bn: 'খাবার', href: 'XMeals.dc.html', d: 'M4 11h16a8 8 0 0 1-16 0zM8 7c0-1 1-1.5 1-3M12 7c0-1 1-1.5 1-3M16 7c0-1 1-1.5 1-3' }
       ] },
-      { title: 'Learning', bg: '#F4ECFA', fg: '#8944AB', items: [
+      { title: 'Learning', bg: '#FDF2F8', fg: '#BE185D', items: [
         { label: 'Homework', bn: 'বাড়ির কাজ', href: 'XHomework.dc.html', d: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11' },
         { label: 'Results', bn: 'ফলাফল', href: 'XResults.dc.html', d: 'M4 20V10M10 20V4M16 20v-7M2 20h20' },
         { label: 'Meetings', bn: 'মিটিং', href: 'XMeetings.dc.html', d: 'M9 11a3 3 0 1 0 0-6a3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M17 11a3 3 0 1 0 0-6M21 20a6 6 0 0 0-4-5.6' }

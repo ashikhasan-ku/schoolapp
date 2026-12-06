@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Parent mode: Safe pickup</title>
 <script src="./support.js"></script>
+<script src="./motion.js"></script>
 </head>
 <body>
 <x-dc>
@@ -14,10 +15,10 @@ body{margin:0}
 .scroll>*{flex-shrink:0}
 .card{background:#FFFFFF;border:0;box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.04);border-radius:20px}
 .lbl{margin:0;font-size:15px;font-weight:600}
-html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(0,113,227,.18);border-color:#0071E3!important}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:#4F46E5!important}
 </style>
 </helmet>
-<div style="width: 390px; height: 1780px; box-sizing: border-box; display: flex; flex-direction: column; background: #F2F2F7; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
+<div style="width: 390px; height: 1780px; box-sizing: border-box; display: flex; flex-direction: column; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
   <div class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 18px 18px 24px; display: flex; flex-direction: column; gap: 14px">
     <p style="margin: 0; font-size: 13px; font-weight: 500; color: #AEAEB2">Concept · Sample data</p>
     <div style="display: flex; align-items: center; gap: 8px">
@@ -32,7 +33,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
       <p style="margin: 0; font-size: 14px; line-height: 1.45; color: #1B6B30"><b>Only people you approve can collect Aanya.</b> The gate scans their pass and you get an alert the moment she leaves.</p>
     </section>
 
-    <section class="card" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border: 2px solid #0071E3">
+    <section class="card" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border: 2px solid #4F46E5">
       <p class="lbl">Someone else picking up today?</p>
       <sc-if value="{{isForm}}" hint-placeholder-val="{{ true }}">
         <p style="margin: -4px 0 0; font-size: 13px; line-height: 1.45; color: #6E6E73">Create a one-time pickup code. It works today only, once, for the children you choose.</p>
@@ -43,15 +44,15 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
         <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Their mobile number<input value="01911 223 344" inputmode="tel" style="min-height: 48px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 15px; font-weight: 500; color: #1D1D1F; background: #FFFFFF"></label>
         <p style="margin: 4px 0 0; font-size: 13px; font-weight: 600">Relation to the child</p>
         <div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{rels}}" as="c" hint-placeholder-count="4"><button onClick="{{c.pick}}" style="min-height: 42px; padding: 0 14px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid #D1D1D6; border-radius: 21px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{c.label}}</button></sc-for></div>
-        <button style="display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; background: #FFFFFF; color: #0071E3; border: 1px dashed #AEAEB2; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Add their photo (optional)</button>
-        <button onClick="{{create}}" style="min-height: 54px; background: #0071E3; color: #FFFFFF; border: 0; border-radius: 14px; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Create pickup code</button>
+        <button style="display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; background: #FFFFFF; color: #4F46E5; border: 1px dashed #AEAEB2; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Add their photo (optional)</button>
+        <button onClick="{{create}}" style="min-height: 54px; background: #4F46E5; color: #FFFFFF; border: 0; border-radius: 14px; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Create pickup code</button>
         <sc-if value="{{wasCancelled}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #D70015; text-align: center">The earlier code was cancelled and no longer works.</p></sc-if>
       </sc-if>
       <sc-if value="{{isCode}}" hint-placeholder-val="{{ false }}">
-        <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px 14px; background: #E8F1FD; border-radius: 16px; text-align: center">
-          <p style="margin: 0; font-size: 13px; font-weight: 600; color: #0071E3; letter-spacing: 0.04em">Pickup code for {{kidNames}}</p>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px 14px; background: #EEF0FF; border-radius: 16px; text-align: center">
+          <p style="margin: 0; font-size: 13px; font-weight: 600; color: #4F46E5; letter-spacing: 0.04em">Pickup code for {{kidNames}}</p>
           <p style="margin: 0; font-size: 40px; font-weight: 700; letter-spacing: 0.18em; color: #1D1D1F">482 915</p>
-          <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #0B4FA8">Salma Begum · {{rel}} · today only, works once</p>
+          <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #3730A3">Salma Begum · {{rel}} · today only, works once</p>
         </div>
         <div style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.45; color: #3A3A3C">
           <p style="margin: 0">✓ Sent by SMS to Salma Begum, 01911 223 344</p>
@@ -59,7 +60,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
           <p style="margin: 0">✓ At the gate she shows the code and her ID</p>
         </div>
         <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
-          <button style="min-height: 48px; background: #0071E3; color: #FFFFFF; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Share code</button>
+          <button style="min-height: 48px; background: #4F46E5; color: #FFFFFF; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Share code</button>
           <button onClick="{{cancel}}" style="min-height: 48px; background: #FFFFFF; color: #D70015; border: 1px solid #F7C5C1; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Cancel code</button>
         </div>
       </sc-if>
@@ -74,9 +75,9 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
     </section>
 
     <section class="card" style="display: flex; flex-direction: column; gap: 4px; padding: 16px">
-      <div style="display: flex; justify-content: space-between; align-items: center"><p class="lbl">Approved to collect</p><a href="XSettings.dc.html" style="font-size: 13px; font-weight: 600; color: #0071E3">Add a person</a></div>
+      <div style="display: flex; justify-content: space-between; align-items: center"><p class="lbl">Approved to collect</p><a href="XSettings.dc.html" style="font-size: 13px; font-weight: 600; color: #4F46E5">Add a person</a></div>
       <sc-for list="{{people}}" as="p" hint-placeholder-count="4">
-        <div style="display: flex; align-items: center; gap: 12px; min-height: 58px; border-top: 1px solid #EFEFF4">
+        <div style="display: flex; align-items: center; gap: 12px; min-height: 58px; border-top: 1px solid #F0F0F4">
           <span style="flex-shrink: 0; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; background: {{p.bg}}; color: {{p.fg}}; border-radius: 50%; font-size: 13px; font-weight: 600">{{p.ini}}</span>
           <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 600">{{p.name}}</span><span style="display: block; font-size: 13px; color: #6E6E73">{{p.sub}}</span></span>
           <span style="padding: 4px 9px; background: {{p.sBg}}; color: {{p.sFg}}; border-radius: 20px; font-size: 13px; font-weight: 600">{{p.state}}</span>
@@ -89,7 +90,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
     <section class="card" style="display: flex; flex-direction: column; gap: 4px; padding: 16px">
       <p class="lbl">Recent pickups</p>
       <sc-for list="{{log}}" as="l" hint-placeholder-count="3">
-        <div style="display: flex; justify-content: space-between; gap: 10px; min-height: 46px; align-items: center; border-top: 1px solid #EFEFF4; font-size: 14px"><span><b>{{l.day}}</b> · {{l.who}}</span><span style="color: #6E6E73">{{l.time}}</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 10px; min-height: 46px; align-items: center; border-top: 1px solid #F0F0F4; font-size: 14px"><span><b>{{l.day}}</b> · {{l.who}}</span><span style="color: #6E6E73">{{l.time}}</span></div>
       </sc-for>
     </section>
   </div>
@@ -114,14 +115,14 @@ class Component extends DCLogic {
       { label: 'Calendar', href: 'XEvents.dc.html', d: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4' },
       { label: 'Fees', href: 'XPay.dc.html', d: 'M3 7h18v12H3zM3 11h18M7 15h3' },
       { label: 'Services', href: 'XServices.dc.html', d: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z' }
-    ].map((t) => ({ ...t, color: t.label === active ? '#0071E3' : '#6E6E73', pill: 'transparent' }));
+    ].map((t) => ({ ...t, color: t.label === active ? '#4F46E5' : '#6E6E73', pill: 'transparent' }));
     const st = this.state;
     return {
       tabs,
       people: [
-        { ini: 'NR', name: 'Nadia Rahman', sub: 'Mother · you', state: 'Approved', bg: '#E8F1FD', fg: '#0071E3', sBg: '#E8F6EC', sFg: '#1B6B30' },
+        { ini: 'NR', name: 'Nadia Rahman', sub: 'Mother · you', state: 'Approved', bg: '#EEF0FF', fg: '#4F46E5', sBg: '#E8F6EC', sFg: '#1B6B30' },
         { ini: 'KR', name: 'Karim Rahman', sub: 'Father', state: 'Approved', bg: '#E6F4FA', fg: '#0071A4', sBg: '#E8F6EC', sFg: '#1B6B30' },
-        { ini: 'RH', name: 'Rafiq Hasan', sub: 'Uncle · daily pass · photo checked', state: 'Approved', bg: '#F4ECFA', fg: '#8944AB', sBg: '#E8F6EC', sFg: '#1B6B30' },
+        { ini: 'RH', name: 'Rafiq Hasan', sub: 'Uncle · daily pass · photo checked', state: 'Approved', bg: '#FDF2F8', fg: '#BE185D', sBg: '#E8F6EC', sFg: '#1B6B30' },
         { ini: 'JM', name: 'Jamal Mia', sub: 'Family driver · added 12 Nov', state: 'School checking', bg: '#FFF4E5', fg: '#B25000', sBg: '#FFF4E5', sFg: '#8A3B00' }
       ],
       kids: ['Aanya', 'Rayan'].map((label) => { const on = st.kids.includes(label); return { label, on: on ? 'true' : 'false', bg: on ? '#1D1D1F' : '#FFFFFF', fg: on ? '#FFFFFF' : '#1D1D1F', pick: () => this.setState({ kids: on ? (st.kids.length > 1 ? st.kids.filter((k) => k !== label) : st.kids) : [...st.kids, label] }) }; }),

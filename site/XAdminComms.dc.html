@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin: Communication centre</title>
 <script src="./support.js"></script>
+<script src="./motion.js"></script>
 </head>
 <body>
 <x-dc>
@@ -15,12 +16,12 @@ body{margin:0}
 .panel{display:flex;flex-direction:column;gap:14px;padding:24px;background:#FFFFFF;border:0;box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.04);border-radius:20px}
 .lbl{margin:0;font-size:14px;font-weight:600}
 th{text-align:left;padding:10px 12px;font-size: 13px;font-weight:600;color:#6E6E73;border-bottom:1px solid #E5E5EA}
-td{padding:12px;font-size:14px;border-bottom:1px solid #EFEFF4}
-.rule{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:48px;border-top:1px solid #EFEFF4;font-size:14px}
-html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(0,113,227,.18);border-color:#0071E3!important}
+td{padding:12px;font-size:14px;border-bottom:1px solid #F0F0F4}
+.rule{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:48px;border-top:1px solid #F0F0F4;font-size:14px}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:#4F46E5!important}
 </style>
 </helmet>
-<div style="min-height: 900px; display: flex; flex-wrap: wrap; align-items: stretch; background: #F2F2F7; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
+<div style="min-height: 900px; display: flex; flex-wrap: wrap; align-items: stretch; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
   <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 6px; background: #FFFFFF; border-right: 1px solid #E5E5EA">
     <p style="margin: 0; padding: 0 12px; font-size: 19px; font-weight: 600">School admin</p>
     <p style="margin: 2px 0 18px; padding: 0 12px; font-size: 13px; font-weight: 500; color: #AEAEB2">Concept · Sample data</p>
@@ -47,13 +48,13 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
         <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Message
           <textarea rows="4" style="box-sizing: border-box; padding: 12px; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 15px; font-weight: 400; line-height: 1.5">School will close at 12 pm on Thursday for a staff meeting. Buses will leave at 12:15 pm.</textarea>
         </label>
-        <button onClick="{{toggleSms}}" style="display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 14px; background: #F2F2F7; border: 0; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04); border-radius: 14px; font: inherit; text-align: left; cursor: pointer">
+        <button onClick="{{toggleSms}}" style="display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 14px; background: #F6F6F9; border: 0; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04); border-radius: 14px; font: inherit; text-align: left; cursor: pointer">
           <span style="flex: 1"><span style="display: block; font-size: 14px; font-weight: 600; color: #1D1D1F">SMS backup</span><span style="display: block; font-size: 13px; color: #6E6E73">Only to families who have not opened it within 2 hours</span></span>
           <span aria-hidden="true" style="width: 48px; height: 28px; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: {{knob}}; background: {{track}}; border-radius: 14px"><span style="width: 22px; height: 22px; background: #FFFFFF; border-radius: 50%"></span></span>
         </button>
         <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
           <p style="margin: 0; font-size: 14px; color: #6E6E73">{{reach}}</p>
-          <button onClick="{{send}}" style="min-height: 46px; padding: 0 22px; background: #0071E3; color: #FFFFFF; border: 0; border-radius: 12px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{sendLabel}}</button>
+          <button onClick="{{send}}" style="min-height: 46px; padding: 0 22px; background: #4F46E5; color: #FFFFFF; border: 0; border-radius: 12px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{sendLabel}}</button>
         </div>
       </section>
 
@@ -102,17 +103,17 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
             </button>
           </sc-for>
         </div>
-        <div style="flex: 1.4 1 380px; display: flex; flex-direction: column; gap: 10px; padding: 16px; background: #F2F2F7; border-radius: 16px">
+        <div style="flex: 1.4 1 380px; display: flex; flex-direction: column; gap: 10px; padding: 16px; background: #F6F6F9; border-radius: 16px">
           <p style="margin: 0; font-size: 13px; font-weight: 600; color: #6E6E73">{{cur.team}} · {{cur.who}} · {{cur.child}}</p>
           <div style="align-self: flex-start; max-width: 85%; padding: 10px 12px; background: #FFFFFF; border: 0; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04); border-radius: 14px; font-size: 14px; line-height: 1.45">{{cur.text}}<span style="display: block; margin-top: 4px; font-size: 13px; color: #6E6E73">{{cur.time}}</span></div>
           <sc-if value="{{cur.hasReply}}" hint-placeholder-val="{{ false }}">
-            <div style="align-self: flex-end; max-width: 85%; padding: 10px 12px; background: #0071E3; color: #FFFFFF; border-radius: 14px; font-size: 14px; line-height: 1.45">{{cur.reply}}<span style="display: block; margin-top: 4px; font-size: 13px; color: #DCEBFF">{{cur.replyMeta}}</span></div>
+            <div style="align-self: flex-end; max-width: 85%; padding: 10px 12px; background: #4F46E5; color: #FFFFFF; border-radius: 14px; font-size: 14px; line-height: 1.45">{{cur.reply}}<span style="display: block; margin-top: 4px; font-size: 13px; color: #E0E7FF">{{cur.replyMeta}}</span></div>
           </sc-if>
           <sc-if value="{{cur.canReply}}" hint-placeholder-val="{{ true }}">
             <textarea rows="2" value="{{cur.draft}}" onChange="{{setDraft}}" style="box-sizing: border-box; padding: 10px 12px; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 14px; line-height: 1.45; resize: vertical; background: #FFFFFF"></textarea>
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px">
               <span style="font-size: 13px; color: #6E6E73">The parent gets a notification and sees the reply in Messages.</span>
-              <button onClick="{{sendReply}}" style="flex-shrink: 0; min-height: 42px; padding: 0 18px; background: #0071E3; color: #FFFFFF; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Reply</button>
+              <button onClick="{{sendReply}}" style="flex-shrink: 0; min-height: 42px; padding: 0 18px; background: #4F46E5; color: #FFFFFF; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Reply</button>
             </div>
           </sc-if>
         </div>
@@ -131,7 +132,7 @@ class Component extends DCLogic {
       ['Attendance', 'AdminAttendance'], ['Homework', 'AHomework'], ['Safe pickup', 'APickup'], ['Results', 'AResults'], ['Routine and calendar', 'ACalendar'], ['Events', 'AEvents'],
       ['Meals', 'AMeals'], ['Fees', 'AdminFees'], ['Fee setup', 'AFeeSetup'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
       ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
-    ].map(([label, f]) => ({ label, href: f + '.dc.html', bg: label === active ? '#E8F1FD' : 'transparent', fg: label === active ? '#0071E3' : '#3A3A3C' }));
+    ].map(([label, f]) => ({ label, href: f + '.dc.html', bg: label === active ? '#EEF0FF' : 'transparent', fg: label === active ? '#4F46E5' : '#3A3A3C' }));
     const counts = { 'Whole school': 1240, 'Class IV': 126, 'Class IV-B': 42, 'One family': 1 };
     const audiences = Object.keys(counts).map((label) => ({
       label,
@@ -159,7 +160,7 @@ class Component extends DCLogic {
     const cur = shown.find((m) => m.id === ts.sel) || shown[0] || tdata[0];
     return {
       teams: teamNames.map((label) => ({ label, bg: label === ts.team ? '#1D1D1F' : '#FFFFFF', fg: label === ts.team ? '#FFFFFF' : '#1D1D1F', pick: () => this.setState({ team: label }) })),
-      threads: shown.map((m) => ({ ...m, bg: m.id === cur.id ? '#F2F7FF' : '#FFFFFF', line: m.id === cur.id ? '#0071E3' : '#E5E5EA', pick: () => this.setState({ sel: m.id }) })),
+      threads: shown.map((m) => ({ ...m, bg: m.id === cur.id ? '#F5F5FF' : '#FFFFFF', line: m.id === cur.id ? '#4F46E5' : '#E5E5EA', pick: () => this.setState({ sel: m.id }) })),
       cur,
       setDraft: (e) => this.setState({ drafts: { ...ts.drafts, [cur.id]: e.target.value } }),
       sendReply: () => this.setState({ replied: { ...ts.replied, [cur.id]: cur.draft } }),
@@ -175,6 +176,6 @@ class Component extends DCLogic {
   }
 }
 </script>
-<a href="index.html" id="allscreens" style="position:fixed;right:18px;bottom:18px;z-index:99;display:flex;align-items:center;min-height:42px;padding:0 16px;background:#172042;color:#fff;border-radius:21px;font:700 13px 'Plus Jakarta Sans',system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 20px rgba(23,32,66,.25)">← All screens</a>
+<a href="index.html" id="allscreens" style="position:fixed;right:18px;bottom:18px;z-index:99;display:flex;align-items:center;min-height:40px;padding:0 16px;background:rgba(29,29,31,.88);color:#fff;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-radius:20px;font:500 13px -apple-system,BlinkMacSystemFont,Inter,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.18)">← All screens</a>
 </body>
 </html>

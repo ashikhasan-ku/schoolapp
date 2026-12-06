@@ -36,9 +36,10 @@ Attendance comes from the school’s fingerprint or ID card scanners, so people 
 ## Design system (December 2026 refresh)
 
 - **Type:** the system font on Apple devices (SF Pro) and Inter elsewhere, with Hind Siliguri for Bangla. Weights 400, 500, 600, and 700 for large titles only. Nothing below 12px.
-- **Colour:** neutral greys (`#1D1D1F` text, `#6E6E73` secondary, `#F2F2F7` background, white cards), one accent blue `#0071E3`, and red, green, amber and purple only for meaning.
+- **Colour:** neutral greys (`#1D1D1F` text, `#6E6E73` secondary, `#F6F6F9` background, white cards), one indigo accent `#4F46E5`, and red, green, amber and rose only for meaning.
 - **Surfaces:** white cards with soft shadows instead of borders, 14 to 24px corners, an iOS-style translucent tab bar, monogram avatars and sentence-case labels.
 - **Demo frame:** a modern phone frame that scales to fit any screen.
+- **Motion (`design/motion.js`, loaded by every screen):** slide between pages, cards rising in, brief shimmer placeholders on main screens, confirmation toasts, count-up numbers on admin dashboards, filling progress bars, a pulsing live dot, the bus gliding along its route, and short forms rising like sheets. All of it is 150 to 900 ms, has no bounce, and switches off when the device asks for reduced motion. It never changes what a screen does.
 
 ## Going back to an earlier version
 

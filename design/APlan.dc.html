@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Admin: Plan and modules</title>
 <script src="./support.js"></script>
+<script src="./motion.js"></script>
 </head>
 <body>
 <x-dc>
@@ -15,10 +16,10 @@ body{margin:0}
 .chip{display:inline-block;padding:4px 9px;border-radius:9px;font-size: 13px;font-weight:600}
 .lbl{margin:0;font-size: 13px;font-weight:600;color:#6E6E73}
 .li{margin:0;font-size:13px;line-height:1.5;color:#3A3A3C}
-html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(0,113,227,.18);border-color:#0071E3!important}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:#4F46E5!important}
 </style>
 </helmet>
-<div style="min-height: 1240px; display: flex; flex-wrap: wrap; align-items: stretch; background: #F2F2F7; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
+<div style="min-height: 1240px; display: flex; flex-wrap: wrap; align-items: stretch; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
   <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: #FFFFFF; border-right: 1px solid #E5E5EA">
     <p style="margin: 0; padding: 0 12px; font-size: 19px; font-weight: 600">School admin</p>
     <p style="margin: 2px 0 16px; padding: 0 12px; font-size: 13px; font-weight: 500; color: #AEAEB2">Concept · Sample data</p>
@@ -47,7 +48,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
         <div class="panel" style="gap: 6px; padding: 18px">
           <p class="lbl">{{u.label}}</p>
           <p style="margin: 0; font-size: 18px; font-weight: 600">{{u.used}} <span style="font-size: 13px; font-weight: 500; color: #6E6E73">of {{u.limit}}</span></p>
-          <span aria-hidden="true" style="display: block; height: 6px; background: #EFEFF4; border-radius: 3px; overflow: hidden"><span style="display: block; width: {{u.pct}}%; height: 6px; background: {{u.bar}}"></span></span>
+          <span aria-hidden="true" style="display: block; height: 6px; background: #F0F0F4; border-radius: 3px; overflow: hidden"><span style="display: block; width: {{u.pct}}%; height: 6px; background: {{u.bar}}"></span></span>
         </div>
       </sc-for>
     </div>
@@ -82,7 +83,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
               <div><p class="lbl">Admin panel</p><p class="li">{{m.admin}}</p></div>
             </div>
             <sc-if value="{{m.isOff}}" hint-placeholder-val="{{ false }}">
-              <p style="margin: 0; padding: 10px 12px; background: #F2F2F7; border-radius: 10px; font-size: 13px; line-height: 1.45; color: #3A3A3C"><b>When off:</b> {{m.off}}</p>
+              <p style="margin: 0; padding: 10px 12px; background: #F6F6F9; border-radius: 10px; font-size: 13px; line-height: 1.45; color: #3A3A3C"><b>When off:</b> {{m.off}}</p>
             </sc-if>
           </section>
         </sc-for>
@@ -99,7 +100,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
         <div>
           <p class="lbl">Staff mode in the app</p>
           <sc-for list="{{staffRoles}}" as="s" hint-placeholder-count="3">
-            <div style="display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid #EFEFF4; font-size: 14px"><span style="font-weight: 500">{{s.label}}</span><span style="font-weight: 600; color: {{s.fg}}">{{s.state}}</span></div>
+            <div style="display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid #F0F0F4; font-size: 14px"><span style="font-weight: 500">{{s.label}}</span><span style="font-weight: 600; color: {{s.fg}}">{{s.state}}</span></div>
           </sc-for>
         </div>
         <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #6E6E73">Everyone downloads the same app and signs in with their phone number. The app shows parent mode, staff mode or both, depending on the person’s roles and the modules above.</p>
@@ -119,7 +120,7 @@ class Component extends DCLogic {
       ['Attendance', 'AdminAttendance'], ['Homework', 'AHomework'], ['Safe pickup', 'APickup'], ['Results', 'AResults'], ['Routine and calendar', 'ACalendar'], ['Events', 'AEvents'],
       ['Meals', 'AMeals'], ['Fees', 'AdminFees'], ['Fee setup', 'AFeeSetup'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
       ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
-    ].map(([label, f]) => ({ label, href: f + '.dc.html', bg: label === active ? '#E8F1FD' : 'transparent', fg: label === active ? '#0071E3' : '#3A3A3C' }));
+    ].map(([label, f]) => ({ label, href: f + '.dc.html', bg: label === active ? '#EEF0FF' : 'transparent', fg: label === active ? '#4F46E5' : '#3A3A3C' }));
     const defs = [
       { k: 'teacher', name: 'Teacher tools', what: 'Teachers use staff mode on their phone.',
         parents: 'Chat with teachers · Leave requests · Book a meeting · Class notices and diary from the teacher',
@@ -162,14 +163,14 @@ class Component extends DCLogic {
       ['teacher', ['Chat with teachers', 'Leave', 'Meetings', 'Class notices']],
       ['transport', ['Bus']], ['pickup', ['Safe pickup']], ['meals', ['Meals']], ['pay', ['Pay online']]
     ];
-    const parentList = core.map((label) => ({ label, bg: '#F2F2F7', fg: '#3A3A3C' }));
+    const parentList = core.map((label) => ({ label, bg: '#F6F6F9', fg: '#3A3A3C' }));
     extra.forEach(([k, list]) => { if (on[k]) list.forEach((label) => parentList.push({ label, bg: '#E8F6EC', fg: '#1B6B30' })); });
     const role = (label, isOn) => ({ label, state: isOn ? 'On' : 'Not in plan', fg: isOn ? '#248A3D' : '#6E6E73' });
     const usage = [
       { label: 'Students', used: '1,312', limit: '1,500', pct: 87 },
       { label: 'SMS this month', used: '8,420', limit: '10,000', pct: 84 },
       { label: 'Staff accounts', used: '86', limit: '120', pct: 72 }
-    ].map((u) => ({ ...u, bar: u.pct >= 85 ? '#C27C00' : '#0071E3' }));
+    ].map((u) => ({ ...u, bar: u.pct >= 85 ? '#C27C00' : '#4F46E5' }));
     return {
       menu, mods, usage, parentList,
       parentCount: parentList.length,

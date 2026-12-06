@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Admin: Parent feedback</title>
 <script src="./support.js"></script>
+<script src="./motion.js"></script>
 </head>
 <body>
 <x-dc>
@@ -14,10 +15,10 @@ body{margin:0}
 .panel{display:flex;flex-direction:column;gap:14px;padding:22px;background:#FFFFFF;border:0;box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.04);border-radius:20px}
 .chip{display:inline-block;padding:4px 9px;border-radius:9px;font-size: 13px;font-weight:600}
 select{min-height:42px;padding:0 10px;border:1px solid #D1D1D6;border-radius:10px;background:#FFFFFF;font:inherit;font-size:14px;color:#1D1D1F}
-html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(0,113,227,.18);border-color:#0071E3!important}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:#4F46E5!important}
 </style>
 </helmet>
-<div style="min-height: 900px; display: flex; flex-wrap: wrap; align-items: stretch; background: #F2F2F7; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
+<div style="min-height: 900px; display: flex; flex-wrap: wrap; align-items: stretch; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
   <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: #FFFFFF; border-right: 1px solid #E5E5EA">
     <p style="margin: 0; padding: 0 12px; font-size: 19px; font-weight: 600">School admin</p>
     <p style="margin: 2px 0 16px; padding: 0 12px; font-size: 13px; font-weight: 500; color: #AEAEB2">Concept · Sample data</p>
@@ -61,13 +62,13 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
       <section class="panel" style="flex: 1.3 1 400px">
         <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px">
           <div>
-            <p style="margin: 0; font-size: 13px; font-weight: 600; color: #0071E3">{{cur.cat}} · sent to {{cur.team}}</p>
+            <p style="margin: 0; font-size: 13px; font-weight: 600; color: #4F46E5">{{cur.cat}} · sent to {{cur.team}}</p>
             <h2 style="margin: 4px 0 0; font-size: 20px; font-weight: 600">{{cur.text}}</h2>
             <p style="margin: 4px 0 0; font-size: 13px; color: #6E6E73">{{cur.who}} · {{cur.date}} · {{cur.ref}}</p>
           </div>
           <span class="chip" style="background: {{cur.sbg}}; color: {{cur.sfg}}">{{cur.status}}</span>
         </div>
-        <p style="margin: 0; padding: 12px 14px; background: #F2F2F7; border-radius: 12px; font-size: 14px; line-height: 1.5; color: #3A3A3C">{{cur.detail}}</p>
+        <p style="margin: 0; padding: 12px 14px; background: #F6F6F9; border-radius: 12px; font-size: 14px; line-height: 1.5; color: #3A3A3C">{{cur.detail}}</p>
         <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Reply to the parent
           <textarea rows="3" style="box-sizing: border-box; padding: 12px; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 400; line-height: 1.5" value="{{cur.draft}}" onChange="{{noop}}"></textarea>
         </label>
@@ -91,7 +92,7 @@ class Component extends DCLogic {
       ['Attendance', 'AdminAttendance'], ['Homework', 'AHomework'], ['Safe pickup', 'APickup'], ['Results', 'AResults'], ['Routine and calendar', 'ACalendar'], ['Events', 'AEvents'],
       ['Meals', 'AMeals'], ['Fees', 'AdminFees'], ['Fee setup', 'AFeeSetup'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
       ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
-    ].map(([label, f]) => ({ label, href: f + '.dc.html', bg: label === active ? '#E8F1FD' : 'transparent', fg: label === active ? '#0071E3' : '#3A3A3C' }));
+    ].map(([label, f]) => ({ label, href: f + '.dc.html', bg: label === active ? '#EEF0FF' : 'transparent', fg: label === active ? '#4F46E5' : '#3A3A3C' }));
     const teams = { 'Meals and canteen': 'kitchen team', 'Transport': 'transport desk', 'Teaching and classes': 'academic office', 'Fees and payments': 'accounts office', 'Safety and health': 'school office', 'This app': 'app provider’s support team', 'Something else': 'school office' };
     const base = [
       { ref: 'FB-2041', cat: 'Meals and canteen', date: 'Today', status: 'New', who: 'Nadia Rahman · mother of Aanya, IV-B', text: 'Allergy or food need', detail: 'Aanya is fine with eggs, but her brother Rayan in VII-A should not have peanuts. Please note this for both children.', draft: 'Thank you. We have added a no-peanut note for Rayan. The kitchen team will check it daily.' },
@@ -100,10 +101,10 @@ class Component extends DCLogic {
       { ref: 'FB-2017', cat: 'Meals and canteen', date: '10 Nov', status: 'Resolved', who: 'Nadia Rahman · mother of Aanya, IV-B', text: 'Lunch was cold on Monday', detail: 'Lunch was cold when it reached the class.', draft: 'Sorry about that. We now serve Class IV first, at 12:30 pm sharp.' },
       { ref: 'FB-2009', cat: 'This app', date: '2 Nov', status: 'New', who: 'Rumana Hasan · mother of Tahmid, IV-B', text: 'Please add a dark mode', detail: 'The app is bright at night.', draft: 'Thanks for the idea. We have shared it with the app team.' }
     ];
-    const look = { New: { sbg: '#E8F1FD', sfg: '#0B4FA8' }, 'In progress': { sbg: '#FFF4E5', sfg: '#8A3B00' }, Resolved: { sbg: '#E8F6EC', sfg: '#1B6B30' } };
+    const look = { New: { sbg: '#EEF0FF', sfg: '#3730A3' }, 'In progress': { sbg: '#FFF4E5', sfg: '#8A3B00' }, Resolved: { sbg: '#E8F6EC', sfg: '#1B6B30' } };
     const all = base.map((f) => { const status = this.state.st[f.ref] || f.status; return { ...f, status, team: teams[f.cat], ...look[status] }; });
     const items = all.filter((f) => (this.state.cat === 'All topics' || f.cat === this.state.cat) && (this.state.status === 'All' || f.status === this.state.status))
-      .map((f) => ({ ...f, bg: f.ref === this.state.sel ? '#F2F7FF' : '#FFFFFF', line: f.ref === this.state.sel ? '#0071E3' : '#E5E5EA', pick: () => this.setState({ sel: f.ref }) }));
+      .map((f) => ({ ...f, bg: f.ref === this.state.sel ? '#F5F5FF' : '#FFFFFF', line: f.ref === this.state.sel ? '#4F46E5' : '#E5E5EA', pick: () => this.setState({ sel: f.ref }) }));
     const cur = all.find((f) => f.ref === this.state.sel) || all[0];
     const setSt = (v) => this.setState({ st: { ...this.state.st, [cur.ref]: v } });
     return {

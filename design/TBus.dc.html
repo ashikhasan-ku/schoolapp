@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Staff mode: Bus trip</title>
 <script src="./support.js"></script>
+<script src="./motion.js"></script>
 </head>
 <body>
 <x-dc>
@@ -12,10 +13,10 @@
 <style>
 body{margin:0}
 .scroll>*{flex-shrink:0}
-html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(0,113,227,.18);border-color:#0071E3!important}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:#4F46E5!important}
 </style>
 </helmet>
-<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #F2F2F7; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
   <div class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 22px 18px; display: flex; flex-direction: column; gap: 12px">
     <p style="margin: 0; font-size: 13px; font-weight: 500; color: #AEAEB2">Concept · Sample data</p>
     <div style="display: flex; flex-wrap: wrap; gap: 6px">
@@ -27,7 +28,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
         <span style="display: block; font-size: 16px; font-weight: 600">{{me.name}}</span>
         <span style="display: block; font-size: 13px; color: #6E6E73">{{me.role}} · staff mode · Sunnydale School</span>
       </span>
-      <span style="padding: 4px 8px; background: #E8F1FD; color: #0071E3; border-radius: 8px; font-size: 13px; font-weight: 600">Bus 4</span>
+      <span style="padding: 4px 8px; background: #EEF0FF; color: #4F46E5; border-radius: 8px; font-size: 13px; font-weight: 600">Bus 4</span>
     </section>
     <div>
       <h1 style="margin: 0; font-size: 24px; font-weight: 700">Route 4 · home trip</h1>
@@ -35,7 +36,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
     </div>
     <div style="display: flex; flex-direction: column; gap: 0; padding: 4px 14px; background: #FFFFFF; border: 0; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04); border-radius: 16px">
       <p style="margin: 8px 0 2px; font-size: 13px; font-weight: 600; color: #6E6E73">Today’s trips · Mon 16 Nov</p>
-      <div style="display: flex; justify-content: space-between; gap: 8px; min-height: 40px; align-items: center; border-bottom: 1px solid #EFEFF4; font-size: 13px"><span><b>Morning</b> · plan 7:00</span><span style="font-weight: 600; color: #B25000">7:06–7:52 · 6 min late</span></div>
+      <div style="display: flex; justify-content: space-between; gap: 8px; min-height: 40px; align-items: center; border-bottom: 1px solid #F0F0F4; font-size: 13px"><span><b>Morning</b> · plan 7:00</span><span style="font-weight: 600; color: #B25000">7:06–7:52 · 6 min late</span></div>
       <div style="display: flex; justify-content: space-between; gap: 8px; min-height: 40px; align-items: center; font-size: 13px"><span><b>Home</b> · plan 3:05</span><span style="font-weight: 600; color: {{homeFg}}">{{homeLine}}</span></div>
     </div>
 
@@ -48,11 +49,11 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
           <button onClick="{{delayBtn}}" style="min-height: 44px; background: transparent; color: #FFFFFF; border: 1px solid #9FC6FF; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{delayLabel}}</button>
         </sc-if>
         <sc-if value="{{delayed}}" hint-placeholder-val="{{ false }}">
-          <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #E8F1FD">Delay reported: heavy traffic on Gulshan Avenue, about 10 minutes. Parents on Route 4 and the transport office were told.</p>
+          <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #EEF0FF">Delay reported: heavy traffic on Gulshan Avenue, about 10 minutes. Parents on Route 4 and the transport office were told.</p>
         </sc-if>
       </sc-if>
       <sc-if value="{{isAtt}}" hint-placeholder-val="{{ false }}">
-        <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #E8F1FD">The driver starts the trip. Live location goes to parents and the transport manager.</p>
+        <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #EEF0FF">The driver starts the trip. Live location goes to parents and the transport manager.</p>
       </sc-if>
     </section>
 
@@ -96,10 +97,10 @@ class Component extends DCLogic {
       const next = v === 'wait' ? 'on' : v === 'on' ? 'off' : 'off';
       return {
         name: name + ' · ' + cls, stop, ini: name.split(' ').map((w) => w[0]).join(''),
-        avBg: v === 'on' ? '#0071E3' : v === 'off' ? '#E8F6EC' : '#EFEFF4', stop: v === 'skip' ? 'Not riding today · father collecting at the gate' : stop, avFg: v === 'on' ? '#FFFFFF' : v === 'off' ? '#248A3D' : '#6E6E73',
+        avBg: v === 'on' ? '#4F46E5' : v === 'off' ? '#E8F6EC' : '#F0F0F4', stop: v === 'skip' ? 'Not riding today · father collecting at the gate' : stop, avFg: v === 'on' ? '#FFFFFF' : v === 'off' ? '#248A3D' : '#6E6E73',
         canAct: att && v !== 'off' && v !== 'skip', readOnly: !att || v === 'off' || v === 'skip',
-        btn: v === 'wait' ? 'Boarded' : 'Dropped off', btnBg: v === 'wait' ? '#0071E3' : '#FFFFFF', btnFg: v === 'wait' ? '#FFFFFF' : '#0071E3',
-        status: v === 'skip' ? 'Not riding' : v === 'on' ? 'On board' : v === 'off' ? 'Dropped · parent told' : (s.trip === 'notstarted' ? 'Waiting' : 'Not on board · office told'), stFg: v === 'skip' ? '#6E6E73' : v === 'off' ? '#248A3D' : v === 'on' ? '#0071E3' : '#D70015',
+        btn: v === 'wait' ? 'Boarded' : 'Dropped off', btnBg: v === 'wait' ? '#4F46E5' : '#FFFFFF', btnFg: v === 'wait' ? '#FFFFFF' : '#4F46E5',
+        status: v === 'skip' ? 'Not riding' : v === 'on' ? 'On board' : v === 'off' ? 'Dropped · parent told' : (s.trip === 'notstarted' ? 'Waiting' : 'Not on board · office told'), stFg: v === 'skip' ? '#6E6E73' : v === 'off' ? '#248A3D' : v === 'on' ? '#4F46E5' : '#D70015',
         act: () => this.setState({ st: { ...s.st, [name]: next } })
       };
     });
@@ -110,7 +111,7 @@ class Component extends DCLogic {
       me: att ? { ini: 'RA', name: 'Rupa Akter', role: 'Bus attendant' } : { ini: 'AK', name: 'Abdul Karim', role: 'Bus driver' },
       partner: att ? 'driver Abdul Karim' : 'attendant Rupa Akter',
       homeLine: ended ? '3:05–3:52 · on time' : started ? 'Started 3:05 · on the way' : 'Not started',
-      homeFg: ended ? '#248A3D' : started ? '#0071E3' : '#6E6E73',
+      homeFg: ended ? '#248A3D' : started ? '#4F46E5' : '#6E6E73',
       canDelay: started && !s.delayed, delayed: started && s.delayed,
       delayLabel: 'Report a delay',
       delayBtn: () => this.setState({ delayed: true }),
@@ -118,7 +119,7 @@ class Component extends DCLogic {
       kids: list, onCount, riding,
       isDriver: !att, isAtt: att,
       hint: att ? 'Tap as students get on and off' : 'The attendant marks students',
-      tripBg: ended ? '#248A3D' : started ? '#0071E3' : '#1D1D1F',
+      tripBg: ended ? '#248A3D' : started ? '#4F46E5' : '#1D1D1F',
       tripSub: '#D1D1D6',
       tripState: ended ? 'Trip ended · 3:52 pm' : started ? 'Trip started · 3:05 pm · live location on' : 'Not started',
       tripHead: ended ? 'All students dropped off' : started ? 'Next stop: Road 11, Banani · about 9 min' : 'Leaves school at 3:05 pm',

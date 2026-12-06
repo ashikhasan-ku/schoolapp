@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=390">
 <title>Staff mode: Marks entry</title>
 <script src="./support.js"></script>
+<script src="./motion.js"></script>
 </head>
 <body>
 <x-dc>
@@ -13,10 +14,10 @@
 <style>
 body{margin:0}
 .scroll>*{flex-shrink:0}
-html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(0,113,227,.18);border-color:#0071E3!important}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:#4F46E5!important}
 </style>
 </helmet>
-<div style="width: 390px; height: 100vh; height: 100dvh; box-sizing: border-box; display: flex; flex-direction: column; background: #F2F2F7; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
+<div style="width: 390px; height: 100vh; height: 100dvh; box-sizing: border-box; display: flex; flex-direction: column; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
   <div class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 22px 18px; display: flex; flex-direction: column; gap: 12px">
     <p style="margin: 0; font-size: 13px; font-weight: 500; color: #AEAEB2">Concept · Sample data</p>
     <div style="display: flex; align-items: center; gap: 8px">
@@ -25,21 +26,21 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
       </a>
       <h1 style="margin: 0; font-size: 26px; font-weight: 700">Enter marks</h1>
     </div>
-    <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: #F4ECFA; border-radius: 16px">
+    <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: #FDF2F8; border-radius: 16px">
       <div style="flex: 1">
-        <p style="margin: 0; font-size: 13px; font-weight: 600; color: #6B2F8A">Class test 3 · Mathematics · IV-B</p>
-        <p style="margin: 3px 0 0; font-size: 18px; font-weight: 600; color: #6B2F8A">{{count}} of 8 entered · out of 100</p>
+        <p style="margin: 0; font-size: 13px; font-weight: 600; color: #9D174D">Class test 3 · Mathematics · IV-B</p>
+        <p style="margin: 3px 0 0; font-size: 18px; font-weight: 600; color: #9D174D">{{count}} of 8 entered · out of 100</p>
       </div>
-      <p style="margin: 0; font-size: 13px; font-weight: 600; color: #6B2F8A">Avg {{avg}}</p>
+      <p style="margin: 0; font-size: 13px; font-weight: 600; color: #9D174D">Avg {{avg}}</p>
     </div>
     <button onClick="{{upload}}" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 56px; padding: 0 14px; background: #FFFFFF; border: 1px dashed #C7C7CC; border-radius: 14px; font: inherit; text-align: left; cursor: pointer">
       <span><span style="display: block; font-size: 14px; font-weight: 600; color: #1D1D1F">{{upHead}}</span><span style="display: block; font-size: 13px; color: #6E6E73">{{upSub}}</span></span>
-      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0071E3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"></path></svg>
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"></path></svg>
     </button>
 
     <div style="display: flex; flex-direction: column; background: #FFFFFF; border: 0; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04); border-radius: 18px; overflow: hidden">
       <sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
-        <label style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 56px; padding: 0 14px; border-bottom: 1px solid #EFEFF4">
+        <label style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 56px; padding: 0 14px; border-bottom: 1px solid #F0F0F4">
           <span style="font-size: 15px; font-weight: 500">{{r.name}}</span>
           <input value="{{r.val}}" onChange="{{r.set}}" inputmode="numeric" disabled="{{locked}}" placeholder="—" style="width: 72px; min-height: 42px; box-sizing: border-box; text-align: center; border: 1px solid {{r.line}}; border-radius: 10px; background: {{r.bg}}; font: inherit; font-size: 16px; font-weight: 600; color: #1D1D1F">
         </label>
@@ -70,7 +71,7 @@ class Component extends DCLogic {
       { label: 'Attendance', href: 'TeacherAttendance.dc.html', d: 'M4 5h16v14H4zM8 12l3 3 5-6' },
       { label: 'Messages', href: 'TMessages.dc.html', d: 'M4 5h16v11H9l-5 4z' },
       { label: 'Homework', href: 'TeacherHomework.dc.html', d: 'M6 3h9l4 4v14H6zM9 12h7M9 16h7' }
-    ].map((t) => ({ ...t, color: t.label === active ? '#0071E3' : '#6E6E73' }));
+    ].map((t) => ({ ...t, color: t.label === active ? '#4F46E5' : '#6E6E73' }));
     const m = this.state.marks;
     const rows = Object.keys(m).map((name) => {
       const v = m[name];
@@ -94,7 +95,7 @@ class Component extends DCLogic {
       avg: count ? Math.round(vals.reduce((a, b) => a + b, 0) / count) : '—',
       locked: this.state.done,
       subLabel: this.state.done ? 'Submitted to the office' : all ? 'Submit to the office' : 'Enter all marks to submit',
-      subBg: this.state.done ? '#248A3D' : all ? '#8944AB' : '#8E8E93',
+      subBg: this.state.done ? '#248A3D' : all ? '#BE185D' : '#8E8E93',
       submit: () => { if (all) this.setState({ done: true }); }
     };
   }

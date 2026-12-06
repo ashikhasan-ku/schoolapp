@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Parent mode: Notices</title>
 <script src="./support.js"></script>
+<script src="./motion.js"></script>
 </head>
 <body>
 <x-dc>
@@ -13,10 +14,10 @@
 body{margin:0}
 .scroll>*{flex-shrink:0}
 .card{background:#FFFFFF;border:0;box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.04);border-radius:20px}
-html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(0,113,227,.18);border-color:#0071E3!important}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:#4F46E5!important}
 </style>
 </helmet>
-<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #F2F2F7; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
   <div class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 18px 18px 24px; display: flex; flex-direction: column; gap: 12px">
     <div style="display: flex; align-items: center; gap: 8px">
       <a href="XHome.dc.html" aria-label="Back to home" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: -10px; color: #1D1D1F">
@@ -41,7 +42,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
         <h2 style="margin: 0; font-size: 16px; line-height: 1.35; font-weight: 600">{{n.title}}</h2>
         <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #6E6E73">{{n.body}}</p>
         <sc-if value="{{n.needsAck}}" hint-placeholder-val="{{ false }}">
-          <button onClick="{{n.ack}}" style="min-height: 44px; background: #0071E3; color: #FFFFFF; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Got it</button>
+          <button onClick="{{n.ack}}" style="min-height: 44px; background: #4F46E5; color: #FFFFFF; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Got it</button>
         </sc-if>
         <sc-if value="{{n.acked}}" hint-placeholder-val="{{ false }}">
           <p style="margin: 0; font-size: 13px; font-weight: 600; color: #248A3D">You confirmed you read this · the school can see it</p>
@@ -71,10 +72,10 @@ class Component extends DCLogic {
       { label: 'Calendar', href: 'XEvents.dc.html', d: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4' },
       { label: 'Fees', href: 'XPay.dc.html', d: 'M3 7h18v12H3zM3 11h18M7 15h3' },
       { label: 'Services', href: 'XServices.dc.html', d: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z' }
-    ].map((t) => ({ ...t, color: t.label === active ? '#0071E3' : '#6E6E73', pill: 'transparent' }));
+    ].map((t) => ({ ...t, color: t.label === active ? '#4F46E5' : '#6E6E73', pill: 'transparent' }));
     const look = {
-      Exams: { bg: '#F4ECFA', fg: '#6B2F8A' }, Fees: { bg: '#FFF4E5', fg: '#8A3B00' },
-      Class: { bg: '#E8F6EC', fg: '#1B6B30' }, School: { bg: '#E6F4FA', fg: '#0B4FA8' }
+      Exams: { bg: '#FDF2F8', fg: '#9D174D' }, Fees: { bg: '#FFF4E5', fg: '#8A3B00' },
+      Class: { bg: '#E8F6EC', fg: '#1B6B30' }, School: { bg: '#E6F4FA', fg: '#3730A3' }
     };
     const acked = this.state.acked;
     const all = [

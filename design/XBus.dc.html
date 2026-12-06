@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Parent mode: Bus tracking</title>
 <script src="./support.js"></script>
+<script src="./motion.js"></script>
 </head>
 <body>
 <x-dc>
@@ -14,10 +15,10 @@ body{margin:0}
 .scroll>*{flex-shrink:0}
 .stop{display:flex;align-items:center;gap:12px;font-size:14px}
 .stop i{width:14px;height:14px;border-radius:50%;flex-shrink:0}
-html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(0,113,227,.18);border-color:#0071E3!important}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:#4F46E5!important}
 </style>
 </helmet>
-<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #F2F2F7; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
   <div class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 18px 18px 24px; display: flex; flex-direction: column; gap: 12px">
     <p style="margin: 0; font-size: 13px; font-weight: 500; color: #AEAEB2">Concept · Sample data · Tap to preview each stage of the trip</p>
     <div style="display: flex; gap: 6px">
@@ -31,18 +32,18 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
     <div style="position: relative; height: 240px; overflow: hidden; background: #E9EFEA; border-radius: 22px">
       <svg role="img" aria-label="{{mapLabel}}" width="100%" height="240" viewBox="0 0 354 240" preserveAspectRatio="xMidYMid slice">
         <path d="M0 70H354M0 150H354M0 215H354M60 0V240M170 0V240M280 0V240" stroke="#FFFFFF" stroke-width="12"></path>
-        <rect x="78" y="88" width="74" height="44" rx="8" fill="#D5E6D8"></rect>
-        <rect x="188" y="164" width="74" height="36" rx="8" fill="#D5E6D8"></rect>
+        <rect x="78" y="88" width="74" height="44" rx="8" fill="#E4E6EE"></rect>
+        <rect x="188" y="164" width="74" height="36" rx="8" fill="#E4E6EE"></rect>
         <path d="M60 215V150H170V70H280V20" fill="none" stroke="{{routeColor}}" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round"></path>
-        <path d="{{doneD}}" fill="none" stroke="#0071E3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="{{doneD}}" fill="none" stroke="#4F46E5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
         <rect x="44" y="200" width="32" height="30" rx="8" fill="#1D1D1F"></rect>
         <path d="M51 222v-9l9-6 9 6v9z" fill="#FFFFFF"></path>
-        <circle cx="170" cy="150" r="7" fill="#FFFFFF" stroke="#0071E3" stroke-width="3"></circle>
-        <circle cx="280" cy="70" r="7" fill="#FFFFFF" stroke="#0071E3" stroke-width="3"></circle>
-        <circle cx="280" cy="20" r="7" fill="#FFFFFF" stroke="#0071E3" stroke-width="3"></circle>
+        <circle cx="170" cy="150" r="7" fill="#FFFFFF" stroke="#4F46E5" stroke-width="3"></circle>
+        <circle cx="280" cy="70" r="7" fill="#FFFFFF" stroke="#4F46E5" stroke-width="3"></circle>
+        <circle cx="280" cy="20" r="7" fill="#FFFFFF" stroke="#4F46E5" stroke-width="3"></circle>
         <path d="M170 86c-10 0-16-8-16-16a16 16 0 0 1 32 0c0 8-6 16-16 16z" fill="#D70015"></path>
         <circle cx="170" cy="70" r="6" fill="#FFFFFF"></circle>
-        <g transform="translate({{bx}} {{by}})">
+        <g style="transform: translate({{bx}}px, {{by}}px); transition: transform 0.9s cubic-bezier(.4,0,.2,1)">
           <rect x="-17" y="-16" width="34" height="32" rx="9" fill="{{busFill}}"></rect>
           <path d="M-10 -8h20v11h-20zM-10 -2h20" stroke="#FFFFFF" stroke-width="2" fill="none"></path>
           <circle cx="-6" cy="9" r="2" fill="#FFFFFF"></circle><circle cx="6" cy="9" r="2" fill="#FFFFFF"></circle>
@@ -75,10 +76,10 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
       </button>
     </sc-if>
     <sc-if value="{{showClosed}}" hint-placeholder-val="{{ false }}">
-      <p style="margin: 0; padding: 12px 14px; background: #FFFFFF; border: 0; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04); border-radius: 14px; font-size: 13px; line-height: 1.45; color: #6E6E73">Changes to today’s bus closed at 2:05 pm. For a last-minute change, call the transport desk. <span style="color: #0071E3; font-weight: 600">Tap “Not started” above to see how it works before the cut-off.</span></p>
+      <p style="margin: 0; padding: 12px 14px; background: #FFFFFF; border: 0; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04); border-radius: 14px; font-size: 13px; line-height: 1.45; color: #6E6E73">Changes to today’s bus closed at 2:05 pm. For a last-minute change, call the transport desk. <span style="color: #4F46E5; font-weight: 600">Tap “Not started” above to see how it works before the cut-off.</span></p>
     </sc-if>
     <sc-if value="{{showForm}}" hint-placeholder-val="{{ false }}">
-      <section style="display: flex; flex-direction: column; gap: 12px; padding: 18px; background: #FFFFFF; border: 2px solid #0071E3; border-radius: 20px">
+      <section style="display: flex; flex-direction: column; gap: 12px; padding: 18px; background: #FFFFFF; border: 2px solid #4F46E5; border-radius: 20px">
         <p style="margin: 0; font-size: 17px; font-weight: 600">Change today’s plan</p>
         <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600">Who</span>
           <div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="padding: 8px 12px; background: #1D1D1F; color: #FFFFFF; border-radius: 12px; font-size: 13px; font-weight: 600">Rayan · Bus 4</span></div>
@@ -92,9 +93,9 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
         <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #6E6E73">{{whoNote}}</p>
         <p style="margin: 0; padding: 10px 12px; background: #FFF4E5; border-radius: 10px; font-size: 13px; line-height: 1.45; color: #8A3B00">Changes close at 2:05 pm, one hour before the bus leaves. After that, please call the transport desk.</p>
         <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 8px">
-          <button onClick="{{closeSkip}}" style="min-height: 48px; background: #FFFFFF; color: #0071E3; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Cancel</button>
-          <sc-if value="{{canConfirm}}" hint-placeholder-val="{{ true }}"><button onClick="{{confirmSkip}}" style="min-height: 48px; background: #0071E3; color: #FFFFFF; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Confirm: Rayan not on the bus</button></sc-if>
-          <sc-if value="{{needCode}}" hint-placeholder-val="{{ false }}"><a href="XPickup.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 48px; background: #0071E3; color: #FFFFFF; border-radius: 12px; font-size: 14px; font-weight: 600; text-decoration: none">Next: make a pickup code</a></sc-if>
+          <button onClick="{{closeSkip}}" style="min-height: 48px; background: #FFFFFF; color: #4F46E5; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Cancel</button>
+          <sc-if value="{{canConfirm}}" hint-placeholder-val="{{ true }}"><button onClick="{{confirmSkip}}" style="min-height: 48px; background: #4F46E5; color: #FFFFFF; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Confirm: Rayan not on the bus</button></sc-if>
+          <sc-if value="{{needCode}}" hint-placeholder-val="{{ false }}"><a href="XPickup.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 48px; background: #4F46E5; color: #FFFFFF; border-radius: 12px; font-size: 14px; font-weight: 600; text-decoration: none">Next: make a pickup code</a></sc-if>
         </div>
       </section>
     </sc-if>
@@ -112,8 +113,8 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
     </button>
 
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
-      <button style="min-height: 48px; background: #0071E3; color: #FFFFFF; border: 0; border-radius: 14px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Call bus attendant</button>
-      <button style="min-height: 48px; background: #FFFFFF; color: #0071E3; border: 1px solid #D1D1D6; border-radius: 14px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Transport desk</button>
+      <button style="min-height: 48px; background: #4F46E5; color: #FFFFFF; border: 0; border-radius: 14px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Call bus attendant</button>
+      <button style="min-height: 48px; background: #FFFFFF; color: #4F46E5; border: 1px solid #D1D1D6; border-radius: 14px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Transport desk</button>
     </div>
   </div>
 
@@ -138,7 +139,7 @@ class Component extends DCLogic {
       { label: 'Calendar', href: 'XEvents.dc.html', d: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4' },
       { label: 'Fees', href: 'XPay.dc.html', d: 'M3 7h18v12H3zM3 11h18M7 15h3' },
       { label: 'Services', href: 'XServices.dc.html', d: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z' }
-    ].map((t) => ({ ...t, color: t.label === active ? '#0071E3' : '#6E6E73', pill: 'transparent' }));
+    ].map((t) => ({ ...t, color: t.label === active ? '#4F46E5' : '#6E6E73', pill: 'transparent' }));
     const sg = this.state.stage;
     const way = sg === 'way', done = sg === 'done', wait = sg === 'wait' || this.state.skip === 'done';
     const stopDefs = [
@@ -150,8 +151,8 @@ class Component extends DCLogic {
     ];
     const stops = stopDefs.map(([name, time, k]) => ({
       name, time,
-      fill: k === 'mine' ? '#D70015' : (k === 'past' && !wait) || (k === 'past' && name === 'School' && !wait) ? '#0071E3' : '#FFFFFF',
-      ring: k === 'mine' ? '#D70015' : '#0071E3',
+      fill: k === 'mine' ? '#D70015' : (k === 'past' && !wait) || (k === 'past' && name === 'School' && !wait) ? '#4F46E5' : '#FFFFFF',
+      ring: k === 'mine' ? '#D70015' : '#4F46E5',
       weight: k === 'mine' ? '800' : '500', timeFg: k === 'mine' ? '#1D1D1F' : '#6E6E73'
     }));
     const stageDefs = [['wait', 'Not started'], ['way', 'On the way'], ['done', 'Dropped off']];
@@ -160,14 +161,14 @@ class Component extends DCLogic {
       stops,
       bx: wait ? 60 : way ? 170 : 225, by: wait ? 215 : way ? 112 : 70,
       doneD: wait ? 'M60 215V215' : way ? 'M60 215V150H170V112' : 'M60 215V150H170V70H225',
-      routeColor: wait ? '#AEAEB2' : '#0071E3', busFill: wait ? '#6E6E73' : '#0071E3',
+      routeColor: wait ? '#AEAEB2' : '#4F46E5', busFill: wait ? '#6E6E73' : '#4F46E5',
       liveLabel: wait ? 'Not live yet' : way ? '● Live · updated just now' : 'Trip ended for Rayan',
       liveBg: way ? '#248A3D' : '#FFFFFF', liveFg: way ? '#FFFFFF' : '#6E6E73',
       mapLabel: wait ? 'Map: Bus 4 is still at school' : way ? 'Map: Bus 4 is between Stop 1 and your stop' : 'Map: Bus 4 has passed your stop',
       sub: this.state.skip === 'done' ? 'Plan changed just now' : wait ? 'Rayan has not boarded yet' : way ? 'Rayan boarded at 3:02 pm' : 'Marked by attendant Rupa Akter',
       subFg: wait ? '#6E6E73' : '#248A3D',
       head: this.state.skip === 'done' ? 'Rayan is not taking the bus today' : wait ? 'Leaves school at 3:05 pm' : way ? 'Arrives in 9 min · 3:24 pm' : 'Rayan was dropped off at 3:24 pm',
-      badge: this.state.skip === 'done' ? 'Not riding' : wait ? 'Not started' : way ? 'On time' : 'Home', badgeBg: wait ? '#EFEFF4' : '#E8F6EC', badgeFg: wait ? '#3A3A3C' : '#1B6B30',
+      badge: this.state.skip === 'done' ? 'Not riding' : wait ? 'Not started' : way ? 'On time' : 'Home', badgeBg: wait ? '#F0F0F4' : '#E8F6EC', badgeFg: wait ? '#3A3A3C' : '#1B6B30',
       note: wait ? 'The map goes live when the driver taps Start trip in staff mode. You will get an alert when Rayan boards.' : way ? 'Trip started at 3:05 pm by driver Abdul Karim. The map follows the driver’s phone, so it stays live without a GPS box on the bus.' : 'You got an alert at 3:24 pm. If Rayan had not been marked off at his stop, the transport office would have been told at once.',
       showAsk: this.state.skip === 'none' && wait, showForm: this.state.skip === 'form' && wait, showDone: this.state.skip === 'done', showClosed: this.state.skip === 'none' && !wait,
       openSkip: () => this.setState({ skip: 'form' }), closeSkip: () => this.setState({ skip: 'none' }),

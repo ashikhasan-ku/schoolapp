@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin: Approvals</title>
 <script src="./support.js"></script>
+<script src="./motion.js"></script>
 </head>
 <body>
 <x-dc>
@@ -15,10 +16,10 @@ body{margin:0}
 .panel{display:flex;flex-direction:column;gap:14px;padding:22px;background:#FFFFFF;border:0;box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.04);border-radius:20px}
 .lbl{margin:0;font-size:14px;font-weight:600}
 
-html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(0,113,227,.18);border-color:#0071E3!important}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:#4F46E5!important}
 </style>
 </helmet>
-<div style="min-height: 900px; display: flex; flex-wrap: wrap; align-items: stretch; background: #F2F2F7; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
+<div style="min-height: 900px; display: flex; flex-wrap: wrap; align-items: stretch; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
   <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: #FFFFFF; border-right: 1px solid #E5E5EA">
     <p style="margin: 0; padding: 0 12px; font-size: 19px; font-weight: 600">School admin</p>
     <p style="margin: 2px 0 16px; padding: 0 12px; font-size: 13px; font-weight: 500; color: #AEAEB2">Concept · Sample data</p>
@@ -50,7 +51,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
       </section>
       <section class="panel" style="flex: 2 1 460px; min-width: 0">
         <sc-if value="{{has}}" hint-placeholder-val="{{ true }}">
-          <p style="margin: 0; font-size: 13px; font-weight: 600; color: #0071E3">{{cur.kind}}</p>
+          <p style="margin: 0; font-size: 13px; font-weight: 600; color: #4F46E5">{{cur.kind}}</p>
           <h2 style="margin: 0; font-size: 22px; font-weight: 700">{{cur.title}}</h2>
           <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3A3A3C">{{cur.detail}}</p>
           <p class="lbl">Approval steps</p>
@@ -82,7 +83,7 @@ class Component extends DCLogic {
       ['Attendance', 'AdminAttendance'], ['Homework', 'AHomework'], ['Safe pickup', 'APickup'], ['Results', 'AResults'], ['Routine and calendar', 'ACalendar'], ['Events', 'AEvents'],
       ['Meals', 'AMeals'], ['Fees', 'AdminFees'], ['Fee setup', 'AFeeSetup'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
       ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
-    ].map(([label, f]) => ({ label, href: f + '.dc.html', bg: label === 'Approvals' ? '#E8F1FD' : 'transparent', fg: label === 'Approvals' ? '#0071E3' : '#3A3A3C' }));
+    ].map(([label, f]) => ({ label, href: f + '.dc.html', bg: label === 'Approvals' ? '#EEF0FF' : 'transparent', fg: label === 'Approvals' ? '#4F46E5' : '#3A3A3C' }));
     const st = this.state;
     const all = [
       { to: 'Principal', kind: 'Results release', title: 'Class test 3 · Class IV, all sections', from: 'Checked by the exam coordinator · today 10:05 am', detail: 'Marks for 126 students in 6 subjects are entered and checked. Approving sends results to parents of Class IV at once.', steps: ['Teachers entered', 'Exam coordinator checked', 'Principal'], ok: 'Released. 126 families can now see the results.' },
@@ -94,7 +95,7 @@ class Component extends DCLogic {
     ];
     const mine = all.map((x, i) => ({ ...x, i })).filter((x) => x.to === st.as);
     const sel = mine.find((x) => x.i === st.sel) || mine[0];
-    const items = mine.map((x) => { const d = st.done[x.i]; return { ...x, status: d === 'ok' ? 'Approved' : d === 'back' ? 'Sent back' : 'Waiting', sfg: d === 'ok' ? '#248A3D' : d === 'back' ? '#D70015' : '#B25000', kfg: '#0071E3', bg: sel && x.i === sel.i ? '#F2F7FF' : '#FFFFFF', line: sel && x.i === sel.i ? '#0071E3' : '#E5E5EA', pick: () => this.setState({ sel: x.i }) }; });
+    const items = mine.map((x) => { const d = st.done[x.i]; return { ...x, status: d === 'ok' ? 'Approved' : d === 'back' ? 'Sent back' : 'Waiting', sfg: d === 'ok' ? '#248A3D' : d === 'back' ? '#D70015' : '#B25000', kfg: '#4F46E5', bg: sel && x.i === sel.i ? '#F5F5FF' : '#FFFFFF', line: sel && x.i === sel.i ? '#4F46E5' : '#E5E5EA', pick: () => this.setState({ sel: x.i }) }; });
     const d = sel ? st.done[sel.i] : null;
     const cur = sel ? { ...sel, steps: sel.steps.map((label, k) => { const last = k === sel.steps.length - 1; return { label: (last ? (d === 'ok' ? '✓ ' : '') : '✓ ') + label, bg: last ? (d === 'ok' ? '#E8F6EC' : d === 'back' ? '#FFEFEE' : '#FFF4E5') : '#E8F6EC', fg: last ? (d === 'ok' ? '#1B6B30' : d === 'back' ? '#B3261E' : '#8A3B00') : '#1B6B30' }; }) } : { steps: [] };
     const mark = (v) => () => this.setState({ done: { ...st.done, [sel.i]: v } });
@@ -109,6 +110,6 @@ class Component extends DCLogic {
   }
 }
 </script>
-<a href="index.html" id="allscreens" style="position:fixed;right:18px;bottom:18px;z-index:99;display:flex;align-items:center;min-height:42px;padding:0 16px;background:#172042;color:#fff;border-radius:21px;font:700 13px 'Plus Jakarta Sans',system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 20px rgba(23,32,66,.25)">← All screens</a>
+<a href="index.html" id="allscreens" style="position:fixed;right:18px;bottom:18px;z-index:99;display:flex;align-items:center;min-height:40px;padding:0 16px;background:rgba(29,29,31,.88);color:#fff;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-radius:20px;font:500 13px -apple-system,BlinkMacSystemFont,Inter,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.18)">← All screens</a>
 </body>
 </html>

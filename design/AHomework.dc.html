@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Admin: Homework</title>
 <script src="./support.js"></script>
+<script src="./motion.js"></script>
 </head>
 <body>
 <x-dc>
@@ -16,12 +17,12 @@ body{margin:0}
 .num{width:28px;height:28px;display:flex;align-items:center;justify-content:center;background:#1D1D1F;color:#FFFFFF;border-radius:50%;font-size:13px;font-weight:600}
 .sl{width:80px;font-size:14px;font-weight:600}
 .chip{display:inline-block;padding:4px 9px;border-radius:9px;font-size: 13px;font-weight:600}
-.row{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1.2fr) minmax(0,1.5fr) minmax(0,1.6fr) 92px;gap:12px;align-items:center;padding:12px 4px;border-top:1px solid #EFEFF4}
+.row{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1.2fr) minmax(0,1.5fr) minmax(0,1.6fr) 92px;gap:12px;align-items:center;padding:12px 4px;border-top:1px solid #F0F0F4}
 .th{font-size: 13px;font-weight:600;color:#6E6E73}
-html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(0,113,227,.18);border-color:#0071E3!important}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:#4F46E5!important}
 </style>
 </helmet>
-<div style="min-height: 1100px; display: flex; flex-wrap: wrap; align-items: stretch; background: #F2F2F7; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
+<div style="min-height: 1100px; display: flex; flex-wrap: wrap; align-items: stretch; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
   <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: #FFFFFF; border-right: 1px solid #E5E5EA">
     <p style="margin: 0; padding: 0 12px; font-size: 19px; font-weight: 600">School admin</p>
     <p style="margin: 2px 0 16px; padding: 0 12px; font-size: 13px; font-weight: 500; color: #AEAEB2">Concept · Sample data</p>
@@ -52,9 +53,9 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
         </label>
         <div class="step"><span class="sl">Due</span>
           <sc-for list="{{dues}}" as="c" hint-placeholder-count="3"><button onClick="{{c.pick}}" style="min-height: 42px; padding: 0 14px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{c.label}}</button></sc-for>
-          <button style="min-height: 42px; padding: 0 14px; background: #E8F1FD; color: #0071E3; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Attach worksheet</button>
+          <button style="min-height: 42px; padding: 0 14px; background: #EEF0FF; color: #4F46E5; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Attach worksheet</button>
         </div>
-        <button onClick="{{toggleRemind}}" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 14px; background: #F2F2F7; border: 0; border-radius: 12px; font: inherit; text-align: left; cursor: pointer">
+        <button onClick="{{toggleRemind}}" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 14px; background: #F6F6F9; border: 0; border-radius: 12px; font: inherit; text-align: left; cursor: pointer">
           <span style="flex: 1; font-size: 14px; font-weight: 600; color: #1D1D1F">Remind families the evening before it is due <span style="font-weight: 500; color: #6E6E73">· only those who have not marked it done</span></span>
           <span aria-hidden="true" style="width: 48px; height: 28px; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: {{knob}}; background: {{track}}; border-radius: 14px"><span style="width: 22px; height: 22px; background: #FFFFFF; border-radius: 50%"></span></span>
         </button>
@@ -97,10 +98,10 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
           <span style="min-width: 0"><span style="display: block; font-size: 13px; font-weight: 600">{{r.by}}</span><span class="chip" style="margin-top: 3px; background: {{r.srcBg}}; color: {{r.srcFg}}">{{r.src}}</span></span>
           <span>
             <span style="display: block; font-size: 13px; font-weight: 600">{{r.done}} of {{r.total}} · {{r.pct}}%</span>
-            <span aria-hidden="true" style="display: block; height: 6px; margin-top: 6px; background: #EFEFF4; border-radius: 3px; overflow: hidden"><span style="display: block; width: {{r.pct}}%; height: 6px; background: {{r.bar}}"></span></span>
+            <span aria-hidden="true" style="display: block; height: 6px; margin-top: 6px; background: #F0F0F4; border-radius: 3px; overflow: hidden"><span style="display: block; width: {{r.pct}}%; height: 6px; background: {{r.bar}}"></span></span>
           </span>
           <span>
-            <sc-if value="{{r.canRemind}}" hint-placeholder-val="{{ false }}"><button onClick="{{r.remind}}" style="min-height: 36px; padding: 0 12px; background: #FFFFFF; color: #0071E3; border: 1px solid #D1D1D6; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Remind</button></sc-if>
+            <sc-if value="{{r.canRemind}}" hint-placeholder-val="{{ false }}"><button onClick="{{r.remind}}" style="min-height: 36px; padding: 0 12px; background: #FFFFFF; color: #4F46E5; border: 1px solid #D1D1D6; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Remind</button></sc-if>
             <sc-if value="{{r.reminded}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; font-weight: 600; color: #248A3D">Reminder sent</span></sc-if>
           </span>
         </div>
@@ -121,7 +122,7 @@ class Component extends DCLogic {
       ['Attendance', 'AdminAttendance'], ['Homework', 'AHomework'], ['Safe pickup', 'APickup'], ['Results', 'AResults'], ['Routine and calendar', 'ACalendar'], ['Events', 'AEvents'],
       ['Meals', 'AMeals'], ['Fees', 'AdminFees'], ['Fee setup', 'AFeeSetup'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
       ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
-    ].map(([label, f]) => ({ label, href: f + '.dc.html', bg: label === active ? '#E8F1FD' : 'transparent', fg: label === active ? '#0071E3' : '#3A3A3C' }));
+    ].map(([label, f]) => ({ label, href: f + '.dc.html', bg: label === active ? '#EEF0FF' : 'transparent', fg: label === active ? '#4F46E5' : '#3A3A3C' }));
     const chip = (list, key) => list.map((label) => ({ label, bg: label === st[key] ? '#1D1D1F' : '#FFFFFF', fg: label === st[key] ? '#FFFFFF' : '#1D1D1F', pick: () => this.setState({ [key]: label, posted: false }) }));
     const allSec = st.sec === 'All sections';
     const target = allSec ? st.cls + ', all sections' : st.cls + '-' + st.sec;
@@ -161,7 +162,7 @@ class Component extends DCLogic {
       track: st.remind ? '#248A3D' : '#E3E3E8', knob: st.remind ? 'flex-end' : 'flex-start',
       toggleRemind: () => this.setState({ remind: !st.remind }),
       postLabel: st.posted ? 'Posted to ' + families + ' families' : 'Post homework',
-      postBg: st.posted ? '#248A3D' : '#0071E3',
+      postBg: st.posted ? '#248A3D' : '#4F46E5',
       post: () => this.setState({ posted: true })
     };
   }

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=390">
 <title>Staff mode: Class notice and diary</title>
 <script src="./support.js"></script>
+<script src="./motion.js"></script>
 </head>
 <body>
 <x-dc>
@@ -14,10 +15,10 @@
 body{margin:0}
 .scroll>*{flex-shrink:0}
 .lbl{margin:0;font-size:14px;font-weight:600}
-html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(0,113,227,.18);border-color:#0071E3!important}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:#4F46E5!important}
 </style>
 </helmet>
-<div style="width: 390px; height: 100vh; height: 100dvh; box-sizing: border-box; display: flex; flex-direction: column; background: #F2F2F7; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
+<div style="width: 390px; height: 100vh; height: 100dvh; box-sizing: border-box; display: flex; flex-direction: column; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
   <div class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 22px 18px; display: flex; flex-direction: column; gap: 12px">
     <p style="margin: 0; font-size: 13px; font-weight: 500; color: #AEAEB2">Concept · Sample data</p>
     <div style="display: flex; align-items: center; gap: 8px">
@@ -27,7 +28,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
       <h1 style="margin: 0; font-size: 26px; font-weight: 700">Class notice and diary</h1>
     </div>
 
-    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px; background: #E9E9EE; border-radius: 14px">
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px; background: #EDEDF2; border-radius: 14px">
       <sc-for list="{{modes}}" as="m" hint-placeholder-count="2">
         <button onClick="{{m.pick}}" style="min-height: 42px; background: {{m.bg}}; color: #1D1D1F; border: 0; border-radius: 11px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{m.label}}</button>
       </sc-for>
@@ -43,7 +44,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
           <textarea rows="4" value="{{nBody}}" onChange="{{setBody}}" style="box-sizing: border-box; padding: 12px; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 15px; line-height: 1.5"></textarea>
         </label>
         <div style="display: flex; flex-wrap: wrap; gap: 6px">
-          <sc-for list="{{quick}}" as="q" hint-placeholder-count="3"><button onClick="{{q.pick}}" style="min-height: 34px; padding: 0 10px; background: #F2F2F7; color: #0071E3; border: 1px solid #D1D1D6; border-radius: 17px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{q.label}}</button></sc-for>
+          <sc-for list="{{quick}}" as="q" hint-placeholder-count="3"><button onClick="{{q.pick}}" style="min-height: 34px; padding: 0 10px; background: #F6F6F9; color: #4F46E5; border: 1px solid #D1D1D6; border-radius: 17px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{q.label}}</button></sc-for>
         </div>
         <button onClick="{{postNotice}}" style="min-height: 50px; background: {{noticeBg}}; color: #FFFFFF; border: 0; border-radius: 14px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{noticeLabel}}</button>
         <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #6E6E73">Goes straight to IV-B parents, in English and Bangla, and you see who has read it. Whole-school notices and class photos are posted by the office.</p>
@@ -56,9 +57,9 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
         <textarea aria-label="Diary note" rows="5" style="box-sizing: border-box; padding: 12px; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 15px; line-height: 1.5">We started fractions in maths. Please bring an empty bottle for science on Thursday.</textarea>
         <p class="lbl">Quick add</p>
         <div style="display: flex; flex-wrap: wrap; gap: 8px">
-          <span style="padding: 8px 12px; background: #E8F1FD; color: #0B4FA8; border-radius: 16px; font-size: 13px; font-weight: 600">Bring sports uniform</span>
-          <span style="padding: 8px 12px; background: #E8F1FD; color: #0B4FA8; border-radius: 16px; font-size: 13px; font-weight: 600">Library day</span>
-          <span style="padding: 8px 12px; background: #E8F1FD; color: #0B4FA8; border-radius: 16px; font-size: 13px; font-weight: 600">Test tomorrow</span>
+          <span style="padding: 8px 12px; background: #EEF0FF; color: #3730A3; border-radius: 16px; font-size: 13px; font-weight: 600">Bring sports uniform</span>
+          <span style="padding: 8px 12px; background: #EEF0FF; color: #3730A3; border-radius: 16px; font-size: 13px; font-weight: 600">Library day</span>
+          <span style="padding: 8px 12px; background: #EEF0FF; color: #3730A3; border-radius: 16px; font-size: 13px; font-weight: 600">Test tomorrow</span>
         </div>
         <button onClick="{{post}}" style="min-height: 50px; background: {{postBg}}; color: #FFFFFF; border: 0; border-radius: 14px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{diaryLabel}}</button>
       </div>
@@ -86,7 +87,7 @@ class Component extends DCLogic {
       { label: 'Attendance', href: 'TeacherAttendance.dc.html', d: 'M4 5h16v14H4zM8 12l3 3 5-6' },
       { label: 'Messages', href: 'TMessages.dc.html', d: 'M4 5h16v11H9l-5 4z' },
       { label: 'Homework', href: 'TeacherHomework.dc.html', d: 'M6 3h9l4 4v14H6zM9 12h7M9 16h7' }
-    ].map((t) => ({ ...t, color: t.label === active ? '#0071E3' : '#6E6E73' }));
+    ].map((t) => ({ ...t, color: t.label === active ? '#4F46E5' : '#6E6E73' }));
     const modes = ['Class notice', 'Diary note'].map((label) => ({ label, bg: label === this.state.mode ? '#FFFFFF' : 'transparent', pick: () => this.setState({ mode: label, posted: false }) }));
     const p = this.state.posted;
     return {
@@ -98,7 +99,7 @@ class Component extends DCLogic {
       setBody: (e) => this.setState({ nBody: e.target.value, posted: false }),
       quick: [['Test tomorrow', 'Class test tomorrow', 'There is a short class test tomorrow. Please help your child revise today’s lesson.'], ['Bring an item', 'Please bring an empty bottle', 'Please send an empty plastic bottle on Thursday for the science activity.'], ['Library day', 'Library day on Wednesday', 'Please send back library books on Wednesday.']].map(([label, title, body]) => ({ label, pick: () => this.setState({ nTitle: title, nBody: body, posted: false }) })),
       noticeLabel: p ? 'Posted to IV-B parents' : 'Post to Class IV-B',
-      noticeBg: p ? '#248A3D' : '#0071E3',
+      noticeBg: p ? '#248A3D' : '#4F46E5',
       postNotice: () => this.setState({ posted: true }),
       diaryLabel: p ? 'Diary sent to parents' : 'Send diary note',
       post: () => this.setState({ posted: true })

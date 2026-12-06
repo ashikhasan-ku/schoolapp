@@ -19,9 +19,10 @@ SITE = ROOT / "site"
 
 PILL = (
     '<a href="index.html" id="allscreens" style="position:fixed;right:18px;bottom:18px;z-index:99;'
-    "display:flex;align-items:center;min-height:42px;padding:0 16px;background:#172042;color:#fff;"
-    "border-radius:21px;font:700 13px 'Plus Jakarta Sans',system-ui,sans-serif;text-decoration:none;"
-    'box-shadow:0 8px 20px rgba(23,32,66,.25)">← All screens</a>'
+    "display:flex;align-items:center;min-height:40px;padding:0 16px;background:rgba(29,29,31,.88);color:#fff;"
+    "-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-radius:20px;"
+    "font:500 13px -apple-system,BlinkMacSystemFont,Inter,sans-serif;text-decoration:none;"
+    'box-shadow:0 8px 24px rgba(0,0,0,.18)">← All screens</a>'
 )
 WIDE = {"Main", "FlowMap", "XGuide"}
 
@@ -33,6 +34,7 @@ def main():
     for name in ("index.html", "phone.html", "screens.js"):
         shutil.copy(TOOLS / name, SITE / name)
     shutil.copy(DESIGN / "support.js", SITE / "support.js")
+    shutil.copy(DESIGN / "motion.js", SITE / "motion.js")
 
     screens = (TOOLS / "screens.js").read_text()
     phone = set(re.findall(r"\['(\w+)'", screens.split("admin:")[0]))

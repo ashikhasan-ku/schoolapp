@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Parent mode: Results</title>
 <script src="./support.js"></script>
+<script src="./motion.js"></script>
 </head>
 <body>
 <x-dc>
@@ -12,10 +13,10 @@
 <style>
 body{margin:0}
 .scroll>*{flex-shrink:0}
-html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(0,113,227,.18);border-color:#0071E3!important}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:#4F46E5!important}
 </style>
 </helmet>
-<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #F2F2F7; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
   <div class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 18px 18px 24px; display: flex; flex-direction: column; gap: 14px">
     <p style="margin: 0; font-size: 13px; font-weight: 500; color: #AEAEB2">Concept · Sample data</p>
     <div style="display: flex; align-items: center; gap: 8px">
@@ -25,19 +26,19 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
       <h1 style="margin: 0; font-size: 26px; font-weight: 700">Results</h1>
     </div>
 
-    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px; background: #E9E9EE; border-radius: 16px">
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px; background: #EDEDF2; border-radius: 16px">
       <sc-for list="{{terms}}" as="t" hint-placeholder-count="2">
         <button onClick="{{t.pick}}" style="min-height: 42px; background: {{t.bg}}; color: #1D1D1F; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{t.label}}</button>
       </sc-for>
     </div>
 
-    <section style="position: relative; overflow: hidden; display: flex; align-items: center; gap: 16px; padding: 20px; background: #8944AB; color: #FFFFFF; border-radius: 22px">
-      <div aria-hidden="true" style="position: absolute; right: -30px; bottom: -40px; width: 130px; height: 130px; background: #8944AB; border-radius: 50%"></div>
-      <div style="position: relative; width: 72px; height: 72px; display: flex; align-items: center; justify-content: center; background: #FFFFFF; color: #8944AB; border-radius: 22px; font-size: 30px; font-weight: 700">{{t.grade}}</div>
+    <section style="position: relative; overflow: hidden; display: flex; align-items: center; gap: 16px; padding: 20px; background: #BE185D; color: #FFFFFF; border-radius: 22px">
+      <div aria-hidden="true" style="position: absolute; right: -30px; bottom: -40px; width: 130px; height: 130px; background: #BE185D; border-radius: 50%"></div>
+      <div style="position: relative; width: 72px; height: 72px; display: flex; align-items: center; justify-content: center; background: #FFFFFF; color: #BE185D; border-radius: 22px; font-size: 30px; font-weight: 700">{{t.grade}}</div>
       <div style="position: relative">
-        <p style="margin: 0; font-size: 13px; font-weight: 500; color: #F4ECFA">{{t.name}} · Aanya</p>
+        <p style="margin: 0; font-size: 13px; font-weight: 500; color: #FDF2F8">{{t.name}} · Aanya</p>
         <p style="margin: 3px 0 0; font-size: 22px; font-weight: 700">{{t.total}}</p>
-        <p style="margin: 3px 0 0; font-size: 13px; color: #F4ECFA">{{t.note}}</p>
+        <p style="margin: 3px 0 0; font-size: 13px; color: #FDF2F8">{{t.note}}</p>
       </div>
     </section>
 
@@ -49,7 +50,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
             <span style="font-weight: 500">{{s.name}}</span>
             <span style="font-weight: 600">{{s.mark}} / 100</span>
           </div>
-          <div style="height: 10px; background: #EFEFF4; border-radius: 5px; overflow: hidden">
+          <div style="height: 10px; background: #F0F0F4; border-radius: 5px; overflow: hidden">
             <div style="width: {{s.mark}}%; height: 10px; background: {{s.color}}; border-radius: 5px"></div>
           </div>
         </div>
@@ -57,7 +58,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
     </section>
 
     <div style="padding: 14px 16px; background: #FFFFFF; border: 0; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04); border-radius: 18px">
-      <p style="margin: 0; font-size: 13px; font-weight: 600; color: #8944AB">Class teacher’s comment</p>
+      <p style="margin: 0; font-size: 13px; font-weight: 600; color: #BE185D">Class teacher’s comment</p>
       <p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: #3A3A3C">{{t.comment}}</p>
     </div>
 
@@ -85,13 +86,13 @@ class Component extends DCLogic {
       { label: 'Calendar', href: 'XEvents.dc.html', d: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4' },
       { label: 'Fees', href: 'XPay.dc.html', d: 'M3 7h18v12H3zM3 11h18M7 15h3' },
       { label: 'Services', href: 'XServices.dc.html', d: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z' }
-    ].map((t) => ({ ...t, color: t.label === active ? '#0071E3' : '#6E6E73', pill: 'transparent' }));
+    ].map((t) => ({ ...t, color: t.label === active ? '#4F46E5' : '#6E6E73', pill: 'transparent' }));
     const data = [
       { name: 'Class test 2', grade: 'A-', total: '412 of 500', note: 'Published 2 October', comment: 'Aanya is improving steadily. More reading practice will help in English.', marks: [78, 84, 81, 86, 83] },
       { name: 'Final 2025', grade: 'A', total: '431 of 500', note: 'Class III · Published December 2025', comment: 'A very good year. Aanya is confident in maths and shares ideas well in class.', marks: [82, 91, 85, 88, 85] }
     ];
     const names = ['English', 'Mathematics', 'Science', 'Bangla', 'Social studies'];
-    const colors = ['#0071E3', '#8944AB', '#248A3D', '#B25000', '#D70015'];
+    const colors = ['#4F46E5', '#BE185D', '#248A3D', '#B25000', '#D70015'];
     const t = data[this.state.term];
     const terms = data.map((d, i) => ({ label: d.name, bg: i === this.state.term ? '#FFFFFF' : 'transparent', pick: () => this.setState({ term: i }) }));
     return { tabs, terms, t, subjects: names.map((name, i) => ({ name, mark: t.marks[i], color: colors[i] })) };

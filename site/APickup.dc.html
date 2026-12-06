@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin: Safe pickup</title>
 <script src="./support.js"></script>
+<script src="./motion.js"></script>
 </head>
 <body>
 <x-dc>
@@ -15,10 +16,10 @@ body{margin:0}
 .panel{display:flex;flex-direction:column;gap:14px;padding:22px;background:#FFFFFF;border:0;box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.04);border-radius:20px}
 .lbl{margin:0;font-size:14px;font-weight:600}
 
-html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(0,113,227,.18);border-color:#0071E3!important}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:#4F46E5!important}
 </style>
 </helmet>
-<div style="min-height: 900px; display: flex; flex-wrap: wrap; align-items: stretch; background: #F2F2F7; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
+<div style="min-height: 900px; display: flex; flex-wrap: wrap; align-items: stretch; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
   <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: #FFFFFF; border-right: 1px solid #E5E5EA">
     <p style="margin: 0; padding: 0 12px; font-size: 19px; font-weight: 600">School admin</p>
     <p style="margin: 2px 0 16px; padding: 0 12px; font-size: 13px; font-weight: 500; color: #AEAEB2">Concept · Sample data</p>
@@ -60,7 +61,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
           <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 10px; padding: 16px; background: {{res.bg}}; border: 2px solid {{res.line}}; border-radius: 18px">
             <p style="margin: 0; font-size: 20px; font-weight: 600; color: {{res.fg}}">{{res.head}}</p>
             <div style="display: flex; align-items: center; gap: 12px">
-              <span style="flex-shrink: 0; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: #FFFFFF; border-radius: 50%; font-size: 16px; font-weight: 600; color: #8944AB">{{res.ini}}</span>
+              <span style="flex-shrink: 0; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: #FFFFFF; border-radius: 50%; font-size: 16px; font-weight: 600; color: #BE185D">{{res.ini}}</span>
               <span><span style="display: block; font-size: 16px; font-weight: 600">{{res.who}}</span><span style="display: block; font-size: 13px; color: #3A3A3C">{{res.rel}}</span></span>
             </div>
             <p style="margin: 0; font-size: 14px; color: #3A3A3C">Collecting <b style="color: #1D1D1F">Aanya Rahman · IV-B</b></p>
@@ -89,13 +90,13 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
       <section class="panel" style="flex: 2 1 300px; min-width: 0; gap: 4px">
         <p class="lbl" style="font-size: 18px; padding-bottom: 8px">Today at the gate</p>
         <sc-for list="{{log}}" as="l" hint-placeholder-count="6">
-          <div style="display: flex; align-items: center; gap: 10px; min-height: 52px; border-top: 1px solid #EFEFF4">
+          <div style="display: flex; align-items: center; gap: 10px; min-height: 52px; border-top: 1px solid #F0F0F4">
             <span style="flex-shrink: 0; width: 10px; height: 10px; background: {{l.dot}}; border-radius: 50%"></span>
             <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 14px; font-weight: 600">{{l.child}}</span><span style="display: block; font-size: 13px; color: #6E6E73">{{l.who}}</span></span>
             <span style="font-size: 13px; color: #6E6E73">{{l.time}}</span>
           </div>
         </sc-for>
-        <a href="AFamilies.dc.html" style="padding-top: 10px; font-size: 13px; font-weight: 600; color: #0071E3">Approve new guardians in Students and families</a>
+        <a href="AFamilies.dc.html" style="padding-top: 10px; font-size: 13px; font-weight: 600; color: #4F46E5">Approve new guardians in Students and families</a>
       </section>
     </div>
   </main>
@@ -110,7 +111,7 @@ class Component extends DCLogic {
       ['Attendance', 'AdminAttendance'], ['Homework', 'AHomework'], ['Safe pickup', 'APickup'], ['Results', 'AResults'], ['Routine and calendar', 'ACalendar'], ['Events', 'AEvents'],
       ['Meals', 'AMeals'], ['Fees', 'AdminFees'], ['Fee setup', 'AFeeSetup'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
       ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
-    ].map(([label, f]) => ({ label, href: f + '.dc.html', bg: label === 'Safe pickup' ? '#E8F1FD' : 'transparent', fg: label === 'Safe pickup' ? '#0071E3' : '#3A3A3C' }));
+    ].map(([label, f]) => ({ label, href: f + '.dc.html', bg: label === 'Safe pickup' ? '#EEF0FF' : 'transparent', fg: label === 'Safe pickup' ? '#4F46E5' : '#3A3A3C' }));
     const st = this.state;
     const code = st.demo === 'One-time code', daily = st.demo === 'Daily pass', wrong = st.demo === 'Wrong code';
     const ok = code || daily;
@@ -144,6 +145,6 @@ class Component extends DCLogic {
   }
 }
 </script>
-<a href="index.html" id="allscreens" style="position:fixed;right:18px;bottom:18px;z-index:99;display:flex;align-items:center;min-height:42px;padding:0 16px;background:#172042;color:#fff;border-radius:21px;font:700 13px 'Plus Jakarta Sans',system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 20px rgba(23,32,66,.25)">← All screens</a>
+<a href="index.html" id="allscreens" style="position:fixed;right:18px;bottom:18px;z-index:99;display:flex;align-items:center;min-height:40px;padding:0 16px;background:rgba(29,29,31,.88);color:#fff;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-radius:20px;font:500 13px -apple-system,BlinkMacSystemFont,Inter,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.18)">← All screens</a>
 </body>
 </html>

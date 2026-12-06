@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin: Events and consent</title>
 <script src="./support.js"></script>
+<script src="./motion.js"></script>
 </head>
 <body>
 <x-dc>
@@ -15,10 +16,10 @@ body{margin:0}
 .panel{display:flex;flex-direction:column;gap:14px;padding:22px;background:#FFFFFF;border:0;box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.04);border-radius:20px}
 .stat{flex:1;min-width:110px;padding:14px;border-radius:14px}
 .stat p{margin:0}
-html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(0,113,227,.18);border-color:#0071E3!important}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:#4F46E5!important}
 </style>
 </helmet>
-<div style="min-height: 900px; display: flex; flex-wrap: wrap; align-items: stretch; background: #F2F2F7; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
+<div style="min-height: 900px; display: flex; flex-wrap: wrap; align-items: stretch; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
   <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: #FFFFFF; border-right: 1px solid #E5E5EA">
     <p style="margin: 0; padding: 0 12px; font-size: 19px; font-weight: 600">School admin</p>
     <p style="margin: 2px 0 16px; padding: 0 12px; font-size: 13px; font-weight: 500; color: #AEAEB2">Concept · Sample data</p>
@@ -33,7 +34,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
         <h1 style="margin: 0; font-size: 30px; font-weight: 700">Events and consent</h1>
         <p style="margin: 4px 0 0; font-size: 15px; color: #6E6E73">Ask parents once. See who replied and who paid.</p>
       </div>
-      <button style="min-height: 44px; padding: 0 18px; background: #0071E3; color: #FFFFFF; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">New event</button>
+      <button style="min-height: 44px; padding: 0 18px; background: #4F46E5; color: #FFFFFF; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">New event</button>
     </div>
 
     <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
@@ -48,11 +49,11 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
 
       <section class="panel" style="flex: 2 1 480px; min-width: 0">
         <div>
-          <p style="margin: 0; font-size: 13px; font-weight: 600; color: #0071E3">{{ev.kind}}</p>
+          <p style="margin: 0; font-size: 13px; font-weight: 600; color: #4F46E5">{{ev.kind}}</p>
           <h2 style="margin: 4px 0 0; font-size: 22px; font-weight: 700">{{ev.name}}</h2>
           <p style="margin: 4px 0 0; font-size: 14px; color: #6E6E73">{{ev.when}} · {{ev.who}} · {{ev.deadline}}</p>
         </div>
-        <div style="display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: #EFEFF4">
+        <div style="display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: #F0F0F4">
           <div style="width: {{ev.p1}}%; background: #248A3D"></div>
           <div style="width: {{ev.p2}}%; background: #D70015"></div>
         </div>
@@ -61,11 +62,11 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
           <div class="stat" style="background: #FFEFEE"><p style="font-size: 13px; font-weight: 600; color: #B3261E">{{ev.l2}}</p><p style="margin-top: 4px; font-size: 26px; font-weight: 700; color: #B3261E">{{ev.n2}}</p></div>
           <div class="stat" style="background: #FFF4E5"><p style="font-size: 13px; font-weight: 600; color: #8A3B00">{{ev.l3}}</p><p style="margin-top: 4px; font-size: 26px; font-weight: 700; color: #8A3B00">{{ev.n3}}</p></div>
         </div>
-        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px; background: #F2F2F7; border-radius: 14px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px; background: #F6F6F9; border-radius: 14px">
           <p style="margin: 0; flex: 1; min-width: 200px; font-size: 14px; color: #3A3A3C">{{ev.remindText}}</p>
           <button onClick="{{remind}}" style="min-height: 44px; padding: 0 16px; background: {{remBg}}; color: #FFFFFF; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{remLabel}}</button>
         </div>
-        <button style="align-self: flex-start; min-height: 40px; padding: 0 14px; background: #FFFFFF; color: #0071E3; border: 1px solid #D1D1D6; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Download list for class teacher</button>
+        <button style="align-self: flex-start; min-height: 40px; padding: 0 14px; background: #FFFFFF; color: #4F46E5; border: 1px solid #D1D1D6; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Download list for class teacher</button>
       </section>
     </div>
   </main>
@@ -81,7 +82,7 @@ class Component extends DCLogic {
       ['Attendance', 'AdminAttendance'], ['Homework', 'AHomework'], ['Safe pickup', 'APickup'], ['Results', 'AResults'], ['Routine and calendar', 'ACalendar'], ['Events', 'AEvents'],
       ['Meals', 'AMeals'], ['Fees', 'AdminFees'], ['Fee setup', 'AFeeSetup'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
       ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
-    ].map(([label, f]) => ({ label, href: f + '.dc.html', bg: label === active ? '#E8F1FD' : 'transparent', fg: label === active ? '#0071E3' : '#3A3A3C' }));
+    ].map(([label, f]) => ({ label, href: f + '.dc.html', bg: label === active ? '#EEF0FF' : 'transparent', fg: label === active ? '#4F46E5' : '#3A3A3C' }));
     const data = [
       { name: 'Science fair trip', kind: 'Consent form', when: '18 Nov', who: 'Class IV-B · 42 families', deadline: 'Reply by 17 Nov', l1: 'Said yes', n1: 28, l2: 'Said no', n2: 3, l3: 'No reply yet', n3: 11, total: 42, remindText: '11 families have not replied. Remind them in the app, with SMS backup.' },
       { name: 'Annual sports day', kind: 'Event fee · BDT 300', when: '3 Dec', who: 'Whole school · 1,240 families', deadline: 'Pay by 25 Nov', l1: 'Paid', n1: 640, l2: 'Not taking part', n2: 45, l3: 'Not paid yet', n3: 555, total: 1240, remindText: '555 families have not paid. Remind them with a Pay button.' },
@@ -94,14 +95,14 @@ class Component extends DCLogic {
     return {
       menu,
       ev,
-      events: data.map((d, i) => ({ ...d, bg: i === this.state.sel ? '#F2F7FF' : '#FFFFFF', line: i === this.state.sel ? '#0071E3' : '#E5E5EA', pick: () => this.setState({ sel: i }) })),
+      events: data.map((d, i) => ({ ...d, bg: i === this.state.sel ? '#F5F5FF' : '#FFFFFF', line: i === this.state.sel ? '#4F46E5' : '#E5E5EA', pick: () => this.setState({ sel: i }) })),
       remLabel: done ? 'Reminder sent' : 'Send reminder',
-      remBg: done ? '#248A3D' : '#0071E3',
+      remBg: done ? '#248A3D' : '#4F46E5',
       remind: () => this.setState({ reminded: [...this.state.reminded, this.state.sel] })
     };
   }
 }
 </script>
-<a href="index.html" id="allscreens" style="position:fixed;right:18px;bottom:18px;z-index:99;display:flex;align-items:center;min-height:42px;padding:0 16px;background:#172042;color:#fff;border-radius:21px;font:700 13px 'Plus Jakarta Sans',system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 20px rgba(23,32,66,.25)">← All screens</a>
+<a href="index.html" id="allscreens" style="position:fixed;right:18px;bottom:18px;z-index:99;display:flex;align-items:center;min-height:40px;padding:0 16px;background:rgba(29,29,31,.88);color:#fff;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-radius:20px;font:500 13px -apple-system,BlinkMacSystemFont,Inter,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.18)">← All screens</a>
 </body>
 </html>

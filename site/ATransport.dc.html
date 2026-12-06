@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin: Transport</title>
 <script src="./support.js"></script>
+<script src="./motion.js"></script>
 </head>
 <body>
 <x-dc>
@@ -14,14 +15,14 @@
 body{margin:0}
 .panel{display:flex;flex-direction:column;gap:14px;padding:22px;background:#FFFFFF;border:0;box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.04);border-radius:20px}
 .chip{display:inline-block;padding:4px 9px;border-radius:9px;font-size: 13px;font-weight:600}
-.kid{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;border-top:1px solid #EFEFF4;font-size:14px}
-.tr{display:grid;grid-template-columns:90px minmax(0,1.4fr) 70px 70px 70px 70px minmax(0,1.3fr) minmax(0,1.6fr);gap:10px;align-items:center;padding:11px 4px;border-top:1px solid #EFEFF4;font-size:13px}
+.kid{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;border-top:1px solid #F0F0F4;font-size:14px}
+.tr{display:grid;grid-template-columns:90px minmax(0,1.4fr) 70px 70px 70px 70px minmax(0,1.3fr) minmax(0,1.6fr);gap:10px;align-items:center;padding:11px 4px;border-top:1px solid #F0F0F4;font-size:13px}
 .th{font-size: 13px;font-weight:600;color:#6E6E73}
-.kpi{flex:1 1 150px;padding:14px 16px;background:#F2F2F7;border-radius:14px}
-html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(0,113,227,.18);border-color:#0071E3!important}
+.kpi{flex:1 1 150px;padding:14px 16px;background:#F6F6F9;border-radius:14px}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:#4F46E5!important}
 </style>
 </helmet>
-<div style="min-height: 1500px; display: flex; flex-wrap: wrap; align-items: stretch; background: #F2F2F7; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
+<div style="min-height: 1500px; display: flex; flex-wrap: wrap; align-items: stretch; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
   <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: #FFFFFF; border-right: 1px solid #E5E5EA">
     <p style="margin: 0; padding: 0 12px; font-size: 19px; font-weight: 600">School admin</p>
     <p style="margin: 2px 0 16px; padding: 0 12px; font-size: 13px; font-weight: 500; color: #AEAEB2">Concept · Sample data</p>
@@ -36,7 +37,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
         <h1 style="margin: 0; font-size: 30px; font-weight: 700">Transport</h1>
         <p style="margin: 4px 0 0; font-size: 15px; color: #6E6E73">Afternoon trips · Live from the driver’s phone once the trip starts in staff mode</p>
       </div>
-      <button style="min-height: 44px; padding: 0 18px; background: #FFFFFF; color: #0071E3; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Edit routes and stops</button>
+      <button style="min-height: 44px; padding: 0 18px; background: #FFFFFF; color: #4F46E5; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Edit routes and stops</button>
     </div>
 
     <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
@@ -76,7 +77,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 6px">
           <sc-for list="{{logFilters}}" as="f" hint-placeholder-count="3"><button onClick="{{f.pick}}" style="min-height: 36px; padding: 0 12px; background: {{f.bg}}; color: {{f.fg}}; border: 1px solid #D1D1D6; border-radius: 18px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{f.label}}</button></sc-for>
-          <button style="min-height: 36px; padding: 0 12px; background: #FFFFFF; color: #0071E3; border: 1px solid #D1D1D6; border-radius: 18px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Download report</button>
+          <button style="min-height: 36px; padding: 0 12px; background: #FFFFFF; color: #4F46E5; border: 1px solid #D1D1D6; border-radius: 18px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Download report</button>
         </div>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 10px">
@@ -91,14 +92,14 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
           <sc-for list="{{routeRates}}" as="r" hint-placeholder-count="5">
             <div style="display: grid; grid-template-columns: 130px minmax(0, 1fr) 44px; gap: 10px; align-items: center; font-size: 13px">
               <span style="font-weight: 500">{{r.name}}</span>
-              <span aria-hidden="true" style="height: 8px; background: #EFEFF4; border-radius: 4px; overflow: hidden"><span style="display: block; width: {{r.pct}}%; height: 8px; background: {{r.bar}}"></span></span>
+              <span aria-hidden="true" style="height: 8px; background: #F0F0F4; border-radius: 4px; overflow: hidden"><span style="display: block; width: {{r.pct}}%; height: 8px; background: {{r.bar}}"></span></span>
               <span style="font-weight: 600; text-align: right">{{r.pct}}%</span>
             </div>
           </sc-for>
         </div>
-        <div style="flex: 1 1 300px; padding: 14px 16px; background: #E8F1FD; border-radius: 14px">
-          <p style="margin: 0; font-size: 13px; font-weight: 600; color: #0071E3">What the log shows</p>
-          <p style="margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: #0B4FA8">East route (Bus 2) was late on 4 of 5 home trips, by 10 to 18 minutes, always in afternoon traffic. Moving its start to 2:50 pm would likely fix most of it. Parents on that route already get an automatic delay alert.</p>
+        <div style="flex: 1 1 300px; padding: 14px 16px; background: #EEF0FF; border-radius: 14px">
+          <p style="margin: 0; font-size: 13px; font-weight: 600; color: #4F46E5">What the log shows</p>
+          <p style="margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: #3730A3">East route (Bus 2) was late on 4 of 5 home trips, by 10 to 18 minutes, always in afternoon traffic. Moving its start to 2:50 pm would likely fix most of it. Parents on that route already get an automatic delay alert.</p>
         </div>
       </div>
       <div>
@@ -129,11 +130,11 @@ class Component extends DCLogic {
       ['Attendance', 'AdminAttendance'], ['Homework', 'AHomework'], ['Safe pickup', 'APickup'], ['Results', 'AResults'], ['Routine and calendar', 'ACalendar'], ['Events', 'AEvents'],
       ['Meals', 'AMeals'], ['Fees', 'AdminFees'], ['Fee setup', 'AFeeSetup'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
       ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
-    ].map(([label, f]) => ({ label, href: f + '.dc.html', bg: label === active ? '#E8F1FD' : 'transparent', fg: label === active ? '#0071E3' : '#3A3A3C' }));
+    ].map(([label, f]) => ({ label, href: f + '.dc.html', bg: label === active ? '#EEF0FF' : 'transparent', fg: label === active ? '#4F46E5' : '#3A3A3C' }));
     const ok = { cbg: '#E8F6EC', cfg: '#1B6B30' };
     const late = { cbg: '#FFF4E5', cfg: '#8A3B00' };
     const miss = { cbg: '#FFEFEE', cfg: '#B3261E' };
-    const skip = { cbg: '#EFEFF4', cfg: '#3A3A3C' };
+    const skip = { cbg: '#F0F0F4', cfg: '#3A3A3C' };
     const data = [
       { no: '1', route: 'North route', kids: 34, att: 'Ms. Rokeya', status: 'On time', ...ok, onboard: '34 of 34 on board', list: [{ name: 'Mahir Chowdhury', state: 'On board 2:58', ...ok }, { name: 'Nusrat Jahan', state: 'On board 2:59', ...ok }], alert: 'All students on board. Next stop in 4 minutes.' },
       { no: '2', route: 'East route', kids: 29, att: 'Mr. Selim', status: '10 min late', ...late, onboard: '29 of 29 on board', list: [{ name: 'Nabil Hasan', state: 'On board 3:06', ...ok }, { name: 'Fahim Uddin', state: 'On board 3:07', ...ok }], alert: 'The driver reported traffic at 3:10 pm. Parents on this route were told automatically.' },
@@ -167,11 +168,11 @@ class Component extends DCLogic {
       trips: tripData.filter(keep), routeRates,
       logFilters: ['All', 'Late', 'Problems'].map((label) => ({ label, bg: label === lf ? '#1D1D1F' : '#FFFFFF', fg: label === lf ? '#FFFFFF' : '#1D1D1F', pick: () => this.setState({ logFilter: label }) })),
       bus,
-      buses: data.map((b, i) => ({ ...b, bg: i === this.state.sel ? '#F2F7FF' : '#FFFFFF', line: i === this.state.sel ? '#0071E3' : '#E5E5EA', pick: () => this.setState({ sel: i }) }))
+      buses: data.map((b, i) => ({ ...b, bg: i === this.state.sel ? '#F5F5FF' : '#FFFFFF', line: i === this.state.sel ? '#4F46E5' : '#E5E5EA', pick: () => this.setState({ sel: i }) }))
     };
   }
 }
 </script>
-<a href="index.html" id="allscreens" style="position:fixed;right:18px;bottom:18px;z-index:99;display:flex;align-items:center;min-height:42px;padding:0 16px;background:#172042;color:#fff;border-radius:21px;font:700 13px 'Plus Jakarta Sans',system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 20px rgba(23,32,66,.25)">← All screens</a>
+<a href="index.html" id="allscreens" style="position:fixed;right:18px;bottom:18px;z-index:99;display:flex;align-items:center;min-height:40px;padding:0 16px;background:rgba(29,29,31,.88);color:#fff;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-radius:20px;font:500 13px -apple-system,BlinkMacSystemFont,Inter,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.18)">← All screens</a>
 </body>
 </html>
