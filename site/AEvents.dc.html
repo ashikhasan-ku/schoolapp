@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin: Events and consent</title>
 <script src="./support.js"></script>
+<script src="./prefs.js"></script>
 <script src="./motion.js"></script>
 </head>
 <body>
@@ -21,10 +22,9 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
 </helmet>
 <div style="min-height: 900px; display: flex; flex-wrap: wrap; align-items: stretch; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
   <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: #FFFFFF; border-right: 1px solid #E5E5EA">
-    <div style="display: flex; align-items: center; gap: 10px; padding: 0 10px"><svg role="img" aria-label="Sunnydale School crest" width="30" height="34" viewBox="0 0 64 72" style="flex-shrink: 0; filter: drop-shadow(0 6px 14px rgba(55,48,163,0.28))"><defs><linearGradient id="sdgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"></stop><stop offset="1" stop-color="#312E81"></stop></linearGradient></defs><path d="M32 2L60 10V34C60 52 47 64 32 70C17 64 4 52 4 34V10Z" fill="url(#sdgd)"></path><path d="M32 6.5L55.5 13.2V34C55.5 49 45 59.5 32 65C19 59.5 8.5 49 8.5 34V13.2Z" fill="none" stroke="#FCD34D" stroke-opacity="0.85" stroke-width="1.4"></path><g stroke="#FCD34D" stroke-width="2.4" stroke-linecap="round"><path d="M32 17v4.5M20.5 22.5l2.8 3.2M43.5 22.5l-2.8 3.2M15.5 31.5h4.2M44.3 31.5h4.2"></path></g><path d="M22.5 36a9.5 9.5 0 0 1 19 0Z" fill="#FCD34D"></path><path d="M14 37.5C22 34.5 28 35.5 32 39.5C36 35.5 42 34.5 50 37.5V50C42 47 36 48 32 52C28 48 22 47 14 50Z" fill="#FFFFFF"></path><path d="M32 39.5V52" stroke="#C7D2FE" stroke-width="1.4"></path></svg><span><span style="display: block; font-size: 16px; font-weight: 600; letter-spacing: -0.01em">Sunnydale School</span><span style="display: block; font-size: 12px; color: #6E6E73">School admin</span></span></div>
-    <p style="margin: 2px 0 16px; padding: 0 12px; font-size: 13px; font-weight: 500; color: #AEAEB2">Concept · Sample data</p>
-    <sc-for list="{{menu}}" as="m" hint-placeholder-count="20">
-      <a href="{{m.href}}" style="display: flex; align-items: center; min-height: 38px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: 500; text-decoration: none">{{m.label}}</a>
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 10px; margin-bottom: 14px"><svg role="img" aria-label="Sunnydale School crest" width="30" height="34" viewBox="0 0 64 72" style="flex-shrink: 0; filter: drop-shadow(0 6px 14px rgba(55,48,163,0.28))"><defs><linearGradient id="sdgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"></stop><stop offset="1" stop-color="#312E81"></stop></linearGradient></defs><path d="M32 2L60 10V34C60 52 47 64 32 70C17 64 4 52 4 34V10Z" fill="url(#sdgd)"></path><path d="M32 6.5L55.5 13.2V34C55.5 49 45 59.5 32 65C19 59.5 8.5 49 8.5 34V13.2Z" fill="none" stroke="#FCD34D" stroke-opacity="0.85" stroke-width="1.4"></path><g stroke="#FCD34D" stroke-width="2.4" stroke-linecap="round"><path d="M32 17v4.5M20.5 22.5l2.8 3.2M43.5 22.5l-2.8 3.2M15.5 31.5h4.2M44.3 31.5h4.2"></path></g><path d="M22.5 36a9.5 9.5 0 0 1 19 0Z" fill="#FCD34D"></path><path d="M14 37.5C22 34.5 28 35.5 32 39.5C36 35.5 42 34.5 50 37.5V50C42 47 36 48 32 52C28 48 22 47 14 50Z" fill="#FFFFFF"></path><path d="M32 39.5V52" stroke="#C7D2FE" stroke-width="1.4"></path></svg><span><span style="display: block; font-size: 16px; font-weight: 600; letter-spacing: -0.01em">Sunnydale School</span><span style="display: block; font-size: 12px; color: #636366">School admin</span></span></div>
+    <sc-for list="{{menu}}" as="m" hint-placeholder-count="25">
+      <sc-if value="{{m.isHead}}" hint-placeholder-val="{{ false }}"><p style="margin: 14px 0 4px; padding: 0 12px; font-size: 12px; font-weight: 600; color: #636366">{{m.label}}</p></sc-if><sc-if value="{{m.isLink}}" hint-placeholder-val="{{ true }}"><a href="{{m.href}}" style="display: flex; align-items: center; min-height: 36px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: {{m.weight}}; text-decoration: none">{{m.label}}</a></sc-if>
     </sc-for>
   </nav>
 
@@ -32,7 +32,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
       <div>
         <h1 style="margin: 0; font-size: 30px; font-weight: 700">Events and consent</h1>
-        <p style="margin: 4px 0 0; font-size: 15px; color: #6E6E73">Ask parents once. See who replied and who paid.</p>
+        <p style="margin: 4px 0 0; font-size: 15px; color: #636366">Ask parents once. See who replied and who paid.</p>
       </div>
       <button style="min-height: 44px; padding: 0 18px; background: #4F46E5; color: #FFFFFF; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">New event</button>
     </div>
@@ -42,7 +42,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
         <sc-for list="{{events}}" as="e" hint-placeholder-count="3">
           <button onClick="{{e.pick}}" style="display: flex; flex-direction: column; gap: 3px; min-height: 64px; padding: 12px 14px; background: {{e.bg}}; border: 2px solid {{e.line}}; border-radius: 14px; font: inherit; text-align: left; cursor: pointer">
             <span style="font-size: 15px; font-weight: 600; color: #1D1D1F">{{e.name}}</span>
-            <span style="font-size: 13px; color: #6E6E73">{{e.when}} · {{e.who}}</span>
+            <span style="font-size: 13px; color: #636366">{{e.when}} · {{e.who}}</span>
           </button>
         </sc-for>
       </section>
@@ -51,10 +51,10 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
         <div>
           <p style="margin: 0; font-size: 13px; font-weight: 600; color: #4F46E5">{{ev.kind}}</p>
           <h2 style="margin: 4px 0 0; font-size: 22px; font-weight: 700">{{ev.name}}</h2>
-          <p style="margin: 4px 0 0; font-size: 14px; color: #6E6E73">{{ev.when}} · {{ev.who}} · {{ev.deadline}}</p>
+          <p style="margin: 4px 0 0; font-size: 14px; color: #636366">{{ev.when}} · {{ev.who}} · {{ev.deadline}}</p>
         </div>
         <div style="display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: #F0F0F4">
-          <div style="width: {{ev.p1}}%; background: #248A3D"></div>
+          <div style="width: {{ev.p1}}%; background: #1E7B34"></div>
           <div style="width: {{ev.p2}}%; background: #D70015"></div>
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 10px">
@@ -78,11 +78,13 @@ class Component extends DCLogic {
   renderVals() {
     const active = 'Events';
     const menu = [
-      ['Dashboard', 'AdminDashboard'], ['Emergency alert', 'AEmergency'], ['Communication', 'XAdminComms'], ['Notices', 'AdminNotices'], ['Class photos', 'AMoments'], ['Students and families', 'AFamilies'],
-      ['Attendance', 'AdminAttendance'], ['Homework', 'AHomework'], ['Safe pickup', 'APickup'], ['Results', 'AResults'], ['Routine and calendar', 'ACalendar'], ['Events', 'AEvents'],
-      ['Meals', 'AMeals'], ['Fees', 'AdminFees'], ['Fee setup', 'AFeeSetup'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
-      ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
-    ].map(([label, f]) => ({ label, href: f + '.dc.html', bg: label === active ? '#EEF0FF' : 'transparent', fg: label === active ? '#4F46E5' : '#3A3A3C' }));
+      ['Dashboard', 'AdminDashboard'],
+      ['Daily'], ['Emergency alert', 'AEmergency'], ['Communication', 'XAdminComms'], ['Notices', 'AdminNotices'], ['Class photos', 'AMoments'], ['Attendance', 'AdminAttendance'], ['Homework', 'AHomework'], ['Safe pickup', 'APickup'],
+      ['Academics'], ['Results', 'AResults'], ['Routine and calendar', 'ACalendar'], ['Events', 'AEvents'],
+      ['Money'], ['Fees', 'AdminFees'], ['Fee setup', 'AFeeSetup'],
+      ['Operations'], ['Students and families', 'AFamilies'], ['Meals', 'AMeals'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
+      ['Settings'], ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
+    ].map(([label, f]) => ({ label, isHead: !f, isLink: !!f, href: f ? f + '.dc.html' : '', bg: label === active ? '#EEF0FF' : 'transparent', fg: label === active ? '#4F46E5' : '#3A3A3C', weight: label === active ? '600' : '500' }));
     const data = [
       { name: 'Science fair trip', kind: 'Consent form', when: '18 Nov', who: 'Class IV-B · 42 families', deadline: 'Reply by 17 Nov', l1: 'Said yes', n1: 28, l2: 'Said no', n2: 3, l3: 'No reply yet', n3: 11, total: 42, remindText: '11 families have not replied. Remind them in the app, with SMS backup.' },
       { name: 'Annual sports day', kind: 'Event fee · BDT 300', when: '3 Dec', who: 'Whole school · 1,240 families', deadline: 'Pay by 25 Nov', l1: 'Paid', n1: 640, l2: 'Not taking part', n2: 45, l3: 'Not paid yet', n3: 555, total: 1240, remindText: '555 families have not paid. Remind them with a Pay button.' },
@@ -97,7 +99,7 @@ class Component extends DCLogic {
       ev,
       events: data.map((d, i) => ({ ...d, bg: i === this.state.sel ? '#F5F5FF' : '#FFFFFF', line: i === this.state.sel ? '#4F46E5' : '#E5E5EA', pick: () => this.setState({ sel: i }) })),
       remLabel: done ? 'Reminder sent' : 'Send reminder',
-      remBg: done ? '#248A3D' : '#4F46E5',
+      remBg: done ? '#1E7B34' : '#4F46E5',
       remind: () => this.setState({ reminded: [...this.state.reminded, this.state.sel] })
     };
   }

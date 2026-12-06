@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Admin: Emergency alert</title>
 <script src="./support.js"></script>
+<script src="./prefs.js"></script>
 <script src="./motion.js"></script>
 </head>
 <body>
@@ -20,16 +21,15 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
 </helmet>
 <div style="min-height: 900px; display: flex; flex-wrap: wrap; align-items: stretch; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
   <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: #FFFFFF; border-right: 1px solid #E5E5EA">
-    <div style="display: flex; align-items: center; gap: 10px; padding: 0 10px"><svg role="img" aria-label="Sunnydale School crest" width="30" height="34" viewBox="0 0 64 72" style="flex-shrink: 0; filter: drop-shadow(0 6px 14px rgba(55,48,163,0.28))"><defs><linearGradient id="sdgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"></stop><stop offset="1" stop-color="#312E81"></stop></linearGradient></defs><path d="M32 2L60 10V34C60 52 47 64 32 70C17 64 4 52 4 34V10Z" fill="url(#sdgd)"></path><path d="M32 6.5L55.5 13.2V34C55.5 49 45 59.5 32 65C19 59.5 8.5 49 8.5 34V13.2Z" fill="none" stroke="#FCD34D" stroke-opacity="0.85" stroke-width="1.4"></path><g stroke="#FCD34D" stroke-width="2.4" stroke-linecap="round"><path d="M32 17v4.5M20.5 22.5l2.8 3.2M43.5 22.5l-2.8 3.2M15.5 31.5h4.2M44.3 31.5h4.2"></path></g><path d="M22.5 36a9.5 9.5 0 0 1 19 0Z" fill="#FCD34D"></path><path d="M14 37.5C22 34.5 28 35.5 32 39.5C36 35.5 42 34.5 50 37.5V50C42 47 36 48 32 52C28 48 22 47 14 50Z" fill="#FFFFFF"></path><path d="M32 39.5V52" stroke="#C7D2FE" stroke-width="1.4"></path></svg><span><span style="display: block; font-size: 16px; font-weight: 600; letter-spacing: -0.01em">Sunnydale School</span><span style="display: block; font-size: 12px; color: #6E6E73">School admin</span></span></div>
-    <p style="margin: 2px 0 16px; padding: 0 12px; font-size: 13px; font-weight: 500; color: #AEAEB2">Concept · Sample data</p>
-    <sc-for list="{{menu}}" as="m" hint-placeholder-count="20">
-      <a href="{{m.href}}" style="display: flex; align-items: center; min-height: 38px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: 500; text-decoration: none">{{m.label}}</a>
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 10px; margin-bottom: 14px"><svg role="img" aria-label="Sunnydale School crest" width="30" height="34" viewBox="0 0 64 72" style="flex-shrink: 0; filter: drop-shadow(0 6px 14px rgba(55,48,163,0.28))"><defs><linearGradient id="sdgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"></stop><stop offset="1" stop-color="#312E81"></stop></linearGradient></defs><path d="M32 2L60 10V34C60 52 47 64 32 70C17 64 4 52 4 34V10Z" fill="url(#sdgd)"></path><path d="M32 6.5L55.5 13.2V34C55.5 49 45 59.5 32 65C19 59.5 8.5 49 8.5 34V13.2Z" fill="none" stroke="#FCD34D" stroke-opacity="0.85" stroke-width="1.4"></path><g stroke="#FCD34D" stroke-width="2.4" stroke-linecap="round"><path d="M32 17v4.5M20.5 22.5l2.8 3.2M43.5 22.5l-2.8 3.2M15.5 31.5h4.2M44.3 31.5h4.2"></path></g><path d="M22.5 36a9.5 9.5 0 0 1 19 0Z" fill="#FCD34D"></path><path d="M14 37.5C22 34.5 28 35.5 32 39.5C36 35.5 42 34.5 50 37.5V50C42 47 36 48 32 52C28 48 22 47 14 50Z" fill="#FFFFFF"></path><path d="M32 39.5V52" stroke="#C7D2FE" stroke-width="1.4"></path></svg><span><span style="display: block; font-size: 16px; font-weight: 600; letter-spacing: -0.01em">Sunnydale School</span><span style="display: block; font-size: 12px; color: #636366">School admin</span></span></div>
+    <sc-for list="{{menu}}" as="m" hint-placeholder-count="25">
+      <sc-if value="{{m.isHead}}" hint-placeholder-val="{{ false }}"><p style="margin: 14px 0 4px; padding: 0 12px; font-size: 12px; font-weight: 600; color: #636366">{{m.label}}</p></sc-if><sc-if value="{{m.isLink}}" hint-placeholder-val="{{ true }}"><a href="{{m.href}}" style="display: flex; align-items: center; min-height: 36px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: {{m.weight}}; text-decoration: none">{{m.label}}</a></sc-if>
     </sc-for>
   </nav>
   <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px clamp(16px, 3vw, 36px); display: flex; flex-direction: column; gap: 18px">
     <div>
       <h1 style="margin: 0; font-size: 30px; font-weight: 700">Emergency alert</h1>
-      <p style="margin: 4px 0 0; font-size: 15px; color: #6E6E73">One message to every parent, in the app and by SMS. See who has read it.</p>
+      <p style="margin: 4px 0 0; font-size: 15px; color: #636366">One message to every parent, in the app and by SMS. See who has read it.</p>
     </div>
     <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
       <section class="panel" style="flex: 3 1 520px; min-width: 0">
@@ -42,10 +42,10 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
           <div style="display: flex; flex-wrap: wrap; gap: 8px">
             <sc-for list="{{aud}}" as="c" hint-placeholder-count="4"><button onClick="{{c.pick}}" style="min-height: 42px; padding: 0 14px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{c.label}}</button></sc-for>
           </div>
-          <p class="lbl">3 · Message <span style="font-weight: 500; color: #6E6E73">· written for you in English and Bangla</span></p>
+          <p class="lbl">3 · Message <span style="font-weight: 500; color: #636366">· written for you in English and Bangla</span></p>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 10px">
-            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #6E6E73">English<textarea style="min-height: 130px; box-sizing: border-box; padding: 12px; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 500; line-height: 1.5; color: #1D1D1F; resize: vertical" value="{{msg.en}}" onChange="{{noop}}"></textarea></label>
-            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #6E6E73">বাংলা<textarea style="min-height: 130px; box-sizing: border-box; padding: 12px; border: 1px solid #D1D1D6; border-radius: 12px; font-family: 'Hind Siliguri', -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif; font-size: 15px; font-weight: 500; line-height: 1.6; color: #1D1D1F; resize: vertical" value="{{msg.bn}}" onChange="{{noop}}"></textarea></label>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #636366">English<textarea style="min-height: 130px; box-sizing: border-box; padding: 12px; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 500; line-height: 1.5; color: #1D1D1F; resize: vertical" value="{{msg.en}}" onChange="{{noop}}"></textarea></label>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #636366">বাংলা<textarea style="min-height: 130px; box-sizing: border-box; padding: 12px; border: 1px solid #D1D1D6; border-radius: 12px; font-family: 'Hind Siliguri', -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif; font-size: 15px; font-weight: 500; line-height: 1.6; color: #1D1D1F; resize: vertical" value="{{msg.bn}}" onChange="{{noop}}"></textarea></label>
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 14px; padding: 12px 14px; background: #F6F6F9; border-radius: 14px; font-size: 13px; color: #3A3A3C">
             <span><b style="color: #1D1D1F">App alert</b> · rings even on silent</span><span><b style="color: #1D1D1F">SMS</b> · to every number, always</span><span><b style="color: #1D1D1F">Teachers</b> · get a copy</span>
@@ -90,13 +90,13 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
             <span style="display: flex; align-items: center; justify-content: center; min-height: 42px; background: #1D1D1F; color: #FFFFFF; border-radius: 12px; font-size: 14px; font-weight: 600">I have seen this</span>
           </div>
         </div>
-        <a href="XAlert.dc.html" style="font-size: 13px; font-weight: 600; color: #4F46E5">Open the parent screen</a>
+        <a href="XAlert.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; font-weight: 600; color: #4F46E5">Open the parent screen</a>
       </section>
     </div>
     <section class="panel" style="gap: 6px">
       <p class="lbl">Recent alerts</p>
-      <div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid #F0F0F4; font-size: 14px"><span><b>Early dismissal at 11 am</b> · heat</span><span style="color: #6E6E73">21 Oct · 94% seen</span></div>
-      <div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid #F0F0F4; font-size: 14px"><span><b>Bus route 4 running 30 minutes late</b> · route 4 only</span><span style="color: #6E6E73">2 Oct · 100% seen</span></div>
+      <div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid #F0F0F4; font-size: 14px"><span><b>Early dismissal at 11 am</b> · heat</span><span style="color: #636366">21 Oct · 94% seen</span></div>
+      <div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid #F0F0F4; font-size: 14px"><span><b>Bus route 4 running 30 minutes late</b> · route 4 only</span><span style="color: #636366">2 Oct · 100% seen</span></div>
     </section>
   </main>
 </div>
@@ -106,11 +106,13 @@ class Component extends DCLogic {
   state = { type: 'School closed', aud: 'Whole school', step: 'edit', called: false };
   renderVals() {
     const menu = [
-      ['Dashboard', 'AdminDashboard'], ['Emergency alert', 'AEmergency'], ['Communication', 'XAdminComms'], ['Notices', 'AdminNotices'], ['Class photos', 'AMoments'], ['Students and families', 'AFamilies'],
-      ['Attendance', 'AdminAttendance'], ['Homework', 'AHomework'], ['Safe pickup', 'APickup'], ['Results', 'AResults'], ['Routine and calendar', 'ACalendar'], ['Events', 'AEvents'],
-      ['Meals', 'AMeals'], ['Fees', 'AdminFees'], ['Fee setup', 'AFeeSetup'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
-      ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
-    ].map(([label, f]) => ({ label, href: f + '.dc.html', bg: label === 'Emergency alert' ? '#EEF0FF' : 'transparent', fg: label === 'Emergency alert' ? '#4F46E5' : '#3A3A3C' }));
+      ['Dashboard', 'AdminDashboard'],
+      ['Daily'], ['Emergency alert', 'AEmergency'], ['Communication', 'XAdminComms'], ['Notices', 'AdminNotices'], ['Class photos', 'AMoments'], ['Attendance', 'AdminAttendance'], ['Homework', 'AHomework'], ['Safe pickup', 'APickup'],
+      ['Academics'], ['Results', 'AResults'], ['Routine and calendar', 'ACalendar'], ['Events', 'AEvents'],
+      ['Money'], ['Fees', 'AdminFees'], ['Fee setup', 'AFeeSetup'],
+      ['Operations'], ['Students and families', 'AFamilies'], ['Meals', 'AMeals'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
+      ['Settings'], ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
+    ].map(([label, f]) => ({ label, isHead: !f, isLink: !!f, href: f ? f + '.dc.html' : '', bg: label === 'Emergency alert' ? '#EEF0FF' : 'transparent', fg: label === 'Emergency alert' ? '#4F46E5' : '#3A3A3C', weight: label === 'Emergency alert' ? '600' : '500' }));
     const st = this.state;
     const msgs = {
       'School closed': { title: 'School closed tomorrow, Tuesday 17 November', en: 'Because of heavy rain and waterlogging on roads near the school, classes are cancelled tomorrow. Homework will be posted in the app by 9 am.', bn: 'ভারী বৃষ্টি ও জলাবদ্ধতার কারণে আগামীকাল ক্লাস বন্ধ থাকবে। বাড়ির কাজ সকাল ৯টার মধ্যে অ্যাপে দেওয়া হবে।' },
@@ -128,7 +130,7 @@ class Component extends DCLogic {
       editing: st.step !== 'sent', sent: st.step === 'sent', confirm: st.step === 'confirm', notConfirm: st.step === 'edit',
       ask: () => this.setState({ step: 'confirm' }), cancel: () => this.setState({ step: 'edit' }), send: () => this.setState({ step: 'sent' }),
       reset: () => this.setState({ step: 'edit', called: false }),
-      clLabel: st.called ? 'Teachers notified' : 'Send call list to teachers', clBg: st.called ? '#248A3D' : '#4F46E5',
+      clLabel: st.called ? 'Teachers notified' : 'Send call list to teachers', clBg: st.called ? '#1E7B34' : '#4F46E5',
       callList: () => this.setState({ called: true }),
       noop: () => {}
     };

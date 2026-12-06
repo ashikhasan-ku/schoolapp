@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=390">
 <title>Parent mode: Feedback</title>
 <script src="./support.js"></script>
+<script src="./prefs.js"></script>
 <script src="./motion.js"></script>
 </head>
 <body>
@@ -27,8 +28,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
         <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>
       </a>
       <div>
-        <h1 style="margin: 0; font-size: 26px; font-weight: 700">Feedback</h1>
-        <p style="margin: 0; font-size: 13px; font-weight: 500; color: #8E8E93">Concept · Sample data</p>
+        <h1 style="margin: 0; font-size: 28px; font-weight: 700">Feedback</h1>
       </div>
     </div>
 
@@ -53,21 +53,21 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
           </div>
         </div>
         <label style="display: flex; flex-direction: column; gap: 8px">
-          <span class="lbl">Tell us more <span style="font-weight: 500; color: #6E6E73">(optional)</span></span>
+          <span class="lbl">Tell us more <span style="font-weight: 500; color: #636366">(optional)</span></span>
           <textarea rows="3" placeholder="Write in English or বাংলা" style="padding: 12px; line-height: 1.5"></textarea>
         </label>
         <button onClick="{{send}}" style="min-height: 52px; background: #4F46E5; color: #FFFFFF; border: 0; border-radius: 14px; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Send to the school</button>
-        <p style="margin: 0; font-size: 13px; color: #6E6E73; text-align: center">The right team sees it. You will get a reply here.</p>
+        <p style="margin: 0; font-size: 13px; color: #636366; text-align: center">The right team sees it. You will get a reply here.</p>
       </section>
     </sc-if>
 
     <sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
       <section class="card" style="display: flex; flex-direction: column; gap: 10px; padding: 20px 18px">
-        <div style="width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; background: #E8F6EC; color: #248A3D; border-radius: 50%">
+        <div style="width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; background: #E8F6EC; color: #1E7B34; border-radius: 50%">
           <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-11"></path></svg>
         </div>
         <h2 style="margin: 0; font-size: 20px; font-weight: 600">Sent to the {{team}}</h2>
-        <p style="margin: 0; font-size: 14px; color: #6E6E73">Usual reply time: within 1 school day. Reference FB-2041.</p>
+        <p style="margin: 0; font-size: 14px; color: #636366">Usual reply time: within 1 school day. Reference FB-2041.</p>
         <button onClick="{{reset}}" style="min-height: 44px; background: #EEF0FF; color: #4F46E5; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Send another</button>
       </section>
     </sc-if>
@@ -76,7 +76,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
     <sc-for list="{{history}}" as="h" hint-placeholder-count="3">
       <article class="card" style="display: flex; flex-direction: column; gap: 8px; padding: 14px 16px">
         <div style="display: flex; justify-content: space-between; gap: 8px; align-items: center">
-          <span style="font-size: 13px; font-weight: 600; color: #6E6E73">{{h.cat}} · {{h.date}}</span>
+          <span style="font-size: 13px; font-weight: 600; color: #636366">{{h.cat}} · {{h.date}}</span>
           <span style="padding: 4px 9px; background: {{h.bg}}; color: {{h.fg}}; border-radius: 9px; font-size: 13px; font-weight: 600">{{h.status}}</span>
         </div>
         <p style="margin: 0; font-size: 15px; font-weight: 600">{{h.text}}</p>
@@ -108,7 +108,7 @@ class Component extends DCLogic {
       { label: 'Calendar', href: 'XEvents.dc.html', d: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4' },
       { label: 'Fees', href: 'XPay.dc.html', d: 'M3 7h18v12H3zM3 11h18M7 15h3' },
       { label: 'Services', href: 'XServices.dc.html', d: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z' }
-    ].map((t) => ({ ...t, color: t.label === active ? '#4F46E5' : '#6E6E73', pill: 'transparent' }));
+    ].map((t) => ({ ...t, color: t.label === active ? '#4F46E5' : '#636366', pill: 'transparent' }));
     const map = {
       'Meals and canteen': { team: 'kitchen team', q: ['Food was cold', 'Portion too small', 'Allergy or food need', 'Loved the menu'] },
       'Transport': { team: 'transport desk', q: ['Bus was late', 'Driving safety', 'Change pickup stop'] },

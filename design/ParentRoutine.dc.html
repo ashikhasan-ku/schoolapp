@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Parent mode: Routine</title>
 <script src="./support.js"></script>
+<script src="./prefs.js"></script>
 <script src="./motion.js"></script>
 </head>
 <body>
@@ -23,8 +24,8 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
         <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>
       </a>
       <div>
-        <h1 style="margin: 0; font-size: 26px; font-weight: 700">Class routine</h1>
-        <p style="margin: 0; font-size: 13px; font-weight: 500; color: #8E8E93">Aanya · Class IV-B · Concept · Sample data</p>
+        <h1 style="margin: 0; font-size: 28px; font-weight: 700">Class routine</h1>
+        <p style="margin: 0; font-size: 13px; font-weight: 500; color: #636366">Aanya · Class IV-B</p>
       </div>
     </div>
     <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
@@ -41,7 +42,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
         <p style="margin: 0; width: 64px; font-size: 13px; font-weight: 600; color: #3A3A3C">{{c.time}}</p>
         <div>
           <p style="margin: 0; font-size: 16px; font-weight: 600">{{c.subject}}</p>
-          <p style="margin: 2px 0 0; font-size: 13px; color: #6E6E73">{{c.teacher}}</p>
+          <p style="margin: 2px 0 0; font-size: 13px; color: #636366">{{c.teacher}}</p>
         </div>
       </div>
     </sc-for>
@@ -72,7 +73,7 @@ class Component extends DCLogic {
       { label: 'Calendar', href: 'XEvents.dc.html', d: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4' },
       { label: 'Fees', href: 'XPay.dc.html', d: 'M3 7h18v12H3zM3 11h18M7 15h3' },
       { label: 'Services', href: 'XServices.dc.html', d: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z' }
-    ].map((t) => ({ ...t, color: t.label === active ? '#4F46E5' : '#6E6E73', pill: 'transparent' }));
+    ].map((t) => ({ ...t, color: t.label === active ? '#4F46E5' : '#636366', pill: 'transparent' }));
     const today = new Date(2026, 10, 16, 8, 0).getDay();
     const def = today <= 4 ? today : 0;
     const sel = this.state.day == null ? def : this.state.day;
@@ -84,8 +85,8 @@ class Component extends DCLogic {
     const subjects = [
       { subject: 'English', teacher: 'Ms. Tania Karim', color: '#4F46E5' },
       { subject: 'Mathematics', teacher: 'Ms. Farzana Ahmed', color: '#BE185D' },
-      { subject: 'Science', teacher: 'Mr. Imran Hossain', color: '#248A3D' },
-      { subject: 'Bangla', teacher: 'Ms. Sadia Noor', color: '#B25000' },
+      { subject: 'Science', teacher: 'Mr. Imran Hossain', color: '#1E7B34' },
+      { subject: 'Bangla', teacher: 'Ms. Sadia Noor', color: '#A34700' },
       { subject: 'Art', teacher: 'Mr. Rafiq Alam', color: '#D70015' }
     ];
     const classes = times.map((time, i) => ({ time, ...subjects[(i + sel + 4) % 5] }));

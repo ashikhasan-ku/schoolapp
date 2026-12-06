@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Staff mode: Messages</title>
 <script src="./support.js"></script>
+<script src="./prefs.js"></script>
 <script src="./motion.js"></script>
 </head>
 <body>
@@ -19,19 +20,18 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
 <div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
   <sc-if value="{{isList}}" hint-placeholder-val="{{ true }}">
     <div class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 22px 18px; display: flex; flex-direction: column; gap: 12px">
-      <p style="margin: 0; font-size: 13px; font-weight: 500; color: #AEAEB2">Concept · Sample data</p>
-      <h1 style="margin: 0; font-size: 26px; font-weight: 700">Parent messages</h1>
+      <h1 style="margin: 0; font-size: 28px; font-weight: 700">Parent messages</h1>
       <div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; background: #E8F6EC; border-radius: 14px">
-        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#248A3D" stroke-width="1.8" stroke-linecap="round"><path d="M12 7v5l3 3M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0"></path></svg>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E7B34" stroke-width="1.8" stroke-linecap="round"><path d="M12 7v5l3 3M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0"></path></svg>
         <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #1B6B30">Quiet hours start at 4 pm. Messages after that wait until morning, and parents are told when you will reply.</p>
       </div>
       <sc-for list="{{threads}}" as="m" hint-placeholder-count="4">
         <button onClick="{{m.open}}" style="display: flex; gap: 12px; align-items: center; padding: 14px; background: #FFFFFF; border: 0; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04); border-radius: 18px; font: inherit; text-align: left; cursor: pointer">
           <span aria-hidden="true" style="flex-shrink: 0; width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; background: {{m.bg}}; color: {{m.fg}}; border-radius: 50%; font-size: 16px; font-weight: 600">{{m.initial}}</span>
           <span style="flex: 1; min-width: 0">
-            <span style="display: flex; justify-content: space-between; gap: 8px"><span style="font-size: 15px; font-weight: 600; color: #1D1D1F">{{m.name}}</span><span style="font-size: 13px; color: #6E6E73">{{m.time}}</span></span>
+            <span style="display: flex; justify-content: space-between; gap: 8px"><span style="font-size: 15px; font-weight: 600; color: #1D1D1F">{{m.name}}</span><span style="font-size: 13px; color: #636366">{{m.time}}</span></span>
             <span style="display: block; font-size: 13px; font-weight: 500; color: {{m.fg}}">{{m.role}}</span>
-            <span style="display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 14px; color: #6E6E73">{{m.preview}}</span>
+            <span style="display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 14px; color: #636366">{{m.preview}}</span>
           </span>
           <sc-if value="{{m.unread}}" hint-placeholder-val="{{ false }}"><span style="flex-shrink: 0; width: 10px; height: 10px; background: #4F46E5; border-radius: 50%"></span></sc-if>
         </button>
@@ -46,7 +46,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
       </button>
       <div style="flex: 1">
         <p style="margin: 0; font-size: 16px; font-weight: 600">Nadia Rahman</p>
-        <p style="margin: 1px 0 0; font-size: 13px; color: #6E6E73">Mother of Aanya · IV-B</p>
+        <p style="margin: 1px 0 0; font-size: 13px; color: #636366">Mother of Aanya · IV-B</p>
       </div>
     </header>
     <div class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; gap: 10px">
@@ -60,7 +60,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
           <span aria-hidden="true" style="display: flex; align-items: center; gap: 3px">
             <sc-for list="{{wave}}" as="h" hint-placeholder-count="12"><span style="width: 3px; height: {{h}}px; background: #AEAEB2; border-radius: 2px"></span></sc-for>
           </span>
-          <span style="font-size: 13px; font-weight: 500; color: #6E6E73">0:18</span>
+          <span style="font-size: 13px; font-weight: 500; color: #636366">0:18</span>
         </div>
         <p style="margin: 0; padding-top: 8px; border-top: 1px solid #F0F0F4; font-size: 13px; line-height: 1.45; color: #3A3A3C"><b>Voice to text:</b> Thank you, madam. Can you send some practice sheets?</p>
       </div>
@@ -109,12 +109,12 @@ class Component extends DCLogic {
       { label: 'Attendance', href: 'TeacherAttendance.dc.html', d: 'M4 5h16v14H4zM8 12l3 3 5-6' },
       { label: 'Messages', href: 'TMessages.dc.html', d: 'M4 5h16v11H9l-5 4z' },
       { label: 'Homework', href: 'TeacherHomework.dc.html', d: 'M6 3h9l4 4v14H6zM9 12h7M9 16h7' }
-    ].map((t) => ({ ...t, color: t.label === active ? '#4F46E5' : '#6E6E73' }));
+    ].map((t) => ({ ...t, color: t.label === active ? '#4F46E5' : '#636366' }));
     const open = () => this.setState({ open: true });
     const threads = [
       { name: 'Nadia Rahman', role: 'Mother of Aanya · IV-B', initial: 'N', bg: '#EEF0FF', fg: '#4F46E5', preview: 'Voice message · 0:18', time: '6:05 pm', unread: true, open },
-      { name: 'Karim Hossain', role: 'Father of Arif · IV-A', initial: 'K', bg: '#E8F6EC', fg: '#248A3D', preview: 'Can Arif sit in the front row?', time: '4:40 pm', unread: true, open },
-      { name: 'School office', role: 'Admin', initial: 'O', bg: '#FFF4E5', fg: '#B25000', preview: 'Please submit Science marks by Friday', time: 'Mon', unread: false, open },
+      { name: 'Karim Hossain', role: 'Father of Arif · IV-A', initial: 'K', bg: '#E8F6EC', fg: '#1E7B34', preview: 'Can Arif sit in the front row?', time: '4:40 pm', unread: true, open },
+      { name: 'School office', role: 'Admin', initial: 'O', bg: '#FFF4E5', fg: '#A34700', preview: 'Please submit Science marks by Friday', time: 'Mon', unread: false, open },
       { name: 'Farhana Islam', role: 'Mother of Samira · IV-B', initial: 'F', bg: '#FFEFEE', fg: '#D70015', preview: 'Thank you for the update', time: 'Sun', unread: false, open }
     ];
     const quickText = ['I will send them tomorrow', 'Thank you for letting me know', 'Can we talk by phone?'];

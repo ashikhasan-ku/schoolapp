@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=390">
 <title>Parent mode: Attendance</title>
 <script src="./support.js"></script>
+<script src="./prefs.js"></script>
 <script src="./motion.js"></script>
 </head>
 <body>
@@ -25,8 +26,8 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
         <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>
       </a>
       <div>
-        <h1 style="margin: 0; font-size: 26px; font-weight: 700">Attendance</h1>
-        <p style="margin: 0; font-size: 13px; font-weight: 500; color: #8E8E93">Aanya · Class IV-B · Concept · Sample data</p>
+        <h1 style="margin: 0; font-size: 28px; font-weight: 700">Attendance</h1>
+        <p style="margin: 0; font-size: 13px; font-weight: 500; color: #636366">Aanya · Class IV-B</p>
       </div>
     </div>
 
@@ -39,14 +40,14 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
     <section class="card" style="padding: 16px">
       <h2 style="margin: 0 0 12px; font-size: 16px; font-weight: 600">November 2026</h2>
       <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; text-align: center">
-        <sc-for list="{{week}}" as="w" hint-placeholder-count="7"><p style="margin: 0 0 4px; font-size: 13px; font-weight: 600; color: #6E6E73">{{w}}</p></sc-for>
+        <sc-for list="{{week}}" as="w" hint-placeholder-count="7"><p style="margin: 0 0 4px; font-size: 13px; font-weight: 600; color: #636366">{{w}}</p></sc-for>
         <sc-for list="{{cells}}" as="c" hint-placeholder-count="30">
           <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 42px; background: {{c.bg}}; color: {{c.fg}}; border-radius: 10px; font-size: 14px; font-weight: 600">
             <span aria-label="{{c.day}} {{c.mark}}">{{c.day}}</span>
           </div>
         </sc-for>
       </div>
-      <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; font-size: 13px; color: #6E6E73"><span style="display: flex; align-items: center; gap: 6px"><i style="width: 10px; height: 10px; border-radius: 50%; background: #34C759"></i>Present</span><span style="display: flex; align-items: center; gap: 6px"><i style="width: 10px; height: 10px; border-radius: 50%; background: #FF3B30"></i>Absent</span><span style="display: flex; align-items: center; gap: 6px"><i style="width: 10px; height: 10px; border-radius: 50%; background: #FF9500"></i>Leave</span><span>· Fri and Sat are weekends</span></div>
+      <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; font-size: 13px; color: #636366"><span style="display: flex; align-items: center; gap: 6px"><i style="width: 10px; height: 10px; border-radius: 50%; background: #34C759"></i>Present</span><span style="display: flex; align-items: center; gap: 6px"><i style="width: 10px; height: 10px; border-radius: 50%; background: #FF3B30"></i>Absent</span><span style="display: flex; align-items: center; gap: 6px"><i style="width: 10px; height: 10px; border-radius: 50%; background: #FF9500"></i>Leave</span><span>· Fri and Sat are weekends</span></div>
     </section>
 
     <section class="card" style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border-color: #F7C5C1">
@@ -55,7 +56,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
         <span style="padding: 4px 9px; background: {{absBg}}; color: {{absFg}}; border-radius: 9px; font-size: 13px; font-weight: 600">{{absStatus}}</span>
       </div>
       <sc-if value="{{noReason}}" hint-placeholder-val="{{ true }}">
-        <p style="margin: 0; font-size: 13px; color: #6E6E73">Tell the class teacher why, so the record shows the right reason.</p>
+        <p style="margin: 0; font-size: 13px; color: #636366">Tell the class teacher why, so the record shows the right reason.</p>
         <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
           <sc-for list="{{reasons}}" as="r" hint-placeholder-count="3">
             <button onClick="{{r.pick}}" style="min-height: 44px; background: #FFFFFF; color: #1D1D1F; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{r.label}}</button>
@@ -90,14 +91,14 @@ class Component extends DCLogic {
       { label: 'Calendar', href: 'XEvents.dc.html', d: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4' },
       { label: 'Fees', href: 'XPay.dc.html', d: 'M3 7h18v12H3zM3 11h18M7 15h3' },
       { label: 'Services', href: 'XServices.dc.html', d: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z' }
-    ].map((t) => ({ ...t, color: t.label === active ? '#4F46E5' : '#6E6E73', pill: 'transparent' }));
+    ].map((t) => ({ ...t, color: t.label === active ? '#4F46E5' : '#636366', pill: 'transparent' }));
     const present = [1, 2, 4, 5, 8, 10, 11, 12, 15, 16];
     const cells = [];
     for (let day = 1; day <= 30; day++) {
       if (present.includes(day)) cells.push({ day, mark: 'Present', bg: '#E8F6EC', fg: '#1B6B30' });
       else if (day === 3) cells.push({ day, mark: 'Absent', bg: '#FFEFEE', fg: '#B3261E' });
       else if (day === 9) cells.push({ day, mark: 'Leave', bg: '#FFF4E5', fg: '#8A3B00' });
-      else cells.push({ day, mark: '', bg: 'transparent', fg: '#6E6E73' });
+      else cells.push({ day, mark: '', bg: 'transparent', fg: '#636366' });
     }
     const r = this.state.reason;
     return {

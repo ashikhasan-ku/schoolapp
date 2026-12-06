@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Parent mode: Bus tracking</title>
 <script src="./support.js"></script>
+<script src="./prefs.js"></script>
 <script src="./motion.js"></script>
 </head>
 <body>
@@ -20,13 +21,13 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
 </helmet>
 <div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
   <div class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 18px 18px 24px; display: flex; flex-direction: column; gap: 12px">
-    <p style="margin: 0; font-size: 13px; font-weight: 500; color: #AEAEB2">Concept · Sample data · Tap to preview each stage of the trip</p>
-    <div style="display: flex; gap: 6px">
-      <sc-for list="{{stages}}" as="s" hint-placeholder-count="3"><button onClick="{{s.pick}}" style="flex: 1; min-height: 34px; padding: 0 8px; background: {{s.bg}}; color: {{s.fg}}; border: 1px solid #D1D1D6; border-radius: 17px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{s.label}}</button></sc-for>
+    <a href="XServices.dc.html" aria-label="Back to Services" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 2px; min-height: 44px; margin: -8px 0 -6px -6px; padding: 0 6px; color: #4F46E5; font-size: 17px; font-weight: 400; text-decoration: none"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>Services</a>
+    <div role="tablist" aria-label="Preview each stage of the trip" style="display: flex; gap: 2px; padding: 3px; background: #EDEDF2; border-radius: 12px">
+      <sc-for list="{{stages}}" as="s" hint-placeholder-count="3"><button onClick="{{s.pick}}" style="flex: 1; min-height: 38px; padding: 0 8px; background: {{s.bg}}; color: {{s.fg}}; border: 0; box-shadow: {{s.shadow}}; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{s.label}}</button></sc-for>
     </div>
     <div>
-      <h1 style="margin: 0; font-size: 26px; font-weight: 700">Rayan’s bus home</h1>
-      <p style="margin: 2px 0 0; font-size: 13px; color: #6E6E73">Bus 4 · Route 4 · driver Abdul Karim · attendant Rupa Akter</p>
+      <h1 style="margin: 0; font-size: 28px; font-weight: 700">Rayan’s bus home</h1>
+      <p style="margin: 2px 0 0; font-size: 13px; color: #636366">Bus 4 · Route 4 · driver Abdul Karim · attendant Rupa Akter</p>
     </div>
 
     <div style="position: relative; height: 240px; overflow: hidden; background: #E9EFEA; border-radius: 22px">
@@ -61,7 +62,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
         </div>
         <span style="padding: 6px 10px; background: {{badgeBg}}; color: {{badgeFg}}; border-radius: 10px; font-size: 13px; font-weight: 600">{{badge}}</span>
       </div>
-      <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #6E6E73">{{note}}</p>
+      <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #636366">{{note}}</p>
       <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 4px">
         <sc-for list="{{stops}}" as="x" hint-placeholder-count="5">
           <div class="stop" style="font-weight: {{x.weight}}"><i style="background: {{x.fill}}; border: 3px solid {{x.ring}}; box-sizing: border-box"></i><span style="flex: 1">{{x.name}}</span><span style="color: {{x.timeFg}}">{{x.time}}</span></div>
@@ -71,12 +72,12 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
 
     <sc-if value="{{showAsk}}" hint-placeholder-val="{{ true }}">
       <button onClick="{{openSkip}}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 0 16px; background: #FFFFFF; border: 1px solid #D1D1D6; border-radius: 16px; font: inherit; text-align: left; cursor: pointer">
-        <span><span style="display: block; font-size: 15px; font-weight: 600; color: #1D1D1F">Not taking the bus today?</span><span style="display: block; font-size: 13px; color: #6E6E73">Tell the bus, the gate and the teacher in one tap</span></span>
+        <span><span style="display: block; font-size: 15px; font-weight: 600; color: #1D1D1F">Not taking the bus today?</span><span style="display: block; font-size: 13px; color: #636366">Tell the bus, the gate and the teacher in one tap</span></span>
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8E8E93" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
       </button>
     </sc-if>
     <sc-if value="{{showClosed}}" hint-placeholder-val="{{ false }}">
-      <p style="margin: 0; padding: 12px 14px; background: #FFFFFF; border: 0; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04); border-radius: 14px; font-size: 13px; line-height: 1.45; color: #6E6E73">Changes to today’s bus closed at 2:05 pm. For a last-minute change, call the transport desk. <span style="color: #4F46E5; font-weight: 600">Tap “Not started” above to see how it works before the cut-off.</span></p>
+      <p style="margin: 0; padding: 12px 14px; background: #FFFFFF; border: 0; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04); border-radius: 14px; font-size: 13px; line-height: 1.45; color: #636366">Changes to today’s bus closed at 2:05 pm. For a last-minute change, call the transport desk. <span style="color: #4F46E5; font-weight: 600">Tap “Not started” above to see how it works before the cut-off.</span></p>
     </sc-if>
     <sc-if value="{{showForm}}" hint-placeholder-val="{{ false }}">
       <section style="display: flex; flex-direction: column; gap: 12px; padding: 18px; background: #FFFFFF; border: 2px solid #4F46E5; border-radius: 20px">
@@ -90,7 +91,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
         <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600">Who is collecting him?</span>
           <div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{whos}}" as="c" hint-placeholder-count="3"><button onClick="{{c.pick}}" style="min-height: 40px; padding: 0 12px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{c.label}}</button></sc-for></div>
         </div>
-        <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #6E6E73">{{whoNote}}</p>
+        <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #636366">{{whoNote}}</p>
         <p style="margin: 0; padding: 10px 12px; background: #FFF4E5; border-radius: 10px; font-size: 13px; line-height: 1.45; color: #8A3B00">Changes close at 2:05 pm, one hour before the bus leaves. After that, please call the transport desk.</p>
         <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 8px">
           <button onClick="{{closeSkip}}" style="min-height: 48px; background: #FFFFFF; color: #4F46E5; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Cancel</button>
@@ -139,7 +140,7 @@ class Component extends DCLogic {
       { label: 'Calendar', href: 'XEvents.dc.html', d: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4' },
       { label: 'Fees', href: 'XPay.dc.html', d: 'M3 7h18v12H3zM3 11h18M7 15h3' },
       { label: 'Services', href: 'XServices.dc.html', d: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z' }
-    ].map((t) => ({ ...t, color: t.label === active ? '#4F46E5' : '#6E6E73', pill: 'transparent' }));
+    ].map((t) => ({ ...t, color: t.label === active ? '#4F46E5' : '#636366', pill: 'transparent' }));
     const sg = this.state.stage;
     const way = sg === 'way', done = sg === 'done', wait = sg === 'wait' || this.state.skip === 'done';
     const stopDefs = [
@@ -153,20 +154,20 @@ class Component extends DCLogic {
       name, time,
       fill: k === 'mine' ? '#D70015' : (k === 'past' && !wait) || (k === 'past' && name === 'School' && !wait) ? '#4F46E5' : '#FFFFFF',
       ring: k === 'mine' ? '#D70015' : '#4F46E5',
-      weight: k === 'mine' ? '800' : '500', timeFg: k === 'mine' ? '#1D1D1F' : '#6E6E73'
+      weight: k === 'mine' ? '800' : '500', timeFg: k === 'mine' ? '#1D1D1F' : '#636366'
     }));
     const stageDefs = [['wait', 'Not started'], ['way', 'On the way'], ['done', 'Dropped off']];
     return {
-      stages: stageDefs.map(([k, label]) => ({ label, bg: k === sg ? '#1D1D1F' : '#FFFFFF', fg: k === sg ? '#FFFFFF' : '#1D1D1F', pick: () => this.setState({ stage: k }) })),
+      stages: stageDefs.map(([k, label]) => ({ label, bg: k === sg ? '#FFFFFF' : 'transparent', fg: '#1D1D1F', shadow: k === sg ? '0 1px 3px rgba(0,0,0,0.12), 0 0 0 0.5px rgba(0,0,0,0.04)' : 'none', pick: () => this.setState({ stage: k }) })),
       stops,
       bx: wait ? 60 : way ? 170 : 225, by: wait ? 215 : way ? 112 : 70,
       doneD: wait ? 'M60 215V215' : way ? 'M60 215V150H170V112' : 'M60 215V150H170V70H225',
-      routeColor: wait ? '#AEAEB2' : '#4F46E5', busFill: wait ? '#6E6E73' : '#4F46E5',
+      routeColor: wait ? '#AEAEB2' : '#4F46E5', busFill: wait ? '#636366' : '#4F46E5',
       liveLabel: wait ? 'Not live yet' : way ? '● Live · updated just now' : 'Trip ended for Rayan',
-      liveBg: way ? '#248A3D' : '#FFFFFF', liveFg: way ? '#FFFFFF' : '#6E6E73',
+      liveBg: way ? '#1E7B34' : '#FFFFFF', liveFg: way ? '#FFFFFF' : '#636366',
       mapLabel: wait ? 'Map: Bus 4 is still at school' : way ? 'Map: Bus 4 is between Stop 1 and your stop' : 'Map: Bus 4 has passed your stop',
       sub: this.state.skip === 'done' ? 'Plan changed just now' : wait ? 'Rayan has not boarded yet' : way ? 'Rayan boarded at 3:02 pm' : 'Marked by attendant Rupa Akter',
-      subFg: wait ? '#6E6E73' : '#248A3D',
+      subFg: wait ? '#636366' : '#1E7B34',
       head: this.state.skip === 'done' ? 'Rayan is not taking the bus today' : wait ? 'Leaves school at 3:05 pm' : way ? 'Arrives in 9 min · 3:24 pm' : 'Rayan was dropped off at 3:24 pm',
       badge: this.state.skip === 'done' ? 'Not riding' : wait ? 'Not started' : way ? 'On time' : 'Home', badgeBg: wait ? '#F0F0F4' : '#E8F6EC', badgeFg: wait ? '#3A3A3C' : '#1B6B30',
       note: wait ? 'The map goes live when the driver taps Start trip in staff mode. You will get an alert when Rayan boards.' : way ? 'Trip started at 3:05 pm by driver Abdul Karim. The map follows the driver’s phone, so it stays live without a GPS box on the bus.' : 'You got an alert at 3:24 pm. If Rayan had not been marked off at his stop, the transport office would have been told at once.',
@@ -179,7 +180,7 @@ class Component extends DCLogic {
       whoNote: this.state.who === 'Someone else' ? 'Someone without a gate pass needs a one-time pickup code. We will take you there next.' : 'Both of you already have a gate pass, so the gate will hand him over.',
       whoShort: this.state.who === 'Me' ? 'you' : 'Karim Rahman',
       tabs,
-      track: this.state.alert ? '#248A3D' : '#E3E3E8',
+      track: this.state.alert ? '#1E7B34' : '#E3E3E8',
       knob: this.state.alert ? 'flex-end' : 'flex-start',
       toggle: () => this.setState({ alert: !this.state.alert })
     };

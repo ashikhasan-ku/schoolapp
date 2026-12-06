@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=390">
 <title>Parent mode: Services</title>
 <script src="./support.js"></script>
+<script src="./prefs.js"></script>
 <script src="./motion.js"></script>
 </head>
 <body>
@@ -16,7 +17,7 @@ body{margin:0}
 .scroll>*{flex-shrink:0}
 .tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:96px;color:#1D1D1F;font-size: 13px;font-weight:500;text-decoration:none;text-align:center}
 .ic{position:relative;width:56px;height:56px;display:flex;align-items:center;justify-content:center;border-radius:16px;box-shadow:0 4px 10px rgba(17,17,40,.12),inset 0 1px 0 rgba(255,255,255,.25)}
-.bn{font-family:'Hind Siliguri',sans-serif;font-size: 12px;font-weight:500;color:#8E8E93;line-height:1.1}
+.bn{font-family:'Hind Siliguri',sans-serif;font-size: 12px;font-weight:500;color:#636366;line-height:1.1}
 html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:#4F46E5!important}
 .strip{display:flex;gap:10px;overflow-x:auto;margin:0 -18px;padding:2px 18px 8px;scroll-padding:0 18px;scroll-snap-type:x mandatory;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
@@ -25,16 +26,16 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
 .action{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:96px;padding:14px;background:#FFFFFF;border-radius:18px;text-decoration:none;box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.04)}
 .aic{flex-shrink:0;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:12px}
 .badge{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#FF3B30;color:#FFFFFF;border:2px solid #FFFFFF;border-radius:10px;font-size:11px;font-weight:600}
+html[lang=bn] .bn{display:none}
 </style>
 </helmet>
 <div style="width: 390px; height: 100vh; height: 100dvh; box-sizing: border-box; display: flex; flex-direction: column; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
   <div class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 18px 18px 24px; display: flex; flex-direction: column; gap: 16px">
-    <p style="margin: 0; font-size: 13px; font-weight: 500; color: #AEAEB2">Concept · Sample data</p>
     <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px">
-      <h1 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -0.03em">Services</h1>
-      <span style="display: flex; align-items: center; gap: 6px; padding: 5px 10px 5px 5px; background: #FFFFFF; border-radius: 20px; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.05); font-size: 13px; font-weight: 500"><span aria-hidden="true" style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #FF9F6E, #FF5E7E); color: #FFFFFF; border-radius: 50%; font-size: 11px; font-weight: 600">AR</span>Aanya · IV-B</span>
+      <h1 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.03em">Services</h1>
+      <span style="display: flex; align-items: center; gap: 6px; padding: 5px 10px 5px 5px; background: #FFFFFF; border-radius: 20px; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.05); font-size: 13px; font-weight: 500"><span aria-hidden="true" style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #C2410C, #9F1239); color: #FFFFFF; border-radius: 50%; font-size: 11px; font-weight: 700">AR</span>Aanya · IV-B</span>
     </div>
-    <label style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; background: #EDEDF2; border-radius: 12px; color: #6E6E73">
+    <label style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; background: #EDEDF2; border-radius: 12px; color: #636366">
       <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 18a7 7 0 1 0 0-14a7 7 0 0 0 0 14zM20 20l-4-4"></path></svg>
       <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search services</span>
       <input value="{{q}}" onChange="{{search}}" placeholder="Search fees, bus, বাড়ির কাজ" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 16px; color: #1D1D1F; box-shadow: none">
@@ -58,7 +59,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
         <sc-for list="{{actions}}" as="a" hint-placeholder-count="4">
           <a href="{{a.href}}" class="action">
             <span class="aic" style="background: {{a.tint}}; color: {{a.fg}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{a.d}}"></path></svg></span>
-            <span style="min-width: 0"><span style="display: block; font-size: 15px; font-weight: 600; color: #1D1D1F">{{a.label}}</span><span style="display: block; font-size: 12px; color: #6E6E73">{{a.sub}}</span></span>
+            <span style="min-width: 0"><span style="display: block; font-size: 15px; font-weight: 600; color: #1D1D1F">{{a.label}}</span><span style="display: block; font-size: 12px; color: #636366">{{a.sub}}</span></span>
           </a>
         </sc-for>
       </div>
@@ -66,7 +67,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
 
     <sc-for list="{{groups}}" as="g" hint-placeholder-count="5">
       <section style="padding: 16px 8px 10px; background: #FFFFFF; border-radius: 22px; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04)">
-        <h2 style="margin: 0 0 14px 10px; font-size: 13px; font-weight: 600; color: #6E6E73">{{g.title}}</h2>
+        <h2 style="margin: 0 0 14px 10px; font-size: 13px; font-weight: 600; color: #636366">{{g.title}}</h2>
         <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 2px">
           <sc-for list="{{g.items}}" as="t" hint-placeholder-count="4">
             <a href="{{t.href}}" class="tile">
@@ -85,7 +86,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
       <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 40px 20px; text-align: center">
         <span aria-hidden="true" style="width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; background: #EEF0FF; color: #4F46E5; border-radius: 50%"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 18a7 7 0 1 0 0-14a7 7 0 0 0 0 14zM20 20l-4-4"></path></svg></span>
         <p style="margin: 0; font-size: 17px; font-weight: 600">No service called “{{q}}”</p>
-        <p style="margin: 0; font-size: 14px; color: #6E6E73">Try fees, bus, homework or results. You can also search in Bangla.</p>
+        <p style="margin: 0; font-size: 14px; color: #636366">Try fees, bus, homework or results. You can also search in Bangla.</p>
       </div>
     </sc-if>
   </div>
@@ -111,7 +112,7 @@ class Component extends DCLogic {
       { label: 'Calendar', href: 'XEvents.dc.html', d: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4' },
       { label: 'Fees', href: 'XPay.dc.html', d: 'M3 7h18v12H3zM3 11h18M7 15h3' },
       { label: 'Services', href: 'XServices.dc.html', d: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z' }
-    ].map((t) => ({ ...t, color: t.label === active ? '#4F46E5' : '#6E6E73', pill: 'transparent' }));
+    ].map((t) => ({ ...t, color: t.label === active ? '#4F46E5' : '#636366', pill: 'transparent' }));
     const raw = [
       { title: 'Every day', grad: 'linear-gradient(145deg, #818CF8, #4F46E5)', items: [
         { label: 'Notices', badge: '3', bn: 'নোটিশ', href: 'ParentNotices.dc.html', d: 'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0' },
@@ -146,15 +147,15 @@ class Component extends DCLogic {
       .map((g) => ({ ...g, items: g.items.map((t) => ({ later: false, ...t, hasBadge: !!t.badge })).filter((t) => !q || t.label.toLowerCase().includes(q) || t.bn.includes(q)) }))
       .filter((g) => g.items.length);
     const today = [
-      { kicker: 'Homework', big: '2 due', small: 'Maths and science · Thu', href: 'XHomework.dc.html', bg: 'linear-gradient(150deg, #F472B6, #BE185D)', d: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11' },
-      { kicker: 'Fees', big: 'BDT 7,800', small: 'November · due 30 Nov', href: 'XPay.dc.html', bg: 'linear-gradient(150deg, #FBBF24, #EA580C)', d: 'M3 7h18v12H3zM3 11h18M7 15h3' },
-      { kicker: 'Pickup', big: '3:15 pm', small: 'Salma Begum · one-time code', href: 'XPickup.dc.html', bg: 'linear-gradient(150deg, #4ADE80, #16A34A)', d: 'M12 3l8 3v6c0 5-3.5 8-8 9c-4.5-1-8-4-8-9V6zM9 12l2 2 4-4' },
-      { kicker: 'Lunch', big: 'Fish curry', small: 'Rice and dal · 12:30 pm', href: 'XMeals.dc.html', bg: 'linear-gradient(150deg, #38BDF8, #0369A1)', d: 'M4 11h16a8 8 0 0 1-16 0zM8 7c0-1 1-1.5 1-3M12 7c0-1 1-1.5 1-3M16 7c0-1 1-1.5 1-3' },
-      { kicker: 'Results', big: 'A−', small: 'Class test 2 · 412 of 500', href: 'XResults.dc.html', bg: 'linear-gradient(150deg, #818CF8, #4F46E5)', d: 'M4 20V10M10 20V4M16 20v-7M2 20h20' }
+      { kicker: 'Homework', big: '2 due', small: 'Maths and science · Thu', href: 'XHomework.dc.html', bg: 'linear-gradient(150deg, #C0266D, #831843)', d: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11' },
+      { kicker: 'Fees', big: 'BDT 7,800', small: 'November · due 30 Nov', href: 'XPay.dc.html', bg: 'linear-gradient(150deg, #C2410C, #8A2C0A)', d: 'M3 7h18v12H3zM3 11h18M7 15h3' },
+      { kicker: 'Pickup', big: '3:15 pm', small: 'Salma Begum · one-time code', href: 'XPickup.dc.html', bg: 'linear-gradient(150deg, #15803D, #14532D)', d: 'M12 3l8 3v6c0 5-3.5 8-8 9c-4.5-1-8-4-8-9V6zM9 12l2 2 4-4' },
+      { kicker: 'Lunch', big: 'Fish curry', small: 'Rice and dal · 12:30 pm', href: 'XMeals.dc.html', bg: 'linear-gradient(150deg, #0369A1, #0C4A6E)', d: 'M4 11h16a8 8 0 0 1-16 0zM8 7c0-1 1-1.5 1-3M12 7c0-1 1-1.5 1-3M16 7c0-1 1-1.5 1-3' },
+      { kicker: 'Results', big: 'A−', small: 'Class test 2 · 412 of 500', href: 'XResults.dc.html', bg: 'linear-gradient(150deg, #5B54EA, #3730A3)', d: 'M4 20V10M10 20V4M16 20v-7M2 20h20' }
     ];
     const actions = [
-      { label: 'Pay fees', sub: 'Card or bank, 2 taps', href: 'XPay.dc.html', tint: '#FFF4E5', fg: '#B25000', d: 'M3 7h18v12H3zM3 11h18M7 15h3' },
-      { label: 'Request leave', sub: 'Goes to the class teacher', href: 'XLeave.dc.html', tint: '#E8F6EC', fg: '#248A3D', d: 'M4 6h16v14H4zM4 10h16M10 13l4 4M14 13l-4 4' },
+      { label: 'Pay fees', sub: 'Card or bank, 2 taps', href: 'XPay.dc.html', tint: '#FFF4E5', fg: '#A34700', d: 'M3 7h18v12H3zM3 11h18M7 15h3' },
+      { label: 'Request leave', sub: 'Goes to the class teacher', href: 'XLeave.dc.html', tint: '#E8F6EC', fg: '#1E7B34', d: 'M4 6h16v14H4zM4 10h16M10 13l4 4M14 13l-4 4' },
       { label: 'Pickup code', sub: 'For someone else today', href: 'XPickup.dc.html', tint: '#EEF0FF', fg: '#4F46E5', d: 'M12 3l8 3v6c0 5-3.5 8-8 9c-4.5-1-8-4-8-9V6zM9 12l2 2 4-4' },
       { label: 'Message teacher', sub: 'Replies 8 am to 4 pm', href: 'XChat.dc.html', tint: '#FDF2F8', fg: '#BE185D', d: 'M4 5h16v11H9l-5 4z' }
     ];

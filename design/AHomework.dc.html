@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Admin: Homework</title>
 <script src="./support.js"></script>
+<script src="./prefs.js"></script>
 <script src="./motion.js"></script>
 </head>
 <body>
@@ -18,23 +19,22 @@ body{margin:0}
 .sl{width:80px;font-size:14px;font-weight:600}
 .chip{display:inline-block;padding:4px 9px;border-radius:9px;font-size: 13px;font-weight:600}
 .row{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1.2fr) minmax(0,1.5fr) minmax(0,1.6fr) 92px;gap:12px;align-items:center;padding:12px 4px;border-top:1px solid #F0F0F4}
-.th{font-size: 13px;font-weight:600;color:#6E6E73}
+.th{font-size: 13px;font-weight:600;color:#636366}
 html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:#4F46E5!important}
 </style>
 </helmet>
 <div style="min-height: 1100px; display: flex; flex-wrap: wrap; align-items: stretch; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
   <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: #FFFFFF; border-right: 1px solid #E5E5EA">
-    <div style="display: flex; align-items: center; gap: 10px; padding: 0 10px"><svg role="img" aria-label="Sunnydale School crest" width="30" height="34" viewBox="0 0 64 72" style="flex-shrink: 0; filter: drop-shadow(0 6px 14px rgba(55,48,163,0.28))"><defs><linearGradient id="sdgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"></stop><stop offset="1" stop-color="#312E81"></stop></linearGradient></defs><path d="M32 2L60 10V34C60 52 47 64 32 70C17 64 4 52 4 34V10Z" fill="url(#sdgd)"></path><path d="M32 6.5L55.5 13.2V34C55.5 49 45 59.5 32 65C19 59.5 8.5 49 8.5 34V13.2Z" fill="none" stroke="#FCD34D" stroke-opacity="0.85" stroke-width="1.4"></path><g stroke="#FCD34D" stroke-width="2.4" stroke-linecap="round"><path d="M32 17v4.5M20.5 22.5l2.8 3.2M43.5 22.5l-2.8 3.2M15.5 31.5h4.2M44.3 31.5h4.2"></path></g><path d="M22.5 36a9.5 9.5 0 0 1 19 0Z" fill="#FCD34D"></path><path d="M14 37.5C22 34.5 28 35.5 32 39.5C36 35.5 42 34.5 50 37.5V50C42 47 36 48 32 52C28 48 22 47 14 50Z" fill="#FFFFFF"></path><path d="M32 39.5V52" stroke="#C7D2FE" stroke-width="1.4"></path></svg><span><span style="display: block; font-size: 16px; font-weight: 600; letter-spacing: -0.01em">Sunnydale School</span><span style="display: block; font-size: 12px; color: #6E6E73">School admin</span></span></div>
-    <p style="margin: 2px 0 16px; padding: 0 12px; font-size: 13px; font-weight: 500; color: #AEAEB2">Concept · Sample data</p>
-    <sc-for list="{{menu}}" as="m" hint-placeholder-count="20">
-      <a href="{{m.href}}" style="display: flex; align-items: center; min-height: 38px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: 500; text-decoration: none">{{m.label}}</a>
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 10px; margin-bottom: 14px"><svg role="img" aria-label="Sunnydale School crest" width="30" height="34" viewBox="0 0 64 72" style="flex-shrink: 0; filter: drop-shadow(0 6px 14px rgba(55,48,163,0.28))"><defs><linearGradient id="sdgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"></stop><stop offset="1" stop-color="#312E81"></stop></linearGradient></defs><path d="M32 2L60 10V34C60 52 47 64 32 70C17 64 4 52 4 34V10Z" fill="url(#sdgd)"></path><path d="M32 6.5L55.5 13.2V34C55.5 49 45 59.5 32 65C19 59.5 8.5 49 8.5 34V13.2Z" fill="none" stroke="#FCD34D" stroke-opacity="0.85" stroke-width="1.4"></path><g stroke="#FCD34D" stroke-width="2.4" stroke-linecap="round"><path d="M32 17v4.5M20.5 22.5l2.8 3.2M43.5 22.5l-2.8 3.2M15.5 31.5h4.2M44.3 31.5h4.2"></path></g><path d="M22.5 36a9.5 9.5 0 0 1 19 0Z" fill="#FCD34D"></path><path d="M14 37.5C22 34.5 28 35.5 32 39.5C36 35.5 42 34.5 50 37.5V50C42 47 36 48 32 52C28 48 22 47 14 50Z" fill="#FFFFFF"></path><path d="M32 39.5V52" stroke="#C7D2FE" stroke-width="1.4"></path></svg><span><span style="display: block; font-size: 16px; font-weight: 600; letter-spacing: -0.01em">Sunnydale School</span><span style="display: block; font-size: 12px; color: #636366">School admin</span></span></div>
+    <sc-for list="{{menu}}" as="m" hint-placeholder-count="25">
+      <sc-if value="{{m.isHead}}" hint-placeholder-val="{{ false }}"><p style="margin: 14px 0 4px; padding: 0 12px; font-size: 12px; font-weight: 600; color: #636366">{{m.label}}</p></sc-if><sc-if value="{{m.isLink}}" hint-placeholder-val="{{ true }}"><a href="{{m.href}}" style="display: flex; align-items: center; min-height: 36px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: {{m.weight}}; text-decoration: none">{{m.label}}</a></sc-if>
     </sc-for>
   </nav>
 
   <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px clamp(16px, 3vw, 36px); display: flex; flex-direction: column; gap: 18px">
     <div>
       <h1 style="margin: 0; font-size: 30px; font-weight: 700">Homework</h1>
-      <p style="margin: 4px 0 0; font-size: 15px; color: #6E6E73">Post homework for any class. Teachers with staff mode post the same from their phone. Both appear in one list and on the same parent screen.</p>
+      <p style="margin: 4px 0 0; font-size: 15px; color: #636366">Post homework for any class. Teachers with staff mode post the same from their phone. Both appear in one list and on the same parent screen.</p>
     </div>
 
     <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
@@ -56,11 +56,11 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
           <button style="min-height: 42px; padding: 0 14px; background: #EEF0FF; color: #4F46E5; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Attach worksheet</button>
         </div>
         <button onClick="{{toggleRemind}}" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 14px; background: #F6F6F9; border: 0; border-radius: 12px; font: inherit; text-align: left; cursor: pointer">
-          <span style="flex: 1; font-size: 14px; font-weight: 600; color: #1D1D1F">Remind families the evening before it is due <span style="font-weight: 500; color: #6E6E73">· only those who have not marked it done</span></span>
+          <span style="flex: 1; font-size: 14px; font-weight: 600; color: #1D1D1F">Remind families the evening before it is due <span style="font-weight: 500; color: #636366">· only those who have not marked it done</span></span>
           <span aria-hidden="true" style="width: 48px; height: 28px; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: {{knob}}; background: {{track}}; border-radius: 14px"><span style="width: 22px; height: 22px; background: #FFFFFF; border-radius: 50%"></span></span>
         </button>
         <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
-          <p style="margin: 0; font-size: 14px; color: #6E6E73">Class {{target}} · reaches {{families}} families</p>
+          <p style="margin: 0; font-size: 14px; color: #636366">Class {{target}} · reaches {{families}} families</p>
           <button onClick="{{post}}" style="min-height: 48px; padding: 0 22px; background: {{postBg}}; color: #FFFFFF; border: 0; border-radius: 12px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{postLabel}}</button>
         </div>
       </section>
@@ -69,12 +69,12 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
         <p style="margin: 0 0 12px; text-align: center; font-size: 13px; font-weight: 600; color: #FFFFFF">What parents see</p>
         <article style="display: flex; flex-direction: column; gap: 10px; padding: 16px; background: #FFFFFF; border-radius: 18px">
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
-            <span class="chip" style="background: #E8F6EC; color: #248A3D">{{subject}}</span>
-            <span style="font-size: 13px; font-weight: 500; color: #6E6E73">Due {{due}}</span>
+            <span class="chip" style="background: #E8F6EC; color: #1E7B34">{{subject}}</span>
+            <span style="font-size: 13px; font-weight: 500; color: #636366">Due {{due}}</span>
           </div>
           <p style="margin: 0; font-size: 15px; line-height: 1.4; font-weight: 600">{{task}}</p>
-          <p style="margin: 0; font-size: 13px; color: #6E6E73">Posted by the school office</p>
-          <span style="display: flex; align-items: center; justify-content: center; min-height: 42px; border: 1px solid #BFE5CB; border-radius: 12px; font-size: 13px; font-weight: 600; color: #248A3D">Mark as done</span>
+          <p style="margin: 0; font-size: 13px; color: #636366">Posted by the school office</p>
+          <span style="display: flex; align-items: center; justify-content: center; min-height: 42px; border: 1px solid #BFE5CB; border-radius: 12px; font-size: 13px; font-weight: 600; color: #1E7B34">Mark as done</span>
         </article>
         <p style="margin: 12px 4px 0; font-size: 13px; line-height: 1.45; color: #D1D1D6">Parents tap “Mark as done”. You see the count below.</p>
       </section>
@@ -84,16 +84,16 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
       <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 8px">
         <div>
           <h2 style="margin: 0; font-size: 18px; font-weight: 600">Posted homework</h2>
-          <p style="margin: 3px 0 0; font-size: 13px; color: #6E6E73">From the admin panel and from teachers’ staff mode</p>
+          <p style="margin: 3px 0 0; font-size: 13px; color: #636366">From the admin panel and from teachers’ staff mode</p>
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 6px">
-          <sc-for list="{{filters}}" as="f" hint-placeholder-count="3"><button onClick="{{f.pick}}" style="min-height: 36px; padding: 0 12px; background: {{f.bg}}; color: {{f.fg}}; border: 1px solid #D1D1D6; border-radius: 18px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{f.label}}</button></sc-for>
+          <sc-for list="{{filters}}" as="f" hint-placeholder-count="3"><button onClick="{{f.pick}}" style="min-height: 40px; padding: 0 14px; background: {{f.bg}}; color: {{f.fg}}; border: 1px solid #D1D1D6; border-radius: 18px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{f.label}}</button></sc-for>
         </div>
       </div>
       <div class="row" style="border-top: 0; padding-top: 0"><span class="th">Homework</span><span class="th">Due</span><span class="th">Posted by</span><span class="th">Marked done by families</span><span class="th"></span></div>
       <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
         <div class="row">
-          <span style="min-width: 0"><span style="display: block; font-size: 14px; font-weight: 600">{{r.task}}</span><span style="display: block; margin-top: 2px; font-size: 13px; color: #6E6E73">Class {{r.cls}} · {{r.subject}}</span></span>
+          <span style="min-width: 0"><span style="display: block; font-size: 14px; font-weight: 600">{{r.task}}</span><span style="display: block; margin-top: 2px; font-size: 13px; color: #636366">Class {{r.cls}} · {{r.subject}}</span></span>
           <span style="font-size: 13px; color: {{r.dueFg}}; font-weight: 500">{{r.due}}</span>
           <span style="min-width: 0"><span style="display: block; font-size: 13px; font-weight: 600">{{r.by}}</span><span class="chip" style="margin-top: 3px; background: {{r.srcBg}}; color: {{r.srcFg}}">{{r.src}}</span></span>
           <span>
@@ -102,11 +102,11 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
           </span>
           <span>
             <sc-if value="{{r.canRemind}}" hint-placeholder-val="{{ false }}"><button onClick="{{r.remind}}" style="min-height: 36px; padding: 0 12px; background: #FFFFFF; color: #4F46E5; border: 1px solid #D1D1D6; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Remind</button></sc-if>
-            <sc-if value="{{r.reminded}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; font-weight: 600; color: #248A3D">Reminder sent</span></sc-if>
+            <sc-if value="{{r.reminded}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; font-weight: 600; color: #1E7B34">Reminder sent</span></sc-if>
           </span>
         </div>
       </sc-for>
-      <p style="margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: #6E6E73">Reminders go only to families who have not marked the homework done. Teachers see the same counts in staff mode.</p>
+      <p style="margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: #636366">Reminders go only to families who have not marked the homework done. Teachers see the same counts in staff mode.</p>
     </section>
   </main>
 </div>
@@ -118,11 +118,13 @@ class Component extends DCLogic {
     const st = this.state;
     const active = 'Homework';
     const menu = [
-      ['Dashboard', 'AdminDashboard'], ['Emergency alert', 'AEmergency'], ['Communication', 'XAdminComms'], ['Notices', 'AdminNotices'], ['Class photos', 'AMoments'], ['Students and families', 'AFamilies'],
-      ['Attendance', 'AdminAttendance'], ['Homework', 'AHomework'], ['Safe pickup', 'APickup'], ['Results', 'AResults'], ['Routine and calendar', 'ACalendar'], ['Events', 'AEvents'],
-      ['Meals', 'AMeals'], ['Fees', 'AdminFees'], ['Fee setup', 'AFeeSetup'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
-      ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
-    ].map(([label, f]) => ({ label, href: f + '.dc.html', bg: label === active ? '#EEF0FF' : 'transparent', fg: label === active ? '#4F46E5' : '#3A3A3C' }));
+      ['Dashboard', 'AdminDashboard'],
+      ['Daily'], ['Emergency alert', 'AEmergency'], ['Communication', 'XAdminComms'], ['Notices', 'AdminNotices'], ['Class photos', 'AMoments'], ['Attendance', 'AdminAttendance'], ['Homework', 'AHomework'], ['Safe pickup', 'APickup'],
+      ['Academics'], ['Results', 'AResults'], ['Routine and calendar', 'ACalendar'], ['Events', 'AEvents'],
+      ['Money'], ['Fees', 'AdminFees'], ['Fee setup', 'AFeeSetup'],
+      ['Operations'], ['Students and families', 'AFamilies'], ['Meals', 'AMeals'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
+      ['Settings'], ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
+    ].map(([label, f]) => ({ label, isHead: !f, isLink: !!f, href: f ? f + '.dc.html' : '', bg: label === active ? '#EEF0FF' : 'transparent', fg: label === active ? '#4F46E5' : '#3A3A3C', weight: label === active ? '600' : '500' }));
     const chip = (list, key) => list.map((label) => ({ label, bg: label === st[key] ? '#1D1D1F' : '#FFFFFF', fg: label === st[key] ? '#FFFFFF' : '#1D1D1F', pick: () => this.setState({ [key]: label, posted: false }) }));
     const allSec = st.sec === 'All sections';
     const target = allSec ? st.cls + ', all sections' : st.cls + '-' + st.sec;
@@ -144,7 +146,7 @@ class Component extends DCLogic {
       const isRem = st.reminded.includes(d.id);
       return {
         ...d, pct,
-        bar: pct >= 75 ? '#248A3D' : pct >= 40 ? '#C27C00' : '#D70015',
+        bar: pct >= 75 ? '#1E7B34' : pct >= 40 ? '#A35F00' : '#D70015',
         dueFg: d.due === 'Today' ? '#D70015' : '#3A3A3C',
         canRemind: d.open && pct < 75 && d.done > 0 && !isRem, reminded: isRem,
         remind: () => this.setState({ reminded: [...st.reminded, d.id] })
@@ -159,10 +161,10 @@ class Component extends DCLogic {
       filters: ['All', 'Posted by office', 'Posted by teachers'].map((label) => ({ label, bg: label === st.filter ? '#1D1D1F' : '#FFFFFF', fg: label === st.filter ? '#FFFFFF' : '#1D1D1F', pick: () => this.setState({ filter: label }) })),
       subject: st.subject, due: st.due, task: st.task,
       setTask: (e) => this.setState({ task: e.target.value, posted: false }),
-      track: st.remind ? '#248A3D' : '#E3E3E8', knob: st.remind ? 'flex-end' : 'flex-start',
+      track: st.remind ? '#1E7B34' : '#E3E3E8', knob: st.remind ? 'flex-end' : 'flex-start',
       toggleRemind: () => this.setState({ remind: !st.remind }),
       postLabel: st.posted ? 'Posted to ' + families + ' families' : 'Post homework',
-      postBg: st.posted ? '#248A3D' : '#4F46E5',
+      postBg: st.posted ? '#1E7B34' : '#4F46E5',
       post: () => this.setState({ posted: true })
     };
   }

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Admin: Safe pickup</title>
 <script src="./support.js"></script>
+<script src="./prefs.js"></script>
 <script src="./motion.js"></script>
 </head>
 <body>
@@ -20,24 +21,23 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
 </helmet>
 <div style="min-height: 900px; display: flex; flex-wrap: wrap; align-items: stretch; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
   <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: #FFFFFF; border-right: 1px solid #E5E5EA">
-    <div style="display: flex; align-items: center; gap: 10px; padding: 0 10px"><svg role="img" aria-label="Sunnydale School crest" width="30" height="34" viewBox="0 0 64 72" style="flex-shrink: 0; filter: drop-shadow(0 6px 14px rgba(55,48,163,0.28))"><defs><linearGradient id="sdgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"></stop><stop offset="1" stop-color="#312E81"></stop></linearGradient></defs><path d="M32 2L60 10V34C60 52 47 64 32 70C17 64 4 52 4 34V10Z" fill="url(#sdgd)"></path><path d="M32 6.5L55.5 13.2V34C55.5 49 45 59.5 32 65C19 59.5 8.5 49 8.5 34V13.2Z" fill="none" stroke="#FCD34D" stroke-opacity="0.85" stroke-width="1.4"></path><g stroke="#FCD34D" stroke-width="2.4" stroke-linecap="round"><path d="M32 17v4.5M20.5 22.5l2.8 3.2M43.5 22.5l-2.8 3.2M15.5 31.5h4.2M44.3 31.5h4.2"></path></g><path d="M22.5 36a9.5 9.5 0 0 1 19 0Z" fill="#FCD34D"></path><path d="M14 37.5C22 34.5 28 35.5 32 39.5C36 35.5 42 34.5 50 37.5V50C42 47 36 48 32 52C28 48 22 47 14 50Z" fill="#FFFFFF"></path><path d="M32 39.5V52" stroke="#C7D2FE" stroke-width="1.4"></path></svg><span><span style="display: block; font-size: 16px; font-weight: 600; letter-spacing: -0.01em">Sunnydale School</span><span style="display: block; font-size: 12px; color: #6E6E73">School admin</span></span></div>
-    <p style="margin: 2px 0 16px; padding: 0 12px; font-size: 13px; font-weight: 500; color: #AEAEB2">Concept · Sample data</p>
-    <sc-for list="{{menu}}" as="m" hint-placeholder-count="20">
-      <a href="{{m.href}}" style="display: flex; align-items: center; min-height: 38px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: 500; text-decoration: none">{{m.label}}</a>
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 10px; margin-bottom: 14px"><svg role="img" aria-label="Sunnydale School crest" width="30" height="34" viewBox="0 0 64 72" style="flex-shrink: 0; filter: drop-shadow(0 6px 14px rgba(55,48,163,0.28))"><defs><linearGradient id="sdgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"></stop><stop offset="1" stop-color="#312E81"></stop></linearGradient></defs><path d="M32 2L60 10V34C60 52 47 64 32 70C17 64 4 52 4 34V10Z" fill="url(#sdgd)"></path><path d="M32 6.5L55.5 13.2V34C55.5 49 45 59.5 32 65C19 59.5 8.5 49 8.5 34V13.2Z" fill="none" stroke="#FCD34D" stroke-opacity="0.85" stroke-width="1.4"></path><g stroke="#FCD34D" stroke-width="2.4" stroke-linecap="round"><path d="M32 17v4.5M20.5 22.5l2.8 3.2M43.5 22.5l-2.8 3.2M15.5 31.5h4.2M44.3 31.5h4.2"></path></g><path d="M22.5 36a9.5 9.5 0 0 1 19 0Z" fill="#FCD34D"></path><path d="M14 37.5C22 34.5 28 35.5 32 39.5C36 35.5 42 34.5 50 37.5V50C42 47 36 48 32 52C28 48 22 47 14 50Z" fill="#FFFFFF"></path><path d="M32 39.5V52" stroke="#C7D2FE" stroke-width="1.4"></path></svg><span><span style="display: block; font-size: 16px; font-weight: 600; letter-spacing: -0.01em">Sunnydale School</span><span style="display: block; font-size: 12px; color: #636366">School admin</span></span></div>
+    <sc-for list="{{menu}}" as="m" hint-placeholder-count="25">
+      <sc-if value="{{m.isHead}}" hint-placeholder-val="{{ false }}"><p style="margin: 14px 0 4px; padding: 0 12px; font-size: 12px; font-weight: 600; color: #636366">{{m.label}}</p></sc-if><sc-if value="{{m.isLink}}" hint-placeholder-val="{{ true }}"><a href="{{m.href}}" style="display: flex; align-items: center; min-height: 36px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: {{m.weight}}; text-decoration: none">{{m.label}}</a></sc-if>
     </sc-for>
   </nav>
   <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px clamp(16px, 3vw, 36px); display: flex; flex-direction: column; gap: 18px">
     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
       <div>
         <h1 style="margin: 0; font-size: 30px; font-weight: 700">Safe pickup</h1>
-        <p style="margin: 4px 0 0; font-size: 15px; color: #6E6E73">The gate scans a daily pass or types a one-time code. The app checks who may collect the child, and the parent gets an alert.</p>
+        <p style="margin: 4px 0 0; font-size: 15px; color: #636366">The gate scans a daily pass or types a one-time code. The app checks who may collect the child, and the parent gets an alert.</p>
       </div>
-      <span style="padding: 8px 14px; background: #E8F6EC; color: #248A3D; border-radius: 20px; font-size: 13px; font-weight: 600">Main gate · open</span>
+      <span style="padding: 8px 14px; background: #E8F6EC; color: #1E7B34; border-radius: 20px; font-size: 13px; font-weight: 600">Main gate · open</span>
     </div>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px">
-      <div style="padding: 16px; background: #FFFFFF; border: 0; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04); border-radius: 16px"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #6E6E73">Handed over</p><p style="margin: 4px 0 0; font-size: 26px; font-weight: 700">{{handed}}</p></div>
-      <div style="padding: 16px; background: #FFFFFF; border: 0; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04); border-radius: 16px"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #6E6E73">Still in school</p><p style="margin: 4px 0 0; font-size: 26px; font-weight: 700">{{waiting}}</p></div>
-      <div style="padding: 16px; background: #FFFFFF; border: 0; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04); border-radius: 16px"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #6E6E73">On buses</p><p style="margin: 4px 0 0; font-size: 26px; font-weight: 700">412</p></div>
+      <div style="padding: 16px; background: #FFFFFF; border: 0; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04); border-radius: 16px"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #636366">Handed over</p><p style="margin: 4px 0 0; font-size: 26px; font-weight: 700">{{handed}}</p></div>
+      <div style="padding: 16px; background: #FFFFFF; border: 0; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04); border-radius: 16px"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #636366">Still in school</p><p style="margin: 4px 0 0; font-size: 26px; font-weight: 700">{{waiting}}</p></div>
+      <div style="padding: 16px; background: #FFFFFF; border: 0; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04); border-radius: 16px"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #636366">On buses</p><p style="margin: 4px 0 0; font-size: 26px; font-weight: 700">412</p></div>
       <div style="padding: 16px; background: #FFEFEE; border-radius: 16px"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #B3261E">Stopped at gate</p><p style="margin: 4px 0 0; font-size: 26px; font-weight: 700; color: #B3261E">1</p></div>
     </div>
     <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
@@ -66,7 +66,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
             <p style="margin: 0; font-size: 14px; color: #3A3A3C">Collecting <b style="color: #1D1D1F">Aanya Rahman · IV-B</b></p>
             <sc-if value="{{ok}}" hint-placeholder-val="{{ true }}">
               <sc-if value="{{needId}}" hint-placeholder-val="{{ true }}">
-                <button onClick="{{toggleId}}" aria-pressed="{{idOn}}" style="display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 12px; background: #FFFFFF; color: #1D1D1F; border: 1px solid #BFE5CB; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; text-align: left; cursor: pointer"><span style="flex-shrink: 0; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; background: {{idBox}}; border: 2px solid #248A3D; border-radius: 6px; color: #FFFFFF; font-size: 14px">{{idTick}}</span>Checked her ID: the name reads Salma Begum</button>
+                <button onClick="{{toggleId}}" aria-pressed="{{idOn}}" style="display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 12px; background: #FFFFFF; color: #1D1D1F; border: 1px solid #BFE5CB; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; text-align: left; cursor: pointer"><span style="flex-shrink: 0; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; background: {{idBox}}; border: 2px solid #1E7B34; border-radius: 6px; color: #FFFFFF; font-size: 14px">{{idTick}}</span>Checked her ID: the name reads Salma Begum</button>
               </sc-if>
               <sc-if value="{{notHanded}}" hint-placeholder-val="{{ true }}">
                 <button onClick="{{hand}}" style="min-height: 50px; border: 0; border-radius: 12px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; background: {{handBg}}; color: #FFFFFF">Hand over Aanya</button>
@@ -84,18 +84,18 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
             </sc-if>
           </div>
         </div>
-        <p style="margin: 0; font-size: 13px; color: #6E6E73">Works on a tablet or phone at the gate. Daily passes change every day. One-time codes work once, today only, and lock after 3 wrong tries.</p>
+        <p style="margin: 0; font-size: 13px; color: #636366">Works on a tablet or phone at the gate. Daily passes change every day. One-time codes work once, today only, and lock after 3 wrong tries.</p>
       </section>
       <section class="panel" style="flex: 2 1 300px; min-width: 0; gap: 4px">
         <p class="lbl" style="font-size: 18px; padding-bottom: 8px">Today at the gate</p>
         <sc-for list="{{log}}" as="l" hint-placeholder-count="6">
           <div style="display: flex; align-items: center; gap: 10px; min-height: 52px; border-top: 1px solid #F0F0F4">
             <span style="flex-shrink: 0; width: 10px; height: 10px; background: {{l.dot}}; border-radius: 50%"></span>
-            <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 14px; font-weight: 600">{{l.child}}</span><span style="display: block; font-size: 13px; color: #6E6E73">{{l.who}}</span></span>
-            <span style="font-size: 13px; color: #6E6E73">{{l.time}}</span>
+            <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 14px; font-weight: 600">{{l.child}}</span><span style="display: block; font-size: 13px; color: #636366">{{l.who}}</span></span>
+            <span style="font-size: 13px; color: #636366">{{l.time}}</span>
           </div>
         </sc-for>
-        <a href="AFamilies.dc.html" style="padding-top: 10px; font-size: 13px; font-weight: 600; color: #4F46E5">Approve new guardians in Students and families</a>
+        <a href="AFamilies.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; font-weight: 600; color: #4F46E5">Approve new guardians in Students and families</a>
       </section>
     </div>
   </main>
@@ -106,35 +106,37 @@ class Component extends DCLogic {
   state = { demo: 'One-time code', handed: false, idOk: false };
   renderVals() {
     const menu = [
-      ['Dashboard', 'AdminDashboard'], ['Emergency alert', 'AEmergency'], ['Communication', 'XAdminComms'], ['Notices', 'AdminNotices'], ['Class photos', 'AMoments'], ['Students and families', 'AFamilies'],
-      ['Attendance', 'AdminAttendance'], ['Homework', 'AHomework'], ['Safe pickup', 'APickup'], ['Results', 'AResults'], ['Routine and calendar', 'ACalendar'], ['Events', 'AEvents'],
-      ['Meals', 'AMeals'], ['Fees', 'AdminFees'], ['Fee setup', 'AFeeSetup'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
-      ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
-    ].map(([label, f]) => ({ label, href: f + '.dc.html', bg: label === 'Safe pickup' ? '#EEF0FF' : 'transparent', fg: label === 'Safe pickup' ? '#4F46E5' : '#3A3A3C' }));
+      ['Dashboard', 'AdminDashboard'],
+      ['Daily'], ['Emergency alert', 'AEmergency'], ['Communication', 'XAdminComms'], ['Notices', 'AdminNotices'], ['Class photos', 'AMoments'], ['Attendance', 'AdminAttendance'], ['Homework', 'AHomework'], ['Safe pickup', 'APickup'],
+      ['Academics'], ['Results', 'AResults'], ['Routine and calendar', 'ACalendar'], ['Events', 'AEvents'],
+      ['Money'], ['Fees', 'AdminFees'], ['Fee setup', 'AFeeSetup'],
+      ['Operations'], ['Students and families', 'AFamilies'], ['Meals', 'AMeals'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
+      ['Settings'], ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
+    ].map(([label, f]) => ({ label, isHead: !f, isLink: !!f, href: f ? f + '.dc.html' : '', bg: label === 'Safe pickup' ? '#EEF0FF' : 'transparent', fg: label === 'Safe pickup' ? '#4F46E5' : '#3A3A3C', weight: label === 'Safe pickup' ? '600' : '500' }));
     const st = this.state;
     const code = st.demo === 'One-time code', daily = st.demo === 'Daily pass', wrong = st.demo === 'Wrong code';
     const ok = code || daily;
     const res = code
-      ? { head: 'Code valid · one-time pickup', bg: '#E8F6EC', line: '#248A3D', fg: '#1B6B30', ini: 'SB', who: 'Salma Begum', rel: 'Family friend · code made by Nadia Rahman (mother) at 11:20 am' }
+      ? { head: 'Code valid · one-time pickup', bg: '#E8F6EC', line: '#1E7B34', fg: '#1B6B30', ini: 'SB', who: 'Salma Begum', rel: 'Family friend · code made by Nadia Rahman (mother) at 11:20 am' }
       : daily
-      ? { head: 'Daily pass · approved to collect', bg: '#E8F6EC', line: '#248A3D', fg: '#1B6B30', ini: 'RH', who: 'Rafiq Hasan', rel: 'Uncle · approved by Nadia Rahman · photo checked' }
+      ? { head: 'Daily pass · approved to collect', bg: '#E8F6EC', line: '#1E7B34', fg: '#1B6B30', ini: 'RH', who: 'Rafiq Hasan', rel: 'Uncle · approved by Nadia Rahman · photo checked' }
       : { head: 'Code not valid. Do not hand over.', bg: '#FFEFEE', line: '#D70015', fg: '#B3261E', ini: '?', who: 'No match for today', rel: '2 tries left, then the code locks' };
     const canHand = daily || st.idOk;
     const log = [
       { child: 'Rayan Rahman · VII-A', who: 'School bus, route 4', time: '3:05 pm', dot: '#0071A4' },
-      { child: 'Tasnim Ara · IV-B', who: 'Mother · Shirin Ara', time: '3:09 pm', dot: '#248A3D' },
-      { child: 'Zayan Ahmed · IV-B', who: 'One-time code · Aunt Lubna · ID checked', time: '3:11 pm', dot: '#248A3D' },
-      { child: 'Arif Karim · IV-A', who: 'Father · Karim Hossain · daily pass · planned in the app', time: '3:10 pm', dot: '#248A3D' },
+      { child: 'Tasnim Ara · IV-B', who: 'Mother · Shirin Ara', time: '3:09 pm', dot: '#1E7B34' },
+      { child: 'Zayan Ahmed · IV-B', who: 'One-time code · Aunt Lubna · ID checked', time: '3:11 pm', dot: '#1E7B34' },
+      { child: 'Arif Karim · IV-A', who: 'Father · Karim Hossain · daily pass · planned in the app', time: '3:10 pm', dot: '#1E7B34' },
       { child: 'Sadman Sakib · V-A', who: 'Stopped · wrong code · mother called', time: '3:12 pm', dot: '#D70015' },
-      { child: 'Tahsin Rahman · IV-C', who: 'Father · Kamal Rahman', time: '3:14 pm', dot: '#248A3D' }
+      { child: 'Tahsin Rahman · IV-C', who: 'Father · Kamal Rahman', time: '3:14 pm', dot: '#1E7B34' }
     ];
-    if (st.handed && ok) log.push({ child: 'Aanya Rahman · IV-B', who: code ? 'One-time code 482 915 · Salma Begum · ID checked' : 'Daily pass · Uncle Rafiq Hasan', time: '3:15 pm', dot: '#248A3D' });
+    if (st.handed && ok) log.push({ child: 'Aanya Rahman · IV-B', who: code ? 'One-time code 482 915 · Salma Begum · ID checked' : 'Daily pass · Uncle Rafiq Hasan', time: '3:15 pm', dot: '#1E7B34' });
     return {
       menu, res, ok, bad: wrong, isHanded: st.handed, notHanded: !st.handed, log: log.reverse(),
       isQR: daily, isCodeMode: !daily, typed: wrong ? '482 951' : '482 915',
-      needId: code, idOn: st.idOk ? 'true' : 'false', idBox: st.idOk ? '#248A3D' : '#FFFFFF', idTick: st.idOk ? '✓' : '',
+      needId: code, idOn: st.idOk ? 'true' : 'false', idBox: st.idOk ? '#1E7B34' : '#FFFFFF', idTick: st.idOk ? '✓' : '',
       toggleId: () => this.setState({ idOk: !st.idOk }),
-      handBg: canHand ? '#248A3D' : '#BFE5CB',
+      handBg: canHand ? '#1E7B34' : '#BFE5CB',
       doneText: code ? 'Done at 3:15 pm. Code 482 915 is used and no longer works. Nadia Rahman got: “Aanya was picked up by Salma Begum at 3:15 pm.”' : 'Done at 3:15 pm. Nadia Rahman got: “Aanya was picked up by Rafiq Hasan at 3:15 pm.”',
       badText: 'This code does not match any pickup for today. Keep Aanya inside and call her parent.',
       handed: st.handed && ok ? '388' : '387', waiting: st.handed && ok ? '439' : '440',

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Staff mode: Attendance</title>
 <script src="./support.js"></script>
+<script src="./prefs.js"></script>
 <script src="./motion.js"></script>
 </head>
 <body>
@@ -18,20 +19,19 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
 </helmet>
 <div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
   <div class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 22px 18px; display: flex; flex-direction: column; gap: 12px">
-    <p style="margin: 0; font-size: 13px; font-weight: 500; color: #AEAEB2">Concept · Sample data</p>
     <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 10px">
       <div>
-        <h1 style="margin: 0; font-size: 26px; font-weight: 700">Attendance</h1>
-        <p style="margin: 2px 0 0; font-size: 14px; color: #6E6E73">Class IV-B · {{today}}</p>
+        <h1 style="margin: 0; font-size: 28px; font-weight: 700">Attendance</h1>
+        <p style="margin: 2px 0 0; font-size: 14px; color: #636366">Class IV-B · {{today}}</p>
       </div>
-      <span style="padding: 6px 10px; background: #E8F6EC; color: #248A3D; border-radius: 20px; font-size: 13px; font-weight: 600">{{nP}} present</span>
+      <span style="padding: 6px 10px; background: #E8F6EC; color: #1E7B34; border-radius: 20px; font-size: 13px; font-weight: 600">{{nP}} present</span>
     </div>
 
     <div style="padding: 12px 14px; background: #E8F6EC; border-radius: 14px; font-size: 14px; line-height: 1.45; color: #1B6B30"><b>From the gate scanner.</b> Synced at 9:18 am. 38 on time, 1 late. Only the cases below need you.</div>
     <sc-for list="{{excs}}" as="x" hint-placeholder-count="3">
       <div style="display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; background: {{x.bg}}; border: 1px solid {{x.line}}; border-radius: 14px">
         <p style="margin: 0; font-size: 14px; font-weight: 600">{{x.name}}</p>
-        <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #6E6E73">{{x.why}}</p>
+        <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #636366">{{x.why}}</p>
         <div style="display: flex; flex-wrap: wrap; gap: 6px">
           <sc-for list="{{x.opts}}" as="o" hint-placeholder-count="2"><button onClick="{{o.pick}}" style="min-height: 38px; padding: 0 12px; background: {{o.bg}}; color: {{o.fg}}; border: 1px solid #D1D1D6; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{o.label}}</button></sc-for>
         </div>
@@ -52,7 +52,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
         </button>
       </sc-for>
     </div>
-    <p style="margin: 0; font-size: 13px; color: #6E6E73; text-align: center">Showing 12 of 42 · scroll the full class in the real app</p>
+    <p style="margin: 0; font-size: 13px; color: #636366; text-align: center">Showing 12 of 42 · scroll the full class in the real app</p>
     </sc-if>
   </div>
 
@@ -88,14 +88,14 @@ class Component extends DCLogic {
       { label: 'Attendance', href: 'TeacherAttendance.dc.html', d: 'M4 5h16v14H4zM8 12l3 3 5-6' },
       { label: 'Messages', href: 'TMessages.dc.html', d: 'M4 5h16v11H9l-5 4z' },
       { label: 'Homework', href: 'TeacherHomework.dc.html', d: 'M6 3h9l4 4v14H6zM9 12h7M9 16h7' }
-    ].map((t) => ({ ...t, color: t.label === active ? '#4F46E5' : '#6E6E73' }));
+    ].map((t) => ({ ...t, color: t.label === active ? '#4F46E5' : '#636366' }));
     const names = ['Aanya Rahman', 'Arif Karim', 'Fahim Uddin', 'Ishrat Jahan', 'Labiba Sultana', 'Mahir Chowdhury', 'Maliha Akter', 'Nafis Ahmed', 'Nusrat Jahan', 'Rafsan Kabir', 'Samira Islam', 'Tahmid Hasan'];
     const absent = this.state.absent;
     const students = names.map((name) => {
       const a = absent.includes(name);
       return {
         first: name, ini: name.split(' ').map((w) => w[0]).join(''), status: a ? 'Absent' : 'Present', pressed: a ? 'true' : 'false',
-        bg: a ? '#FFEFEE' : '#FFFFFF', line: a ? '#D70015' : '#E5E5EA', avBg: a ? '#D70015' : '#E8F6EC', avFg: a ? '#FFFFFF' : '#248A3D', stFg: a ? '#D70015' : '#248A3D',
+        bg: a ? '#FFEFEE' : '#FFFFFF', line: a ? '#D70015' : '#E5E5EA', avBg: a ? '#D70015' : '#E8F6EC', avFg: a ? '#FFFFFF' : '#1E7B34', stFg: a ? '#D70015' : '#1E7B34',
         toggle: () => this.setState({ absent: a ? absent.filter((n) => n !== name) : [...absent, name], done: false })
       };
     });
