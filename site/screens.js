@@ -1,6 +1,6 @@
 window.SCREENS = {
   parent: [
-    ['XLogin', 'Sign in (same for everyone)'], ['XHome', 'Home'], ['XAlert', 'Emergency alert'], ['XMessages', 'Messages'], ['XChat', 'Chat with teacher'], ['XEvents', 'Calendar and consent'],
+    ['XLogin', 'Sign in (same for everyone)'], ['XHome', 'Home'], ['XAlert', 'Emergency alert'], ['XPhotos', 'Class photos'], ['XMessages', 'Messages'], ['XChat', 'Chat with teacher'], ['XEvents', 'Calendar and consent'],
     ['XPay', 'Pay fees'], ['ParentPayment', 'Payment status'], ['ParentFees', 'Fees and receipts'], ['XServices', 'All services'],
     ['ParentAttendance', 'Attendance'], ['XHomework', 'Homework'], ['XResults', 'Results'], ['ParentRoutine', 'Routine'],
     ['XMeals', 'Meal planner'], ['ParentNotices', 'Notices'], ['XPickup', 'Safe pickup'], ['XLeave', 'Leave request'],

@@ -49,7 +49,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
   <nav aria-label="Main" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 8px 6px 12px; background: var(--sd-bar); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-top: 0.5px solid var(--sd-bar-line)">
     <sc-for list="{{tabs}}" as="tab" hint-placeholder-count="4">
       <a href="{{tab.href}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 52px; color: {{tab.color}}; font-size: 13px; font-weight: 500; text-decoration: none">
-        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{tab.d}}"></path></svg>
+        <span style="position: relative; display: flex"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{tab.d}}"></path></svg><sc-if value="{{tab.hasBadge}}" hint-placeholder-val="{{ false }}"><span class="tbadge" style="position: absolute; top: -6px; left: 13px; min-width: 18px; height: 18px; box-sizing: border-box; padding: 0 5px; display: flex; align-items: center; justify-content: center; background: #FF3B30; color: #FFFFFF; border-radius: 9px; box-shadow: 0 0 0 2px var(--bFFFFFF); font-size: 11px; font-weight: 700; line-height: 1">{{tab.badge}}</span></sc-if></span>
         {{tab.label}}
       </a>
     </sc-for>
@@ -66,7 +66,7 @@ class Component extends DCLogic {
       { label: 'Attendance', href: 'TeacherAttendance.dc.html', d: 'M4 5h16v14H4zM8 12l3 3 5-6' },
       { label: 'Messages', href: 'TMessages.dc.html', d: 'M4 5h16v11H9l-5 4z' },
       { label: 'Homework', href: 'TeacherHomework.dc.html', d: 'M6 3h9l4 4v14H6zM9 12h7M9 16h7' }
-    ].map((t) => ({ ...t, color: t.label === active ? 'var(--t4F46E5)' : 'var(--t636366)' }));
+    ].map((t) => ({ ...t, badge: {"Messages": "2"}[t.label] || '', hasBadge: !!{"Messages": "2"}[t.label], color: t.label === active ? 'var(--t4F46E5)' : 'var(--t636366)' }));
     const bookings = {
       '10:00 am': 'Karim Hossain · Arif’s father · In person',
       '10:30 am': 'Nadia Rahman · Aanya’s mother · In person',

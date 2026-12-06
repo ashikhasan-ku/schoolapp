@@ -34,7 +34,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
       <button type="button" data-lang-toggle="1" style="cursor: pointer; font: inherit; display: flex; align-items: center; min-height: 44px; padding: 0 12px; background: var(--bFFFFFF); border: 0; box-shadow: var(--sd-card); border-radius: 14px; font-family: 'Hind Siliguri', -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif; font-size: 15px; font-weight: 500; text-decoration: none">বাংলা</button>
       <a href="ParentNotices.dc.html" aria-label="Notifications, 3 new" style="position: relative; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: var(--bFFFFFF); border: 0; box-shadow: var(--sd-card); border-radius: 14px; color: var(--t1D1D1F)">
         <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"></path></svg>
-        <span style="position: absolute; top: 6px; right: 7px; width: 9px; height: 9px; background: var(--bFF3B30); border: 2px solid var(--lFFFFFF); border-radius: 50%"></span>
+        <span style="position: absolute; top: -5px; right: -5px; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; display: flex; align-items: center; justify-content: center; background: #FF3B30; color: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 2px var(--bF6F6F9); font-size: 12px; font-weight: 700">3</span>
       </a>
     </div>
 
@@ -120,9 +120,9 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
           <h3 style="margin: 0; font-size: 16px; line-height: 1.35; font-weight: 600">{{u.title}}</h3>
           <sc-if value="{{u.photos}}" hint-placeholder-val="{{ false }}">
             <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
-              <div aria-hidden="true" style="height: 84px; background: var(--bE9EAF4); border-radius: 12px; display: flex; align-items: flex-end; overflow: hidden"><svg width="100%" height="60" viewBox="0 0 100 60" preserveAspectRatio="none"><circle cx="75" cy="18" r="9" fill="#FFFFFF"></circle><path d="M0 60L30 25L55 50L75 35L100 55V60Z" fill="#C5C9DA"></path></svg></div>
-              <div aria-hidden="true" style="height: 84px; background: var(--bF1EEE9); border-radius: 12px; display: flex; align-items: flex-end; overflow: hidden"><svg width="100%" height="60" viewBox="0 0 100 60" preserveAspectRatio="none"><circle cx="30" cy="20" r="10" fill="#F6AD8C"></circle><path d="M0 60L25 38L50 52L80 22L100 45V60Z" fill="#D3CDC2"></path></svg></div>
-              <div aria-hidden="true" style="height: 84px; background: var(--bECEBF6); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; color: var(--tBE185D)">+9</div>
+              <a href="XPhotos.dc.html" style="display: block; height: 96px; border-radius: 12px; overflow: hidden; background: var(--bEDEDF2)"><img src="photos/science-1.svg" alt="Volcano model" style="display: block; width: 100%; height: 100%; object-fit: cover"></a>
+              <a href="XPhotos.dc.html" style="display: block; height: 96px; border-radius: 12px; overflow: hidden; background: var(--bEDEDF2)"><img src="photos/science-2.svg" alt="Solar system model" style="display: block; width: 100%; height: 100%; object-fit: cover"></a>
+              <a href="XPhotos.dc.html" aria-label="See all 6 photos" style="position: relative; display: block; height: 96px; border-radius: 12px; overflow: hidden"><img src="photos/science-3.svg" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover"><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.42); color: #FFFFFF; font-size: 17px; font-weight: 600">+4</span></a>
             </div>
           </sc-if>
           <p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--t636366)">{{u.body}}</p>
@@ -137,7 +137,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
   <nav aria-label="Main" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 8px 4px 14px; background: var(--sd-bar); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-top: 0.5px solid var(--sd-bar-line)">
     <sc-for list="{{tabs}}" as="tab" hint-placeholder-count="5">
       <a href="{{tab.href}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 54px; color: {{tab.color}}; font-size: 13px; font-weight: 600; text-decoration: none">
-        <span style="display: flex; align-items: center; justify-content: center; width: 56px; height: 30px; background: {{tab.pill}}; border-radius: 15px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{tab.d}}"></path></svg></span>
+        <span style="display: flex; align-items: center; justify-content: center; width: 56px; height: 30px; background: {{tab.pill}}; border-radius: 15px"><span style="position: relative; display: flex"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{tab.d}}"></path></svg><sc-if value="{{tab.hasBadge}}" hint-placeholder-val="{{ false }}"><span class="tbadge" style="position: absolute; top: -6px; left: 13px; min-width: 18px; height: 18px; box-sizing: border-box; padding: 0 5px; display: flex; align-items: center; justify-content: center; background: #FF3B30; color: #FFFFFF; border-radius: 9px; box-shadow: 0 0 0 2px var(--bFFFFFF); font-size: 11px; font-weight: 700; line-height: 1">{{tab.badge}}</span></sc-if></span></span>
         {{tab.label}}
       </a>
     </sc-for>
@@ -155,7 +155,7 @@ class Component extends DCLogic {
       { label: 'Calendar', href: 'XEvents.dc.html', d: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4' },
       { label: 'Fees', href: 'XPay.dc.html', d: 'M3 7h18v12H3zM3 11h18M7 15h3' },
       { label: 'Services', href: 'XServices.dc.html', d: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z' }
-    ].map((t) => ({ ...t, color: t.label === active ? 'var(--t4F46E5)' : 'var(--t636366)', pill: 'transparent' }));
+    ].map((t) => ({ ...t, badge: {"Messages": "3", "Calendar": "1", "Fees": "1"}[t.label] || '', hasBadge: !!{"Messages": "3", "Calendar": "1", "Fees": "1"}[t.label], color: t.label === active ? 'var(--t4F46E5)' : 'var(--t636366)', pill: 'transparent' }));
     const now = new Date(2026, 10, 16, 16, 20);
     const h = now.getHours();
     const kids = [
@@ -186,7 +186,7 @@ class Component extends DCLogic {
     const all = [
       { cat: 'School', kind: 'Safe pickup', from: 'Main gate', time: '3:15 pm', bg: 'var(--bE8F6EC)', fg: 'var(--t1E7B34)', d: 'M12 3l8 3v6c0 5-3.5 8-8 9c-4.5-1-8-4-8-9V6zM9 12l2 2 4-4', title: 'Aanya was picked up by Salma Begum', body: 'Family friend · one-time code you made, checked with her ID at the main gate.', hasAction: true, action: 'See pickup details', href: 'XPickup.dc.html', photos: false },
       { cat: 'Class', kind: 'Message from class teacher', from: 'Ms. Farzana Ahmed', time: '3:12 pm', bg: 'var(--bEEF0FF)', fg: 'var(--t4F46E5)', d: 'M4 5h16v11H9l-5 4z', title: 'Aanya did very well in today’s maths quiz', body: 'Please help her practise fractions at home this week.', hasAction: true, action: 'Reply', href: 'XChat.dc.html', photos: false },
-      { cat: 'Class', kind: 'Class photos', from: 'School office', time: '2:30 pm', bg: 'var(--bFDF2F8)', fg: 'var(--tBE185D)', d: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4', title: 'Our science fair practice', body: '12 new photos from today’s class.', hasAction: false, photos: true },
+      { cat: 'Class', kind: 'Class photos', from: 'School office', time: '2:30 pm', bg: 'var(--bFDF2F8)', fg: 'var(--tBE185D)', d: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4', title: 'Our science fair practice', body: '6 new photos from today’s class.', hasAction: false, photos: true },
       { cat: 'School', kind: 'Your answer needed', from: 'School office', time: '11:00 am', bg: 'var(--bFFF4E5)', fg: 'var(--tA34700)', d: 'M12 8v5M12 17h.01M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0', title: 'Can Aanya join the science fair trip on 18 November?', body: 'Please reply by 17 November.', hasAction: true, action: 'Answer yes or no', href: 'XEvents.dc.html', photos: false },
       { cat: 'Class', kind: 'Homework', from: 'Mr. Imran Hossain', time: '10:15 am', bg: 'var(--bE8F6EC)', fg: 'var(--t1E7B34)', d: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z', title: 'Science: draw the water cycle', body: 'Due Thursday.', hasAction: true, action: 'View homework', href: 'XHomework.dc.html', photos: false },
       { cat: 'School', kind: 'Notice', from: 'School office', time: 'Yesterday', bg: 'var(--bE6F4FA)', fg: 'var(--t0071A4)', d: 'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0', title: 'Half-yearly exams begin on 22 November', body: 'The full exam routine is in Notices.', hasAction: true, action: 'Read notice', href: 'ParentNotices.dc.html', photos: false }

@@ -69,7 +69,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
   <nav aria-label="Main" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 8px 4px 14px; background: var(--sd-bar); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-top: 0.5px solid var(--sd-bar-line)">
     <sc-for list="{{tabs}}" as="tab" hint-placeholder-count="5">
       <a href="{{tab.href}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 54px; color: {{tab.color}}; font-size: 13px; font-weight: 600; text-decoration: none">
-        <span style="display: flex; align-items: center; justify-content: center; width: 56px; height: 30px; background: {{tab.pill}}; border-radius: 15px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{tab.d}}"></path></svg></span>
+        <span style="display: flex; align-items: center; justify-content: center; width: 56px; height: 30px; background: {{tab.pill}}; border-radius: 15px"><span style="position: relative; display: flex"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{tab.d}}"></path></svg><sc-if value="{{tab.hasBadge}}" hint-placeholder-val="{{ false }}"><span class="tbadge" style="position: absolute; top: -6px; left: 13px; min-width: 18px; height: 18px; box-sizing: border-box; padding: 0 5px; display: flex; align-items: center; justify-content: center; background: #FF3B30; color: #FFFFFF; border-radius: 9px; box-shadow: 0 0 0 2px var(--bFFFFFF); font-size: 11px; font-weight: 700; line-height: 1">{{tab.badge}}</span></sc-if></span></span>
         {{tab.label}}
       </a>
     </sc-for>
@@ -87,7 +87,7 @@ class Component extends DCLogic {
       { label: 'Calendar', href: 'XEvents.dc.html', d: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4' },
       { label: 'Fees', href: 'XPay.dc.html', d: 'M3 7h18v12H3zM3 11h18M7 15h3' },
       { label: 'Services', href: 'XServices.dc.html', d: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z' }
-    ].map((t) => ({ ...t, color: t.label === active ? 'var(--t4F46E5)' : 'var(--t636366)', pill: 'transparent' }));
+    ].map((t) => ({ ...t, badge: {"Messages": "3", "Calendar": "1", "Fees": "1"}[t.label] || '', hasBadge: !!{"Messages": "3", "Calendar": "1", "Fees": "1"}[t.label], color: t.label === active ? 'var(--t4F46E5)' : 'var(--t636366)', pill: 'transparent' }));
     const data = [
       { name: 'Class test 2', grade: 'A-', total: '412 of 500', note: 'Published 2 October', comment: 'Aanya is improving steadily. More reading practice will help in English.', marks: [78, 84, 81, 86, 83] },
       { name: 'Final 2025', grade: 'A', total: '431 of 500', note: 'Class III · Published December 2025', comment: 'A very good year. Aanya is confident in maths and shares ideas well in class.', marks: [82, 91, 85, 88, 85] }

@@ -48,6 +48,12 @@ Attendance comes from the school’s fingerprint or ID card scanners, so people 
 - Switches: the phone viewer sidebar (Appearance and Language), the admin sidebar button, the start page button, the parent Settings screen and the বাংলা button on parent Home.
 - Bangla is demo-level: parent screens (Home, Services, Attendance, Homework, Pay, Bus and the tab bar) switch to Bangla with Bangla digits. Staff and admin stay in English.
 
+## Class photos and badges
+
+- `design/photos/` holds illustrated class photos (SVG, gently animated, motion stops for reduced-motion users). Regenerate with `python3 tools/make_photos.py`.
+- Parents open the album from the Home feed (`XPhotos`): grid, full-screen viewer, "Say thanks".
+- Unread counts match the sample data: parent tabs Messages 3 · Calendar 1 · Fees 1, bell 3; staff Messages 2; admin menu Communication 2 · Attendance 4 · Fees 6 · Students and families 1 · Feedback 3 · Approvals 2.
+
 ## Going back to an earlier version
 
 The version before the one-app changes is kept on the branch `v1-before-changes`.
