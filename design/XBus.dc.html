@@ -67,6 +67,44 @@ body{margin:0}
       </div>
     </section>
 
+    <sc-if value="{{showAsk}}" hint-placeholder-val="{{ true }}">
+      <button onClick="{{openSkip}}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 0 16px; background: #FFFFFF; border: 1px solid #C9D3F3; border-radius: 16px; font: inherit; text-align: left; cursor: pointer">
+        <span><span style="display: block; font-size: 15px; font-weight: 800; color: #172042">Not taking the bus today?</span><span style="display: block; font-size: 12px; color: #5A6482">Tell the bus, the gate and the teacher in one tap</span></span>
+        <span aria-hidden="true" style="font-size: 20px; color: #2F45A0">›</span>
+      </button>
+    </sc-if>
+    <sc-if value="{{showClosed}}" hint-placeholder-val="{{ false }}">
+      <p style="margin: 0; padding: 12px 14px; background: #FFFFFF; border: 1px solid #E3E7F2; border-radius: 14px; font-size: 13px; line-height: 1.45; color: #5A6482">Changes to today’s bus closed at 2:05 pm. For a last-minute change, call the transport desk. <span style="color: #2F45A0; font-weight: 700">Tap “Not started” above to see how it works before the cut-off.</span></p>
+    </sc-if>
+    <sc-if value="{{showForm}}" hint-placeholder-val="{{ false }}">
+      <section style="display: flex; flex-direction: column; gap: 12px; padding: 18px; background: #FFFFFF; border: 2px solid #2F45A0; border-radius: 20px">
+        <p style="margin: 0; font-size: 17px; font-weight: 800">Change today’s plan</p>
+        <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 700">Who</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="padding: 8px 12px; background: #172042; color: #FFFFFF; border-radius: 12px; font-size: 13px; font-weight: 800">Rayan · Bus 4</span></div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 700">Which trip</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{trips}}" as="c" hint-placeholder-count="2"><button onClick="{{c.pick}}" style="min-height: 40px; padding: 0 12px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid #D5DBEE; border-radius: 12px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">{{c.label}}</button></sc-for></div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 700">Who is collecting him?</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{whos}}" as="c" hint-placeholder-count="3"><button onClick="{{c.pick}}" style="min-height: 40px; padding: 0 12px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid #D5DBEE; border-radius: 12px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">{{c.label}}</button></sc-for></div>
+        </div>
+        <p style="margin: 0; font-size: 12px; line-height: 1.45; color: #5A6482">{{whoNote}}</p>
+        <p style="margin: 0; padding: 10px 12px; background: #FDF0DA; border-radius: 10px; font-size: 12px; line-height: 1.45; color: #5C3703">Changes close at 2:05 pm, one hour before the bus leaves. After that, please call the transport desk.</p>
+        <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 8px">
+          <button onClick="{{closeSkip}}" style="min-height: 48px; background: #FFFFFF; color: #2F45A0; border: 1px solid #C9D3F3; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Cancel</button>
+          <sc-if value="{{canConfirm}}" hint-placeholder-val="{{ true }}"><button onClick="{{confirmSkip}}" style="min-height: 48px; background: #2F45A0; color: #FFFFFF; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer">Confirm: Rayan not on the bus</button></sc-if>
+          <sc-if value="{{needCode}}" hint-placeholder-val="{{ false }}"><a href="XPickup.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 48px; background: #2F45A0; color: #FFFFFF; border-radius: 12px; font-size: 14px; font-weight: 800; text-decoration: none">Next: make a pickup code</a></sc-if>
+        </div>
+      </section>
+    </sc-if>
+    <sc-if value="{{showDone}}" hint-placeholder-val="{{ false }}">
+      <section style="display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; background: #E2F4EE; border-radius: 20px">
+        <p style="margin: 0; font-size: 15px; font-weight: 800; color: #0E4436">Done. Rayan is off today’s Bus 4 list.</p>
+        <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #12503F">✓ The bus attendant sees “Not riding today”, so no missing-child alert<br>✓ The gate expects {{whoShort}} to collect him<br>✓ His class teacher can see it<br>You will get an alert when he is picked up.</p>
+        <button onClick="{{undoSkip}}" style="align-self: flex-start; min-height: 40px; padding: 0 14px; background: #FFFFFF; color: #12503F; border: 1px solid #B7DFD2; border-radius: 12px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">Undo · he will take the bus</button>
+      </section>
+    </sc-if>
+
     <button onClick="{{toggle}}" style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 16px; background: #FFFFFF; border: 1px solid #E3E7F2; border-radius: 16px; font: inherit; text-align: left; cursor: pointer">
       <span style="flex: 1; font-size: 14px; font-weight: 700; color: #172042">Alert me 10 minutes before</span>
       <span aria-hidden="true" style="width: 48px; height: 28px; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: {{knob}}; background: {{track}}; border-radius: 14px"><span style="width: 22px; height: 22px; background: #FFFFFF; border-radius: 50%"></span></span>
@@ -90,7 +128,7 @@ body{margin:0}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-  state = { alert: true, stage: 'way' };
+  state = { alert: true, stage: 'way', skip: 'none', trip: 'Home trip', who: 'Me' };
   renderVals() {
     const active = 'Services';
     const tabs = [
@@ -101,7 +139,7 @@ class Component extends DCLogic {
       { label: 'Services', href: 'XServices.dc.html', d: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z' }
     ].map((t) => ({ ...t, color: t.label === active ? '#2F45A0' : '#5A6482', pill: t.label === active ? '#E9EDFB' : 'transparent' }));
     const sg = this.state.stage;
-    const way = sg === 'way', done = sg === 'done', wait = sg === 'wait';
+    const way = sg === 'way', done = sg === 'done', wait = sg === 'wait' || this.state.skip === 'done';
     const stopDefs = [
       ['School', wait ? 'Leaves 3:05' : 'Left 3:05', 'past'],
       ['Stop 1 · Road 27, Gulshan', '3:14', way || done ? 'past' : 'next'],
@@ -125,11 +163,19 @@ class Component extends DCLogic {
       liveLabel: wait ? 'Not live yet' : way ? '● Live · updated just now' : 'Trip ended for Rayan',
       liveBg: way ? '#16705A' : '#FFFFFF', liveFg: way ? '#FFFFFF' : '#5A6482',
       mapLabel: wait ? 'Map: Bus 4 is still at school' : way ? 'Map: Bus 4 is between Stop 1 and your stop' : 'Map: Bus 4 has passed your stop',
-      sub: wait ? 'Rayan has not boarded yet' : way ? 'Rayan boarded at 3:02 pm' : 'Marked by attendant Rupa Akter',
+      sub: this.state.skip === 'done' ? 'Plan changed just now' : wait ? 'Rayan has not boarded yet' : way ? 'Rayan boarded at 3:02 pm' : 'Marked by attendant Rupa Akter',
       subFg: wait ? '#5A6482' : '#16705A',
-      head: wait ? 'Leaves school at 3:05 pm' : way ? 'Arrives in 9 min · 3:24 pm' : 'Rayan was dropped off at 3:24 pm',
-      badge: wait ? 'Not started' : way ? 'On time' : 'Home', badgeBg: wait ? '#EEF1F8' : '#E2F4EE', badgeFg: wait ? '#3E4766' : '#12503F',
+      head: this.state.skip === 'done' ? 'Rayan is not taking the bus today' : wait ? 'Leaves school at 3:05 pm' : way ? 'Arrives in 9 min · 3:24 pm' : 'Rayan was dropped off at 3:24 pm',
+      badge: this.state.skip === 'done' ? 'Not riding' : wait ? 'Not started' : way ? 'On time' : 'Home', badgeBg: wait ? '#EEF1F8' : '#E2F4EE', badgeFg: wait ? '#3E4766' : '#12503F',
       note: wait ? 'The map goes live when the driver taps Start trip in staff mode. You will get an alert when Rayan boards.' : way ? 'Trip started at 3:05 pm by driver Abdul Karim. The map follows the driver’s phone, so it stays live without a GPS box on the bus.' : 'You got an alert at 3:24 pm. If Rayan had not been marked off at his stop, the transport office would have been told at once.',
+      showAsk: this.state.skip === 'none' && wait, showForm: this.state.skip === 'form' && wait, showDone: this.state.skip === 'done', showClosed: this.state.skip === 'none' && !wait,
+      openSkip: () => this.setState({ skip: 'form' }), closeSkip: () => this.setState({ skip: 'none' }),
+      confirmSkip: () => this.setState({ skip: 'done' }), undoSkip: () => this.setState({ skip: 'none' }),
+      trips: ['Home trip', 'Morning and home'].map((label) => ({ label, bg: label === this.state.trip ? '#172042' : '#FFFFFF', fg: label === this.state.trip ? '#FFFFFF' : '#172042', pick: () => this.setState({ trip: label }) })),
+      whos: ['Me', 'Karim Rahman (father)', 'Someone else'].map((label) => ({ label, bg: label === this.state.who ? '#172042' : '#FFFFFF', fg: label === this.state.who ? '#FFFFFF' : '#172042', pick: () => this.setState({ who: label }) })),
+      canConfirm: this.state.who !== 'Someone else', needCode: this.state.who === 'Someone else',
+      whoNote: this.state.who === 'Someone else' ? 'Someone without a gate pass needs a one-time pickup code. We will take you there next.' : 'Both of you already have a gate pass, so the gate will hand him over.',
+      whoShort: this.state.who === 'Me' ? 'you' : 'Karim Rahman',
       tabs,
       track: this.state.alert ? '#16705A' : '#C5CBDC',
       knob: this.state.alert ? 'flex-end' : 'flex-start',

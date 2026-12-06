@@ -62,8 +62,8 @@ body{margin:0}
         <sc-for list="{{bus.list}}" as="k" hint-placeholder-count="5">
           <div class="kid"><span style="font-weight: 600">{{k.name}}</span><span class="chip" style="background: {{k.cbg}}; color: {{k.cfg}}">{{k.state}}</span></div>
         </sc-for>
-        <div style="display: flex; gap: 10px; margin-top: 12px; padding: 12px 14px; background: #FDF0DA; border-radius: 12px">
-          <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #5C3703">{{bus.alert}}</p>
+        <div style="display: flex; gap: 10px; margin-top: 12px; padding: 12px 14px; background: {{bus.alertBg}}; border-radius: 12px">
+          <p style="margin: 0; font-size: 13px; line-height: 1.45; color: {{bus.alertFg}}">{{bus.alert}}</p>
         </div>
       </section>
     </div>
@@ -132,17 +132,19 @@ class Component extends DCLogic {
     const ok = { cbg: '#E2F4EE', cfg: '#12503F' };
     const late = { cbg: '#FDF0DA', cfg: '#6B4004' };
     const miss = { cbg: '#FCE7E1', cfg: '#7E3220' };
+    const skip = { cbg: '#EEF1F8', cfg: '#3E4766' };
     const data = [
       { no: '1', route: 'North route', kids: 34, att: 'Ms. Rokeya', status: 'On time', ...ok, onboard: '34 of 34 on board', list: [{ name: 'Mahir Chowdhury', state: 'On board 2:58', ...ok }, { name: 'Nusrat Jahan', state: 'On board 2:59', ...ok }], alert: 'All students on board. Next stop in 4 minutes.' },
       { no: '2', route: 'East route', kids: 29, att: 'Mr. Selim', status: '10 min late', ...late, onboard: '29 of 29 on board', list: [{ name: 'Nabil Hasan', state: 'On board 3:06', ...ok }, { name: 'Fahim Uddin', state: 'On board 3:07', ...ok }], alert: 'The driver reported traffic at 3:10 pm. Parents on this route were told automatically.' },
-      { no: '3', route: 'Park Lane route', kids: 38, att: 'Mr. Habib', status: 'On time', ...ok, onboard: '38 of 38 on board', list: [{ name: 'Samira Islam', state: 'On board 2:57', ...ok }, { name: 'Ishrat Jahan', state: 'On board 2:56', ...ok }, { name: 'Maliha Akter', state: 'On board 2:58', ...ok }], alert: 'All students on board. Next stop in 6 minutes.' },
-      { no: '4', route: 'Route 4 · Gulshan, Banani', kids: 6, att: 'Ms. Rupa Akter', status: 'On time', ...ok, onboard: '4 on board · 1 dropped off · 1 missing', list: [
+      { no: '3', route: 'Park Lane route', kids: 38, att: 'Mr. Habib', status: '1 missing', ...miss, onboard: '37 of 38 on board', list: [{ name: 'Samira Islam', state: 'On board 2:57', ...ok }, { name: 'Ishrat Jahan', state: 'On board 2:56', ...ok }, { name: 'Maliha Akter', state: 'Not on board', ...miss }], alert: 'Maliha Akter is on today’s list, was present in class, is not on board and has not been collected at the gate. Her parents, class teacher and the gate were alerted at 3:06 pm. Bus 3 is waiting.' },
+      { no: '4', route: 'Route 4 · Gulshan, Banani', kids: 6, att: 'Ms. Rupa Akter', status: 'On time', ...ok, onboard: '4 on board · 1 dropped off · 1 not riding today', list: [
         { name: 'Rayan Rahman', state: 'On board 3:02', ...ok }, { name: 'Labiba Sultana', state: 'On board 3:01', ...ok },
         { name: 'Nafis Ahmed', state: 'On board 3:02', ...ok }, { name: 'Riya Das', state: 'On board 3:03', ...ok },
-        { name: 'Tahmid Hasan', state: 'Dropped 3:14', ...ok }, { name: 'Arif Karim', state: 'Not on board', ...miss }
-      ], alert: 'Arif Karim was not on board when the bus left at 3:05 pm. His father messaged the transport desk at 2:55 pm that he is collecting Arif from the main gate.' },
+        { name: 'Tahmid Hasan', state: 'Dropped 3:14', ...ok }, { name: 'Arif Karim', state: 'Not riding today', ...skip }
+      ], alert: 'No missing students. Arif Karim is not riding today: his father changed the plan in the app at 1:40 pm, before the 2:05 pm cut-off, and the gate expects him.' },
       { no: '5', route: 'West route', kids: 31, att: 'Ms. Shirin', status: 'Signal lost', ...miss, onboard: '31 of 31 on board', list: [{ name: 'Samira Akter', state: 'On board 2:59', ...ok }], alert: 'The driver’s phone lost signal 3 minutes ago. Parents see the last known location and when it was updated.' }
     ];
+    data.forEach((b) => { const bad = b.status === '1 missing' || b.status === 'Signal lost'; const late2 = b.status.includes('late'); b.alertBg = bad ? '#FCE7E1' : late2 ? '#FDF0DA' : '#E2F4EE'; b.alertFg = bad ? '#6A2A1A' : late2 ? '#5C3703' : '#12503F'; });
     const bus = data[this.state.sel];
     const prob = { cbg: '#FCE7E1', cfg: '#7E3220' };
     const tripData = [
