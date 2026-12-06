@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Parent mode: All services</title>
+<title>Parent mode: Services</title>
 <script src="./support.js"></script>
 <script src="./motion.js"></script>
 </head>
@@ -13,39 +13,80 @@
 <style>
 body{margin:0}
 .scroll>*{flex-shrink:0}
-.tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;min-height:96px;color:#1D1D1F;font-size: 13px;font-weight:600;text-decoration:none;text-align:center}
-.ic{width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:16px}
-.bn{font-family:'Hind Siliguri',sans-serif;font-size: 13px;font-weight:500;color:#6E6E73;line-height:1.1}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:96px;color:#1D1D1F;font-size: 13px;font-weight:500;text-decoration:none;text-align:center}
+.ic{position:relative;width:56px;height:56px;display:flex;align-items:center;justify-content:center;border-radius:16px;box-shadow:0 4px 10px rgba(17,17,40,.12),inset 0 1px 0 rgba(255,255,255,.25)}
+.bn{font-family:'Hind Siliguri',sans-serif;font-size: 12px;font-weight:500;color:#8E8E93;line-height:1.1}
 html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:#4F46E5!important}
+.strip{display:flex;gap:10px;overflow-x:auto;margin:0 -18px;padding:2px 18px 8px;scroll-padding:0 18px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.widget{flex:0 0 148px;height:132px;box-sizing:border-box;display:flex;flex-direction:column;padding:14px;border-radius:22px;color:#FFFFFF;text-decoration:none;scroll-snap-align:start;box-shadow:0 8px 20px rgba(17,17,40,.12),inset 0 1px 0 rgba(255,255,255,.2)}
+.wic{width:30px;height:30px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.22);border-radius:10px}
+.action{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:96px;padding:14px;background:#FFFFFF;border-radius:18px;text-decoration:none;box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.04)}
+.aic{flex-shrink:0;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:12px}
+.badge{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#FF3B30;color:#FFFFFF;border:2px solid #FFFFFF;border-radius:10px;font-size:11px;font-weight:600}
 </style>
 </helmet>
 <div style="width: 390px; height: 1180px; box-sizing: border-box; display: flex; flex-direction: column; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
   <div class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 18px 18px 24px; display: flex; flex-direction: column; gap: 16px">
     <p style="margin: 0; font-size: 13px; font-weight: 500; color: #AEAEB2">Concept · Sample data</p>
-    <h1 style="margin: 0; font-size: 26px; font-weight: 700">All services</h1>
-    <label style="display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 14px; background: #FFFFFF; border: 1px solid #D1D1D6; border-radius: 16px; color: #6E6E73">
-      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11 18a7 7 0 1 0 0-14a7 7 0 0 0 0 14zM20 20l-4-4"></path></svg>
+    <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px">
+      <h1 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -0.03em">Services</h1>
+      <span style="display: flex; align-items: center; gap: 6px; padding: 5px 10px 5px 5px; background: #FFFFFF; border-radius: 20px; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.05); font-size: 13px; font-weight: 500"><span aria-hidden="true" style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #FF9F6E, #FF5E7E); color: #FFFFFF; border-radius: 50%; font-size: 11px; font-weight: 600">AR</span>Aanya · IV-B</span>
+    </div>
+    <label style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; background: #EDEDF2; border-radius: 12px; color: #6E6E73">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 18a7 7 0 1 0 0-14a7 7 0 0 0 0 14zM20 20l-4-4"></path></svg>
       <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search services</span>
-      <input value="{{q}}" onChange="{{search}}" placeholder="Search, e.g. fees or bus" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 15px; color: #1D1D1F">
+      <input value="{{q}}" onChange="{{search}}" placeholder="Search fees, bus, বাড়ির কাজ" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 16px; color: #1D1D1F; box-shadow: none">
     </label>
-    
+
+    <sc-if value="{{browsing}}" hint-placeholder-val="{{ true }}">
+      <div>
+        <h2 style="margin: 4px 0 10px; font-size: 20px; font-weight: 700; letter-spacing: -0.02em">Today for Aanya</h2>
+        <div class="strip">
+          <sc-for list="{{today}}" as="w" hint-placeholder-count="5">
+            <a href="{{w.href}}" class="widget" style="background: {{w.bg}}">
+              <span style="display: flex; align-items: center; justify-content: space-between"><span class="wic"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{w.d}}"></path></svg></span><span style="font-size: 12px; font-weight: 500; opacity: 0.85">{{w.kicker}}</span></span>
+              <span style="display: block; margin-top: auto; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1">{{w.big}}</span>
+              <span style="display: block; margin-top: 3px; font-size: 13px; font-weight: 500; opacity: 0.9">{{w.small}}</span>
+            </a>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <sc-for list="{{actions}}" as="a" hint-placeholder-count="4">
+          <a href="{{a.href}}" class="action">
+            <span class="aic" style="background: {{a.tint}}; color: {{a.fg}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{a.d}}"></path></svg></span>
+            <span style="min-width: 0"><span style="display: block; font-size: 15px; font-weight: 600; color: #1D1D1F">{{a.label}}</span><span style="display: block; font-size: 12px; color: #6E6E73">{{a.sub}}</span></span>
+          </a>
+        </sc-for>
+      </div>
+    </sc-if>
+
     <sc-for list="{{groups}}" as="g" hint-placeholder-count="5">
-      <section style="padding: 16px 10px 8px; background: #FFFFFF; border: 0; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04); border-radius: 20px">
-        <h2 style="margin: 0 0 12px 6px; font-size: 15px; font-weight: 600">{{g.title}}</h2>
-        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px 2px">
+      <section style="padding: 16px 8px 10px; background: #FFFFFF; border-radius: 22px; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04)">
+        <h2 style="margin: 0 0 14px 10px; font-size: 13px; font-weight: 600; color: #6E6E73">{{g.title}}</h2>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 2px">
           <sc-for list="{{g.items}}" as="t" hint-placeholder-count="4">
             <a href="{{t.href}}" class="tile">
-              <span class="ic" style="background: {{g.bg}}; color: {{g.fg}}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{t.d}}"></path></svg></span>
+              <span class="ic" style="background: {{g.grad}}"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{{t.d}}"></path></svg>
+                <sc-if value="{{t.hasBadge}}" hint-placeholder-val="{{ false }}"><span class="badge">{{t.badge}}</span></sc-if>
+              </span>
               {{t.label}}
               <span class="bn">{{t.bn}}</span>
-              <sc-if value="{{t.later}}" hint-placeholder-val="{{ false }}">
-                <span style="position: absolute; top: -4px; right: 6px; padding: 2px 6px; background: #FFF4E5; color: #8A3B00; border-radius: 8px; font-size: 13px; font-weight: 600">Later</span>
-              </sc-if>
             </a>
           </sc-for>
         </div>
       </section>
     </sc-for>
+
+    <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 40px 20px; text-align: center">
+        <span aria-hidden="true" style="width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; background: #EEF0FF; color: #4F46E5; border-radius: 50%"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 18a7 7 0 1 0 0-14a7 7 0 0 0 0 14zM20 20l-4-4"></path></svg></span>
+        <p style="margin: 0; font-size: 17px; font-weight: 600">No service called “{{q}}”</p>
+        <p style="margin: 0; font-size: 14px; color: #6E6E73">Try fees, bus, homework or results. You can also search in Bangla.</p>
+      </div>
+    </sc-if>
   </div>
 
   <nav aria-label="Main" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 8px 4px 14px; background: rgba(250,250,252,0.94); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-top: 0.5px solid rgba(60,60,67,0.2)">
@@ -71,28 +112,28 @@ class Component extends DCLogic {
       { label: 'Services', href: 'XServices.dc.html', d: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z' }
     ].map((t) => ({ ...t, color: t.label === active ? '#4F46E5' : '#6E6E73', pill: 'transparent' }));
     const raw = [
-      { title: 'Every day', bg: '#EEF0FF', fg: '#4F46E5', items: [
-        { label: 'Notices', bn: 'নোটিশ', href: 'ParentNotices.dc.html', d: 'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0' },
+      { title: 'Every day', grad: 'linear-gradient(145deg, #818CF8, #4F46E5)', items: [
+        { label: 'Notices', badge: '3', bn: 'নোটিশ', href: 'ParentNotices.dc.html', d: 'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0' },
         { label: 'Attendance', bn: 'উপস্থিতি', href: 'ParentAttendance.dc.html', d: 'M4 5h16v14H4zM8 12l3 3 5-6' },
         { label: 'Routine', bn: 'রুটিন', href: 'ParentRoutine.dc.html', d: 'M12 7v5l3 3M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0' },
         { label: 'Meals', bn: 'খাবার', href: 'XMeals.dc.html', d: 'M4 11h16a8 8 0 0 1-16 0zM8 7c0-1 1-1.5 1-3M12 7c0-1 1-1.5 1-3M16 7c0-1 1-1.5 1-3' }
       ] },
-      { title: 'Learning', bg: '#FDF2F8', fg: '#BE185D', items: [
-        { label: 'Homework', bn: 'বাড়ির কাজ', href: 'XHomework.dc.html', d: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11' },
+      { title: 'Learning', grad: 'linear-gradient(145deg, #F472B6, #BE185D)', items: [
+        { label: 'Homework', badge: '2', bn: 'বাড়ির কাজ', href: 'XHomework.dc.html', d: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11' },
         { label: 'Results', bn: 'ফলাফল', href: 'XResults.dc.html', d: 'M4 20V10M10 20V4M16 20v-7M2 20h20' },
         { label: 'Meetings', bn: 'মিটিং', href: 'XMeetings.dc.html', d: 'M9 11a3 3 0 1 0 0-6a3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M17 11a3 3 0 1 0 0-6M21 20a6 6 0 0 0-4-5.6' }
       ] },
-      { title: 'Talk to school', bg: '#E8F6EC', fg: '#248A3D', items: [
-        { label: 'Messages', bn: 'বার্তা', href: 'XMessages.dc.html', d: 'M4 5h16v11H9l-5 4z' },
+      { title: 'Talk to school', grad: 'linear-gradient(145deg, #4ADE80, #16A34A)', items: [
+        { label: 'Messages', badge: '2', bn: 'বার্তা', href: 'XMessages.dc.html', d: 'M4 5h16v11H9l-5 4z' },
         { label: 'Leave', bn: 'ছুটি', href: 'XLeave.dc.html', d: 'M4 6h16v14H4zM4 10h16M10 13l4 4M14 13l-4 4' },
         { label: 'Feedback', bn: 'মতামত', href: 'XFeedback.dc.html', d: 'M4 5h16v11H9l-5 4zM9 10h6' }
       ] },
-      { title: 'Payments', bg: '#FFF4E5', fg: '#B25000', items: [
-        { label: 'Pay fees', bn: 'ফি', href: 'XPay.dc.html', d: 'M3 7h18v12H3zM3 11h18M7 15h3' },
+      { title: 'Payments', grad: 'linear-gradient(145deg, #FBBF24, #EA580C)', items: [
+        { label: 'Pay fees', badge: '1', bn: 'ফি', href: 'XPay.dc.html', d: 'M3 7h18v12H3zM3 11h18M7 15h3' },
         { label: 'Receipts', bn: 'রসিদ', href: 'ParentFees.dc.html', d: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6' },
         { label: 'Event fees', bn: 'ইভেন্ট ফি', href: 'XEvents.dc.html', d: 'M4 8h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z' }
       ] },
-      { title: 'Campus life', bg: '#FFEFEE', fg: '#D70015', items: [
+      { title: 'Campus life', grad: 'linear-gradient(145deg, #38BDF8, #0369A1)', items: [
         { label: 'Calendar', bn: 'ক্যালেন্ডার', href: 'XEvents.dc.html', d: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4' },
         { label: 'Bus', bn: 'বাস', href: 'XBus.dc.html', d: 'M5 4h14v12H5zM5 10h14M8 19v-3M16 19v-3' },
         { label: 'Safe pickup', bn: 'নিরাপদে নেওয়া', href: 'XPickup.dc.html', d: 'M12 3l8 3v6c0 5-3.5 8-8 9c-4.5-1-8-4-8-9V6zM9 12l2 2 4-4' },
@@ -101,9 +142,22 @@ class Component extends DCLogic {
     ];
     const q = this.state.q.trim().toLowerCase();
     const groups = raw
-      .map((g) => ({ ...g, items: g.items.map((t) => ({ later: false, ...t })).filter((t) => !q || t.label.toLowerCase().includes(q) || t.bn.includes(q)) }))
+      .map((g) => ({ ...g, items: g.items.map((t) => ({ later: false, ...t, hasBadge: !!t.badge })).filter((t) => !q || t.label.toLowerCase().includes(q) || t.bn.includes(q)) }))
       .filter((g) => g.items.length);
-    return { tabs, groups, q: this.state.q, search: (e) => this.setState({ q: e.target.value }) };
+    const today = [
+      { kicker: 'Homework', big: '2 due', small: 'Maths and science · Thu', href: 'XHomework.dc.html', bg: 'linear-gradient(150deg, #F472B6, #BE185D)', d: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11' },
+      { kicker: 'Fees', big: 'BDT 7,800', small: 'November · due 30 Nov', href: 'XPay.dc.html', bg: 'linear-gradient(150deg, #FBBF24, #EA580C)', d: 'M3 7h18v12H3zM3 11h18M7 15h3' },
+      { kicker: 'Pickup', big: '3:15 pm', small: 'Salma Begum · one-time code', href: 'XPickup.dc.html', bg: 'linear-gradient(150deg, #4ADE80, #16A34A)', d: 'M12 3l8 3v6c0 5-3.5 8-8 9c-4.5-1-8-4-8-9V6zM9 12l2 2 4-4' },
+      { kicker: 'Lunch', big: 'Fish curry', small: 'Rice and dal · 12:30 pm', href: 'XMeals.dc.html', bg: 'linear-gradient(150deg, #38BDF8, #0369A1)', d: 'M4 11h16a8 8 0 0 1-16 0zM8 7c0-1 1-1.5 1-3M12 7c0-1 1-1.5 1-3M16 7c0-1 1-1.5 1-3' },
+      { kicker: 'Results', big: 'A−', small: 'Class test 2 · 412 of 500', href: 'XResults.dc.html', bg: 'linear-gradient(150deg, #818CF8, #4F46E5)', d: 'M4 20V10M10 20V4M16 20v-7M2 20h20' }
+    ];
+    const actions = [
+      { label: 'Pay fees', sub: 'Card or bank, 2 taps', href: 'XPay.dc.html', tint: '#FFF4E5', fg: '#B25000', d: 'M3 7h18v12H3zM3 11h18M7 15h3' },
+      { label: 'Request leave', sub: 'Goes to the class teacher', href: 'XLeave.dc.html', tint: '#E8F6EC', fg: '#248A3D', d: 'M4 6h16v14H4zM4 10h16M10 13l4 4M14 13l-4 4' },
+      { label: 'Pickup code', sub: 'For someone else today', href: 'XPickup.dc.html', tint: '#EEF0FF', fg: '#4F46E5', d: 'M12 3l8 3v6c0 5-3.5 8-8 9c-4.5-1-8-4-8-9V6zM9 12l2 2 4-4' },
+      { label: 'Message teacher', sub: 'Replies 8 am to 4 pm', href: 'XChat.dc.html', tint: '#FDF2F8', fg: '#BE185D', d: 'M4 5h16v11H9l-5 4z' }
+    ];
+    return { tabs, groups, today, actions, browsing: !q, empty: !groups.length, q: this.state.q, search: (e) => this.setState({ q: e.target.value }) };
   }
 }
 </script>
