@@ -7,13 +7,13 @@ window.SCREENS = {
     ['XFeedback', 'Feedback'], ['XBus', 'Bus tracking'], ['XMeetings', 'Book a meeting'], ['XSettings', 'Language and alerts']
   ],
   teacher: [
-    ['TLogin', 'Sign in (teacher who is also a parent)'], ['TeacherToday', 'Today'], ['TeacherAttendance', 'Attendance'], ['TMessages', 'Messages'], ['TeacherHomework', 'Homework'],
-    ['TMarks', 'Marks entry'], ['TLeave', 'Leave approvals'], ['TMoments', 'Class moments and diary'], ['TSlots', 'Meeting slots'], ['TBus', 'Bus staff: profile and trip']
+    ['TLogin', 'Sign in (teacher who is also a parent)'], ['TeacherToday', 'Today'], ['TeacherAttendance', 'Attendance exceptions'], ['TMessages', 'Messages'], ['TeacherHomework', 'Homework'],
+    ['TMarks', 'Marks entry'], ['TLeave', 'Leave approvals'], ['TMoments', 'Class notice and diary'], ['TSlots', 'Meeting slots'], ['TBus', 'Bus staff: profile and trip']
   ],
   admin: [
-    ['ALogin', 'Sign in'], ['AdminDashboard', 'Dashboard'], ['AEmergency', 'Emergency alert'], ['XAdminComms', 'Communication'], ['AdminNotices', 'Notices'],
-    ['AFamilies', 'Students and families'], ['AdminAttendance', 'Attendance'], ['AHomework', 'Homework'], ['APickup', 'Safe pickup'], ['AResults', 'Results'],
-    ['ACalendar', 'Routine and calendar'], ['AEvents', 'Events'], ['AMeals', 'Meals'], ['AdminFees', 'Fee collection'],
+    ['ALogin', 'Sign in'], ['AdminDashboard', 'Dashboard'], ['AEmergency', 'Emergency alert'], ['XAdminComms', 'Communication'], ['AdminNotices', 'Notices'], ['AMoments', 'Class photos'],
+    ['AFamilies', 'Students and families'], ['AdminAttendance', 'Attendance from scanners'], ['AHomework', 'Homework'], ['APickup', 'Safe pickup'], ['AResults', 'Results (Excel import)'],
+    ['ACalendar', 'Routine (Excel import) and calendar'], ['AEvents', 'Events'], ['AMeals', 'Meals'], ['AdminFees', 'Fee collection'],
     ['AFeeSetup', 'Fee setup'], ['ATransport', 'Transport and trip delays'], ['AFeedback', 'Feedback'], ['AApprovals', 'Approvals'], ['ARoles', 'Roles and access'], ['APlan', 'Plan and modules']
   ],
   overview: [['Main', 'System overview'], ['FlowMap', 'How every feature connects'], ['XGuide', 'Design rules for parents']]

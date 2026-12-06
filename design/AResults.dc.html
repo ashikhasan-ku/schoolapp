@@ -24,7 +24,7 @@ body{margin:0}
   <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: #FFFFFF; border-right: 1px solid #E3E7F2">
     <p style="margin: 0; padding: 0 12px; font-size: 19px; font-weight: 800">School admin</p>
     <p style="margin: 2px 0 16px; padding: 0 12px; font-size: 12px; font-weight: 600; color: #2F45A0">Concept · Sample data</p>
-    <sc-for list="{{menu}}" as="m" hint-placeholder-count="19">
+    <sc-for list="{{menu}}" as="m" hint-placeholder-count="20">
       <a href="{{m.href}}" style="display: flex; align-items: center; min-height: 38px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none">{{m.label}}</a>
     </sc-for>
   </nav>
@@ -33,16 +33,61 @@ body{margin:0}
     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
       <div>
         <h1 style="margin: 0; font-size: 30px; font-weight: 800">Results</h1>
-        <p style="margin: 4px 0 0; font-size: 15px; color: #5A6482">Enter marks, check them, then release. Parents see nothing until you release.</p>
+        <p style="margin: 4px 0 0; font-size: 15px; color: #5A6482">Import marks from Excel, or enter a few by hand. Check them, then release. Parents see nothing until you release.</p>
       </div>
-      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px; background: #E7EBF6; border-radius: 14px">
-        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="2">
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 4px; background: #E7EBF6; border-radius: 14px">
+        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
           <button onClick="{{t.pick}}" style="min-height: 42px; padding: 0 18px; background: {{t.bg}}; color: #172042; border: 0; border-radius: 11px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer">{{t.label}}</button>
         </sc-for>
       </div>
     </div>
 
-    <sc-if value="{{isEnter}}" hint-placeholder-val="{{ true }}">
+    <sc-if value="{{isImport}}" hint-placeholder-val="{{ true }}">
+      <section class="panel" style="gap: 14px">
+        <div>
+          <h2 style="margin: 0; font-size: 20px; font-weight: 800">Import results from Excel</h2>
+          <p style="margin: 3px 0 0; font-size: 14px; color: #5A6482">For class tests and final exams. Use the school’s own result sheet. Subject teachers can also upload their part from staff mode.</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 16px; background: #F5F7FC; border-radius: 14px">
+          <span style="width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; background: #172042; color: #FFFFFF; border-radius: 50%; font-size: 13px; font-weight: 800">1</span>
+          <span style="flex: 1 1 260px; font-size: 14px"><b>Download the result template for Class IV</b><br><span style="color: #5A6482">Student names, rolls and subjects are already filled in. Add the marks, or paste them from your own sheet.</span></span>
+          <button style="min-height: 42px; padding: 0 16px; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; background: #FFFFFF; color: #2F45A0; border: 1px solid #C9D3F3">Download template</button>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 16px; background: #F5F7FC; border-radius: 14px">
+          <span style="width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; background: #172042; color: #FFFFFF; border-radius: 50%; font-size: 13px; font-weight: 800">2</span>
+          <sc-if value="{{impIdle}}" hint-placeholder-val="{{ true }}">
+            <span style="flex: 1 1 260px; font-size: 14px"><b>Upload the filled result sheet</b><br><span style="color: #5A6482">Excel (.xlsx) or CSV. Uploading the same file again updates rows. It never makes duplicates.</span></span>
+            <button onClick="{{impUpload}}" style="min-height: 42px; padding: 0 16px; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; background: #2F45A0; color: #FFFFFF; border: 0">Upload filled sheet</button>
+          </sc-if>
+          <sc-if value="{{impHasFile}}" hint-placeholder-val="{{ false }}">
+            <span style="flex: 1 1 260px; font-size: 14px"><b>{{impFile}}</b><br><span style="color: #5A6482">{{impFileNote}}</span></span>
+            <button onClick="{{impReset}}" style="min-height: 42px; padding: 0 16px; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; background: transparent; color: #2F45A0; border: 1px solid #C9D3F3">Replace file</button>
+          </sc-if>
+        </div>
+        <sc-if value="{{impChecked}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-wrap: wrap; gap: 10px">
+            <div style="flex: 1 1 160px; padding: 12px 14px; background: #E2F4EE; border-radius: 12px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #12503F">Ready</p><p style="margin: 2px 0 0; font-size: 22px; font-weight: 800; color: #0E4436">{{impReady}}</p></div>
+            <div style="flex: 1 1 160px; padding: 12px 14px; background: {{impFixBg}}; border-radius: 12px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #6B4004">Need a fix</p><p style="margin: 2px 0 0; font-size: 22px; font-weight: 800; color: #5C3703">{{impFixCount}}</p></div>
+          </div>
+          <sc-for list="{{impProblems}}" as="x" hint-placeholder-count="4">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; background: {{x.bg}}; border: 1px solid {{x.line}}; border-radius: 12px">
+              <span style="flex: 1 1 320px; min-width: 0"><span style="display: block; font-size: 12px; font-weight: 800; color: #5A6482">{{x.where}}</span><span style="display: block; margin-top: 2px; font-size: 14px">{{x.what}}</span></span>
+              <sc-if value="{{x.open}}" hint-placeholder-val="{{ true }}"><button onClick="{{x.fix}}" style="min-height: 36px; padding: 0 12px; background: #FFFFFF; color: #2F45A0; border: 1px solid #C9D3F3; border-radius: 10px; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer">{{x.action}}</button></sc-if>
+              <sc-if value="{{x.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 800; color: #16705A">✓ {{x.doneText}}</span></sc-if>
+            </div>
+          </sc-for>
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+            <span style="font-size: 13px; color: #5A6482">{{impSaveNote}}</span>
+            <button onClick="{{impSave}}" style="min-height: 42px; padding: 0 16px; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; min-height: 48px; background: #2F45A0; color: #FFFFFF; border: 0">{{impSaveLabel}}</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{impSaved}}" hint-placeholder-val="{{ false }}">
+          <div style="padding: 14px 16px; background: #E2F4EE; border-radius: 14px"><p style="margin: 0; font-size: 15px; font-weight: 800; color: #0E4436">{{impDoneHead}}</p><p style="margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: #12503F">{{impDoneText}}</p></div>
+        </sc-if>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{isEnter}}" hint-placeholder-val="{{ false }}">
       <section class="panel" style="gap: 12px">
         <div class="step"><span class="num">1</span><span class="sl">Exam</span>
           <sc-for list="{{exams}}" as="c" hint-placeholder-count="3"><button onClick="{{c.pick}}" style="min-height: 42px; padding: 0 14px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid #D5DBEE; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">{{c.label}}</button></sc-for>
@@ -114,11 +159,11 @@ body{margin:0}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
 class Component extends DCLogic {
-  state = { tab: 'Enter marks', exam: 'Class test 3', cls: 'IV', sec: 'B', subject: 'Science', marks: { 'Aanya Rahman': '86', 'Arif Karim': '74', 'Labiba Sultana': '81', 'Mahir Chowdhury': '', 'Nusrat Jahan': '90', 'Samira Islam': '68', 'Tahmid Hasan': '', 'Zayan Ahmed': '77' }, savedMarks: false, released: ['IV-A'] };
+  state = { tab: 'Import from Excel', impStage: 'checked', impFixed: [],  exam: 'Class test 3', cls: 'IV', sec: 'B', subject: 'Science', marks: { 'Aanya Rahman': '86', 'Arif Karim': '74', 'Labiba Sultana': '81', 'Mahir Chowdhury': '', 'Nusrat Jahan': '90', 'Samira Islam': '68', 'Tahmid Hasan': '', 'Zayan Ahmed': '77' }, savedMarks: false, released: ['IV-A'] };
   renderVals() {
     const active = 'Results';
     const menu = [
-      ['Dashboard', 'AdminDashboard'], ['Emergency alert', 'AEmergency'], ['Communication', 'XAdminComms'], ['Notices', 'AdminNotices'], ['Students and families', 'AFamilies'],
+      ['Dashboard', 'AdminDashboard'], ['Emergency alert', 'AEmergency'], ['Communication', 'XAdminComms'], ['Notices', 'AdminNotices'], ['Class photos', 'AMoments'], ['Students and families', 'AFamilies'],
       ['Attendance', 'AdminAttendance'], ['Homework', 'AHomework'], ['Safe pickup', 'APickup'], ['Results', 'AResults'], ['Routine and calendar', 'ACalendar'], ['Events', 'AEvents'],
       ['Meals', 'AMeals'], ['Fees', 'AdminFees'], ['Fee setup', 'AFeeSetup'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
       ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
@@ -131,7 +176,8 @@ class Component extends DCLogic {
     const rows = Object.keys(m).map((name, i) => {
       const v = m[name]; const n = Number(v);
       const isBad = v !== '' && (isNaN(n) || n < 0 || n > 100); if (isBad) bad = true;
-      return { name, roll: rolls[i], val: v, grade: v === '' || isBad ? '' : grade(n), line: isBad ? '#A8432B' : v === '' ? '#F2C98A' : '#D5DBEE', bg: v === '' ? '#FFFBF3' : '#FFFFFF', set: (e) => this.setState({ marks: { ...m, [name]: e.target.value }, savedMarks: false }) };
+      return {
+      name, roll: rolls[i], val: v, grade: v === '' || isBad ? '' : grade(n), line: isBad ? '#A8432B' : v === '' ? '#F2C98A' : '#D5DBEE', bg: v === '' ? '#FFFBF3' : '#FFFFFF', set: (e) => this.setState({ marks: { ...m, [name]: e.target.value }, savedMarks: false }) };
     });
     const nums = Object.values(m).filter((v) => v !== '' && !isNaN(Number(v))).map(Number);
     const count = nums.length;
@@ -147,10 +193,26 @@ class Component extends DCLogic {
       const look = isRel ? { status: 'Released', cbg: '#E2F4EE', cfg: '#12503F' } : done ? { status: 'Ready', cbg: '#E9EDFB', cfg: '#22347F' } : { status: 'Marks missing', cbg: '#FDF0DA', cfg: '#6B4004' };
       return { ...r, ...look, bar: done ? '#16705A' : '#B86A06', canRelease: done && !isRel, canRemind: !done, release: () => this.setState({ released: [...rel, r.sec] }) };
     });
+    const IMP = {"file": "Half-yearly 2026 · Class IV.xlsx", "fileNote": "Class IV, sections A, B and C · 126 students · 6 subjects · checked just now", "total": 756, "problems": [{"where": "IV-C · Rafsan Kabir · Roll 31 · Mathematics", "what": "Mark 105 is over the full mark of 100. Probably a typing mistake.", "action": "Open the row to correct it", "doneText": "Corrected to 95 by you"}, {"where": "IV-A · Roll 47", "what": "Roll 47 is not in Class IV-A’s student list.", "action": "Skip this row", "doneText": "Skipped"}, {"where": "IV-B · Nusrat Jahan · Roll 24 · Science", "what": "The cell is empty.", "action": "Mark as absent from this exam", "doneText": "Absent from the exam"}, {"where": "IV-B · Zayan Ahmed · Roll 40 · Bangla", "what": "The cell says “AB”.", "action": "Treat “AB” as absent", "doneText": "Absent from the exam"}], "savePartial": "Save N marks and send for checking", "saveAll": "Save all marks and send for checking", "notePartial": "Rows with a problem stay out until you fix them. Parents see nothing until results are released.", "noteAll": "Next, the exam coordinator checks the marks, then the principal releases them to parents.", "doneHeadPartial": "Saved. N marks still need a fix.", "doneHead": "All 756 marks saved and sent to the exam coordinator", "doneText": "Grades were worked out with the school’s grading scale. You will see the status under Release. Parents see nothing until the principal releases the results."};
+    const ist = this.state;
+    const impProblems = IMP.problems.map((x, i) => { const done = (ist.impFixed || []).includes(i); return { ...x, open: !done, done, bg: done ? '#FFFFFF' : '#FFF8EC', line: done ? '#E3E7F2' : '#F1DDB8', fix: () => this.setState({ impFixed: [...(ist.impFixed || []), i] }) }; });
+    const impLeft = impProblems.filter((x) => x.open).length;
+    const impVals = {
+      impIdle: (ist.impStage || 'idle') === 'idle', impHasFile: (ist.impStage || 'idle') !== 'idle', impChecked: ist.impStage === 'checked', impSaved: ist.impStage === 'saved',
+      impFile: IMP.file, impFileNote: IMP.fileNote, impProblems,
+      impReady: (IMP.total - impLeft).toLocaleString('en-GB'), impFixCount: impLeft, impFixBg: impLeft ? '#FDF0DA' : '#EEF1F8',
+      impSaveLabel: impLeft ? IMP.savePartial.replace('N', (IMP.total - impLeft).toLocaleString('en-GB')) : IMP.saveAll,
+      impSaveNote: impLeft ? IMP.notePartial : IMP.noteAll,
+      impDoneHead: impLeft ? IMP.doneHeadPartial.replace('N', impLeft) : IMP.doneHead, impDoneText: IMP.doneText,
+      impUpload: () => this.setState({ impStage: 'checked', impFixed: [] }),
+      impReset: () => this.setState({ impStage: 'idle', impFixed: [] }),
+      impSave: () => this.setState({ impStage: 'saved' })
+    };
     return {
+      ...impVals,
       menu, rows, relRows, count, hasBad: bad,
-      tabs: ['Enter marks', 'Release'].map((label) => ({ label, bg: label === this.state.tab ? '#FFFFFF' : 'transparent', pick: () => this.setState({ tab: label }) })),
-      isEnter: this.state.tab === 'Enter marks', isRelease: this.state.tab === 'Release',
+      tabs: ['Import from Excel', 'Enter marks', 'Release'].map((label) => ({ label, bg: label === this.state.tab ? '#FFFFFF' : 'transparent', pick: () => this.setState({ tab: label }) })),
+      isImport: this.state.tab === 'Import from Excel', isEnter: this.state.tab === 'Enter marks', isRelease: this.state.tab === 'Release',
       exams: chip(['Class test 2', 'Class test 3', 'Half-yearly 2026'], 'exam'),
       classes: chip(['III', 'IV', 'V', 'VI', 'VII', 'VIII'], 'cls'),
       sections: chip(['A', 'B', 'C'], 'sec'),

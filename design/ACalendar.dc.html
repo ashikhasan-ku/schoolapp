@@ -25,7 +25,7 @@ body{margin:0}
   <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: #FFFFFF; border-right: 1px solid #E3E7F2">
     <p style="margin: 0; padding: 0 12px; font-size: 19px; font-weight: 800">School admin</p>
     <p style="margin: 2px 0 16px; padding: 0 12px; font-size: 12px; font-weight: 600; color: #2F45A0">Concept · Sample data</p>
-    <sc-for list="{{menu}}" as="m" hint-placeholder-count="19">
+    <sc-for list="{{menu}}" as="m" hint-placeholder-count="20">
       <a href="{{m.href}}" style="display: flex; align-items: center; min-height: 38px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none">{{m.label}}</a>
     </sc-for>
   </nav>
@@ -36,6 +36,50 @@ body{margin:0}
       <p style="margin: 4px 0 0; font-size: 15px; color: #5A6482">Changes appear in the app for parents and staff straight away.</p>
     </div>
 
+      <section class="panel" style="gap: 14px">
+        <div>
+          <h2 style="margin: 0; font-size: 20px; font-weight: 800">Import the routine for every class at once</h2>
+          <p style="margin: 3px 0 0; font-size: 14px; color: #5A6482">Fill in the school’s routine template and upload it. You only fix the rows we flag.</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 16px; background: #F5F7FC; border-radius: 14px">
+          <span style="width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; background: #172042; color: #FFFFFF; border-radius: 50%; font-size: 13px; font-weight: 800">1</span>
+          <span style="flex: 1 1 260px; font-size: 14px"><b>Download the routine template</b><br><span style="color: #5A6482">Classes, sections, periods, subjects and teacher names are already listed for you.</span></span>
+          <button style="min-height: 42px; padding: 0 16px; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; background: #FFFFFF; color: #2F45A0; border: 1px solid #C9D3F3">Download template</button>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 16px; background: #F5F7FC; border-radius: 14px">
+          <span style="width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; background: #172042; color: #FFFFFF; border-radius: 50%; font-size: 13px; font-weight: 800">2</span>
+          <sc-if value="{{impIdle}}" hint-placeholder-val="{{ true }}">
+            <span style="flex: 1 1 260px; font-size: 14px"><b>Upload the filled routine</b><br><span style="color: #5A6482">Excel (.xlsx) or CSV. Uploading the same file again updates rows. It never makes duplicates.</span></span>
+            <button onClick="{{impUpload}}" style="min-height: 42px; padding: 0 16px; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; background: #2F45A0; color: #FFFFFF; border: 0">Upload filled sheet</button>
+          </sc-if>
+          <sc-if value="{{impHasFile}}" hint-placeholder-val="{{ false }}">
+            <span style="flex: 1 1 260px; font-size: 14px"><b>{{impFile}}</b><br><span style="color: #5A6482">{{impFileNote}}</span></span>
+            <button onClick="{{impReset}}" style="min-height: 42px; padding: 0 16px; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; background: transparent; color: #2F45A0; border: 1px solid #C9D3F3">Replace file</button>
+          </sc-if>
+        </div>
+        <sc-if value="{{impChecked}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-wrap: wrap; gap: 10px">
+            <div style="flex: 1 1 160px; padding: 12px 14px; background: #E2F4EE; border-radius: 12px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #12503F">Ready</p><p style="margin: 2px 0 0; font-size: 22px; font-weight: 800; color: #0E4436">{{impReady}}</p></div>
+            <div style="flex: 1 1 160px; padding: 12px 14px; background: {{impFixBg}}; border-radius: 12px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #6B4004">Need a fix</p><p style="margin: 2px 0 0; font-size: 22px; font-weight: 800; color: #5C3703">{{impFixCount}}</p></div>
+          </div>
+          <sc-for list="{{impProblems}}" as="x" hint-placeholder-count="4">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; background: {{x.bg}}; border: 1px solid {{x.line}}; border-radius: 12px">
+              <span style="flex: 1 1 320px; min-width: 0"><span style="display: block; font-size: 12px; font-weight: 800; color: #5A6482">{{x.where}}</span><span style="display: block; margin-top: 2px; font-size: 14px">{{x.what}}</span></span>
+              <sc-if value="{{x.open}}" hint-placeholder-val="{{ true }}"><button onClick="{{x.fix}}" style="min-height: 36px; padding: 0 12px; background: #FFFFFF; color: #2F45A0; border: 1px solid #C9D3F3; border-radius: 10px; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer">{{x.action}}</button></sc-if>
+              <sc-if value="{{x.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 800; color: #16705A">✓ {{x.doneText}}</span></sc-if>
+            </div>
+          </sc-for>
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+            <span style="font-size: 13px; color: #5A6482">{{impSaveNote}}</span>
+            <button onClick="{{impSave}}" style="min-height: 42px; padding: 0 16px; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; min-height: 48px; background: #2F45A0; color: #FFFFFF; border: 0">{{impSaveLabel}}</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{impSaved}}" hint-placeholder-val="{{ false }}">
+          <div style="padding: 14px 16px; background: #E2F4EE; border-radius: 14px"><p style="margin: 0; font-size: 15px; font-weight: 800; color: #0E4436">{{impDoneHead}}</p><p style="margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: #12503F">{{impDoneText}}</p></div>
+        </sc-if>
+      </section>
+
+    <h2 style="margin: 6px 0 0; font-size: 18px; font-weight: 800">Or change one period</h2>
     <section class="panel" style="gap: 12px">
       <div class="step"><span class="num">1</span><span class="sl">Class</span>
         <sc-for list="{{classes}}" as="c" hint-placeholder-count="6"><button onClick="{{c.pick}}" style="min-width: 56px; min-height: 42px; padding: 0 14px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid #D5DBEE; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer">{{c.label}}</button></sc-for>
@@ -92,13 +136,13 @@ body{margin:0}
   </main>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1619}}'>
 class Component extends DCLogic {
-  state = { sel: '1-1', cls: 'IV', sec: 'B' };
+  state = { sel: '1-1', cls: 'IV', sec: 'B', impStage: 'checked', impFixed: [3] };
   renderVals() {
     const active = 'Routine and calendar';
     const menu = [
-      ['Dashboard', 'AdminDashboard'], ['Emergency alert', 'AEmergency'], ['Communication', 'XAdminComms'], ['Notices', 'AdminNotices'], ['Students and families', 'AFamilies'],
+      ['Dashboard', 'AdminDashboard'], ['Emergency alert', 'AEmergency'], ['Communication', 'XAdminComms'], ['Notices', 'AdminNotices'], ['Class photos', 'AMoments'], ['Students and families', 'AFamilies'],
       ['Attendance', 'AdminAttendance'], ['Homework', 'AHomework'], ['Safe pickup', 'APickup'], ['Results', 'AResults'], ['Routine and calendar', 'ACalendar'], ['Events', 'AEvents'],
       ['Meals', 'AMeals'], ['Fees', 'AdminFees'], ['Fee setup', 'AFeeSetup'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
       ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
@@ -126,7 +170,22 @@ class Component extends DCLogic {
     });
     const [si, sd] = this.state.sel.split('-').map(Number);
     const chip = (list, key) => list.map((label) => ({ label, bg: label === this.state[key] ? '#172042' : '#FFFFFF', fg: label === this.state[key] ? '#FFFFFF' : '#172042', pick: () => this.setState({ [key]: label }) }));
-    return { menu, days, cells, selSubject, selLabel: days[sd] + ', ' + times[si], cls: this.state.cls, sec: this.state.sec, classes: chip(['III', 'IV', 'V', 'VI', 'VII', 'VIII'], 'cls'), sections: chip(['A', 'B', 'C'], 'sec') };
+    const IMP = {"file": "Routine Term 2 2026.xlsx", "fileNote": "18 sections · 450 periods · checked just now", "total": 450, "problems": [{"where": "Class V-A · Sunday · 9:30 am", "what": "Ms. Tania Karim is booked for V-A English and IV-B English at the same time.", "action": "Move V-A English to 12:30 pm, when she is free", "doneText": "Moved to 12:30 pm"}, {"where": "Class VII-B · Tuesday · 11:30 am", "what": "Subject “Phy” is not in the school’s subject list. Did you mean Physics?", "action": "Use Physics", "doneText": "Physics"}, {"where": "Class VIII-A · whole week", "what": "Teacher “Mr. Rahim” was not found. Did you mean Mr. Shahed Rahim?", "action": "Use Mr. Shahed Rahim", "doneText": "Mr. Shahed Rahim"}, {"where": "Class III-C · Thursday", "what": "Only 4 periods on Thursday. The other days have 5.", "action": "Keep it, Thursday is a short day", "doneText": "Kept as is"}], "savePartial": "Save N periods now", "saveAll": "Save the routine for all classes", "notePartial": "You can save the ready periods now and fix the rest later. Nothing is published to parents until you save.", "noteAll": "Parents and teachers see the new routine from Sunday 22 Nov. 38 periods changed from the current routine.", "doneHeadPartial": "Saved. N periods still need a fix before they appear.", "doneHead": "Routine saved for all 18 sections", "doneText": "Parents and teachers see it in the app from Sunday 22 Nov. Each teacher also gets their own weekly timetable. To change one period later, use the editor below."};
+    const ist = this.state;
+    const impProblems = IMP.problems.map((x, i) => { const done = (ist.impFixed || []).includes(i); return { ...x, open: !done, done, bg: done ? '#FFFFFF' : '#FFF8EC', line: done ? '#E3E7F2' : '#F1DDB8', fix: () => this.setState({ impFixed: [...(ist.impFixed || []), i] }) }; });
+    const impLeft = impProblems.filter((x) => x.open).length;
+    const impVals = {
+      impIdle: (ist.impStage || 'idle') === 'idle', impHasFile: (ist.impStage || 'idle') !== 'idle', impChecked: ist.impStage === 'checked', impSaved: ist.impStage === 'saved',
+      impFile: IMP.file, impFileNote: IMP.fileNote, impProblems,
+      impReady: (IMP.total - impLeft).toLocaleString('en-GB'), impFixCount: impLeft, impFixBg: impLeft ? '#FDF0DA' : '#EEF1F8',
+      impSaveLabel: impLeft ? IMP.savePartial.replace('N', (IMP.total - impLeft).toLocaleString('en-GB')) : IMP.saveAll,
+      impSaveNote: impLeft ? IMP.notePartial : IMP.noteAll,
+      impDoneHead: impLeft ? IMP.doneHeadPartial.replace('N', impLeft) : IMP.doneHead, impDoneText: IMP.doneText,
+      impUpload: () => this.setState({ impStage: 'checked', impFixed: [] }),
+      impReset: () => this.setState({ impStage: 'idle', impFixed: [] }),
+      impSave: () => this.setState({ impStage: 'saved' })
+    };
+    return { ...impVals, menu, days, cells, selSubject, selLabel: days[sd] + ', ' + times[si], cls: this.state.cls, sec: this.state.sec, classes: chip(['III', 'IV', 'V', 'VI', 'VII', 'VIII'], 'cls'), sections: chip(['A', 'B', 'C'], 'sec') };
   }
 }
 </script>

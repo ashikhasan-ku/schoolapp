@@ -22,7 +22,7 @@ body{margin:0}
   <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: #FFFFFF; border-right: 1px solid #E3E7F2">
     <p style="margin: 0; padding: 0 12px; font-size: 19px; font-weight: 800">School admin</p>
     <p style="margin: 2px 0 16px; padding: 0 12px; font-size: 12px; font-weight: 600; color: #2F45A0">Concept · Sample data</p>
-    <sc-for list="{{menu}}" as="m" hint-placeholder-count="19">
+    <sc-for list="{{menu}}" as="m" hint-placeholder-count="20">
       <a href="{{m.href}}" style="display: flex; align-items: center; min-height: 38px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none">{{m.label}}</a>
     </sc-for>
   </nav>
@@ -62,7 +62,7 @@ body{margin:0}
             </div>
             <span class="chip" style="background: #E2F4EE; color: #12503F">Always on</span>
           </div>
-          <p class="li">Parent mode of the app · Attendance (office marks or uploads the register) · Homework from the admin panel · Notices, messages to the office and emergency alerts with SMS · Results and report cards · Routine, calendar, events and consent · Feedback · Fee plans, reminders and receipts · Students, families and roles</p>
+          <p class="li">Parent mode of the app · Attendance from gate scanners (or by hand) · Routine and results imported from Excel · Homework and class photos from the admin panel · Notices, messages to the office and emergency alerts with SMS · Results and report cards · Routine, calendar, events and consent · Feedback · Fee plans, reminders and receipts · Students, families and roles</p>
         </section>
 
         <sc-for list="{{mods}}" as="m" hint-placeholder-count="5">
@@ -108,22 +108,22 @@ body{margin:0}
   </main>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1410}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1488}}'>
 class Component extends DCLogic {
   state = { on: { teacher: true, transport: true, pickup: true, meals: true, pay: true } };
   renderVals() {
     const on = this.state.on;
     const active = 'Plan and modules';
     const menu = [
-      ['Dashboard', 'AdminDashboard'], ['Emergency alert', 'AEmergency'], ['Communication', 'XAdminComms'], ['Notices', 'AdminNotices'], ['Students and families', 'AFamilies'],
+      ['Dashboard', 'AdminDashboard'], ['Emergency alert', 'AEmergency'], ['Communication', 'XAdminComms'], ['Notices', 'AdminNotices'], ['Class photos', 'AMoments'], ['Students and families', 'AFamilies'],
       ['Attendance', 'AdminAttendance'], ['Homework', 'AHomework'], ['Safe pickup', 'APickup'], ['Results', 'AResults'], ['Routine and calendar', 'ACalendar'], ['Events', 'AEvents'],
       ['Meals', 'AMeals'], ['Fees', 'AdminFees'], ['Fee setup', 'AFeeSetup'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
       ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
     ].map(([label, f]) => ({ label, href: f + '.dc.html', bg: label === active ? '#E9EDFB' : 'transparent', fg: label === active ? '#2F45A0' : '#3E4766' }));
     const defs = [
       { k: 'teacher', name: 'Teacher tools', what: 'Teachers use staff mode on their phone.',
-        parents: 'Chat with teachers · Leave requests · Book a meeting · Class photos and diary',
-        staff: 'Teachers: attendance in a minute, homework and diary, class photos, marks entry, parent messages, leave approvals, meeting slots',
+        parents: 'Chat with teachers · Leave requests · Book a meeting · Class notices and diary from the teacher',
+        staff: 'Teachers: attendance exceptions, marks (typed or Excel), homework and diary, class notices, parent messages, leave approvals, meeting slots. No fees or payments.',
         admin: 'Sees everything teachers post. Office can still post homework and take attendance.',
         off: 'teachers have no staff mode. The office posts homework and takes attendance here. Parents can still message the office, but not teachers.' },
       { k: 'transport', name: 'Transport', what: 'Drivers and attendants use staff mode on the bus.',
@@ -157,9 +157,9 @@ class Component extends DCLogic {
         toggle: () => this.setState({ on: { ...on, [d.k]: !isOn } })
       };
     });
-    const core = ['Home', 'Attendance', 'Homework', 'Results', 'Routine', 'Notices', 'Calendar and consent', 'Emergency alerts', 'Messages to the office', 'Fees and receipts', 'Feedback'];
+    const core = ['Home', 'Attendance', 'Homework', 'Results', 'Routine', 'Notices', 'Class photos', 'Calendar and consent', 'Emergency alerts', 'Messages to the office', 'Fees and receipts', 'Feedback'];
     const extra = [
-      ['teacher', ['Chat with teachers', 'Leave', 'Meetings', 'Class photos']],
+      ['teacher', ['Chat with teachers', 'Leave', 'Meetings', 'Class notices']],
       ['transport', ['Bus']], ['pickup', ['Safe pickup']], ['meals', ['Meals']], ['pay', ['Pay online']]
     ];
     const parentList = core.map((label) => ({ label, bg: '#F0F2F8', fg: '#3E4766' }));

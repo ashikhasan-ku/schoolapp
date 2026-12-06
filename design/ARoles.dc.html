@@ -20,7 +20,7 @@ body{margin:0}
   <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: #FFFFFF; border-right: 1px solid #E3E7F2">
     <p style="margin: 0; padding: 0 12px; font-size: 19px; font-weight: 800">School admin</p>
     <p style="margin: 2px 0 16px; padding: 0 12px; font-size: 12px; font-weight: 600; color: #2F45A0">Concept · Sample data</p>
-    <sc-for list="{{menu}}" as="m" hint-placeholder-count="19">
+    <sc-for list="{{menu}}" as="m" hint-placeholder-count="20">
       <a href="{{m.href}}" style="display: flex; align-items: center; min-height: 38px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none">{{m.label}}</a>
     </sc-for>
   </nav>
@@ -73,7 +73,7 @@ class Component extends DCLogic {
   state = { sel: 'Principal' };
   renderVals() {
     const menu = [
-      ['Dashboard', 'AdminDashboard'], ['Emergency alert', 'AEmergency'], ['Communication', 'XAdminComms'], ['Notices', 'AdminNotices'], ['Students and families', 'AFamilies'],
+      ['Dashboard', 'AdminDashboard'], ['Emergency alert', 'AEmergency'], ['Communication', 'XAdminComms'], ['Notices', 'AdminNotices'], ['Class photos', 'AMoments'], ['Students and families', 'AFamilies'],
       ['Attendance', 'AdminAttendance'], ['Homework', 'AHomework'], ['Safe pickup', 'APickup'], ['Results', 'AResults'], ['Routine and calendar', 'ACalendar'], ['Events', 'AEvents'],
       ['Meals', 'AMeals'], ['Fees', 'AdminFees'], ['Fee setup', 'AFeeSetup'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
       ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
@@ -82,8 +82,8 @@ class Component extends DCLogic {
       ['School leadership', 'Principal', 'Admin panel', 'email, password and SMS code', '1', ['See everything', 'Send emergency alerts', 'Release results', 'Publish fees'], ['Whole-school notices', 'Results release', 'Event fees'], 'Can hand any approval to the vice principal while away.'],
       ['School leadership', 'Section head', 'Admin panel and staff mode', 'email, password and SMS code', '4', ['Their section’s attendance, notices and results', 'Message any parent in the section'], ['Leave over 3 days', 'Attendance changes after the day closes', 'Section notices'], 'One per section: Junior, Middle, Senior and Early years.'],
       ['Office', 'School admin', 'Admin panel', 'email, password and SMS code', '1', ['Add staff and set roles', 'Change approval rules', 'Import students and families'], ['New staff accounts'], 'The only role that can change who has access.'],
-      ['Office', 'Office staff', 'Admin panel', 'email, password and SMS code', '3', ['Families and guardians', 'Draft notices and emergency alerts', 'Events', 'Feedback replies'], ['New guardians and pickup people'], 'Drafts alerts and school-wide notices; leadership sends them.'],
-      ['Academic', 'Class teacher', 'Staff mode in the app', 'phone and SMS code', '38', ['Attendance', 'Homework and diary', 'Class photos', 'Parent messages', 'Meeting slots'], ['Leave up to 3 days'], 'Sees one-time pickup codes made for their class.'],
+      ['Office', 'Office staff', 'Admin panel', 'email, password and SMS code', '3', ['Families and guardians', 'Draft notices and emergency alerts', 'Class photos', 'Routine and results import from Excel', 'Events', 'Feedback replies'], ['New guardians and pickup people'], 'Drafts alerts and school-wide notices; leadership sends them.'],
+      ['Academic', 'Class teacher', 'Staff mode in the app', 'phone and SMS code', '38', ['Attendance exceptions from the gate scanner', 'Marks entry or Excel upload', 'Homework and diary', 'Class notices to their own class', 'Parent messages', 'Meeting slots'], ['Leave up to 3 days'], 'No access to fees or payments. Sees one-time pickup codes made for their class.'],
       ['Academic', 'Subject teacher', 'Staff mode in the app', 'phone and SMS code', '24', ['Marks for their subjects', 'Homework', 'Parent messages'], [], 'Marks go to the exam coordinator before release.'],
       ['Academic', 'Exam coordinator', 'Admin panel', 'email, password and SMS code', '1', ['Results entry for any class', 'Remind teachers about missing marks'], ['Marks before they go to the principal'], 'Checks marks, then sends them for release.'],
       ['Finance', 'Accounts officer', 'Admin panel', 'email, password and SMS code', '2', ['Fee setup drafts', 'Payment checks and receipts', 'Reminders and exports'], [], 'Cannot publish fees or give discounts alone.'],

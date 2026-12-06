@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin: Class photos</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.panel{display:flex;flex-direction:column;gap:14px;padding:22px;background:#FFFFFF;border:1px solid #E3E7F2;border-radius:20px}
+.step{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.num{width:28px;height:28px;display:flex;align-items:center;justify-content:center;background:#172042;color:#FFFFFF;border-radius:50%;font-size:13px;font-weight:800}
+.sl{width:80px;font-size:14px;font-weight:800}
+.lbl{margin:0;font-size:14px;font-weight:800}
+</style>
+</helmet>
+<div style="min-height: 1100px; display: flex; flex-wrap: wrap; align-items: stretch; background: #F5F7FC; color: #172042; font-family: 'Plus Jakarta Sans', system-ui, sans-serif">
+  <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: #FFFFFF; border-right: 1px solid #E3E7F2">
+    <p style="margin: 0; padding: 0 12px; font-size: 19px; font-weight: 800">School admin</p>
+    <p style="margin: 2px 0 16px; padding: 0 12px; font-size: 12px; font-weight: 600; color: #2F45A0">Concept · Sample data</p>
+    <sc-for list="{{menu}}" as="m" hint-placeholder-count="20">
+      <a href="{{m.href}}" style="display: flex; align-items: center; min-height: 38px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none">{{m.label}}</a>
+    </sc-for>
+  </nav>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px clamp(16px, 3vw, 36px); display: flex; flex-direction: column; gap: 18px">
+    <div>
+      <h1 style="margin: 0; font-size: 30px; font-weight: 800">Class photos</h1>
+      <p style="margin: 4px 0 0; font-size: 15px; color: #5A6482">Share class moments with parents. Only the office posts photos, so every post is checked for photo consent.</p>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
+      <section class="panel" style="flex: 2 1 520px">
+        <div class="step"><span class="num">1</span><span class="sl">Class</span>
+          <sc-for list="{{classes}}" as="c" hint-placeholder-count="5"><button onClick="{{c.pick}}" style="min-width: 56px; min-height: 42px; padding: 0 14px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid #D5DBEE; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer">{{c.label}}</button></sc-for>
+        </div>
+        <div class="step"><span class="num">2</span><span class="sl">Section</span>
+          <sc-for list="{{sections}}" as="c" hint-placeholder-count="3"><button onClick="{{c.pick}}" style="min-width: 56px; min-height: 42px; padding: 0 14px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid #D5DBEE; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer">{{c.label}}</button></sc-for>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px">
+          <p class="lbl">Class {{target}} · {{picked}} photos selected</p>
+          <button style="min-height: 38px; padding: 0 14px; background: #E9EDFB; color: #2F45A0; border: 0; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer">Upload more photos</button>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+          <sc-for list="{{photos}}" as="p" hint-placeholder-count="6">
+            <button onClick="{{p.toggle}}" aria-pressed="{{p.on}}" aria-label="Photo {{p.n}}" style="position: relative; height: 120px; padding: 0; background: {{p.sky}}; border: 3px solid {{p.line}}; border-radius: 12px; overflow: hidden; cursor: pointer">
+              <svg aria-hidden="true" width="100%" height="120" viewBox="0 0 100 92" preserveAspectRatio="none" style="display: block"><circle cx="{{p.sx}}" cy="26" r="10" fill="#FBD38D"></circle><path d="{{p.hill}}" fill="{{p.ground}}"></path></svg>
+              <sc-if value="{{p.on}}" hint-placeholder-val="{{ false }}">
+                <span style="position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; background: #2F45A0; color: #FFFFFF; border-radius: 50%; font-size: 12px; font-weight: 800">✓</span>
+              </sc-if>
+            </button>
+          </sc-for>
+        </div>
+        <label style="display: flex; flex-direction: column; gap: 6px"><span class="lbl">Caption</span>
+          <input value="Our science fair practice" style="min-height: 46px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D5DBEE; border-radius: 12px; font: inherit; font-size: 15px">
+        </label>
+        <div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; background: #FDF0DA; border-radius: 12px">
+          <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #5C3703"><b>Photo consent:</b> {{consent}}</p>
+        </div>
+        <button onClick="{{check}}" style="display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 14px; background: {{checkBg}}; border: 1px solid #D5DBEE; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 700; color: #172042; text-align: left; cursor: pointer"><span aria-hidden="true" style="width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; border: 2px solid #2F45A0; border-radius: 5px; color: #2F45A0; font-size: 13px">{{checkMark}}</span>I checked: these students are not in the selected photos</button>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+          <p style="margin: 0; font-size: 14px; color: #5A6482">Appears on Home for {{families}} families</p>
+          <button onClick="{{post}}" style="min-height: 48px; padding: 0 22px; background: {{postBg}}; color: #FFFFFF; border: 0; border-radius: 12px; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer">{{postLabel}}</button>
+        </div>
+      </section>
+      <section class="panel" style="flex: 1 1 300px; gap: 0">
+        <h2 style="margin: 0 0 10px; font-size: 18px; font-weight: 800">Recent posts</h2>
+        <sc-for list="{{recent}}" as="r" hint-placeholder-count="4">
+          <div style="display: flex; flex-direction: column; gap: 2px; padding: 12px 0; border-top: 1px solid #EEF1F8">
+            <span style="font-size: 14px; font-weight: 700">{{r.title}}</span>
+            <span style="font-size: 12px; color: #5A6482">{{r.meta}}</span>
+          </div>
+        </sc-for>
+        <p style="margin: 10px 0 0; font-size: 12px; line-height: 1.5; color: #5A6482">Parents can only view photos of their own child’s class. Photos cannot be downloaded or shared outside the app.</p>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  state = { cls: 'IV', sec: 'B', sel: [0, 1, 3], checked: false, posted: false };
+  renderVals() {
+    const st = this.state;
+    const active = 'Class photos';
+    const menu = [
+      ['Dashboard', 'AdminDashboard'], ['Emergency alert', 'AEmergency'], ['Communication', 'XAdminComms'], ['Notices', 'AdminNotices'], ['Class photos', 'AMoments'], ['Students and families', 'AFamilies'],
+      ['Attendance', 'AdminAttendance'], ['Homework', 'AHomework'], ['Safe pickup', 'APickup'], ['Results', 'AResults'], ['Routine and calendar', 'ACalendar'], ['Events', 'AEvents'],
+      ['Meals', 'AMeals'], ['Fees', 'AdminFees'], ['Fee setup', 'AFeeSetup'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
+      ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
+    ].map(([label, f]) => ({ label, href: f + '.dc.html', bg: label === active ? '#E9EDFB' : 'transparent', fg: label === active ? '#2F45A0' : '#3E4766' }));
+    const chip = (list, key) => list.map((label) => ({ label, bg: label === st[key] ? '#172042' : '#FFFFFF', fg: label === st[key] ? '#FFFFFF' : '#172042', pick: () => this.setState({ [key]: label, posted: false, checked: false }) }));
+    const scenes = [
+      { sky: '#CFE6F5', ground: '#7FB89A', sx: 72, hill: 'M0 92L30 50L55 75L75 58L100 80V92Z' },
+      { sky: '#F5DCCF', ground: '#C98B6F', sx: 28, hill: 'M0 92L25 62L50 80L80 46L100 70V92Z' },
+      { sky: '#E0DBF7', ground: '#8F80CF', sx: 50, hill: 'M0 92L20 70L45 55L70 72L100 52V92Z' },
+      { sky: '#DDF1E8', ground: '#5FA88A', sx: 80, hill: 'M0 92L35 58L60 78L85 60L100 74V92Z' },
+      { sky: '#FBEFD9', ground: '#D3A05A', sx: 22, hill: 'M0 92L28 66L52 50L78 74L100 62V92Z' },
+      { sky: '#E3EEF9', ground: '#6E94C4', sx: 60, hill: 'M0 92L22 56L48 76L72 54L100 78V92Z' }
+    ];
+    const photos = scenes.map((s, i) => { const on = st.sel.includes(i); return { ...s, n: i + 1, on, line: on ? '#2F45A0' : 'transparent', toggle: () => this.setState({ sel: on ? st.sel.filter((x) => x !== i) : [...st.sel, i], posted: false }) }; });
+    const target = st.cls + '-' + st.sec;
+    const noConsent = target === 'IV-B' ? 'Samira Islam and Zayan Ahmed' : target === 'IV-A' ? 'Arif Karim' : '';
+    const ready = !noConsent || st.checked;
+    return {
+      menu, photos, target, families: 42,
+      classes: chip(['III', 'IV', 'V', 'VII', 'VIII'], 'cls'),
+      sections: chip(['A', 'B', 'C'], 'sec'),
+      picked: st.sel.length,
+      consent: noConsent ? noConsent + ' in this class have no photo consent. Make sure they are not in the selected photos.' : 'Every student in this class has photo consent.',
+      checkMark: st.checked ? '✓' : '', checkBg: st.checked ? '#E2F4EE' : '#FFFFFF',
+      check: () => this.setState({ checked: !st.checked }),
+      postLabel: st.posted ? 'Posted to Class ' + target : ready ? 'Post ' + st.sel.length + ' photos' : 'Confirm the consent check first',
+      postBg: st.posted ? '#16705A' : ready ? '#2F45A0' : '#8C97BF',
+      post: () => { if (ready) this.setState({ posted: true }); },
+      recent: [
+        { title: 'Our science fair practice · 12 photos', meta: 'Class IV-B · today 2:30 pm · seen by 37 of 42 families' },
+        { title: 'Art week paintings · 8 photos', meta: 'Class III-A · Sun 15 Nov · seen by 39 of 40 families' },
+        { title: 'Football practice · 6 photos', meta: 'Class VII-A · Thu 12 Nov · seen by 31 of 38 families' }
+      ]
+    };
+  }
+}
+</script>
+<a href="index.html" id="allscreens" style="position:fixed;right:18px;bottom:18px;z-index:99;display:flex;align-items:center;min-height:42px;padding:0 16px;background:#172042;color:#fff;border-radius:21px;font:700 13px 'Plus Jakarta Sans',system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 20px rgba(23,32,66,.25)">← All screens</a>
+</body>
+</html>

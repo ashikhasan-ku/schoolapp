@@ -21,13 +21,17 @@ Live site: https://schoolapp.ashikhasan-work.workers.dev/ (hosted on Cloudflare 
 ## Screens
 
 - **Parent mode (22):** sign in, home, emergency alert, messages, chat, calendar, pay fees, payment status, fees, services, attendance, homework, results, routine, meals, notices, safe pickup, leave, feedback, bus, meetings, settings.
-- **Staff mode (10):** sign in (a teacher who is also a parent), today, attendance, messages, homework, marks, leave, class moments, meeting slots, bus staff profile and trip (drivers and attendants).
-- **Admin panel (20):** sign in, dashboard, emergency alert, communication (with the office inbox), notices, students and families, attendance (with absence reasons), homework, safe pickup, results, routine and calendar, events, meals, fee collection, fee setup, transport (with trip log and delays), feedback, approvals, roles and access, plan and modules.
+- **Staff mode (10):** sign in (a teacher who is also a parent), today, attendance exceptions from the gate scanner, messages, homework, marks (typed or Excel), leave, class notice and diary, meeting slots, bus staff profile and trip (drivers and attendants). Teachers never see fees or payments.
+- **Admin panel (21):** sign in, dashboard, emergency alert, communication (with the office inbox), notices, class photos, students and families, attendance from gate scanners (with absence reasons), homework, safe pickup, results (Excel import), routine (Excel import) and calendar, events, meals, fee collection, fee setup, transport (with trip log and delays), feedback, approvals, roles and access, plan and modules.
 - **Overview (3):** system overview, how every feature connects, design rules.
 
 ## One app, modules per school
 
 Everyone installs the same app and signs in with their phone number. The app opens in parent mode, staff mode or both, depending on the person's roles. Staff features come in modules that each school switches on (Teacher tools, Transport, Safe pickup, Meals, Online fee payment). The admin page **Plan and modules** shows what each module adds. Homework can be posted from the admin panel even without Teacher tools.
+
+## Import, don’t type
+
+Attendance comes from the school’s fingerprint or ID card scanners, so people only decide the exceptions. The routine and all results are imported from Excel templates, with a check screen that flags only the rows that need a fix.
 
 ## Going back to an earlier version
 

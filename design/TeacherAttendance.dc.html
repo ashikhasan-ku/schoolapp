@@ -25,6 +25,18 @@ body{margin:0}
       <span style="padding: 6px 10px; background: #E2F4EE; color: #16705A; border-radius: 20px; font-size: 12px; font-weight: 800">{{nP}} present</span>
     </div>
 
+    <div style="padding: 12px 14px; background: #E2F4EE; border-radius: 14px; font-size: 14px; line-height: 1.45; color: #12503F"><b>From the gate scanner.</b> Synced at 9:18 am. 38 on time, 1 late. Only the cases below need you.</div>
+    <sc-for list="{{excs}}" as="x" hint-placeholder-count="3">
+      <div style="display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; background: {{x.bg}}; border: 1px solid {{x.line}}; border-radius: 14px">
+        <p style="margin: 0; font-size: 14px; font-weight: 800">{{x.name}}</p>
+        <p style="margin: 0; font-size: 12px; line-height: 1.45; color: #5A6482">{{x.why}}</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px">
+          <sc-for list="{{x.opts}}" as="o" hint-placeholder-count="2"><button onClick="{{o.pick}}" style="min-height: 38px; padding: 0 12px; background: {{o.bg}}; color: {{o.fg}}; border: 1px solid #D5DBEE; border-radius: 10px; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer">{{o.label}}</button></sc-for>
+        </div>
+      </div>
+    </sc-for>
+    <button onClick="{{toggleManual}}" style="min-height: 44px; background: #FFFFFF; color: #2F45A0; border: 1px solid #C9D3F3; border-radius: 12px; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer">{{manualLabel}}</button>
+    <sc-if value="{{manual}}" hint-placeholder-val="{{ false }}">
     <div style="padding: 12px 14px; background: #E9EDFB; border-radius: 14px; font-size: 14px; line-height: 1.45; color: #22347F"><b>Tap only who is absent.</b> Everyone else is marked present when you send.</div>
 
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
@@ -39,16 +51,17 @@ body{margin:0}
       </sc-for>
     </div>
     <p style="margin: 0; font-size: 12px; color: #5A6482; text-align: center">Showing 12 of 42 · scroll the full class in the real app</p>
+    </sc-if>
   </div>
 
   <div style="padding: 12px 18px; background: #FFFFFF; border-top: 1px solid #E3E7F2; display: flex; flex-direction: column; gap: 8px">
     <sc-if value="{{notDone}}" hint-placeholder-val="{{ true }}">
-      <button onClick="{{submit}}" style="min-height: 52px; background: #2F45A0; color: #FFFFFF; border: 0; border-radius: 14px; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer">Send · {{nA}} absent, {{nP}} present</button>
+      <button onClick="{{submit}}" style="min-height: 52px; background: #2F45A0; color: #FFFFFF; border: 0; border-radius: 14px; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer">{{sendLabel}}</button>
     </sc-if>
     <sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
       <div style="padding: 12px 14px; background: #E2F4EE; border-radius: 14px">
         <p style="margin: 0; font-size: 15px; font-weight: 800; color: #0E4436">Sent at {{time}}</p>
-        <p style="margin: 3px 0 0; font-size: 13px; line-height: 1.4; color: #12503F">The office panel is updated and {{nA}} {{parentWord}} asked for a reason.</p>
+        <p style="margin: 3px 0 0; font-size: 13px; line-height: 1.4; color: #12503F">The office sees the same register. {{nA}} {{parentWord}} asked for a reason.</p>
       </div>
     </sc-if>
   </div>
@@ -65,7 +78,7 @@ body{margin:0}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-  state = { absent: ['Mahir Chowdhury'], done: false };
+  state = { absent: ['Mahir Chowdhury'], done: false, manual: false, dec: { 'Mahir Chowdhury': 'Absent', 'Tahmid Hasan': 'Late' } };
   renderVals() {
     const active = 'Attendance';
     const tabs = [
@@ -85,14 +98,28 @@ class Component extends DCLogic {
       };
     });
     const nA = absent.length;
-    const now = new Date(2026, 10, 16, 8, 50);
+    const now = new Date(2026, 10, 16, 9, 20);
+    const dec = this.state.dec;
     return {
       tabs, students, nA, nP: 42 - nA,
       parentWord: nA === 1 ? 'parent was' : 'parents were',
       today: now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' }),
       time: now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }),
       done: this.state.done, notDone: !this.state.done,
-      submit: () => this.setState({ done: true })
+      submit: () => this.setState({ done: true }),
+      manual: this.state.manual, manualLabel: this.state.manual ? 'Hide the class list' : 'Scanner down? Mark the class by hand',
+      toggleManual: () => this.setState({ manual: !this.state.manual }),
+      sendLabel: this.state.manual ? 'Send · ' + nA + ' absent, ' + (42 - nA) + ' present' : 'Confirm · ' + nA + ' absent, 1 late',
+      excs: [
+        ['Mahir Chowdhury', 'No scan today. Marked absent at 9:00 am, and his parents were asked why.', [['Absent', true], ['Present, forgot card', false]]],
+        ['Samira Islam', 'No scan yet. The side gate scanner is offline, and she says she came in that way.', [['Present', false], ['Absent', true]]],
+        ['Tahmid Hasan', 'Scanned at 8:24 am, so marked late. Bus 4 was 6 minutes late this morning.', [['Late', false], ['On time, bus was late', false]]]
+      ].map(([name, why, opts]) => {
+        const picked = dec[name] || '';
+        return { name, why, bg: picked ? '#FFFFFF' : '#FFF8EC', line: picked ? '#E3E7F2' : '#F1DDB8',
+          opts: opts.map(([label, isAbs]) => ({ label, bg: picked === label ? '#172042' : '#FFFFFF', fg: picked === label ? '#FFFFFF' : '#172042',
+            pick: () => this.setState({ dec: { ...dec, [name]: label }, absent: isAbs ? [...absent.filter((n) => n !== name), name] : absent.filter((n) => n !== name), done: false }) })) };
+      })
     };
   }
 }

@@ -23,7 +23,7 @@ body{margin:0}
   <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: #FFFFFF; border-right: 1px solid #E3E7F2">
     <p style="margin: 0; padding: 0 12px; font-size: 19px; font-weight: 800">School admin</p>
     <p style="margin: 2px 0 16px; padding: 0 12px; font-size: 12px; font-weight: 600; color: #2F45A0">Concept · Sample data</p>
-    <sc-for list="{{menu}}" as="m" hint-placeholder-count="19">
+    <sc-for list="{{menu}}" as="m" hint-placeholder-count="20">
       <a href="{{m.href}}" style="display: flex; align-items: center; min-height: 38px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none">{{m.label}}</a>
     </sc-for>
   </nav>
@@ -32,10 +32,10 @@ body{margin:0}
     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
       <div>
         <h1 style="margin: 0; font-size: 30px; font-weight: 800">Attendance</h1>
-        <p style="margin: 4px 0 0; font-size: 15px; color: #5A6482">Choose class, section and day. Then tap only the students who are absent.</p>
+        <p style="margin: 4px 0 0; font-size: 15px; color: #5A6482">Taken automatically from the gate scanners. Decide only the exceptions, or mark by hand if a scanner is down.</p>
       </div>
       <div role="tablist" style="display: flex; padding: 4px; background: #E9ECF5; border-radius: 14px">
-        <sc-for list="{{modes}}" as="t" hint-placeholder-count="2">
+        <sc-for list="{{modes}}" as="t" hint-placeholder-count="3">
           <button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="min-height: 40px; padding: 0 16px; background: {{t.bg}}; color: {{t.fg}}; border: 0; border-radius: 10px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer">{{t.label}}</button>
         </sc-for>
       </div>
@@ -61,7 +61,53 @@ body{margin:0}
     </div>
 
     <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
-      <sc-if value="{{isMark}}" hint-placeholder-val="{{ true }}">
+      <sc-if value="{{isScan}}" hint-placeholder-val="{{ true }}">
+        <section class="panel" style="flex: 2 1 520px; min-width: 0">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px">
+            <div>
+              <p style="margin: 0; font-size: 18px; font-weight: 800">Class {{cls}}-{{sec}} · {{dayLabel}} · from the gate scanners</p>
+              <p style="margin: 2px 0 0; font-size: 13px; color: #5A6482">Students scan a fingerprint or ID card at the gate. Only exceptions need a decision.</p>
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+            <div style="padding: 12px; background: #E2F4EE; border-radius: 12px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #12503F">Scanned on time</p><p style="margin: 2px 0 0; font-size: 22px; font-weight: 800; color: #0E4436">38</p></div>
+            <div style="padding: 12px; background: #FDF0DA; border-radius: 12px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #6B4004">Late</p><p style="margin: 2px 0 0; font-size: 22px; font-weight: 800; color: #5C3703">1</p></div>
+            <div style="padding: 12px; background: #FCE7E1; border-radius: 12px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #7E3220">No scan</p><p style="margin: 2px 0 0; font-size: 22px; font-weight: 800; color: #6A2A1A">2</p></div>
+            <div style="padding: 12px; background: #EEF1F8; border-radius: 12px"><p style="margin: 0; font-size: 12px; font-weight: 700; color: #3E4766">Unknown card</p><p style="margin: 2px 0 0; font-size: 22px; font-weight: 800">1</p></div>
+          </div>
+          <p style="margin: 4px 0 0; font-size: 15px; font-weight: 800">Needs a decision</p>
+          <sc-for list="{{excs}}" as="x" hint-placeholder-count="3">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; background: {{x.bg}}; border: 1px solid {{x.line}}; border-radius: 12px">
+              <span style="min-width: 0"><span style="display: block; font-size: 14px; font-weight: 800">{{x.name}} <span style="font-weight: 500; color: #5A6482">· Roll {{x.roll}}</span></span><span style="display: block; margin-top: 2px; font-size: 12px; color: #5A6482">{{x.why}}</span></span>
+              <span style="display: flex; flex-wrap: wrap; gap: 6px">
+                <sc-for list="{{x.opts}}" as="o" hint-placeholder-count="2"><button onClick="{{o.pick}}" style="min-height: 34px; padding: 0 12px; background: {{o.bg}}; color: {{o.fg}}; border: 1px solid #D5DBEE; border-radius: 9px; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer">{{o.label}}</button></sc-for>
+              </span>
+            </div>
+          </sc-for>
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; background: #F5F7FC; border-radius: 12px">
+            <span style="min-width: 0"><span style="display: block; font-size: 14px; font-weight: 800">Card 0047 · not linked to a student</span><span style="display: block; margin-top: 2px; font-size: 12px; color: #5A6482">Scanned at the main gate at 8:02 am. Probably a new or replaced card.</span></span>
+            <button onClick="{{linkCard}}" style="min-height: 34px; padding: 0 12px; background: {{cardBg}}; color: {{cardFg}}; border: 1px solid #D5DBEE; border-radius: 9px; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer">{{cardLabel}}</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 16px; padding-top: 12px; border-top: 1px solid #EEF1F8">
+            <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px">
+              <p style="margin: 0; font-size: 13px; font-weight: 800">Scanners</p>
+              <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 13px"><span>Main gate · fingerprint and card</span><b style="color: #16705A">Synced 9:18 am</b></div>
+              <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 13px"><span>Side gate · card reader</span><b style="color: #8A5205">{{sideStatus}}</b></div>
+              <sc-if value="{{sideOffline}}" hint-placeholder-val="{{ true }}"><button onClick="{{uploadCsv}}" style="align-self: flex-start; min-height: 34px; padding: 0 12px; background: #FFFFFF; color: #2F45A0; border: 1px solid #C9D3F3; border-radius: 9px; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer">Upload the scanner’s export file</button></sc-if>
+            </div>
+            <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #3E4766">
+              <p style="margin: 0; font-size: 13px; font-weight: 800; color: #172042">School rules</p>
+              <p style="margin: 0">Scan before 8:15 am · present</p>
+              <p style="margin: 0">8:15 to 9:00 am · late</p>
+              <p style="margin: 0">No scan by 9:00 am · absent, and the parent is asked why</p>
+              <a href="#" style="font-weight: 700; color: #2F45A0">Change rules</a>
+            </div>
+          </div>
+          <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #5A6482">No scanners yet? Students can tap an RFID or QR card on one tablet at the gate. Ask your app provider about the hardware add-on.</p>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{isMark}}" hint-placeholder-val="{{ false }}">
         <section class="panel" style="flex: 2 1 520px; min-width: 0">
           <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px">
             <div>
@@ -183,13 +229,13 @@ body{margin:0}
   </main>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1727}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1694}}'>
 class Component extends DCLogic {
-  state = { cls: 'IV', sec: 'B', day: 'Today', mode: 'mark', marks: { 'Mahir Chowdhury': 'Absent', 'Tahmid Hasan': 'Late' }, saved: false, up: '', unclear: '', asked: [] };
+  state = { cls: 'IV', sec: 'B', day: 'Today', mode: 'scan', side: 'offline', card: false, dec: { 'Mahir Chowdhury': 'Absent', 'Tahmid Hasan': 'Late' }, marks: { 'Mahir Chowdhury': 'Absent', 'Tahmid Hasan': 'Late' }, saved: false, up: '', unclear: '', asked: [] };
   renderVals() {
     const active = 'Attendance';
     const menu = [
-      ['Dashboard', 'AdminDashboard'], ['Emergency alert', 'AEmergency'], ['Communication', 'XAdminComms'], ['Notices', 'AdminNotices'], ['Students and families', 'AFamilies'],
+      ['Dashboard', 'AdminDashboard'], ['Emergency alert', 'AEmergency'], ['Communication', 'XAdminComms'], ['Notices', 'AdminNotices'], ['Class photos', 'AMoments'], ['Students and families', 'AFamilies'],
       ['Attendance', 'AdminAttendance'], ['Homework', 'AHomework'], ['Safe pickup', 'APickup'], ['Results', 'AResults'], ['Routine and calendar', 'ACalendar'], ['Events', 'AEvents'],
       ['Meals', 'AMeals'], ['Fees', 'AdminFees'], ['Fee setup', 'AFeeSetup'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
       ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
@@ -218,7 +264,9 @@ class Component extends DCLogic {
     const now = new Date(2026, 10, 16, 9, 20);
     const dayLabel = st.day === 'Today' ? now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' }) : st.day;
     const teacherDid = st.cls === 'IV' && st.sec === 'B' && st.day === 'Today';
-    const sync = teacherDid
+    const sync = st.mode === 'scan'
+      ? { bg: '#E2F4EE', fg: '#12503F', icon: 'M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 1 0 1 6', title: 'Taken from the gate scanners.', text: 'Last sync 9:18 am. Class teachers see the same exceptions in staff mode, and a decision made by either side shows in both.' }
+      : teacherDid
       ? { bg: '#E2EFFB', fg: '#1D5E9C', icon: 'M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 1 0 1 6', title: 'Marked in staff mode.', text: 'Ms. Farzana Ahmed took this register at 8:52 am. Any change you make here goes back to her app.' }
       : { bg: '#FDF0DA', fg: '#8A5205', icon: 'M12 8v5M12 16v.5M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6A2 2 0 0 0 22 18L13.7 3.9a2 2 0 0 0-3.4 0z', title: 'Not marked yet.', text: 'The class teacher was reminded at 9:15 am. You can mark it here or upload the register.' };
     const mode = (k, label) => ({ label, on: st.mode === k ? 'true' : 'false', bg: st.mode === k ? '#FFFFFF' : 'transparent', fg: st.mode === k ? '#172042' : '#5A6482', pick: () => this.setState({ mode: k }) });
@@ -230,16 +278,32 @@ class Component extends DCLogic {
       ['Aanya Rahman', 'IV-B', 'Tue 3 Nov', ''],
       ['Ishrat Jahan', 'IV-B', 'Thu 12 Nov', 'Family reason · wedding in Sylhet']
     ];
-    const reasons = reasonData.map(([name, cls, day, why]) => {
+    const reasons = reasonData.filter(([name, , day]) => !(day === 'Today' && st.dec[name] && st.dec[name].startsWith('Present'))).map(([name, cls, day, why]) => {
       const was = st.asked.includes(name);
       return { name, cls, day, reason: why || 'No reason yet · parent was asked', fg: why ? '#172042' : '#A8432B', weight: why ? '500' : '700',
         canRemind: !why && !was, asked: !why && was, remind: () => this.setState({ asked: [...st.asked, name] }) };
     });
     return {
-      reasons, waitingReasons: reasonData.filter((r) => !r[3]).length,
+      reasons, waitingReasons: reasonData.filter((r) => !r[3] && !(r[2] === 'Today' && st.dec[r[0]] && st.dec[r[0]].startsWith('Present'))).length,
       menu, students, sync,
-      modes: [mode('mark', 'Mark on screen'), mode('upload', 'Upload register')],
-      isMark: st.mode === 'mark', isUpload: st.mode === 'upload',
+      modes: [mode('scan', 'From scanners'), mode('mark', 'Mark by hand'), mode('upload', 'Upload register')],
+      isScan: st.mode === 'scan', isMark: st.mode === 'mark', isUpload: st.mode === 'upload',
+      excs: [
+        ['Mahir Chowdhury', '21', 'No scan today. Marked absent at 9:00 am and his parents were asked why.', [['Absent', 'Absent'], ['Present, forgot card', '']]],
+        ['Samira Islam', '29', 'No scan received. The side gate scanner is offline, so her scan may still be waiting.', [['Present', ''], ['Absent', 'Absent']]],
+        ['Tahmid Hasan', '33', 'Scanned at 8:24 am, so marked late. He came on Bus 4, which was 6 minutes late.', [['Late', 'Late'], ['On time, bus was late', '']]]
+      ].map(([name, roll, why, opts]) => {
+        const picked = st.dec[name] || (name === 'Samira Islam' && st.side === 'synced' ? 'Present' : '');
+        return { name, roll, why: name === 'Samira Islam' && st.side === 'synced' ? 'Side gate scans arrived: she scanned at 8:06 am, so she is present.' : why,
+          bg: picked ? '#FFFFFF' : '#FFF8EC', line: picked ? '#E3E7F2' : '#F1DDB8',
+          opts: opts.map(([label, val]) => ({ label, bg: picked === label ? '#172042' : '#FFFFFF', fg: picked === label ? '#FFFFFF' : '#172042',
+            pick: () => { const n = { ...st.marks }; if (val) n[name] = val; else delete n[name]; this.setState({ marks: n, dec: { ...st.dec, [name]: label }, saved: false }); } })) };
+      }),
+      sideStatus: st.side === 'synced' ? 'Synced from export file' : 'Offline since 8:05 am',
+      sideOffline: st.side === 'offline',
+      uploadCsv: () => this.setState({ side: 'synced' }),
+      cardLabel: st.card ? 'Linked to Zayan Ahmed' : 'Link to a student', cardBg: st.card ? '#E2F4EE' : '#FFFFFF', cardFg: st.card ? '#12503F' : '#2F45A0',
+      linkCard: () => this.setState({ card: true }),
       upIdle: !st.up, upDone: !!st.up,
       fileName: st.up === 'photo' ? 'Register IV-B, ' + now.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + '.jpg' : 'Attendance IV-B.xlsx',
       fileKind: st.up === 'photo' ? 'JPG' : 'XLSX',

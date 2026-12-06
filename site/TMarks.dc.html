@@ -31,6 +31,10 @@ body{margin:0}
       </div>
       <p style="margin: 0; font-size: 13px; font-weight: 700; color: #45318C">Avg {{avg}}</p>
     </div>
+    <button onClick="{{upload}}" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 56px; padding: 0 14px; background: #FFFFFF; border: 1px dashed #B9C3E6; border-radius: 14px; font: inherit; text-align: left; cursor: pointer">
+      <span><span style="display: block; font-size: 14px; font-weight: 800; color: #172042">{{upHead}}</span><span style="display: block; font-size: 12px; color: #5A6482">{{upSub}}</span></span>
+      <span aria-hidden="true" style="font-size: 18px; color: #2F45A0">⇪</span>
+    </button>
 
     <div style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E3E7F2; border-radius: 18px; overflow: hidden">
       <sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
@@ -57,7 +61,7 @@ body{margin:0}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-  state = { marks: { 'Aanya Rahman': '91', 'Arif Karim': '78', 'Labiba Sultana': '84', 'Mahir Chowdhury': '72', 'Nusrat Jahan': '88', 'Samira Islam': '', 'Tahmid Hasan': '', 'Zayan Ahmed': '81' }, done: false };
+  state = { marks: { 'Aanya Rahman': '91', 'Arif Karim': '78', 'Labiba Sultana': '84', 'Mahir Chowdhury': '72', 'Nusrat Jahan': '88', 'Samira Islam': '', 'Tahmid Hasan': '', 'Zayan Ahmed': '81' }, done: false, up: false };
   renderVals() {
     const active = 'Today';
     const tabs = [
@@ -82,6 +86,9 @@ class Component extends DCLogic {
     const count = vals.length;
     const all = count === 8;
     return {
+      upHead: this.state.up ? 'Read Class test 3 · IV-B.xlsx' : 'Have the marks in Excel?',
+      upSub: this.state.up ? 'All 8 marks filled in from your sheet. Check, then submit.' : 'Upload your class sheet instead of typing',
+      upload: () => this.setState({ up: true, marks: { ...this.state.marks, 'Samira Islam': '67', 'Tahmid Hasan': '74' } }),
       tabs, rows, count,
       avg: count ? Math.round(vals.reduce((a, b) => a + b, 0) / count) : '—',
       locked: this.state.done,

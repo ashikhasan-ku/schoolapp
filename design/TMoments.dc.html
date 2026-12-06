@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Staff mode: Class moments and diary</title>
+<title>Staff mode: Class notice and diary</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -22,7 +22,7 @@ body{margin:0}
       <a href="TeacherToday.dc.html" aria-label="Back to today" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: -10px; color: #172042">
         <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>
       </a>
-      <h1 style="margin: 0; font-size: 26px; font-weight: 800">Share with parents</h1>
+      <h1 style="margin: 0; font-size: 26px; font-weight: 800">Class notice and diary</h1>
     </div>
 
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px; background: #E7EBF6; border-radius: 14px">
@@ -31,28 +31,20 @@ body{margin:0}
       </sc-for>
     </div>
 
-    <sc-if value="{{isPhotos}}" hint-placeholder-val="{{ true }}">
+    <sc-if value="{{isNotice}}" hint-placeholder-val="{{ true }}">
       <div style="display: flex; flex-direction: column; gap: 12px; padding: 16px; background: #FFFFFF; border: 1px solid #E3E7F2; border-radius: 18px">
-        <p class="lbl">Class IV-B · {{picked}} photos selected</p>
-        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
-          <sc-for list="{{photos}}" as="p" hint-placeholder-count="6">
-            <button onClick="{{p.toggle}}" aria-pressed="{{p.on}}" aria-label="Photo {{p.n}}" style="position: relative; height: 92px; padding: 0; background: {{p.sky}}; border: 3px solid {{p.line}}; border-radius: 12px; overflow: hidden; cursor: pointer">
-              <svg aria-hidden="true" width="100%" height="92" viewBox="0 0 100 92" preserveAspectRatio="none" style="display: block"><circle cx="{{p.sx}}" cy="26" r="10" fill="#FBD38D"></circle><path d="{{p.hill}}" fill="{{p.ground}}"></path></svg>
-              <sc-if value="{{p.on}}" hint-placeholder-val="{{ false }}">
-                <span style="position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; background: #2F45A0; color: #FFFFFF; border-radius: 50%; font-size: 12px; font-weight: 800">✓</span>
-              </sc-if>
-            </button>
-          </sc-for>
-        </div>
-        <label style="display: flex; flex-direction: column; gap: 6px">
-          <span class="lbl">Caption</span>
-          <input value="Our science fair practice" style="min-height: 46px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D5DBEE; border-radius: 12px; font: inherit; font-size: 15px">
+        <p class="lbl">Notice to Class IV-B parents · 42 families</p>
+        <label style="display: flex; flex-direction: column; gap: 6px"><span class="lbl">Title</span>
+          <input value="{{nTitle}}" onChange="{{setTitle}}" style="min-height: 46px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D5DBEE; border-radius: 12px; font: inherit; font-size: 15px">
         </label>
-        <div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; background: #FDF0DA; border-radius: 12px">
-          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A5205" stroke-width="1.8" stroke-linecap="round"><path d="M12 8v5M12 17h.01M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0"></path></svg>
-          <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #5C3703">2 students in this class have no photo consent: Samira Islam and Zayan Ahmed. Please check they are not in these photos.</p>
+        <label style="display: flex; flex-direction: column; gap: 6px"><span class="lbl">Message</span>
+          <textarea rows="4" value="{{nBody}}" onChange="{{setBody}}" style="box-sizing: border-box; padding: 12px; border: 1px solid #D5DBEE; border-radius: 12px; font: inherit; font-size: 15px; line-height: 1.5"></textarea>
+        </label>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px">
+          <sc-for list="{{quick}}" as="q" hint-placeholder-count="3"><button onClick="{{q.pick}}" style="min-height: 34px; padding: 0 10px; background: #F5F7FC; color: #2F45A0; border: 1px solid #D5DBEE; border-radius: 17px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer">{{q.label}}</button></sc-for>
         </div>
-        <button onClick="{{post}}" style="min-height: 50px; background: {{postBg}}; color: #FFFFFF; border: 0; border-radius: 14px; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer">{{postLabel}}</button>
+        <button onClick="{{postNotice}}" style="min-height: 50px; background: {{noticeBg}}; color: #FFFFFF; border: 0; border-radius: 14px; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer">{{noticeLabel}}</button>
+        <p style="margin: 0; font-size: 12px; line-height: 1.45; color: #5A6482">Goes straight to IV-B parents, in English and Bangla, and you see who has read it. Whole-school notices and class photos are posted by the office.</p>
       </div>
     </sc-if>
 
@@ -84,7 +76,7 @@ body{margin:0}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-  state = { mode: 'Class photos', sel: [0, 1, 3], posted: false };
+  state = { mode: 'Class notice', posted: false, nTitle: 'Sports uniform on Thursday', nBody: 'Please send your child in sports uniform on Thursday, 19 November, for practice before sports day.' };
   renderVals() {
     const active = 'Today';
     const tabs = [
@@ -93,29 +85,20 @@ class Component extends DCLogic {
       { label: 'Messages', href: 'TMessages.dc.html', d: 'M4 5h16v11H9l-5 4z' },
       { label: 'Homework', href: 'TeacherHomework.dc.html', d: 'M6 3h9l4 4v14H6zM9 12h7M9 16h7' }
     ].map((t) => ({ ...t, color: t.label === active ? '#2F45A0' : '#5A6482' }));
-    const modes = ['Class photos', 'Diary note'].map((label) => ({ label, bg: label === this.state.mode ? '#FFFFFF' : 'transparent', pick: () => this.setState({ mode: label, posted: false }) }));
-    const scenes = [
-      { sky: '#CFE6F5', ground: '#7FB89A', sx: 72, hill: 'M0 92L30 50L55 75L75 58L100 80V92Z' },
-      { sky: '#F5DCCF', ground: '#C98B6F', sx: 28, hill: 'M0 92L25 62L50 80L80 46L100 70V92Z' },
-      { sky: '#E0DBF7', ground: '#8F80CF', sx: 50, hill: 'M0 92L20 70L45 55L70 72L100 52V92Z' },
-      { sky: '#DDF1E8', ground: '#5FA88A', sx: 80, hill: 'M0 92L35 58L60 78L85 60L100 74V92Z' },
-      { sky: '#FBEFD9', ground: '#D3A05A', sx: 22, hill: 'M0 92L28 66L52 50L78 74L100 62V92Z' },
-      { sky: '#E3EEF9', ground: '#6E94C4', sx: 60, hill: 'M0 92L22 56L48 76L72 54L100 78V92Z' }
-    ];
-    const sel = this.state.sel;
-    const photos = scenes.map((s, i) => {
-      const on = sel.includes(i);
-      return { ...s, n: i + 1, on, line: on ? '#2F45A0' : 'transparent', toggle: () => this.setState({ sel: on ? sel.filter((x) => x !== i) : [...sel, i], posted: false }) };
-    });
+    const modes = ['Class notice', 'Diary note'].map((label) => ({ label, bg: label === this.state.mode ? '#FFFFFF' : 'transparent', pick: () => this.setState({ mode: label, posted: false }) }));
     const p = this.state.posted;
     return {
-      tabs, modes, photos,
-      picked: sel.length,
-      isPhotos: this.state.mode === 'Class photos',
+      tabs, modes,
+      isNotice: this.state.mode === 'Class notice',
       isDiary: this.state.mode === 'Diary note',
-      postLabel: p ? 'Posted to parents' : 'Post ' + sel.length + ' photos',
+      nTitle: this.state.nTitle, nBody: this.state.nBody,
+      setTitle: (e) => this.setState({ nTitle: e.target.value, posted: false }),
+      setBody: (e) => this.setState({ nBody: e.target.value, posted: false }),
+      quick: [['Test tomorrow', 'Class test tomorrow', 'There is a short class test tomorrow. Please help your child revise today’s lesson.'], ['Bring an item', 'Please bring an empty bottle', 'Please send an empty plastic bottle on Thursday for the science activity.'], ['Library day', 'Library day on Wednesday', 'Please send back library books on Wednesday.']].map(([label, title, body]) => ({ label, pick: () => this.setState({ nTitle: title, nBody: body, posted: false }) })),
+      noticeLabel: p ? 'Posted to IV-B parents' : 'Post to Class IV-B',
+      noticeBg: p ? '#16705A' : '#2F45A0',
+      postNotice: () => this.setState({ posted: true }),
       diaryLabel: p ? 'Diary sent to parents' : 'Send diary note',
-      postBg: p ? '#16705A' : '#2F45A0',
       post: () => this.setState({ posted: true })
     };
   }
