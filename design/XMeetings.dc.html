@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Parent mode: Book a meeting</title>
+<link rel="stylesheet" href="./theme.css">
 <script src="./support.js"></script>
 <script src="./prefs.js"></script>
 <script src="./motion.js"></script>
@@ -15,55 +16,55 @@
 body{margin:0}
 .scroll>*{flex-shrink:0}
 .lbl{margin:0;font-size:14px;font-weight:600}
-html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:#4F46E5!important}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:var(--l4F46E5)!important}
 </style>
 </helmet>
-<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--bF6F6F9); color: var(--t1D1D1F); font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
   <div class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 18px 18px 24px; display: flex; flex-direction: column; gap: 14px">
-    <a href="XServices.dc.html" aria-label="Back to Services" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 2px; min-height: 44px; margin: -8px 0 -6px -6px; padding: 0 6px; color: #4F46E5; font-size: 17px; font-weight: 400; text-decoration: none"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>Services</a>
+    <a href="XServices.dc.html" aria-label="Back to Services" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 2px; min-height: 44px; margin: -8px 0 -6px -6px; padding: 0 6px; color: var(--t4F46E5); font-size: 17px; font-weight: 400; text-decoration: none"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>Services</a>
     <h1 style="margin: 0; font-size: 28px; font-weight: 700">Parent-teacher meeting</h1>
-    <p style="margin: -6px 0 0; font-size: 14px; color: #636366">Saturday, 28 November · 15 minutes each</p>
+    <p style="margin: -6px 0 0; font-size: 14px; color: var(--t636366)">Saturday, 28 November · 15 minutes each</p>
 
     <sc-if value="{{notBooked}}" hint-placeholder-val="{{ true }}">
-      <div style="display: flex; flex-direction: column; gap: 14px; padding: 18px; background: #FFFFFF; border: 0; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04); border-radius: 20px">
+      <div style="display: flex; flex-direction: column; gap: 14px; padding: 18px; background: var(--bFFFFFF); border: 0; box-shadow: var(--sd-card); border-radius: 20px">
         <p class="lbl">Teacher</p>
         <div style="display: flex; flex-direction: column; gap: 8px; margin-top: -4px">
           <sc-for list="{{teachers}}" as="t" hint-placeholder-count="2">
             <button onClick="{{t.pick}}" style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 12px; background: {{t.bg}}; border: 2px solid {{t.line}}; border-radius: 14px; font: inherit; text-align: left; cursor: pointer">
-              <span aria-hidden="true" style="width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; background: #FDF2F8; color: #BE185D; border-radius: 50%; font-weight: 600">{{t.initial}}</span>
-              <span><span style="display: block; font-size: 15px; font-weight: 600; color: #1D1D1F">{{t.name}}</span><span style="display: block; font-size: 13px; color: #636366">{{t.role}}</span></span>
+              <span aria-hidden="true" style="width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; background: var(--bFDF2F8); color: var(--tBE185D); border-radius: 50%; font-weight: 600">{{t.initial}}</span>
+              <span><span style="display: block; font-size: 15px; font-weight: 600; color: var(--t1D1D1F)">{{t.name}}</span><span style="display: block; font-size: 13px; color: var(--t636366)">{{t.role}}</span></span>
             </button>
           </sc-for>
         </div>
         <p class="lbl">Time</p>
         <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: -4px">
           <sc-for list="{{slots}}" as="s" hint-placeholder-count="6">
-            <button onClick="{{s.pick}}" disabled="{{s.taken}}" style="min-height: 46px; background: {{s.bg}}; color: {{s.fg}}; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; text-decoration: {{s.strike}}; cursor: pointer">{{s.label}}</button>
+            <button onClick="{{s.pick}}" disabled="{{s.taken}}" style="min-height: 46px; background: {{s.bg}}; color: {{s.fg}}; border: 1px solid var(--lD1D1D6); border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; text-decoration: {{s.strike}}; cursor: pointer">{{s.label}}</button>
           </sc-for>
         </div>
         <p class="lbl">How do you want to meet?</p>
         <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: -4px">
           <sc-for list="{{modes}}" as="m" hint-placeholder-count="3">
-            <button onClick="{{m.pick}}" style="min-height: 46px; background: {{m.bg}}; color: {{m.fg}}; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{m.label}}</button>
+            <button onClick="{{m.pick}}" style="min-height: 46px; background: {{m.bg}}; color: {{m.fg}}; border: 1px solid var(--lD1D1D6); border-radius: 12px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{m.label}}</button>
           </sc-for>
         </div>
-        <button onClick="{{book}}" style="min-height: 52px; background: #4F46E5; color: #FFFFFF; border: 0; border-radius: 14px; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Book {{slot}}</button>
+        <button onClick="{{book}}" style="min-height: 52px; background: var(--b4F46E5); color: #FFFFFF; border: 0; border-radius: 14px; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Book {{slot}}</button>
       </div>
     </sc-if>
 
     <sc-if value="{{booked}}" hint-placeholder-val="{{ false }}">
-      <div style="display: flex; flex-direction: column; gap: 12px; padding: 22px 18px; background: #FFFFFF; border: 0; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04); border-radius: 20px">
-        <div style="width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; background: #FDF2F8; color: #BE185D; border-radius: 50%">
+      <div style="display: flex; flex-direction: column; gap: 12px; padding: 22px 18px; background: var(--bFFFFFF); border: 0; box-shadow: var(--sd-card); border-radius: 20px">
+        <div style="width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; background: var(--bFDF2F8); color: var(--tBE185D); border-radius: 50%">
           <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-11"></path></svg>
         </div>
         <h2 style="margin: 0; font-size: 22px; font-weight: 700">Meeting booked</h2>
-        <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #636366">{{summary}} We will remind you the evening before.</p>
-        <button onClick="{{reset}}" style="min-height: 46px; background: #FDF2F8; color: #BE185D; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Change booking</button>
+        <p style="margin: 0; font-size: 15px; line-height: 1.5; color: var(--t636366)">{{summary}} We will remind you the evening before.</p>
+        <button onClick="{{reset}}" style="min-height: 46px; background: var(--bFDF2F8); color: var(--tBE185D); border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Change booking</button>
       </div>
     </sc-if>
   </div>
 
-  <nav aria-label="Main" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 8px 4px 14px; background: rgba(250,250,252,0.94); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-top: 0.5px solid rgba(60,60,67,0.2)">
+  <nav aria-label="Main" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 8px 4px 14px; background: var(--sd-bar); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-top: 0.5px solid var(--sd-bar-line)">
     <sc-for list="{{tabs}}" as="tab" hint-placeholder-count="5">
       <a href="{{tab.href}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 54px; color: {{tab.color}}; font-size: 13px; font-weight: 600; text-decoration: none">
         <span style="display: flex; align-items: center; justify-content: center; width: 56px; height: 30px; background: {{tab.pill}}; border-radius: 15px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{tab.d}}"></path></svg></span>
@@ -84,14 +85,14 @@ class Component extends DCLogic {
       { label: 'Calendar', href: 'XEvents.dc.html', d: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4' },
       { label: 'Fees', href: 'XPay.dc.html', d: 'M3 7h18v12H3zM3 11h18M7 15h3' },
       { label: 'Services', href: 'XServices.dc.html', d: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z' }
-    ].map((t) => ({ ...t, color: t.label === active ? '#4F46E5' : '#636366', pill: 'transparent' }));
+    ].map((t) => ({ ...t, color: t.label === active ? 'var(--t4F46E5)' : 'var(--t636366)', pill: 'transparent' }));
     const tdata = [
       { name: 'Ms. Farzana Ahmed', role: 'Class teacher · Mathematics', initial: 'F' },
       { name: 'Mr. Imran Hossain', role: 'Science', initial: 'I' }
     ];
     const teachers = tdata.map((t, i) => {
       const on = i === this.state.teacher;
-      return { ...t, bg: on ? '#FDF2F8' : '#FFFFFF', line: on ? '#BE185D' : '#E5E5EA', pick: () => this.setState({ teacher: i }) };
+      return { ...t, bg: on ? 'var(--bFDF2F8)' : 'var(--bFFFFFF)', line: on ? 'var(--lBE185D)' : 'var(--lE5E5EA)', pick: () => this.setState({ teacher: i }) };
     });
     const taken = ['10:00 am', '11:00 am'];
     const slots = ['10:00 am', '10:15 am', '10:30 am', '10:45 am', '11:00 am', '11:15 am'].map((label) => {
@@ -101,15 +102,15 @@ class Component extends DCLogic {
         label,
         taken: isTaken,
         strike: isTaken ? 'line-through' : 'none',
-        bg: on ? '#BE185D' : isTaken ? '#F6F6F9' : '#FFFFFF',
-        fg: on ? '#FFFFFF' : isTaken ? '#8E8E93' : '#1D1D1F',
+        bg: on ? 'var(--bBE185D)' : isTaken ? 'var(--bF6F6F9)' : 'var(--bFFFFFF)',
+        fg: on ? '#FFFFFF' : isTaken ? 'var(--t8E8E93)' : 'var(--t1D1D1F)',
         pick: () => { if (!isTaken) this.setState({ slot: label }); }
       };
     });
     const modes = ['In person', 'Phone call', 'Video'].map((label) => ({
       label,
-      bg: label === this.state.mode ? '#1D1D1F' : '#FFFFFF',
-      fg: label === this.state.mode ? '#FFFFFF' : '#1D1D1F',
+      bg: label === this.state.mode ? 'var(--b1D1D1F)' : 'var(--bFFFFFF)',
+      fg: label === this.state.mode ? '#FFFFFF' : 'var(--t1D1D1F)',
       pick: () => this.setState({ mode: label })
     }));
     return {

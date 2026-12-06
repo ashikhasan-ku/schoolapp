@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin: Approvals</title>
+<link rel="stylesheet" href="./theme.css">
 <script src="./support.js"></script>
 <script src="./prefs.js"></script>
 <script src="./motion.js"></script>
@@ -14,55 +15,56 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&amp;family=Hind+Siliguri:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
-.panel{display:flex;flex-direction:column;gap:14px;padding:22px;background:#FFFFFF;border:0;box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.04);border-radius:20px}
+.panel{display:flex;flex-direction:column;gap:14px;padding:22px;background:var(--bFFFFFF);border:0;box-shadow:var(--sd-card);border-radius:20px}
 .lbl{margin:0;font-size:14px;font-weight:600}
 
-html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:#4F46E5!important}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:var(--l4F46E5)!important}
 </style>
 </helmet>
-<div style="min-height: 900px; display: flex; flex-wrap: wrap; align-items: stretch; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
-  <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: #FFFFFF; border-right: 1px solid #E5E5EA">
-    <div style="display: flex; align-items: center; gap: 10px; padding: 0 10px; margin-bottom: 14px"><svg role="img" aria-label="Sunnydale School crest" width="30" height="34" viewBox="0 0 64 72" style="flex-shrink: 0; filter: drop-shadow(0 6px 14px rgba(55,48,163,0.28))"><defs><linearGradient id="sdgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"></stop><stop offset="1" stop-color="#312E81"></stop></linearGradient></defs><path d="M32 2L60 10V34C60 52 47 64 32 70C17 64 4 52 4 34V10Z" fill="url(#sdgd)"></path><path d="M32 6.5L55.5 13.2V34C55.5 49 45 59.5 32 65C19 59.5 8.5 49 8.5 34V13.2Z" fill="none" stroke="#FCD34D" stroke-opacity="0.85" stroke-width="1.4"></path><g stroke="#FCD34D" stroke-width="2.4" stroke-linecap="round"><path d="M32 17v4.5M20.5 22.5l2.8 3.2M43.5 22.5l-2.8 3.2M15.5 31.5h4.2M44.3 31.5h4.2"></path></g><path d="M22.5 36a9.5 9.5 0 0 1 19 0Z" fill="#FCD34D"></path><path d="M14 37.5C22 34.5 28 35.5 32 39.5C36 35.5 42 34.5 50 37.5V50C42 47 36 48 32 52C28 48 22 47 14 50Z" fill="#FFFFFF"></path><path d="M32 39.5V52" stroke="#C7D2FE" stroke-width="1.4"></path></svg><span><span style="display: block; font-size: 16px; font-weight: 600; letter-spacing: -0.01em">Sunnydale School</span><span style="display: block; font-size: 12px; color: #636366">School admin</span></span></div>
+<div style="min-height: 900px; display: flex; flex-wrap: wrap; align-items: stretch; background: var(--bF6F6F9); color: var(--t1D1D1F); font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
+  <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: var(--bFFFFFF); border-right: 1px solid var(--lE5E5EA)">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 10px; margin-bottom: 14px"><svg role="img" aria-label="Sunnydale School crest" width="30" height="34" viewBox="0 0 64 72" style="flex-shrink: 0; filter: drop-shadow(0 6px 14px rgba(55,48,163,0.28))"><defs><linearGradient id="sdgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"></stop><stop offset="1" stop-color="#312E81"></stop></linearGradient></defs><path d="M32 2L60 10V34C60 52 47 64 32 70C17 64 4 52 4 34V10Z" fill="url(#sdgd)"></path><path d="M32 6.5L55.5 13.2V34C55.5 49 45 59.5 32 65C19 59.5 8.5 49 8.5 34V13.2Z" fill="none" stroke="var(--tFCD34D)" stroke-opacity="0.85" stroke-width="1.4"></path><g stroke="var(--tFCD34D)" stroke-width="2.4" stroke-linecap="round"><path d="M32 17v4.5M20.5 22.5l2.8 3.2M43.5 22.5l-2.8 3.2M15.5 31.5h4.2M44.3 31.5h4.2"></path></g><path d="M22.5 36a9.5 9.5 0 0 1 19 0Z" fill="#FCD34D"></path><path d="M14 37.5C22 34.5 28 35.5 32 39.5C36 35.5 42 34.5 50 37.5V50C42 47 36 48 32 52C28 48 22 47 14 50Z" fill="#FFFFFF"></path><path d="M32 39.5V52" stroke="var(--tC7D2FE)" stroke-width="1.4"></path></svg><span><span style="display: block; font-size: 16px; font-weight: 600; letter-spacing: -0.01em">Sunnydale School</span><span style="display: block; font-size: 12px; color: var(--t636366)">School admin</span></span></div>
     <sc-for list="{{menu}}" as="m" hint-placeholder-count="25">
-      <sc-if value="{{m.isHead}}" hint-placeholder-val="{{ false }}"><p style="margin: 14px 0 4px; padding: 0 12px; font-size: 12px; font-weight: 600; color: #636366">{{m.label}}</p></sc-if><sc-if value="{{m.isLink}}" hint-placeholder-val="{{ true }}"><a href="{{m.href}}" style="display: flex; align-items: center; min-height: 36px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: {{m.weight}}; text-decoration: none">{{m.label}}</a></sc-if>
+      <sc-if value="{{m.isHead}}" hint-placeholder-val="{{ false }}"><p style="margin: 14px 0 4px; padding: 0 12px; font-size: 12px; font-weight: 600; color: var(--t636366)">{{m.label}}</p></sc-if><sc-if value="{{m.isLink}}" hint-placeholder-val="{{ true }}"><a href="{{m.href}}" style="display: flex; align-items: center; min-height: 36px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: {{m.weight}}; text-decoration: none">{{m.label}}</a></sc-if>
     </sc-for>
+    <button type="button" data-theme-toggle="1" style="display: flex; align-items: center; gap: 10px; min-height: 40px; margin-top: 16px; padding: 0 12px; background: var(--bEDEDF2); color: var(--t1D1D1F); border: 0; border-radius: 10px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg><span data-theme-label="1">Dark mode</span></button>
   </nav>
   <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px clamp(16px, 3vw, 36px); display: flex; flex-direction: column; gap: 18px">
     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
       <div>
         <h1 style="margin: 0; font-size: 30px; font-weight: 700">Approvals</h1>
-        <p style="margin: 4px 0 0; font-size: 15px; color: #636366">Everything waiting for a decision, routed by the school’s approval rules.</p>
+        <p style="margin: 4px 0 0; font-size: 15px; color: var(--t636366)">Everything waiting for a decision, routed by the school’s approval rules.</p>
       </div>
-      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span style="font-size: 13px; font-weight: 600; color: #636366">Signed in as</span>
-        <sc-for list="{{who}}" as="c" hint-placeholder-count="4"><button onClick="{{c.pick}}" style="min-height: 40px; padding: 0 14px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid #D1D1D6; border-radius: 20px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{c.label}}</button></sc-for>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span style="font-size: 13px; font-weight: 600; color: var(--t636366)">Signed in as</span>
+        <sc-for list="{{who}}" as="c" hint-placeholder-count="4"><button onClick="{{c.pick}}" style="min-height: 40px; padding: 0 14px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid var(--lD1D1D6); border-radius: 20px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{c.label}}</button></sc-for>
       </div>
     </div>
     <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
       <section class="panel" style="flex: 1 1 340px; min-width: 0; gap: 8px">
         <p class="lbl" style="padding-bottom: 4px">Waiting for you · {{count}}</p>
         <sc-for list="{{items}}" as="i" hint-placeholder-count="4">
-          <button onClick="{{i.pick}}" style="display: flex; flex-direction: column; gap: 4px; min-height: 64px; padding: 12px 14px; background: {{i.bg}}; border: 2px solid {{i.line}}; border-radius: 14px; font: inherit; text-align: left; cursor: pointer; color: #1D1D1F">
+          <button onClick="{{i.pick}}" style="display: flex; flex-direction: column; gap: 4px; min-height: 64px; padding: 12px 14px; background: {{i.bg}}; border: 2px solid {{i.line}}; border-radius: 14px; font: inherit; text-align: left; cursor: pointer; color: var(--t1D1D1F)">
             <span style="display: flex; justify-content: space-between; gap: 8px"><span style="font-size: 13px; font-weight: 600; color: {{i.kfg}}">{{i.kind}}</span><span style="font-size: 13px; font-weight: 600; color: {{i.sfg}}">{{i.status}}</span></span>
             <span style="font-size: 15px; font-weight: 600">{{i.title}}</span>
-            <span style="font-size: 13px; color: #636366">{{i.from}}</span>
+            <span style="font-size: 13px; color: var(--t636366)">{{i.from}}</span>
           </button>
         </sc-for>
-        <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 20px; font-size: 14px; color: #636366; text-align: center">Nothing waiting for this role.</p></sc-if>
+        <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 20px; font-size: 14px; color: var(--t636366); text-align: center">Nothing waiting for this role.</p></sc-if>
       </section>
       <section class="panel" style="flex: 2 1 460px; min-width: 0">
         <sc-if value="{{has}}" hint-placeholder-val="{{ true }}">
-          <p style="margin: 0; font-size: 13px; font-weight: 600; color: #4F46E5">{{cur.kind}}</p>
+          <p style="margin: 0; font-size: 13px; font-weight: 600; color: var(--t4F46E5)">{{cur.kind}}</p>
           <h2 style="margin: 0; font-size: 22px; font-weight: 700">{{cur.title}}</h2>
-          <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3A3A3C">{{cur.detail}}</p>
+          <p style="margin: 0; font-size: 15px; line-height: 1.5; color: var(--t3A3A3C)">{{cur.detail}}</p>
           <p class="lbl">Approval steps</p>
           <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
             <sc-for list="{{cur.steps}}" as="s" hint-placeholder-count="3"><span style="display: flex; align-items: center; gap: 6px; padding: 8px 12px; background: {{s.bg}}; color: {{s.fg}}; border-radius: 10px; font-size: 13px; font-weight: 600">{{s.label}}</span></sc-for>
           </div>
-          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Note (optional)<textarea rows="2" style="box-sizing: border-box; padding: 10px 12px; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 500; resize: vertical"></textarea></label>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Note (optional)<textarea rows="2" style="box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--lD1D1D6); border-radius: 12px; font: inherit; font-size: 14px; font-weight: 500; resize: vertical"></textarea></label>
           <sc-if value="{{open}}" hint-placeholder-val="{{ true }}">
             <div style="display: flex; flex-wrap: wrap; gap: 8px">
-              <button onClick="{{approve}}" style="min-height: 48px; padding: 0 20px; background: #1E7B34; color: #FFFFFF; border: 0; border-radius: 12px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Approve</button>
-              <button onClick="{{back}}" style="min-height: 48px; padding: 0 20px; background: #FFFFFF; color: #D70015; border: 1px solid #F7C5C1; border-radius: 12px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Send back</button>
+              <button onClick="{{approve}}" style="min-height: 48px; padding: 0 20px; background: var(--b1E7B34); color: #FFFFFF; border: 0; border-radius: 12px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Approve</button>
+              <button onClick="{{back}}" style="min-height: 48px; padding: 0 20px; background: var(--bFFFFFF); color: var(--tD70015); border: 1px solid var(--lF7C5C1); border-radius: 12px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Send back</button>
             </div>
           </sc-if>
           <sc-if value="{{closed}}" hint-placeholder-val="{{ false }}">
@@ -85,7 +87,7 @@ class Component extends DCLogic {
       ['Money'], ['Fees', 'AdminFees'], ['Fee setup', 'AFeeSetup'],
       ['Operations'], ['Students and families', 'AFamilies'], ['Meals', 'AMeals'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
       ['Settings'], ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
-    ].map(([label, f]) => ({ label, isHead: !f, isLink: !!f, href: f ? f + '.dc.html' : '', bg: label === 'Approvals' ? '#EEF0FF' : 'transparent', fg: label === 'Approvals' ? '#4F46E5' : '#3A3A3C', weight: label === 'Approvals' ? '600' : '500' }));
+    ].map(([label, f]) => ({ label, isHead: !f, isLink: !!f, href: f ? f + '.dc.html' : '', bg: label === 'Approvals' ? 'var(--bEEF0FF)' : 'transparent', fg: label === 'Approvals' ? 'var(--t4F46E5)' : 'var(--t3A3A3C)', weight: label === 'Approvals' ? '600' : '500' }));
     const st = this.state;
     const all = [
       { to: 'Principal', kind: 'Results release', title: 'Class test 3 · Class IV, all sections', from: 'Checked by the exam coordinator · today 10:05 am', detail: 'Marks for 126 students in 6 subjects are entered and checked. Approving sends results to parents of Class IV at once.', steps: ['Teachers entered', 'Exam coordinator checked', 'Principal'], ok: 'Released. 126 families can now see the results.' },
@@ -97,15 +99,15 @@ class Component extends DCLogic {
     ];
     const mine = all.map((x, i) => ({ ...x, i })).filter((x) => x.to === st.as);
     const sel = mine.find((x) => x.i === st.sel) || mine[0];
-    const items = mine.map((x) => { const d = st.done[x.i]; return { ...x, status: d === 'ok' ? 'Approved' : d === 'back' ? 'Sent back' : 'Waiting', sfg: d === 'ok' ? '#1E7B34' : d === 'back' ? '#D70015' : '#A34700', kfg: '#4F46E5', bg: sel && x.i === sel.i ? '#F5F5FF' : '#FFFFFF', line: sel && x.i === sel.i ? '#4F46E5' : '#E5E5EA', pick: () => this.setState({ sel: x.i }) }; });
+    const items = mine.map((x) => { const d = st.done[x.i]; return { ...x, status: d === 'ok' ? 'Approved' : d === 'back' ? 'Sent back' : 'Waiting', sfg: d === 'ok' ? 'var(--t1E7B34)' : d === 'back' ? 'var(--tD70015)' : 'var(--tA34700)', kfg: 'var(--t4F46E5)', bg: sel && x.i === sel.i ? 'var(--bF5F5FF)' : 'var(--bFFFFFF)', line: sel && x.i === sel.i ? 'var(--l4F46E5)' : 'var(--lE5E5EA)', pick: () => this.setState({ sel: x.i }) }; });
     const d = sel ? st.done[sel.i] : null;
-    const cur = sel ? { ...sel, steps: sel.steps.map((label, k) => { const last = k === sel.steps.length - 1; return { label: (last ? (d === 'ok' ? '✓ ' : '') : '✓ ') + label, bg: last ? (d === 'ok' ? '#E8F6EC' : d === 'back' ? '#FFEFEE' : '#FFF4E5') : '#E8F6EC', fg: last ? (d === 'ok' ? '#1B6B30' : d === 'back' ? '#B3261E' : '#8A3B00') : '#1B6B30' }; }) } : { steps: [] };
+    const cur = sel ? { ...sel, steps: sel.steps.map((label, k) => { const last = k === sel.steps.length - 1; return { label: (last ? (d === 'ok' ? '✓ ' : '') : '✓ ') + label, bg: last ? (d === 'ok' ? 'var(--bE8F6EC)' : d === 'back' ? 'var(--bFFEFEE)' : 'var(--bFFF4E5)') : 'var(--bE8F6EC)', fg: last ? (d === 'ok' ? 'var(--t1B6B30)' : d === 'back' ? 'var(--tB3261E)' : 'var(--t8A3B00)') : 'var(--t1B6B30)' }; }) } : { steps: [] };
     const mark = (v) => () => this.setState({ done: { ...st.done, [sel.i]: v } });
     return {
       menu, items, cur, has: !!sel, empty: !sel, count: mine.filter((x) => !st.done[x.i]).length,
-      who: ['Principal', 'Section head', 'Accounts head', 'Office'].map((label) => ({ label, bg: label === st.as ? '#1D1D1F' : '#FFFFFF', fg: label === st.as ? '#FFFFFF' : '#1D1D1F', pick: () => this.setState({ as: label, sel: -1 }) })),
+      who: ['Principal', 'Section head', 'Accounts head', 'Office'].map((label) => ({ label, bg: label === st.as ? 'var(--b1D1D1F)' : 'var(--bFFFFFF)', fg: label === st.as ? '#FFFFFF' : 'var(--t1D1D1F)', pick: () => this.setState({ as: label, sel: -1 }) })),
       open: !d, closed: !!d,
-      resBg: d === 'back' ? '#FFEFEE' : '#E8F6EC', resFg: d === 'back' ? '#B3261E' : '#1B6B30',
+      resBg: d === 'back' ? 'var(--bFFEFEE)' : 'var(--bE8F6EC)', resFg: d === 'back' ? 'var(--tB3261E)' : 'var(--t1B6B30)',
       resText: d === 'back' ? 'Sent back with your note. The person who asked can fix it and send it again.' : (sel ? sel.ok : ''),
       approve: mark('ok'), back: mark('back')
     };

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Admin: Plan and modules</title>
+<link rel="stylesheet" href="./theme.css">
 <script src="./support.js"></script>
 <script src="./prefs.js"></script>
 <script src="./motion.js"></script>
@@ -13,55 +14,56 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&amp;family=Hind+Siliguri:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
-.panel{display:flex;flex-direction:column;gap:14px;padding:22px;background:#FFFFFF;border:0;box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.04);border-radius:20px}
+.panel{display:flex;flex-direction:column;gap:14px;padding:22px;background:var(--bFFFFFF);border:0;box-shadow:var(--sd-card);border-radius:20px}
 .chip{display:inline-block;padding:4px 9px;border-radius:9px;font-size: 13px;font-weight:600}
-.lbl{margin:0;font-size: 13px;font-weight:600;color:#636366}
-.li{margin:0;font-size:13px;line-height:1.5;color:#3A3A3C}
-html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:#4F46E5!important}
+.lbl{margin:0;font-size: 13px;font-weight:600;color:var(--t636366)}
+.li{margin:0;font-size:13px;line-height:1.5;color:var(--t3A3A3C)}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:var(--l4F46E5)!important}
 </style>
 </helmet>
-<div style="min-height: 1240px; display: flex; flex-wrap: wrap; align-items: stretch; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
-  <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: #FFFFFF; border-right: 1px solid #E5E5EA">
-    <div style="display: flex; align-items: center; gap: 10px; padding: 0 10px; margin-bottom: 14px"><svg role="img" aria-label="Sunnydale School crest" width="30" height="34" viewBox="0 0 64 72" style="flex-shrink: 0; filter: drop-shadow(0 6px 14px rgba(55,48,163,0.28))"><defs><linearGradient id="sdgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"></stop><stop offset="1" stop-color="#312E81"></stop></linearGradient></defs><path d="M32 2L60 10V34C60 52 47 64 32 70C17 64 4 52 4 34V10Z" fill="url(#sdgd)"></path><path d="M32 6.5L55.5 13.2V34C55.5 49 45 59.5 32 65C19 59.5 8.5 49 8.5 34V13.2Z" fill="none" stroke="#FCD34D" stroke-opacity="0.85" stroke-width="1.4"></path><g stroke="#FCD34D" stroke-width="2.4" stroke-linecap="round"><path d="M32 17v4.5M20.5 22.5l2.8 3.2M43.5 22.5l-2.8 3.2M15.5 31.5h4.2M44.3 31.5h4.2"></path></g><path d="M22.5 36a9.5 9.5 0 0 1 19 0Z" fill="#FCD34D"></path><path d="M14 37.5C22 34.5 28 35.5 32 39.5C36 35.5 42 34.5 50 37.5V50C42 47 36 48 32 52C28 48 22 47 14 50Z" fill="#FFFFFF"></path><path d="M32 39.5V52" stroke="#C7D2FE" stroke-width="1.4"></path></svg><span><span style="display: block; font-size: 16px; font-weight: 600; letter-spacing: -0.01em">Sunnydale School</span><span style="display: block; font-size: 12px; color: #636366">School admin</span></span></div>
+<div style="min-height: 1240px; display: flex; flex-wrap: wrap; align-items: stretch; background: var(--bF6F6F9); color: var(--t1D1D1F); font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
+  <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: var(--bFFFFFF); border-right: 1px solid var(--lE5E5EA)">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 10px; margin-bottom: 14px"><svg role="img" aria-label="Sunnydale School crest" width="30" height="34" viewBox="0 0 64 72" style="flex-shrink: 0; filter: drop-shadow(0 6px 14px rgba(55,48,163,0.28))"><defs><linearGradient id="sdgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"></stop><stop offset="1" stop-color="#312E81"></stop></linearGradient></defs><path d="M32 2L60 10V34C60 52 47 64 32 70C17 64 4 52 4 34V10Z" fill="url(#sdgd)"></path><path d="M32 6.5L55.5 13.2V34C55.5 49 45 59.5 32 65C19 59.5 8.5 49 8.5 34V13.2Z" fill="none" stroke="var(--tFCD34D)" stroke-opacity="0.85" stroke-width="1.4"></path><g stroke="var(--tFCD34D)" stroke-width="2.4" stroke-linecap="round"><path d="M32 17v4.5M20.5 22.5l2.8 3.2M43.5 22.5l-2.8 3.2M15.5 31.5h4.2M44.3 31.5h4.2"></path></g><path d="M22.5 36a9.5 9.5 0 0 1 19 0Z" fill="#FCD34D"></path><path d="M14 37.5C22 34.5 28 35.5 32 39.5C36 35.5 42 34.5 50 37.5V50C42 47 36 48 32 52C28 48 22 47 14 50Z" fill="#FFFFFF"></path><path d="M32 39.5V52" stroke="var(--tC7D2FE)" stroke-width="1.4"></path></svg><span><span style="display: block; font-size: 16px; font-weight: 600; letter-spacing: -0.01em">Sunnydale School</span><span style="display: block; font-size: 12px; color: var(--t636366)">School admin</span></span></div>
     <sc-for list="{{menu}}" as="m" hint-placeholder-count="25">
-      <sc-if value="{{m.isHead}}" hint-placeholder-val="{{ false }}"><p style="margin: 14px 0 4px; padding: 0 12px; font-size: 12px; font-weight: 600; color: #636366">{{m.label}}</p></sc-if><sc-if value="{{m.isLink}}" hint-placeholder-val="{{ true }}"><a href="{{m.href}}" style="display: flex; align-items: center; min-height: 36px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: {{m.weight}}; text-decoration: none">{{m.label}}</a></sc-if>
+      <sc-if value="{{m.isHead}}" hint-placeholder-val="{{ false }}"><p style="margin: 14px 0 4px; padding: 0 12px; font-size: 12px; font-weight: 600; color: var(--t636366)">{{m.label}}</p></sc-if><sc-if value="{{m.isLink}}" hint-placeholder-val="{{ true }}"><a href="{{m.href}}" style="display: flex; align-items: center; min-height: 36px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: {{m.weight}}; text-decoration: none">{{m.label}}</a></sc-if>
     </sc-for>
+    <button type="button" data-theme-toggle="1" style="display: flex; align-items: center; gap: 10px; min-height: 40px; margin-top: 16px; padding: 0 12px; background: var(--bEDEDF2); color: var(--t1D1D1F); border: 0; border-radius: 10px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg><span data-theme-label="1">Dark mode</span></button>
   </nav>
 
   <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px clamp(16px, 3vw, 36px); display: flex; flex-direction: column; gap: 18px">
     <div>
       <h1 style="margin: 0; font-size: 30px; font-weight: 700">Plan and modules</h1>
-      <p style="margin: 4px 0 0; font-size: 15px; color: #636366">One app for parents and staff. The school chooses modules, not separate apps. What is switched off never appears for anyone.</p>
+      <p style="margin: 4px 0 0; font-size: 15px; color: var(--t636366)">One app for parents and staff. The school chooses modules, not separate apps. What is switched off never appears for anyone.</p>
     </div>
 
-    <div style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; background: #FFF4E5; border-radius: 14px">
-      <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #8A3B00"><b>For the demo:</b> switch modules on or off to show a school what each choice includes. In the live product the app provider sets the plan in its super admin, and school admins can only view it here.</p>
+    <div style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; background: var(--bFFF4E5); border-radius: 14px">
+      <p style="margin: 0; font-size: 13px; line-height: 1.5; color: var(--t8A3B00)"><b>For the demo:</b> switch modules on or off to show a school what each choice includes. In the live product the app provider sets the plan in its super admin, and school admins can only view it here.</p>
     </div>
 
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
       <div class="panel" style="gap: 4px; padding: 18px">
         <p class="lbl">School</p>
         <p style="margin: 0; font-size: 18px; font-weight: 600">Sunnydale School</p>
-        <p style="margin: 0; font-size: 13px; color: #636366">{{onCount}} of 5 modules on · renews 1 Jan 2027</p>
+        <p style="margin: 0; font-size: 13px; color: var(--t636366)">{{onCount}} of 5 modules on · renews 1 Jan 2027</p>
       </div>
       <sc-for list="{{usage}}" as="u" hint-placeholder-count="3">
         <div class="panel" style="gap: 6px; padding: 18px">
           <p class="lbl">{{u.label}}</p>
-          <p style="margin: 0; font-size: 18px; font-weight: 600">{{u.used}} <span style="font-size: 13px; font-weight: 500; color: #636366">of {{u.limit}}</span></p>
-          <span aria-hidden="true" style="display: block; height: 6px; background: #F0F0F4; border-radius: 3px; overflow: hidden"><span style="display: block; width: {{u.pct}}%; height: 6px; background: {{u.bar}}"></span></span>
+          <p style="margin: 0; font-size: 18px; font-weight: 600">{{u.used}} <span style="font-size: 13px; font-weight: 500; color: var(--t636366)">of {{u.limit}}</span></p>
+          <span aria-hidden="true" style="display: block; height: 6px; background: var(--bF0F0F4); border-radius: 3px; overflow: hidden"><span style="display: block; width: {{u.pct}}%; height: 6px; background: {{u.bar}}"></span></span>
         </div>
       </sc-for>
     </div>
 
     <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
       <div style="flex: 1 1 560px; display: flex; flex-direction: column; gap: 12px">
-        <section class="panel" style="gap: 10px; background: #FAFAFC">
+        <section class="panel" style="gap: 10px; background: var(--bFAFAFC)">
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px">
             <div>
               <h2 style="margin: 0; font-size: 18px; font-weight: 600">Core</h2>
-              <p style="margin: 2px 0 0; font-size: 13px; color: #636366">Always included. Run by the office from this admin panel.</p>
+              <p style="margin: 2px 0 0; font-size: 13px; color: var(--t636366)">Always included. Run by the office from this admin panel.</p>
             </div>
-            <span class="chip" style="background: #E8F6EC; color: #1B6B30">Always on</span>
+            <span class="chip" style="background: var(--bE8F6EC); color: var(--t1B6B30)">Always on</span>
           </div>
           <p class="li">Parent mode of the app · Attendance from gate scanners (or by hand) · Routine and results imported from Excel · Homework and class photos from the admin panel · Notices, messages to the office and emergency alerts with SMS · Results and report cards · Routine, calendar, events and consent · Feedback · Fee plans, reminders and receipts · Students, families and roles</p>
         </section>
@@ -71,10 +73,10 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
             <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
               <div style="min-width: 0">
                 <h2 style="margin: 0; font-size: 18px; font-weight: 600; color: {{m.title}}">{{m.name}}</h2>
-                <p style="margin: 2px 0 0; font-size: 13px; color: #636366">{{m.what}}</p>
+                <p style="margin: 2px 0 0; font-size: 13px; color: var(--t636366)">{{m.what}}</p>
               </div>
-              <button onClick="{{m.toggle}}" aria-label="Switch {{m.name}} {{m.next}}" style="flex-shrink: 0; display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 6px 0 12px; background: #FFFFFF; border: 1px solid #D1D1D6; border-radius: 20px; font: inherit; font-size: 13px; font-weight: 600; color: {{m.stateFg}}; cursor: pointer">{{m.state}}
-                <span aria-hidden="true" style="width: 44px; height: 26px; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: {{m.knob}}; background: {{m.track}}; border-radius: 13px"><span style="width: 20px; height: 20px; background: #FFFFFF; border-radius: 50%"></span></span>
+              <button onClick="{{m.toggle}}" aria-label="Switch {{m.name}} {{m.next}}" style="flex-shrink: 0; display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 6px 0 12px; background: var(--bFFFFFF); border: 1px solid var(--lD1D1D6); border-radius: 20px; font: inherit; font-size: 13px; font-weight: 600; color: {{m.stateFg}}; cursor: pointer">{{m.state}}
+                <span aria-hidden="true" style="width: 44px; height: 26px; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: {{m.knob}}; background: {{m.track}}; border-radius: 13px"><span style="width: 20px; height: 20px; background: var(--bFFFFFF); border-radius: 50%"></span></span>
               </button>
             </div>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; opacity: {{m.fade}}">
@@ -83,7 +85,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
               <div><p class="lbl">Admin panel</p><p class="li">{{m.admin}}</p></div>
             </div>
             <sc-if value="{{m.isOff}}" hint-placeholder-val="{{ false }}">
-              <p style="margin: 0; padding: 10px 12px; background: #F6F6F9; border-radius: 10px; font-size: 13px; line-height: 1.45; color: #3A3A3C"><b>When off:</b> {{m.off}}</p>
+              <p style="margin: 0; padding: 10px 12px; background: var(--bF6F6F9); border-radius: 10px; font-size: 13px; line-height: 1.45; color: var(--t3A3A3C)"><b>When off:</b> {{m.off}}</p>
             </sc-if>
           </section>
         </sc-for>
@@ -100,10 +102,10 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
         <div>
           <p class="lbl">Staff mode in the app</p>
           <sc-for list="{{staffRoles}}" as="s" hint-placeholder-count="3">
-            <div style="display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid #F0F0F4; font-size: 14px"><span style="font-weight: 500">{{s.label}}</span><span style="font-weight: 600; color: {{s.fg}}">{{s.state}}</span></div>
+            <div style="display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--lF0F0F4); font-size: 14px"><span style="font-weight: 500">{{s.label}}</span><span style="font-weight: 600; color: {{s.fg}}">{{s.state}}</span></div>
           </sc-for>
         </div>
-        <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #636366">Everyone downloads the same app and signs in with their phone number. The app shows parent mode, staff mode or both, depending on the person’s roles and the modules above.</p>
+        <p style="margin: 0; font-size: 13px; line-height: 1.5; color: var(--t636366)">Everyone downloads the same app and signs in with their phone number. The app shows parent mode, staff mode or both, depending on the person’s roles and the modules above.</p>
       </aside>
     </div>
   </main>
@@ -122,7 +124,7 @@ class Component extends DCLogic {
       ['Money'], ['Fees', 'AdminFees'], ['Fee setup', 'AFeeSetup'],
       ['Operations'], ['Students and families', 'AFamilies'], ['Meals', 'AMeals'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
       ['Settings'], ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
-    ].map(([label, f]) => ({ label, isHead: !f, isLink: !!f, href: f ? f + '.dc.html' : '', bg: label === active ? '#EEF0FF' : 'transparent', fg: label === active ? '#4F46E5' : '#3A3A3C', weight: label === active ? '600' : '500' }));
+    ].map(([label, f]) => ({ label, isHead: !f, isLink: !!f, href: f ? f + '.dc.html' : '', bg: label === active ? 'var(--bEEF0FF)' : 'transparent', fg: label === active ? 'var(--t4F46E5)' : 'var(--t3A3A3C)', weight: label === active ? '600' : '500' }));
     const defs = [
       { k: 'teacher', name: 'Teacher tools', what: 'Teachers use staff mode on their phone.',
         parents: 'Chat with teachers · Leave requests · Book a meeting · Class notices and diary from the teacher',
@@ -154,9 +156,9 @@ class Component extends DCLogic {
       const isOn = on[d.k];
       return {
         ...d, isOff: !isOn,
-        state: isOn ? 'On' : 'Off', next: isOn ? 'off' : 'on', stateFg: isOn ? '#1B6B30' : '#636366',
-        track: isOn ? '#1E7B34' : '#E3E3E8', knob: isOn ? 'flex-end' : 'flex-start',
-        line: isOn ? '#E5E5EA' : '#E5E5EA', title: isOn ? '#1D1D1F' : '#636366', fade: isOn ? '1' : '0.45',
+        state: isOn ? 'On' : 'Off', next: isOn ? 'off' : 'on', stateFg: isOn ? 'var(--t1B6B30)' : 'var(--t636366)',
+        track: isOn ? 'var(--b1E7B34)' : 'var(--bE3E3E8)', knob: isOn ? 'flex-end' : 'flex-start',
+        line: isOn ? 'var(--lE5E5EA)' : 'var(--lE5E5EA)', title: isOn ? 'var(--t1D1D1F)' : 'var(--t636366)', fade: isOn ? '1' : '0.45',
         toggle: () => this.setState({ on: { ...on, [d.k]: !isOn } })
       };
     });
@@ -165,14 +167,14 @@ class Component extends DCLogic {
       ['teacher', ['Chat with teachers', 'Leave', 'Meetings', 'Class notices']],
       ['transport', ['Bus']], ['pickup', ['Safe pickup']], ['meals', ['Meals']], ['pay', ['Pay online']]
     ];
-    const parentList = core.map((label) => ({ label, bg: '#F6F6F9', fg: '#3A3A3C' }));
-    extra.forEach(([k, list]) => { if (on[k]) list.forEach((label) => parentList.push({ label, bg: '#E8F6EC', fg: '#1B6B30' })); });
-    const role = (label, isOn) => ({ label, state: isOn ? 'On' : 'Not in plan', fg: isOn ? '#1E7B34' : '#636366' });
+    const parentList = core.map((label) => ({ label, bg: 'var(--bF6F6F9)', fg: 'var(--t3A3A3C)' }));
+    extra.forEach(([k, list]) => { if (on[k]) list.forEach((label) => parentList.push({ label, bg: 'var(--bE8F6EC)', fg: 'var(--t1B6B30)' })); });
+    const role = (label, isOn) => ({ label, state: isOn ? 'On' : 'Not in plan', fg: isOn ? 'var(--t1E7B34)' : 'var(--t636366)' });
     const usage = [
       { label: 'Students', used: '1,312', limit: '1,500', pct: 87 },
       { label: 'SMS this month', used: '8,420', limit: '10,000', pct: 84 },
       { label: 'Staff accounts', used: '86', limit: '120', pct: 72 }
-    ].map((u) => ({ ...u, bar: u.pct >= 85 ? '#A35F00' : '#4F46E5' }));
+    ].map((u) => ({ ...u, bar: u.pct >= 85 ? 'var(--bA35F00)' : 'var(--b4F46E5)' }));
     return {
       menu, mods, usage, parentList,
       parentCount: parentList.length,

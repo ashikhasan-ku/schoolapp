@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Staff mode: Attendance</title>
+<link rel="stylesheet" href="./theme.css">
 <script src="./support.js"></script>
 <script src="./prefs.js"></script>
 <script src="./motion.js"></script>
@@ -14,36 +15,36 @@
 <style>
 body{margin:0}
 .scroll>*{flex-shrink:0}
-html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:#4F46E5!important}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:var(--l4F46E5)!important}
 </style>
 </helmet>
-<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--bF6F6F9); color: var(--t1D1D1F); font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
   <div class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 22px 18px; display: flex; flex-direction: column; gap: 12px">
     <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 10px">
       <div>
         <h1 style="margin: 0; font-size: 28px; font-weight: 700">Attendance</h1>
-        <p style="margin: 2px 0 0; font-size: 14px; color: #636366">Class IV-B · {{today}}</p>
+        <p style="margin: 2px 0 0; font-size: 14px; color: var(--t636366)">Class IV-B · {{today}}</p>
       </div>
-      <span style="padding: 6px 10px; background: #E8F6EC; color: #1E7B34; border-radius: 20px; font-size: 13px; font-weight: 600">{{nP}} present</span>
+      <span style="padding: 6px 10px; background: var(--bE8F6EC); color: var(--t1E7B34); border-radius: 20px; font-size: 13px; font-weight: 600">{{nP}} present</span>
     </div>
 
-    <div style="padding: 12px 14px; background: #E8F6EC; border-radius: 14px; font-size: 14px; line-height: 1.45; color: #1B6B30"><b>From the gate scanner.</b> Synced at 9:18 am. 38 on time, 1 late. Only the cases below need you.</div>
+    <div style="padding: 12px 14px; background: var(--bE8F6EC); border-radius: 14px; font-size: 14px; line-height: 1.45; color: var(--t1B6B30)"><b>From the gate scanner.</b> Synced at 9:18 am. 38 on time, 1 late. Only the cases below need you.</div>
     <sc-for list="{{excs}}" as="x" hint-placeholder-count="3">
       <div style="display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; background: {{x.bg}}; border: 1px solid {{x.line}}; border-radius: 14px">
         <p style="margin: 0; font-size: 14px; font-weight: 600">{{x.name}}</p>
-        <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #636366">{{x.why}}</p>
+        <p style="margin: 0; font-size: 13px; line-height: 1.45; color: var(--t636366)">{{x.why}}</p>
         <div style="display: flex; flex-wrap: wrap; gap: 6px">
-          <sc-for list="{{x.opts}}" as="o" hint-placeholder-count="2"><button onClick="{{o.pick}}" style="min-height: 38px; padding: 0 12px; background: {{o.bg}}; color: {{o.fg}}; border: 1px solid #D1D1D6; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{o.label}}</button></sc-for>
+          <sc-for list="{{x.opts}}" as="o" hint-placeholder-count="2"><button onClick="{{o.pick}}" style="min-height: 38px; padding: 0 12px; background: {{o.bg}}; color: {{o.fg}}; border: 1px solid var(--lD1D1D6); border-radius: 10px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{o.label}}</button></sc-for>
         </div>
       </div>
     </sc-for>
-    <button onClick="{{toggleManual}}" style="min-height: 44px; background: #FFFFFF; color: #4F46E5; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{manualLabel}}</button>
+    <button onClick="{{toggleManual}}" style="min-height: 44px; background: var(--bFFFFFF); color: var(--t4F46E5); border: 1px solid var(--lD1D1D6); border-radius: 12px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{manualLabel}}</button>
     <sc-if value="{{manual}}" hint-placeholder-val="{{ false }}">
-    <div style="padding: 12px 14px; background: #EEF0FF; border-radius: 14px; font-size: 14px; line-height: 1.45; color: #3730A3"><b>Tap only who is absent.</b> Everyone else is marked present when you send.</div>
+    <div style="padding: 12px 14px; background: var(--bEEF0FF); border-radius: 14px; font-size: 14px; line-height: 1.45; color: var(--t3730A3)"><b>Tap only who is absent.</b> Everyone else is marked present when you send.</div>
 
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
       <sc-for list="{{students}}" as="s" hint-placeholder-count="12">
-        <button onClick="{{s.toggle}}" aria-pressed="{{s.pressed}}" style="display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 6px 10px; background: {{s.bg}}; color: #1D1D1F; border: 2px solid {{s.line}}; border-radius: 14px; font: inherit; text-align: left; cursor: pointer">
+        <button onClick="{{s.toggle}}" aria-pressed="{{s.pressed}}" style="display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 6px 10px; background: {{s.bg}}; color: var(--t1D1D1F); border: 2px solid {{s.line}}; border-radius: 14px; font: inherit; text-align: left; cursor: pointer">
           <span style="flex-shrink: 0; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: {{s.avBg}}; color: {{s.avFg}}; border-radius: 50%; font-size: 13px; font-weight: 600">{{s.ini}}</span>
           <span style="min-width: 0">
             <span style="display: block; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{s.first}}</span>
@@ -52,23 +53,23 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
         </button>
       </sc-for>
     </div>
-    <p style="margin: 0; font-size: 13px; color: #636366; text-align: center">Showing 12 of 42 · scroll the full class in the real app</p>
+    <p style="margin: 0; font-size: 13px; color: var(--t636366); text-align: center">Showing 12 of 42 · scroll the full class in the real app</p>
     </sc-if>
   </div>
 
-  <div style="padding: 12px 18px; background: #FFFFFF; border-top: 1px solid #E5E5EA; display: flex; flex-direction: column; gap: 8px">
+  <div style="padding: 12px 18px; background: var(--bFFFFFF); border-top: 1px solid var(--lE5E5EA); display: flex; flex-direction: column; gap: 8px">
     <sc-if value="{{notDone}}" hint-placeholder-val="{{ true }}">
-      <button onClick="{{submit}}" style="min-height: 52px; background: #4F46E5; color: #FFFFFF; border: 0; border-radius: 14px; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer">{{sendLabel}}</button>
+      <button onClick="{{submit}}" style="min-height: 52px; background: var(--b4F46E5); color: #FFFFFF; border: 0; border-radius: 14px; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer">{{sendLabel}}</button>
     </sc-if>
     <sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
-      <div style="padding: 12px 14px; background: #E8F6EC; border-radius: 14px">
-        <p style="margin: 0; font-size: 15px; font-weight: 600; color: #1B6B30">Sent at {{time}}</p>
-        <p style="margin: 3px 0 0; font-size: 13px; line-height: 1.4; color: #1B6B30">The office sees the same register. {{nA}} {{parentWord}} asked for a reason.</p>
+      <div style="padding: 12px 14px; background: var(--bE8F6EC); border-radius: 14px">
+        <p style="margin: 0; font-size: 15px; font-weight: 600; color: var(--t1B6B30)">Sent at {{time}}</p>
+        <p style="margin: 3px 0 0; font-size: 13px; line-height: 1.4; color: var(--t1B6B30)">The office sees the same register. {{nA}} {{parentWord}} asked for a reason.</p>
       </div>
     </sc-if>
   </div>
 
-  <nav aria-label="Main" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 8px 6px 12px; background: rgba(250,250,252,0.94); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-top: 0.5px solid rgba(60,60,67,0.2)">
+  <nav aria-label="Main" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 8px 6px 12px; background: var(--sd-bar); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-top: 0.5px solid var(--sd-bar-line)">
     <sc-for list="{{tabs}}" as="tab" hint-placeholder-count="4">
       <a href="{{tab.href}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 52px; color: {{tab.color}}; font-size: 13px; font-weight: 600; text-decoration: none">
         <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{tab.d}}"></path></svg>
@@ -88,14 +89,14 @@ class Component extends DCLogic {
       { label: 'Attendance', href: 'TeacherAttendance.dc.html', d: 'M4 5h16v14H4zM8 12l3 3 5-6' },
       { label: 'Messages', href: 'TMessages.dc.html', d: 'M4 5h16v11H9l-5 4z' },
       { label: 'Homework', href: 'TeacherHomework.dc.html', d: 'M6 3h9l4 4v14H6zM9 12h7M9 16h7' }
-    ].map((t) => ({ ...t, color: t.label === active ? '#4F46E5' : '#636366' }));
+    ].map((t) => ({ ...t, color: t.label === active ? 'var(--t4F46E5)' : 'var(--t636366)' }));
     const names = ['Aanya Rahman', 'Arif Karim', 'Fahim Uddin', 'Ishrat Jahan', 'Labiba Sultana', 'Mahir Chowdhury', 'Maliha Akter', 'Nafis Ahmed', 'Nusrat Jahan', 'Rafsan Kabir', 'Samira Islam', 'Tahmid Hasan'];
     const absent = this.state.absent;
     const students = names.map((name) => {
       const a = absent.includes(name);
       return {
         first: name, ini: name.split(' ').map((w) => w[0]).join(''), status: a ? 'Absent' : 'Present', pressed: a ? 'true' : 'false',
-        bg: a ? '#FFEFEE' : '#FFFFFF', line: a ? '#D70015' : '#E5E5EA', avBg: a ? '#D70015' : '#E8F6EC', avFg: a ? '#FFFFFF' : '#1E7B34', stFg: a ? '#D70015' : '#1E7B34',
+        bg: a ? 'var(--bFFEFEE)' : 'var(--bFFFFFF)', line: a ? 'var(--lD70015)' : 'var(--lE5E5EA)', avBg: a ? 'var(--bD70015)' : 'var(--bE8F6EC)', avFg: a ? '#FFFFFF' : 'var(--t1E7B34)', stFg: a ? 'var(--tD70015)' : 'var(--t1E7B34)',
         toggle: () => this.setState({ absent: a ? absent.filter((n) => n !== name) : [...absent, name], done: false })
       };
     });
@@ -118,8 +119,8 @@ class Component extends DCLogic {
         ['Tahmid Hasan', 'Scanned at 8:24 am, so marked late. Bus 4 was 6 minutes late this morning.', [['Late', false], ['On time, bus was late', false]]]
       ].map(([name, why, opts]) => {
         const picked = dec[name] || '';
-        return { name, why, bg: picked ? '#FFFFFF' : '#FFF9F0', line: picked ? '#E5E5EA' : '#F5D9A8',
-          opts: opts.map(([label, isAbs]) => ({ label, bg: picked === label ? '#1D1D1F' : '#FFFFFF', fg: picked === label ? '#FFFFFF' : '#1D1D1F',
+        return { name, why, bg: picked ? 'var(--bFFFFFF)' : 'var(--bFFF9F0)', line: picked ? 'var(--lE5E5EA)' : 'var(--lF5D9A8)',
+          opts: opts.map(([label, isAbs]) => ({ label, bg: picked === label ? 'var(--b1D1D1F)' : 'var(--bFFFFFF)', fg: picked === label ? '#FFFFFF' : 'var(--t1D1D1F)',
             pick: () => this.setState({ dec: { ...dec, [name]: label }, absent: isAbs ? [...absent.filter((n) => n !== name), name] : absent.filter((n) => n !== name), done: false }) })) };
       })
     };

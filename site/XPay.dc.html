@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=390">
 <title>Parent mode: Pay fees</title>
+<link rel="stylesheet" href="./theme.css">
 <script src="./support.js"></script>
 <script src="./prefs.js"></script>
 <script src="./motion.js"></script>
@@ -15,16 +16,16 @@
 <style>
 body{margin:0}
 .scroll>*{flex-shrink:0}
-html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:#4F46E5!important}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:var(--l4F46E5)!important}
 </style>
 </helmet>
-<div style="width: 390px; height: 100vh; height: 100dvh; box-sizing: border-box; display: flex; flex-direction: column; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
+<div style="width: 390px; height: 100vh; height: 100dvh; box-sizing: border-box; display: flex; flex-direction: column; background: var(--bF6F6F9); color: var(--t1D1D1F); font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
   <div class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 18px 18px 24px; display: flex; flex-direction: column; gap: 14px">
     <h1 style="margin: 0; font-size: 28px; font-weight: 700">Pay fees</h1>
 
-    <section style="position: relative; overflow: hidden; padding: 20px; background: #1D1D1F; color: #FFFFFF; border-radius: 22px">
-      <div aria-hidden="true" style="position: absolute; right: -30px; top: -30px; width: 120px; height: 120px; background: #3730A3; border-radius: 50%"></div>
-      <p style="position: relative; margin: 0; font-size: 13px; font-weight: 500; color: #D1D1D6">Aanya · November fee · Due 30 Nov</p>
+    <section style="position: relative; overflow: hidden; padding: 20px; background: var(--b1D1D1F); color: #FFFFFF; border-radius: 22px">
+      <div aria-hidden="true" style="position: absolute; right: -30px; top: -30px; width: 120px; height: 120px; background: var(--b3730A3); border-radius: 50%"></div>
+      <p style="position: relative; margin: 0; font-size: 13px; font-weight: 500; color: var(--tD1D1D6)">Aanya · November fee · Due 30 Nov</p>
       <p style="position: relative; margin: 6px 0 0; font-size: 32px; font-weight: 700">BDT 7,800</p>
       <a href="ParentFees.dc.html" style="position: relative; display: inline-flex; align-items: center; min-height: 40px; margin-top: 6px; color: #FFFFFF; font-size: 13px; font-weight: 600">See fee breakdown and receipts</a>
     </section>
@@ -32,26 +33,26 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
     <h2 style="margin: 4px 0 0; font-size: 16px; font-weight: 600">Choose how to pay</h2>
     <div role="radiogroup" aria-label="Payment method" style="display: flex; flex-direction: column; gap: 8px">
       <sc-for list="{{methods}}" as="m" hint-placeholder-count="5">
-        <button role="radio" aria-checked="{{m.checked}}" onClick="{{m.pick}}" style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 14px; background: #FFFFFF; border: 2px solid {{m.line}}; border-radius: 16px; font: inherit; text-align: left; cursor: pointer">
+        <button role="radio" aria-checked="{{m.checked}}" onClick="{{m.pick}}" style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 14px; background: var(--bFFFFFF); border: 2px solid {{m.line}}; border-radius: 16px; font: inherit; text-align: left; cursor: pointer">
           <span aria-hidden="true" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: {{m.bg}}; color: {{m.fg}}; border-radius: 12px; font-size: 13px; font-weight: 600">{{m.short}}</span>
           <span style="flex: 1">
-            <span style="display: block; font-size: 15px; font-weight: 600; color: #1D1D1F">{{m.name}}</span>
-            <span style="display: block; font-size: 13px; color: #636366">{{m.sub}}</span>
+            <span style="display: block; font-size: 15px; font-weight: 600; color: var(--t1D1D1F)">{{m.name}}</span>
+            <span style="display: block; font-size: 13px; color: var(--t636366)">{{m.sub}}</span>
           </span>
           <span aria-hidden="true" style="width: 22px; height: 22px; box-sizing: border-box; border: 2px solid {{m.line}}; border-radius: 50%; display: flex; align-items: center; justify-content: center"><span style="width: 10px; height: 10px; background: {{m.dot}}; border-radius: 50%"></span></span>
         </button>
       </sc-for>
     </div>
 
-    <a href="ParentPayment.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 54px; background: #4F46E5; color: #FFFFFF; border-radius: 16px; font-size: 16px; font-weight: 600; text-decoration: none">{{methodShort}}</a>
-    <div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; background: #E8F6EC; border-radius: 14px">
-      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E7B34" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9c-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"></path></svg>
-      <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #1B6B30">You get a receipt in the app and by SMS. Payments go through the school’s bank. If one is interrupted, we show its status so you never pay twice.</p>
+    <a href="ParentPayment.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 54px; background: var(--b4F46E5); color: #FFFFFF; border-radius: 16px; font-size: 16px; font-weight: 600; text-decoration: none">{{methodShort}}</a>
+    <div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; background: var(--bE8F6EC); border-radius: 14px">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--t1E7B34)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9c-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"></path></svg>
+      <p style="margin: 0; font-size: 13px; line-height: 1.45; color: var(--t1B6B30)">You get a receipt in the app and by SMS. Payments go through the school’s bank. If one is interrupted, we show its status so you never pay twice.</p>
     </div>
-    <p style="margin: 0; font-size: 13px; color: #636366; text-align: center">Service charge: [AS SET BY THE SCHOOL AND GATEWAY]</p>
+    <p style="margin: 0; font-size: 13px; color: var(--t636366); text-align: center">Service charge: [AS SET BY THE SCHOOL AND GATEWAY]</p>
   </div>
 
-  <nav aria-label="Main" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 8px 4px 14px; background: rgba(250,250,252,0.94); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-top: 0.5px solid rgba(60,60,67,0.2)">
+  <nav aria-label="Main" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 8px 4px 14px; background: var(--sd-bar); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-top: 0.5px solid var(--sd-bar-line)">
     <sc-for list="{{tabs}}" as="tab" hint-placeholder-count="5">
       <a href="{{tab.href}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 54px; color: {{tab.color}}; font-size: 13px; font-weight: 600; text-decoration: none">
         <span style="display: flex; align-items: center; justify-content: center; width: 56px; height: 30px; background: {{tab.pill}}; border-radius: 15px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{tab.d}}"></path></svg></span>
@@ -72,13 +73,13 @@ class Component extends DCLogic {
       { label: 'Calendar', href: 'XEvents.dc.html', d: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4' },
       { label: 'Fees', href: 'XPay.dc.html', d: 'M3 7h18v12H3zM3 11h18M7 15h3' },
       { label: 'Services', href: 'XServices.dc.html', d: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z' }
-    ].map((t) => ({ ...t, color: t.label === active ? '#4F46E5' : '#636366', pill: 'transparent' }));
+    ].map((t) => ({ ...t, color: t.label === active ? 'var(--t4F46E5)' : 'var(--t636366)', pill: 'transparent' }));
     const methods = [
-      { name: 'Debit or credit card', short: 'Card', sub: 'Visa, Mastercard or Amex from any bank', bg: '#EEF0FF', fg: '#4F46E5' },
-      { name: 'Internet banking', short: 'Bank', sub: 'Pick your bank on the next screen', bg: '#E8F6EC', fg: '#1E7B34' }
+      { name: 'Debit or credit card', short: 'Card', sub: 'Visa, Mastercard or Amex from any bank', bg: 'var(--bEEF0FF)', fg: 'var(--t4F46E5)' },
+      { name: 'Internet banking', short: 'Bank', sub: 'Pick your bank on the next screen', bg: 'var(--bE8F6EC)', fg: 'var(--t1E7B34)' }
     ].map((m) => {
       const on = m.name === this.state.method;
-      return { ...m, checked: on ? 'true' : 'false', line: on ? '#4F46E5' : '#E5E5EA', dot: on ? '#4F46E5' : 'transparent', pick: () => this.setState({ method: m.name }) };
+      return { ...m, checked: on ? 'true' : 'false', line: on ? 'var(--l4F46E5)' : 'var(--lE5E5EA)', dot: on ? '#4F46E5' : 'transparent', pick: () => this.setState({ method: m.name }) };
     });
     return { tabs, methods, methodShort: this.state.method === 'Internet banking' ? 'Pay BDT 7,800 by internet banking' : 'Pay BDT 7,800 by card' };
   }

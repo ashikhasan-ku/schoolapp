@@ -24,18 +24,41 @@ iframe{display:block;width:390px;height:844px;border:0;background:#F6F6F9}
 .hint{position:fixed;right:20px;bottom:16px;font-size: 13px;color:#636366}
 
 html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:#4F46E5!important}
+.prefs{display:flex;flex-direction:column;gap:10px;margin:0 8px 18px;padding:12px;background:#F6F6F9;border-radius:14px}
+.prefs b{font-size:12px;font-weight:600;color:#636366}
+.seg2{display:grid;grid-template-columns:1fr 1fr;padding:3px;background:#E9E9EE;border-radius:10px}
+.seg2 button{min-height:34px;border:0;border-radius:8px;background:transparent;font:inherit;font-size:13px;font-weight:500;color:#1D1D1F;cursor:pointer}
+.seg2 button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+html[data-theme=dark] body{background:#111113;color:#F5F5F7}
+html[data-theme=dark] aside{background:#1C1C1E;border-color:#2C2C2E}
+html[data-theme=dark] .tabs a{background:#2C2C2E;color:#E5E5EA}
+html[data-theme=dark] .tabs a.on{background:#F5F5F7;color:#1D1D1F}
+html[data-theme=dark] nav a{color:#E5E5EA}
+html[data-theme=dark] nav a.on{background:#2A2850;color:#A5B4FC}
+html[data-theme=dark] .prefs{background:#2C2C2E}
+html[data-theme=dark] .seg2{background:#3A3A3C}
+html[data-theme=dark] .seg2 button{color:#F5F5F7}
+html[data-theme=dark] .seg2 button[aria-pressed=true]{background:#636366}
+html[data-theme=dark] .screen,html[data-theme=dark] .status{background:#000;color:#F5F5F7}
+html[data-theme=dark] .status svg *{fill:#F5F5F7;stroke:#F5F5F7}
+html[data-theme=dark] .home-ind{background:#F5F5F7}
 </style>
 </head>
 <body>
 <aside>
   <a class="back" href="index.html">← All apps</a>
   <div class="tabs"><a id="t-parent" href="phone.html?app=parent&s=XLogin">Parent mode</a><a id="t-teacher" href="phone.html?app=teacher&s=TLogin">Staff mode</a></div>
+  <div class="prefs">
+    <b>Appearance</b><div class="seg2"><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></div>
+    <b>Language (parent screens)</b><div class="seg2"><button type="button" data-lang-set="en">English</button><button type="button" data-lang-set="bn">বাংলা</button></div>
+  </div>
   <h1 id="title"></h1>
   <p>Tap inside the phone. Or jump to a screen:</p>
   <nav id="nav"></nav>
 </aside>
 <main><div class="device" id="device"><div class="screen"><div class="status"><span>9:41</span><span aria-hidden="true" style="display:flex;gap:6px;align-items:center"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#1D1D1F"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#1D1D1F"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#1D1D1F"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#1D1D1F"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x="0.5" y="0.5" width="22" height="11" rx="3.5" fill="none" stroke="#1D1D1F" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="2" fill="#1D1D1F"/><rect x="24" y="4" width="2" height="4" rx="1" fill="#1D1D1F" opacity=".4"/></svg></span></div><div class="island"></div><iframe id="f" title="App screen"></iframe><div class="home-ind"></div></div></div></main>
 <p class="hint">Concept · Sample data</p>
+<script src="prefs.js"></script>
 <script src="screens.js"></script>
 <script>
 const q = new URLSearchParams(location.search);
@@ -63,6 +86,11 @@ f.src = s + '.dc.html';
 // Fit the phone to any screen: scale down on short or narrow windows
 function fit() { const m = document.querySelector('main'); const k = Math.min(1, (m.clientHeight - 32) / 912, (m.clientWidth - 32) / 414); document.getElementById('device').style.transform = 'scale(' + k + ')'; }
 addEventListener('resize', fit); fit();
+// Apply theme and language changes to the phone screen straight away
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-theme-set],[data-lang-set]'); if (!b) return;
+  try { var w = f.contentWindow; if (b.dataset.themeSet && w.sdSetTheme) w.sdSetTheme(b.dataset.themeSet); if (b.dataset.langSet && w.sdSetLang) w.sdSetLang(b.dataset.langSet); } catch (err) {}
+});
 </script>
 </body>
 </html>

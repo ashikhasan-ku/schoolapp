@@ -102,7 +102,7 @@
     return s.replace(t, out);
   }
   var ORIG = new WeakMap(), MINE = new WeakMap(), working = false;
-  function skip(el) { return !el || el.closest('script,style,svg,[data-lang-toggle],[data-no-i18n],.m-toast,.splash') || /^(SCRIPT|STYLE|TEXTAREA)$/.test(el.tagName); }
+  function skip(el) { return !el || el.closest('script,style,svg,[data-lang-toggle],[data-theme-label],[data-no-i18n],.m-toast,.splash') || /^(SCRIPT|STYLE|TEXTAREA)$/.test(el.tagName); }
   function apply(node) {
     if (MINE.get(node) === node.nodeValue) return;
     ORIG.set(node, node.nodeValue);
@@ -142,6 +142,8 @@
     for (var i = 0; i < a.length; i++) { var want = lang === 'bn' ? 'English' : 'বাংলা'; if (a[i].textContent !== want) a[i].textContent = want; var al = lang === 'bn' ? 'Switch to English' : 'বাংলায় দেখুন'; if (a[i].getAttribute('aria-label') !== al) a[i].setAttribute('aria-label', al); }
     var s = document.querySelectorAll('[data-lang-set]');
     for (var j = 0; j < s.length; j++) { var v = s[j].getAttribute('data-lang-set') === lang ? 'true' : 'false'; if (s[j].getAttribute('aria-pressed') !== v) s[j].setAttribute('aria-pressed', v); }
+    var tl = document.querySelectorAll('[data-theme-label]');
+    for (var q = 0; q < tl.length; q++) { var lab = theme === 'dark' ? 'Light mode' : 'Dark mode'; if (tl[q].textContent !== lab) tl[q].textContent = lab; }
     var th = document.querySelectorAll('[data-theme-set]');
     for (var k = 0; k < th.length; k++) { var w2 = th[k].getAttribute('data-theme-set') === theme ? 'true' : 'false'; if (th[k].getAttribute('aria-pressed') !== w2) th[k].setAttribute('aria-pressed', w2); }
   }
@@ -166,7 +168,7 @@
       var again = false;
       muts.forEach(function (m) {
         if (m.type === 'characterData') { if (!skip(m.target.parentElement) && PARENT && lang === 'bn') apply(m.target); }
-        else if (m.addedNodes.length && !(m.target.closest && m.target.closest('[data-lang-toggle]'))) again = true;
+        else if (m.addedNodes.length && !(m.target.closest && m.target.closest('[data-lang-toggle],[data-theme-label]'))) again = true;
       });
       if (again) { working = true; paintToggles(); working = false; if (PARENT && lang === 'bn') walk(document.body); }
     }).observe(document.body, { subtree: true, childList: true, characterData: true });

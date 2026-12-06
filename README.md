@@ -41,6 +41,13 @@ Attendance comes from the school’s fingerprint or ID card scanners, so people 
 - **Demo frame:** a modern phone frame that scales to fit any screen.
 - **Motion (`design/motion.js`, loaded by every screen):** slide between pages, cards rising in, brief shimmer placeholders on main screens, confirmation toasts, count-up numbers on admin dashboards, filling progress bars, a pulsing live dot, the bus gliding along its route, and short forms rising like sheets. All of it is 150 to 900 ms, has no bounce, and switches off when the device asks for reduced motion. It never changes what a screen does.
 
+## Dark mode and Bangla
+
+- `design/theme.css` holds colour tokens (`--b…` backgrounds, `--t…` text, `--l…` borders). Light values match the original colours; dark values sit under `html[data-theme=dark]`.
+- `design/prefs.js` stores the choice in the browser (`sd-theme`, `sd-lang`) and applies it on every screen.
+- Switches: the phone viewer sidebar (Appearance and Language), the admin sidebar button, the start page button, the parent Settings screen and the বাংলা button on parent Home.
+- Bangla is demo-level: parent screens (Home, Services, Attendance, Homework, Pay, Bus and the tab bar) switch to Bangla with Bangla digits. Staff and admin stay in English.
+
 ## Going back to an earlier version
 
 The version before the one-app changes is kept on the branch `v1-before-changes`.

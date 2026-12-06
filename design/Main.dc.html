@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>System overview</title>
+<link rel="stylesheet" href="./theme.css">
 <script src="./support.js"></script>
 <script src="./prefs.js"></script>
 <script src="./motion.js"></script>
@@ -16,30 +17,30 @@ body{margin:0}
 .role{display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:20px}
 .role h3{margin:0;font-size:24px;font-weight:700}
 .role ul{margin:0;padding-left:18px;font-size:15px;line-height:1.75}
-html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:#4F46E5!important}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:var(--l4F46E5)!important}
 </style>
 </helmet>
-<div style="width: 1440px; height: 820px; box-sizing: border-box; padding: 56px 64px; display: flex; flex-direction: column; gap: 32px; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
+<div style="width: 1440px; height: 820px; box-sizing: border-box; padding: 56px 64px; display: flex; flex-direction: column; gap: 32px; background: var(--bF6F6F9); color: var(--t1D1D1F); font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
   <div style="display: flex; flex-direction: column; gap: 12px">
-    <p style="margin: 0; font-size: 15px; font-weight: 600; color: #4F46E5">Concept for discussion · Prepared by Brain Station 23 · Sample data only</p>
+    <p style="margin: 0; font-size: 15px; font-weight: 600; color: var(--t4F46E5)">Concept for discussion · Prepared by Brain Station 23 · Sample data only</p>
     <h1 style="margin: 0; font-size: 50px; line-height: 1.12; font-weight: 700; letter-spacing: -0.02em">One app for parents and staff, one panel for the office</h1>
-    <p style="margin: 0; font-size: 20px; line-height: 1.5; color: #636366">The school enters something once. Parents see it, reply in one tap, and the school sees the reply. Everyone signs in with their phone number, and the app opens in parent mode, staff mode or both.</p>
+    <p style="margin: 0; font-size: 20px; line-height: 1.5; color: var(--t636366)">The school enters something once. Parents see it, reply in one tap, and the school sees the reply. Everyone signs in with their phone number, and the app opens in parent mode, staff mode or both.</p>
   </div>
   <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; flex: 1">
-    <div class="role" style="background: #4F46E5; color: #FFFFFF">
-      <p style="margin: 0; font-size: 14px; font-weight: 600; color: #E0E7FF">For parents · in the app</p>
+    <div class="role" style="background: var(--b4F46E5); color: #FFFFFF">
+      <p style="margin: 0; font-size: 14px; font-weight: 600; color: var(--tE0E7FF)">For parents · in the app</p>
       <h3>Parent mode</h3>
       <ul><li>Today: attendance, homework, lunch, bus</li><li>Pay fees by bank card or internet banking</li><li>Results, notices, calendar and consent</li><li>Chat with teachers, leave, meetings, feedback</li><li>Safe pickup pass and emergency alerts</li></ul>
     </div>
-    <div class="role" style="background: #FFFFFF; border: 0; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04)">
-      <p style="margin: 0; font-size: 14px; font-weight: 600; color: #1E7B34">For teachers and bus staff · same app · optional modules</p>
+    <div class="role" style="background: var(--bFFFFFF); border: 0; box-shadow: var(--sd-card)">
+      <p style="margin: 0; font-size: 14px; font-weight: 600; color: var(--t1E7B34)">For teachers and bus staff · same app · optional modules</p>
       <h3>Staff mode</h3>
-      <ul style="color: #3A3A3C"><li>Attendance exceptions from the gate scanner</li><li>Marks (typed or Excel), homework, diary</li><li>Class notices and leave approvals</li><li>Parent messages with quiet hours</li><li>Bus drivers and attendants: start and end trips, boarding</li></ul>
+      <ul style="color: var(--t3A3A3C)"><li>Attendance exceptions from the gate scanner</li><li>Marks (typed or Excel), homework, diary</li><li>Class notices and leave approvals</li><li>Parent messages with quiet hours</li><li>Bus drivers and attendants: start and end trips, boarding</li></ul>
     </div>
-    <div class="role" style="background: #FFFFFF; border: 0; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04)">
-      <p style="margin: 0; font-size: 14px; font-weight: 600; color: #A34700">For the office · web panel</p>
+    <div class="role" style="background: var(--bFFFFFF); border: 0; box-shadow: var(--sd-card)">
+      <p style="margin: 0; font-size: 14px; font-weight: 600; color: var(--tA34700)">For the office · web panel</p>
       <h3>Admin panel</h3>
-      <ul style="color: #3A3A3C"><li>Import, don’t type: scanners and Excel</li><li>Homework, class photos, fees, results, meals</li><li>Notices with SMS backup and read tracking</li><li>Emergency alert, safe pickup at the gate</li><li>Roles, access, approvals, trip delays</li><li>Plan and modules: the school picks what it needs</li></ul>
+      <ul style="color: var(--t3A3A3C)"><li>Import, don’t type: scanners and Excel</li><li>Homework, class photos, fees, results, meals</li><li>Notices with SMS backup and read tracking</li><li>Emergency alert, safe pickup at the gate</li><li>Roles, access, approvals, trip delays</li><li>Plan and modules: the school picks what it needs</li></ul>
     </div>
   </div>
 </div>

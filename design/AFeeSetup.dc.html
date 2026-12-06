@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Admin: Fee setup</title>
+<link rel="stylesheet" href="./theme.css">
 <script src="./support.js"></script>
 <script src="./prefs.js"></script>
 <script src="./motion.js"></script>
@@ -13,24 +14,25 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&amp;family=Hind+Siliguri:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
-.panel{display:flex;flex-direction:column;gap:14px;padding:22px;background:#FFFFFF;border:0;box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.04);border-radius:20px}
+.panel{display:flex;flex-direction:column;gap:14px;padding:22px;background:var(--bFFFFFF);border:0;box-shadow:var(--sd-card);border-radius:20px}
 .lbl{margin:0;font-size:14px;font-weight:600}
-.row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:50px;border-top:1px solid #F0F0F4;font-size:15px}
-html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:#4F46E5!important}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:50px;border-top:1px solid var(--lF0F0F4);font-size:15px}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:var(--l4F46E5)!important}
 </style>
 </helmet>
-<div style="min-height: 900px; display: flex; flex-wrap: wrap; align-items: stretch; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
-  <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: #FFFFFF; border-right: 1px solid #E5E5EA">
-    <div style="display: flex; align-items: center; gap: 10px; padding: 0 10px; margin-bottom: 14px"><svg role="img" aria-label="Sunnydale School crest" width="30" height="34" viewBox="0 0 64 72" style="flex-shrink: 0; filter: drop-shadow(0 6px 14px rgba(55,48,163,0.28))"><defs><linearGradient id="sdgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"></stop><stop offset="1" stop-color="#312E81"></stop></linearGradient></defs><path d="M32 2L60 10V34C60 52 47 64 32 70C17 64 4 52 4 34V10Z" fill="url(#sdgd)"></path><path d="M32 6.5L55.5 13.2V34C55.5 49 45 59.5 32 65C19 59.5 8.5 49 8.5 34V13.2Z" fill="none" stroke="#FCD34D" stroke-opacity="0.85" stroke-width="1.4"></path><g stroke="#FCD34D" stroke-width="2.4" stroke-linecap="round"><path d="M32 17v4.5M20.5 22.5l2.8 3.2M43.5 22.5l-2.8 3.2M15.5 31.5h4.2M44.3 31.5h4.2"></path></g><path d="M22.5 36a9.5 9.5 0 0 1 19 0Z" fill="#FCD34D"></path><path d="M14 37.5C22 34.5 28 35.5 32 39.5C36 35.5 42 34.5 50 37.5V50C42 47 36 48 32 52C28 48 22 47 14 50Z" fill="#FFFFFF"></path><path d="M32 39.5V52" stroke="#C7D2FE" stroke-width="1.4"></path></svg><span><span style="display: block; font-size: 16px; font-weight: 600; letter-spacing: -0.01em">Sunnydale School</span><span style="display: block; font-size: 12px; color: #636366">School admin</span></span></div>
+<div style="min-height: 900px; display: flex; flex-wrap: wrap; align-items: stretch; background: var(--bF6F6F9); color: var(--t1D1D1F); font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
+  <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: var(--bFFFFFF); border-right: 1px solid var(--lE5E5EA)">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 10px; margin-bottom: 14px"><svg role="img" aria-label="Sunnydale School crest" width="30" height="34" viewBox="0 0 64 72" style="flex-shrink: 0; filter: drop-shadow(0 6px 14px rgba(55,48,163,0.28))"><defs><linearGradient id="sdgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"></stop><stop offset="1" stop-color="#312E81"></stop></linearGradient></defs><path d="M32 2L60 10V34C60 52 47 64 32 70C17 64 4 52 4 34V10Z" fill="url(#sdgd)"></path><path d="M32 6.5L55.5 13.2V34C55.5 49 45 59.5 32 65C19 59.5 8.5 49 8.5 34V13.2Z" fill="none" stroke="var(--tFCD34D)" stroke-opacity="0.85" stroke-width="1.4"></path><g stroke="var(--tFCD34D)" stroke-width="2.4" stroke-linecap="round"><path d="M32 17v4.5M20.5 22.5l2.8 3.2M43.5 22.5l-2.8 3.2M15.5 31.5h4.2M44.3 31.5h4.2"></path></g><path d="M22.5 36a9.5 9.5 0 0 1 19 0Z" fill="#FCD34D"></path><path d="M14 37.5C22 34.5 28 35.5 32 39.5C36 35.5 42 34.5 50 37.5V50C42 47 36 48 32 52C28 48 22 47 14 50Z" fill="#FFFFFF"></path><path d="M32 39.5V52" stroke="var(--tC7D2FE)" stroke-width="1.4"></path></svg><span><span style="display: block; font-size: 16px; font-weight: 600; letter-spacing: -0.01em">Sunnydale School</span><span style="display: block; font-size: 12px; color: var(--t636366)">School admin</span></span></div>
     <sc-for list="{{menu}}" as="m" hint-placeholder-count="25">
-      <sc-if value="{{m.isHead}}" hint-placeholder-val="{{ false }}"><p style="margin: 14px 0 4px; padding: 0 12px; font-size: 12px; font-weight: 600; color: #636366">{{m.label}}</p></sc-if><sc-if value="{{m.isLink}}" hint-placeholder-val="{{ true }}"><a href="{{m.href}}" style="display: flex; align-items: center; min-height: 36px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: {{m.weight}}; text-decoration: none">{{m.label}}</a></sc-if>
+      <sc-if value="{{m.isHead}}" hint-placeholder-val="{{ false }}"><p style="margin: 14px 0 4px; padding: 0 12px; font-size: 12px; font-weight: 600; color: var(--t636366)">{{m.label}}</p></sc-if><sc-if value="{{m.isLink}}" hint-placeholder-val="{{ true }}"><a href="{{m.href}}" style="display: flex; align-items: center; min-height: 36px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: {{m.weight}}; text-decoration: none">{{m.label}}</a></sc-if>
     </sc-for>
+    <button type="button" data-theme-toggle="1" style="display: flex; align-items: center; gap: 10px; min-height: 40px; margin-top: 16px; padding: 0 12px; background: var(--bEDEDF2); color: var(--t1D1D1F); border: 0; border-radius: 10px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg><span data-theme-label="1">Dark mode</span></button>
   </nav>
 
   <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px clamp(16px, 3vw, 36px); display: flex; flex-direction: column; gap: 20px">
     <div>
       <h1 style="margin: 0; font-size: 30px; font-weight: 700">Fee setup</h1>
-      <p style="margin: 4px 0 0; font-size: 15px; color: #636366">Set fees once. Parents see dues, reminders and receipts automatically.</p>
+      <p style="margin: 4px 0 0; font-size: 15px; color: var(--t636366)">Set fees once. Parents see dues, reminders and receipts automatically.</p>
     </div>
 
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 18px; align-items: start">
@@ -38,22 +40,22 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
         <p class="lbl">Monthly fee plan · November 2026</p>
         <div style="display: flex; flex-wrap: wrap; gap: 8px">
           <sc-for list="{{classes}}" as="c" hint-placeholder-count="5">
-            <button onClick="{{c.pick}}" style="min-height: 40px; padding: 0 14px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid #D1D1D6; border-radius: 20px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{c.label}}</button>
+            <button onClick="{{c.pick}}" style="min-height: 40px; padding: 0 14px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid var(--lD1D1D6); border-radius: 20px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{c.label}}</button>
           </sc-for>
         </div>
         <div style="display: flex; flex-direction: column">
           <sc-for list="{{items}}" as="i" hint-placeholder-count="3">
             <div class="row"><span>{{i.name}}</span><span style="font-weight: 600">BDT {{i.amt}}</span></div>
           </sc-for>
-          <div class="row" style="border-top: 2px solid #E5E5EA"><span style="font-weight: 600">Total for {{cls}}</span><span style="font-size: 19px; font-weight: 600">BDT {{total}}</span></div>
+          <div class="row" style="border-top: 2px solid var(--lE5E5EA)"><span style="font-weight: 600">Total for {{cls}}</span><span style="font-size: 19px; font-weight: 600">BDT {{total}}</span></div>
         </div>
-        <button style="align-self: flex-start; min-height: 40px; padding: 0 14px; background: #EEF0FF; color: #4F46E5; border: 0; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Add a fee item</button>
+        <button style="align-self: flex-start; min-height: 40px; padding: 0 14px; background: var(--bEEF0FF); color: var(--t4F46E5); border: 0; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Add a fee item</button>
         <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
           <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Due date
-            <input value="30 November 2026" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D1D1D6; border-radius: 10px; font: inherit; font-size: 14px; font-weight: 400">
+            <input value="30 November 2026" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid var(--lD1D1D6); border-radius: 10px; font: inherit; font-size: 14px; font-weight: 400">
           </label>
           <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Late fee
-            <input value="[AS PER SCHOOL POLICY]" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D1D1D6; border-radius: 10px; font: inherit; font-size: 14px; font-weight: 400">
+            <input value="[AS PER SCHOOL POLICY]" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid var(--lD1D1D6); border-radius: 10px; font: inherit; font-size: 14px; font-weight: 400">
           </label>
         </div>
       </section>
@@ -61,23 +63,23 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
       <div style="display: flex; flex-direction: column; gap: 18px">
         <section class="panel">
           <button onClick="{{toggleInst}}" style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0; background: transparent; border: 0; font: inherit; text-align: left; cursor: pointer">
-            <span style="flex: 1"><span style="display: block; font-size: 15px; font-weight: 600; color: #1D1D1F">Sibling discount</span><span style="display: block; font-size: 13px; color: #636366">{{instNote}}</span></span>
-            <span aria-hidden="true" style="width: 48px; height: 28px; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: {{knob}}; background: {{track}}; border-radius: 14px"><span style="width: 22px; height: 22px; background: #FFFFFF; border-radius: 50%"></span></span>
+            <span style="flex: 1"><span style="display: block; font-size: 15px; font-weight: 600; color: var(--t1D1D1F)">Sibling discount</span><span style="display: block; font-size: 13px; color: var(--t636366)">{{instNote}}</span></span>
+            <span aria-hidden="true" style="width: 48px; height: 28px; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: {{knob}}; background: {{track}}; border-radius: 14px"><span style="width: 22px; height: 22px; background: var(--bFFFFFF); border-radius: 50%"></span></span>
           </button>
-          <p class="lbl" style="padding-top: 10px; border-top: 1px solid #F0F0F4">Remind parents</p>
+          <p class="lbl" style="padding-top: 10px; border-top: 1px solid var(--lF0F0F4)">Remind parents</p>
           <div style="display: flex; flex-wrap: wrap; gap: 8px">
             <sc-for list="{{reminders}}" as="r" hint-placeholder-count="4">
-              <button onClick="{{r.toggle}}" style="min-height: 40px; padding: 0 14px; background: {{r.bg}}; color: {{r.fg}}; border: 1px solid #D1D1D6; border-radius: 20px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{r.label}}</button>
+              <button onClick="{{r.toggle}}" style="min-height: 40px; padding: 0 14px; background: {{r.bg}}; color: {{r.fg}}; border: 1px solid var(--lD1D1D6); border-radius: 20px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{r.label}}</button>
             </sc-for>
           </div>
-          <p style="margin: 0; font-size: 13px; color: #636366">Accepted: bank cards (Visa, Mastercard, Amex) and internet banking. Money goes straight to the school’s bank account.</p>
+          <p style="margin: 0; font-size: 13px; color: var(--t636366)">Accepted: bank cards (Visa, Mastercard, Amex) and internet banking. Money goes straight to the school’s bank account.</p>
         </section>
 
-        <section style="display: flex; flex-direction: column; gap: 10px; padding: 20px; background: #1D1D1F; color: #FFFFFF; border-radius: 20px">
-          <p style="margin: 0; font-size: 13px; font-weight: 600; color: #D1D1D6">What parents of {{cls}} will see</p>
+        <section style="display: flex; flex-direction: column; gap: 10px; padding: 20px; background: var(--b1D1D1F); color: #FFFFFF; border-radius: 20px">
+          <p style="margin: 0; font-size: 13px; font-weight: 600; color: var(--tD1D1D6)">What parents of {{cls}} will see</p>
           <p style="margin: 0; font-size: 28px; font-weight: 700">BDT {{total}}</p>
-          <p style="margin: 0; font-size: 14px; color: #EEF0FF">November fee · Due 30 Nov{{instShort}}</p>
-          <button onClick="{{publish}}" style="align-self: flex-start; min-height: 46px; margin-top: 6px; padding: 0 20px; background: #FFFFFF; color: #1D1D1F; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{pubLabel}}</button>
+          <p style="margin: 0; font-size: 14px; color: var(--tEEF0FF)">November fee · Due 30 Nov{{instShort}}</p>
+          <button onClick="{{publish}}" style="align-self: flex-start; min-height: 46px; margin-top: 6px; padding: 0 20px; background: var(--bFFFFFF); color: var(--t1D1D1F); border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{pubLabel}}</button>
         </section>
       </div>
     </div>
@@ -96,7 +98,7 @@ class Component extends DCLogic {
       ['Money'], ['Fees', 'AdminFees'], ['Fee setup', 'AFeeSetup'],
       ['Operations'], ['Students and families', 'AFamilies'], ['Meals', 'AMeals'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
       ['Settings'], ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
-    ].map(([label, f]) => ({ label, isHead: !f, isLink: !!f, href: f ? f + '.dc.html' : '', bg: label === active ? '#EEF0FF' : 'transparent', fg: label === active ? '#4F46E5' : '#3A3A3C', weight: label === active ? '600' : '500' }));
+    ].map(([label, f]) => ({ label, isHead: !f, isLink: !!f, href: f ? f + '.dc.html' : '', bg: label === active ? 'var(--bEEF0FF)' : 'transparent', fg: label === active ? 'var(--t4F46E5)' : 'var(--t3A3A3C)', weight: label === active ? '600' : '500' }));
     const plans = {
       'Class III': [6000, 700, 500], 'Class IV': [6500, 800, 500], 'Class V': [6800, 800, 500],
       'Class VII': [7200, 900, 500], 'Class VIII': [7500, 900, 500]
@@ -105,13 +107,13 @@ class Component extends DCLogic {
     const p = plans[this.state.cls];
     const total = p.reduce((a, b) => a + b, 0);
     const classes = Object.keys(plans).map((label) => ({
-      label, bg: label === this.state.cls ? '#1D1D1F' : '#FFFFFF', fg: label === this.state.cls ? '#FFFFFF' : '#1D1D1F',
+      label, bg: label === this.state.cls ? 'var(--b1D1D1F)' : 'var(--bFFFFFF)', fg: label === this.state.cls ? '#FFFFFF' : 'var(--t1D1D1F)',
       pick: () => this.setState({ cls: label, pub: false })
     }));
     const rem = this.state.rem;
     const reminders = ['14 days before', '7 days before', '1 day before', 'On the due date'].map((label) => {
       const on = rem.includes(label);
-      return { label, bg: on ? '#E8F6EC' : '#FFFFFF', fg: on ? '#1B6B30' : '#1D1D1F', toggle: () => this.setState({ rem: on ? rem.filter((r) => r !== label) : [...rem, label] }) };
+      return { label, bg: on ? 'var(--bE8F6EC)' : 'var(--bFFFFFF)', fg: on ? 'var(--t1B6B30)' : 'var(--t1D1D1F)', toggle: () => this.setState({ rem: on ? rem.filter((r) => r !== label) : [...rem, label] }) };
     });
     const half = fmt(Math.round(total / 2));
     return {
@@ -123,7 +125,7 @@ class Component extends DCLogic {
       reminders,
       instNote: this.state.inst ? '10% off tuition for the second child · BDT ' + fmt(Math.round(p[0] * 0.1)) + ' less' : 'Off · every child pays the full fee',
       instShort: this.state.inst ? ' · sibling discount applied for second child' : '',
-      track: this.state.inst ? '#1E7B34' : '#E3E3E8',
+      track: this.state.inst ? 'var(--b1E7B34)' : 'var(--bE3E3E8)',
       knob: this.state.inst ? 'flex-end' : 'flex-start',
       toggleInst: () => this.setState({ inst: !this.state.inst, pub: false }),
       pubLabel: this.state.pub ? 'Published to parents' : 'Publish fee plan',

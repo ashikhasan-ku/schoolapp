@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin: Roles and access</title>
+<link rel="stylesheet" href="./theme.css">
 <script src="./support.js"></script>
 <script src="./prefs.js"></script>
 <script src="./motion.js"></script>
@@ -14,55 +15,56 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&amp;family=Hind+Siliguri:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
-.panel{display:flex;flex-direction:column;gap:14px;padding:22px;background:#FFFFFF;border:0;box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.04);border-radius:20px}
+.panel{display:flex;flex-direction:column;gap:14px;padding:22px;background:var(--bFFFFFF);border:0;box-shadow:var(--sd-card);border-radius:20px}
 .lbl{margin:0;font-size:14px;font-weight:600}
 
-html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:#4F46E5!important}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:var(--l4F46E5)!important}
 </style>
 </helmet>
-<div style="min-height: 900px; display: flex; flex-wrap: wrap; align-items: stretch; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
-  <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: #FFFFFF; border-right: 1px solid #E5E5EA">
-    <div style="display: flex; align-items: center; gap: 10px; padding: 0 10px; margin-bottom: 14px"><svg role="img" aria-label="Sunnydale School crest" width="30" height="34" viewBox="0 0 64 72" style="flex-shrink: 0; filter: drop-shadow(0 6px 14px rgba(55,48,163,0.28))"><defs><linearGradient id="sdgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"></stop><stop offset="1" stop-color="#312E81"></stop></linearGradient></defs><path d="M32 2L60 10V34C60 52 47 64 32 70C17 64 4 52 4 34V10Z" fill="url(#sdgd)"></path><path d="M32 6.5L55.5 13.2V34C55.5 49 45 59.5 32 65C19 59.5 8.5 49 8.5 34V13.2Z" fill="none" stroke="#FCD34D" stroke-opacity="0.85" stroke-width="1.4"></path><g stroke="#FCD34D" stroke-width="2.4" stroke-linecap="round"><path d="M32 17v4.5M20.5 22.5l2.8 3.2M43.5 22.5l-2.8 3.2M15.5 31.5h4.2M44.3 31.5h4.2"></path></g><path d="M22.5 36a9.5 9.5 0 0 1 19 0Z" fill="#FCD34D"></path><path d="M14 37.5C22 34.5 28 35.5 32 39.5C36 35.5 42 34.5 50 37.5V50C42 47 36 48 32 52C28 48 22 47 14 50Z" fill="#FFFFFF"></path><path d="M32 39.5V52" stroke="#C7D2FE" stroke-width="1.4"></path></svg><span><span style="display: block; font-size: 16px; font-weight: 600; letter-spacing: -0.01em">Sunnydale School</span><span style="display: block; font-size: 12px; color: #636366">School admin</span></span></div>
+<div style="min-height: 900px; display: flex; flex-wrap: wrap; align-items: stretch; background: var(--bF6F6F9); color: var(--t1D1D1F); font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
+  <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: var(--bFFFFFF); border-right: 1px solid var(--lE5E5EA)">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 10px; margin-bottom: 14px"><svg role="img" aria-label="Sunnydale School crest" width="30" height="34" viewBox="0 0 64 72" style="flex-shrink: 0; filter: drop-shadow(0 6px 14px rgba(55,48,163,0.28))"><defs><linearGradient id="sdgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"></stop><stop offset="1" stop-color="#312E81"></stop></linearGradient></defs><path d="M32 2L60 10V34C60 52 47 64 32 70C17 64 4 52 4 34V10Z" fill="url(#sdgd)"></path><path d="M32 6.5L55.5 13.2V34C55.5 49 45 59.5 32 65C19 59.5 8.5 49 8.5 34V13.2Z" fill="none" stroke="var(--tFCD34D)" stroke-opacity="0.85" stroke-width="1.4"></path><g stroke="var(--tFCD34D)" stroke-width="2.4" stroke-linecap="round"><path d="M32 17v4.5M20.5 22.5l2.8 3.2M43.5 22.5l-2.8 3.2M15.5 31.5h4.2M44.3 31.5h4.2"></path></g><path d="M22.5 36a9.5 9.5 0 0 1 19 0Z" fill="#FCD34D"></path><path d="M14 37.5C22 34.5 28 35.5 32 39.5C36 35.5 42 34.5 50 37.5V50C42 47 36 48 32 52C28 48 22 47 14 50Z" fill="#FFFFFF"></path><path d="M32 39.5V52" stroke="var(--tC7D2FE)" stroke-width="1.4"></path></svg><span><span style="display: block; font-size: 16px; font-weight: 600; letter-spacing: -0.01em">Sunnydale School</span><span style="display: block; font-size: 12px; color: var(--t636366)">School admin</span></span></div>
     <sc-for list="{{menu}}" as="m" hint-placeholder-count="25">
-      <sc-if value="{{m.isHead}}" hint-placeholder-val="{{ false }}"><p style="margin: 14px 0 4px; padding: 0 12px; font-size: 12px; font-weight: 600; color: #636366">{{m.label}}</p></sc-if><sc-if value="{{m.isLink}}" hint-placeholder-val="{{ true }}"><a href="{{m.href}}" style="display: flex; align-items: center; min-height: 36px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: {{m.weight}}; text-decoration: none">{{m.label}}</a></sc-if>
+      <sc-if value="{{m.isHead}}" hint-placeholder-val="{{ false }}"><p style="margin: 14px 0 4px; padding: 0 12px; font-size: 12px; font-weight: 600; color: var(--t636366)">{{m.label}}</p></sc-if><sc-if value="{{m.isLink}}" hint-placeholder-val="{{ true }}"><a href="{{m.href}}" style="display: flex; align-items: center; min-height: 36px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: {{m.weight}}; text-decoration: none">{{m.label}}</a></sc-if>
     </sc-for>
+    <button type="button" data-theme-toggle="1" style="display: flex; align-items: center; gap: 10px; min-height: 40px; margin-top: 16px; padding: 0 12px; background: var(--bEDEDF2); color: var(--t1D1D1F); border: 0; border-radius: 10px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg><span data-theme-label="1">Dark mode</span></button>
   </nav>
   <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px clamp(16px, 3vw, 36px); display: flex; flex-direction: column; gap: 18px">
     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
       <div>
         <h1 style="margin: 0; font-size: 30px; font-weight: 700">Roles and access</h1>
-        <p style="margin: 4px 0 0; font-size: 15px; color: #636366">Who uses which app, what each role can do, and who approves what.</p>
+        <p style="margin: 4px 0 0; font-size: 15px; color: var(--t636366)">Who uses which app, what each role can do, and who approves what.</p>
       </div>
-      <button style="min-height: 44px; padding: 0 16px; background: #4F46E5; color: #FFFFFF; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Add a staff member</button>
+      <button style="min-height: 44px; padding: 0 16px; background: var(--b4F46E5); color: #FFFFFF; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Add a staff member</button>
     </div>
     <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
       <section class="panel" style="flex: 1 1 300px; min-width: 0; gap: 6px">
         <p class="lbl" style="padding-bottom: 6px">Roles</p>
         <sc-for list="{{roles}}" as="r" hint-placeholder-count="16">
-          <button onClick="{{r.pick}}" style="display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 12px; background: {{r.bg}}; border: 2px solid {{r.line}}; border-radius: 12px; font: inherit; text-align: left; cursor: pointer; color: #1D1D1F">
-            <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 14px; font-weight: 600">{{r.name}}</span><span style="display: block; font-size: 13px; color: #636366">{{r.app}}</span></span>
-            <span style="font-size: 13px; font-weight: 600; color: #636366">{{r.count}}</span>
+          <button onClick="{{r.pick}}" style="display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 12px; background: {{r.bg}}; border: 2px solid {{r.line}}; border-radius: 12px; font: inherit; text-align: left; cursor: pointer; color: var(--t1D1D1F)">
+            <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 14px; font-weight: 600">{{r.name}}</span><span style="display: block; font-size: 13px; color: var(--t636366)">{{r.app}}</span></span>
+            <span style="font-size: 13px; font-weight: 600; color: var(--t636366)">{{r.count}}</span>
           </button>
         </sc-for>
       </section>
       <div style="flex: 2 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
         <section class="panel">
           <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px">
-            <div><p style="margin: 0; font-size: 13px; font-weight: 600; color: #4F46E5">{{cur.group}}</p><h2 style="margin: 4px 0 0; font-size: 22px; font-weight: 700">{{cur.name}}</h2><p style="margin: 4px 0 0; font-size: 14px; color: #636366">Uses: {{cur.app}} · Signs in with {{cur.login}}</p></div>
-            <span style="padding: 6px 12px; background: #EEF0FF; color: #4F46E5; border-radius: 20px; font-size: 13px; font-weight: 600">{{cur.count}}</span>
+            <div><p style="margin: 0; font-size: 13px; font-weight: 600; color: var(--t4F46E5)">{{cur.group}}</p><h2 style="margin: 4px 0 0; font-size: 22px; font-weight: 700">{{cur.name}}</h2><p style="margin: 4px 0 0; font-size: 14px; color: var(--t636366)">Uses: {{cur.app}} · Signs in with {{cur.login}}</p></div>
+            <span style="padding: 6px 12px; background: var(--bEEF0FF); color: var(--t4F46E5); border-radius: 20px; font-size: 13px; font-weight: 600">{{cur.count}}</span>
           </div>
           <p class="lbl">Can do</p>
-          <div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{cur.can}}" as="x" hint-placeholder-count="5"><span style="padding: 8px 12px; background: #E8F6EC; color: #1B6B30; border-radius: 10px; font-size: 13px; font-weight: 600">{{x}}</span></sc-for></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{cur.can}}" as="x" hint-placeholder-count="5"><span style="padding: 8px 12px; background: var(--bE8F6EC); color: var(--t1B6B30); border-radius: 10px; font-size: 13px; font-weight: 600">{{x}}</span></sc-for></div>
           <p class="lbl">Approves</p>
-          <div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{cur.approves}}" as="x" hint-placeholder-count="3"><span style="padding: 8px 12px; background: #FFF4E5; color: #8A3B00; border-radius: 10px; font-size: 13px; font-weight: 600">{{x}}</span></sc-for></div>
-          <p style="margin: 0; font-size: 13px; color: #636366">{{cur.note}}</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{cur.approves}}" as="x" hint-placeholder-count="3"><span style="padding: 8px 12px; background: var(--bFFF4E5); color: var(--t8A3B00); border-radius: 10px; font-size: 13px; font-weight: 600">{{x}}</span></sc-for></div>
+          <p style="margin: 0; font-size: 13px; color: var(--t636366)">{{cur.note}}</p>
         </section>
         <section class="panel" style="gap: 0; padding: 0; overflow: hidden">
-          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 18px 22px"><p class="lbl" style="font-size: 16px">Approval rules for this school</p><span style="font-size: 13px; color: #636366">Each school can change these</span></div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 18px 22px"><p class="lbl" style="font-size: 16px">Approval rules for this school</p><span style="font-size: 13px; color: var(--t636366)">Each school can change these</span></div>
           <sc-for list="{{rules}}" as="r" hint-placeholder-count="9">
-            <div style="display: grid; grid-template-columns: 1.3fr 1.3fr 1fr; gap: 10px; align-items: center; padding: 12px 22px; border-top: 1px solid #F0F0F4; font-size: 14px">
-              <span style="font-weight: 600">{{r.what}}</span><span style="color: #3A3A3C">{{r.chain}}</span>
-              <select style="min-height: 38px; padding: 0 8px; border: 1px solid #D1D1D6; border-radius: 10px; background: #FFFFFF; font: inherit; font-size: 13px"><option>{{r.final}}</option><option>Principal</option><option>Section head</option><option>Accounts head</option><option>Office</option></select>
+            <div style="display: grid; grid-template-columns: 1.3fr 1.3fr 1fr; gap: 10px; align-items: center; padding: 12px 22px; border-top: 1px solid var(--lF0F0F4); font-size: 14px">
+              <span style="font-weight: 600">{{r.what}}</span><span style="color: var(--t3A3A3C)">{{r.chain}}</span>
+              <select style="min-height: 38px; padding: 0 8px; border: 1px solid var(--lD1D1D6); border-radius: 10px; background: var(--bFFFFFF); font: inherit; font-size: 13px"><option>{{r.final}}</option><option>Principal</option><option>Section head</option><option>Accounts head</option><option>Office</option></select>
             </div>
           </sc-for>
         </section>
@@ -82,7 +84,7 @@ class Component extends DCLogic {
       ['Money'], ['Fees', 'AdminFees'], ['Fee setup', 'AFeeSetup'],
       ['Operations'], ['Students and families', 'AFamilies'], ['Meals', 'AMeals'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
       ['Settings'], ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
-    ].map(([label, f]) => ({ label, isHead: !f, isLink: !!f, href: f ? f + '.dc.html' : '', bg: label === 'Roles and access' ? '#EEF0FF' : 'transparent', fg: label === 'Roles and access' ? '#4F46E5' : '#3A3A3C', weight: label === 'Roles and access' ? '600' : '500' }));
+    ].map(([label, f]) => ({ label, isHead: !f, isLink: !!f, href: f ? f + '.dc.html' : '', bg: label === 'Roles and access' ? 'var(--bEEF0FF)' : 'transparent', fg: label === 'Roles and access' ? 'var(--t4F46E5)' : 'var(--t3A3A3C)', weight: label === 'Roles and access' ? '600' : '500' }));
     const R = [
       ['School leadership', 'Principal', 'Admin panel', 'email, password and SMS code', '1', ['See everything', 'Send emergency alerts', 'Release results', 'Publish fees'], ['Whole-school notices', 'Results release', 'Event fees'], 'Can hand any approval to the vice principal while away.'],
       ['School leadership', 'Section head', 'Admin panel and staff mode', 'email, password and SMS code', '4', ['Their section’s attendance, notices and results', 'Message any parent in the section'], ['Leave over 3 days', 'Attendance changes after the day closes', 'Section notices'], 'One per section: Junior, Middle, Senior and Early years.'],
@@ -102,7 +104,7 @@ class Component extends DCLogic {
       ['Families', 'One-time pickup person', 'No app', 'a 6-digit code and their ID at the gate', 'Per day', ['Collect the named child once, today'], [], 'Created by a parent before the cut-off; the code works once.']
     ];
     const st = this.state;
-    const roles = R.map(([group, name, app, login, count]) => ({ name, app, count, bg: name === st.sel ? '#F5F5FF' : '#FFFFFF', line: name === st.sel ? '#4F46E5' : 'transparent', pick: () => this.setState({ sel: name }) }));
+    const roles = R.map(([group, name, app, login, count]) => ({ name, app, count, bg: name === st.sel ? 'var(--bF5F5FF)' : 'var(--bFFFFFF)', line: name === st.sel ? 'var(--l4F46E5)' : 'transparent', pick: () => this.setState({ sel: name }) }));
     const c = R.find((r) => r[1] === st.sel);
     const cur = { group: c[0], name: c[1], app: c[2], login: c[3], count: c[4] === '1' ? '1 person' : c[4] + (/^[0-9]+$/.test(c[4]) ? ' people' : ''), can: c[5], approves: c[6].length ? c[6] : ['Nothing to approve'], note: c[7] };
     const rules = [

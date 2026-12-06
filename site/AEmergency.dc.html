@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin: Emergency alert</title>
+<link rel="stylesheet" href="./theme.css">
 <script src="./support.js"></script>
 <script src="./prefs.js"></script>
 <script src="./motion.js"></script>
@@ -14,90 +15,91 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&amp;family=Hind+Siliguri:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
-.panel{display:flex;flex-direction:column;gap:14px;padding:22px;background:#FFFFFF;border:0;box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.04);border-radius:20px}
+.panel{display:flex;flex-direction:column;gap:14px;padding:22px;background:var(--bFFFFFF);border:0;box-shadow:var(--sd-card);border-radius:20px}
 .lbl{margin:0;font-size:14px;font-weight:600}
 
-html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:#4F46E5!important}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:var(--l4F46E5)!important}
 </style>
 </helmet>
-<div style="min-height: 900px; display: flex; flex-wrap: wrap; align-items: stretch; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
-  <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: #FFFFFF; border-right: 1px solid #E5E5EA">
-    <div style="display: flex; align-items: center; gap: 10px; padding: 0 10px; margin-bottom: 14px"><svg role="img" aria-label="Sunnydale School crest" width="30" height="34" viewBox="0 0 64 72" style="flex-shrink: 0; filter: drop-shadow(0 6px 14px rgba(55,48,163,0.28))"><defs><linearGradient id="sdgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"></stop><stop offset="1" stop-color="#312E81"></stop></linearGradient></defs><path d="M32 2L60 10V34C60 52 47 64 32 70C17 64 4 52 4 34V10Z" fill="url(#sdgd)"></path><path d="M32 6.5L55.5 13.2V34C55.5 49 45 59.5 32 65C19 59.5 8.5 49 8.5 34V13.2Z" fill="none" stroke="#FCD34D" stroke-opacity="0.85" stroke-width="1.4"></path><g stroke="#FCD34D" stroke-width="2.4" stroke-linecap="round"><path d="M32 17v4.5M20.5 22.5l2.8 3.2M43.5 22.5l-2.8 3.2M15.5 31.5h4.2M44.3 31.5h4.2"></path></g><path d="M22.5 36a9.5 9.5 0 0 1 19 0Z" fill="#FCD34D"></path><path d="M14 37.5C22 34.5 28 35.5 32 39.5C36 35.5 42 34.5 50 37.5V50C42 47 36 48 32 52C28 48 22 47 14 50Z" fill="#FFFFFF"></path><path d="M32 39.5V52" stroke="#C7D2FE" stroke-width="1.4"></path></svg><span><span style="display: block; font-size: 16px; font-weight: 600; letter-spacing: -0.01em">Sunnydale School</span><span style="display: block; font-size: 12px; color: #636366">School admin</span></span></div>
+<div style="min-height: 900px; display: flex; flex-wrap: wrap; align-items: stretch; background: var(--bF6F6F9); color: var(--t1D1D1F); font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
+  <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: var(--bFFFFFF); border-right: 1px solid var(--lE5E5EA)">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 10px; margin-bottom: 14px"><svg role="img" aria-label="Sunnydale School crest" width="30" height="34" viewBox="0 0 64 72" style="flex-shrink: 0; filter: drop-shadow(0 6px 14px rgba(55,48,163,0.28))"><defs><linearGradient id="sdgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"></stop><stop offset="1" stop-color="#312E81"></stop></linearGradient></defs><path d="M32 2L60 10V34C60 52 47 64 32 70C17 64 4 52 4 34V10Z" fill="url(#sdgd)"></path><path d="M32 6.5L55.5 13.2V34C55.5 49 45 59.5 32 65C19 59.5 8.5 49 8.5 34V13.2Z" fill="none" stroke="var(--tFCD34D)" stroke-opacity="0.85" stroke-width="1.4"></path><g stroke="var(--tFCD34D)" stroke-width="2.4" stroke-linecap="round"><path d="M32 17v4.5M20.5 22.5l2.8 3.2M43.5 22.5l-2.8 3.2M15.5 31.5h4.2M44.3 31.5h4.2"></path></g><path d="M22.5 36a9.5 9.5 0 0 1 19 0Z" fill="#FCD34D"></path><path d="M14 37.5C22 34.5 28 35.5 32 39.5C36 35.5 42 34.5 50 37.5V50C42 47 36 48 32 52C28 48 22 47 14 50Z" fill="#FFFFFF"></path><path d="M32 39.5V52" stroke="var(--tC7D2FE)" stroke-width="1.4"></path></svg><span><span style="display: block; font-size: 16px; font-weight: 600; letter-spacing: -0.01em">Sunnydale School</span><span style="display: block; font-size: 12px; color: var(--t636366)">School admin</span></span></div>
     <sc-for list="{{menu}}" as="m" hint-placeholder-count="25">
-      <sc-if value="{{m.isHead}}" hint-placeholder-val="{{ false }}"><p style="margin: 14px 0 4px; padding: 0 12px; font-size: 12px; font-weight: 600; color: #636366">{{m.label}}</p></sc-if><sc-if value="{{m.isLink}}" hint-placeholder-val="{{ true }}"><a href="{{m.href}}" style="display: flex; align-items: center; min-height: 36px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: {{m.weight}}; text-decoration: none">{{m.label}}</a></sc-if>
+      <sc-if value="{{m.isHead}}" hint-placeholder-val="{{ false }}"><p style="margin: 14px 0 4px; padding: 0 12px; font-size: 12px; font-weight: 600; color: var(--t636366)">{{m.label}}</p></sc-if><sc-if value="{{m.isLink}}" hint-placeholder-val="{{ true }}"><a href="{{m.href}}" style="display: flex; align-items: center; min-height: 36px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: {{m.weight}}; text-decoration: none">{{m.label}}</a></sc-if>
     </sc-for>
+    <button type="button" data-theme-toggle="1" style="display: flex; align-items: center; gap: 10px; min-height: 40px; margin-top: 16px; padding: 0 12px; background: var(--bEDEDF2); color: var(--t1D1D1F); border: 0; border-radius: 10px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg><span data-theme-label="1">Dark mode</span></button>
   </nav>
   <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px clamp(16px, 3vw, 36px); display: flex; flex-direction: column; gap: 18px">
     <div>
       <h1 style="margin: 0; font-size: 30px; font-weight: 700">Emergency alert</h1>
-      <p style="margin: 4px 0 0; font-size: 15px; color: #636366">One message to every parent, in the app and by SMS. See who has read it.</p>
+      <p style="margin: 4px 0 0; font-size: 15px; color: var(--t636366)">One message to every parent, in the app and by SMS. See who has read it.</p>
     </div>
     <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
       <section class="panel" style="flex: 3 1 520px; min-width: 0">
         <sc-if value="{{editing}}" hint-placeholder-val="{{ true }}">
           <p class="lbl">1 · What happened?</p>
           <div style="display: flex; flex-wrap: wrap; gap: 8px">
-            <sc-for list="{{types}}" as="c" hint-placeholder-count="5"><button onClick="{{c.pick}}" style="min-height: 42px; padding: 0 14px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{c.label}}</button></sc-for>
+            <sc-for list="{{types}}" as="c" hint-placeholder-count="5"><button onClick="{{c.pick}}" style="min-height: 42px; padding: 0 14px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid var(--lD1D1D6); border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{c.label}}</button></sc-for>
           </div>
           <p class="lbl">2 · Who should get it?</p>
           <div style="display: flex; flex-wrap: wrap; gap: 8px">
-            <sc-for list="{{aud}}" as="c" hint-placeholder-count="4"><button onClick="{{c.pick}}" style="min-height: 42px; padding: 0 14px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{c.label}}</button></sc-for>
+            <sc-for list="{{aud}}" as="c" hint-placeholder-count="4"><button onClick="{{c.pick}}" style="min-height: 42px; padding: 0 14px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid var(--lD1D1D6); border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{c.label}}</button></sc-for>
           </div>
-          <p class="lbl">3 · Message <span style="font-weight: 500; color: #636366">· written for you in English and Bangla</span></p>
+          <p class="lbl">3 · Message <span style="font-weight: 500; color: var(--t636366)">· written for you in English and Bangla</span></p>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 10px">
-            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #636366">English<textarea style="min-height: 130px; box-sizing: border-box; padding: 12px; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 500; line-height: 1.5; color: #1D1D1F; resize: vertical" value="{{msg.en}}" onChange="{{noop}}"></textarea></label>
-            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #636366">বাংলা<textarea style="min-height: 130px; box-sizing: border-box; padding: 12px; border: 1px solid #D1D1D6; border-radius: 12px; font-family: 'Hind Siliguri', -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif; font-size: 15px; font-weight: 500; line-height: 1.6; color: #1D1D1F; resize: vertical" value="{{msg.bn}}" onChange="{{noop}}"></textarea></label>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--t636366)">English<textarea style="min-height: 130px; box-sizing: border-box; padding: 12px; border: 1px solid var(--lD1D1D6); border-radius: 12px; font: inherit; font-size: 14px; font-weight: 500; line-height: 1.5; color: var(--t1D1D1F); resize: vertical" value="{{msg.en}}" onChange="{{noop}}"></textarea></label>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--t636366)">বাংলা<textarea style="min-height: 130px; box-sizing: border-box; padding: 12px; border: 1px solid var(--lD1D1D6); border-radius: 12px; font-family: 'Hind Siliguri', -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif; font-size: 15px; font-weight: 500; line-height: 1.6; color: var(--t1D1D1F); resize: vertical" value="{{msg.bn}}" onChange="{{noop}}"></textarea></label>
           </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 14px; padding: 12px 14px; background: #F6F6F9; border-radius: 14px; font-size: 13px; color: #3A3A3C">
-            <span><b style="color: #1D1D1F">App alert</b> · rings even on silent</span><span><b style="color: #1D1D1F">SMS</b> · to every number, always</span><span><b style="color: #1D1D1F">Teachers</b> · get a copy</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 14px; padding: 12px 14px; background: var(--bF6F6F9); border-radius: 14px; font-size: 13px; color: var(--t3A3A3C)">
+            <span><b style="color: var(--t1D1D1F)">App alert</b> · rings even on silent</span><span><b style="color: var(--t1D1D1F)">SMS</b> · to every number, always</span><span><b style="color: var(--t1D1D1F)">Teachers</b> · get a copy</span>
           </div>
           <sc-if value="{{notConfirm}}" hint-placeholder-val="{{ true }}">
-            <button onClick="{{ask}}" style="align-self: flex-start; min-height: 52px; padding: 0 22px; background: #D70015; color: #FFFFFF; border: 0; border-radius: 14px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Send emergency alert</button>
+            <button onClick="{{ask}}" style="align-self: flex-start; min-height: 52px; padding: 0 22px; background: var(--bD70015); color: #FFFFFF; border: 0; border-radius: 14px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Send emergency alert</button>
           </sc-if>
           <sc-if value="{{confirm}}" hint-placeholder-val="{{ false }}">
-            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 16px; background: #FFEFEE; border-radius: 14px">
-              <p style="margin: 0; flex: 1; min-width: 220px; font-size: 14px; color: #B3261E"><b>Send to {{audCount}} now?</b> Alerts can’t be unsent. You can send a follow-up.</p>
-              <button onClick="{{cancel}}" style="min-height: 44px; padding: 0 16px; background: #FFFFFF; color: #1D1D1F; border: 1px solid #E3D3CE; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Cancel</button>
-              <button onClick="{{send}}" style="min-height: 44px; padding: 0 16px; background: #D70015; color: #FFFFFF; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Yes, send now</button>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 16px; background: var(--bFFEFEE); border-radius: 14px">
+              <p style="margin: 0; flex: 1; min-width: 220px; font-size: 14px; color: var(--tB3261E)"><b>Send to {{audCount}} now?</b> Alerts can’t be unsent. You can send a follow-up.</p>
+              <button onClick="{{cancel}}" style="min-height: 44px; padding: 0 16px; background: var(--bFFFFFF); color: var(--t1D1D1F); border: 1px solid var(--lE3D3CE); border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Cancel</button>
+              <button onClick="{{send}}" style="min-height: 44px; padding: 0 16px; background: var(--bD70015); color: #FFFFFF; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Yes, send now</button>
             </div>
           </sc-if>
         </sc-if>
         <sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
           <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px">
-            <div><p style="margin: 0; font-size: 13px; font-weight: 600; color: #D70015">Sent at 4:10 pm · {{typeLabel}}</p><h2 style="margin: 4px 0 0; font-size: 22px; font-weight: 700">{{msg.title}}</h2></div>
-            <button onClick="{{reset}}" style="min-height: 42px; padding: 0 14px; background: #FFFFFF; color: #4F46E5; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">New alert</button>
+            <div><p style="margin: 0; font-size: 13px; font-weight: 600; color: var(--tD70015)">Sent at 4:10 pm · {{typeLabel}}</p><h2 style="margin: 4px 0 0; font-size: 22px; font-weight: 700">{{msg.title}}</h2></div>
+            <button onClick="{{reset}}" style="min-height: 42px; padding: 0 14px; background: var(--bFFFFFF); color: var(--t4F46E5); border: 1px solid var(--lD1D1D6); border-radius: 12px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">New alert</button>
           </div>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px">
-            <div style="padding: 14px; background: #E8F6EC; border-radius: 14px"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #1B6B30">Reached</p><p style="margin: 4px 0 0; font-size: 26px; font-weight: 700; color: #1B6B30">1,238</p><p style="margin: 2px 0 0; font-size: 13px; color: #1B6B30">of 1,240 families</p></div>
-            <div style="padding: 14px; background: #EEF0FF; border-radius: 14px"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #3730A3">Tapped “I have seen this”</p><p style="margin: 4px 0 0; font-size: 26px; font-weight: 700; color: #1D1D1F">1,012</p><p style="margin: 2px 0 0; font-size: 13px; color: #3730A3">82% in 20 minutes</p></div>
-            <div style="padding: 14px; background: #FFF4E5; border-radius: 14px"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #8A3B00">Got it by SMS only</p><p style="margin: 4px 0 0; font-size: 26px; font-weight: 700; color: #8A3B00">226</p><p style="margin: 2px 0 0; font-size: 13px; color: #8A3B00">no internet or app</p></div>
+            <div style="padding: 14px; background: var(--bE8F6EC); border-radius: 14px"><p style="margin: 0; font-size: 13px; font-weight: 600; color: var(--t1B6B30)">Reached</p><p style="margin: 4px 0 0; font-size: 26px; font-weight: 700; color: var(--t1B6B30)">1,238</p><p style="margin: 2px 0 0; font-size: 13px; color: var(--t1B6B30)">of 1,240 families</p></div>
+            <div style="padding: 14px; background: var(--bEEF0FF); border-radius: 14px"><p style="margin: 0; font-size: 13px; font-weight: 600; color: var(--t3730A3)">Tapped “I have seen this”</p><p style="margin: 4px 0 0; font-size: 26px; font-weight: 700; color: var(--t1D1D1F)">1,012</p><p style="margin: 2px 0 0; font-size: 13px; color: var(--t3730A3)">82% in 20 minutes</p></div>
+            <div style="padding: 14px; background: var(--bFFF4E5); border-radius: 14px"><p style="margin: 0; font-size: 13px; font-weight: 600; color: var(--t8A3B00)">Got it by SMS only</p><p style="margin: 4px 0 0; font-size: 26px; font-weight: 700; color: var(--t8A3B00)">226</p><p style="margin: 2px 0 0; font-size: 13px; color: var(--t8A3B00)">no internet or app</p></div>
           </div>
-          <div style="display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: #F0F0F4"><div style="width: 82%; background: #4F46E5"></div><div style="width: 18%; background: #F5D9A8"></div></div>
-          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 16px; background: #F6F6F9; border-radius: 14px">
-            <p style="margin: 0; flex: 1; min-width: 220px; font-size: 14px; color: #3A3A3C"><b style="color: #1D1D1F">2 families not reached.</b> Their numbers may be wrong. Class teachers have been asked to call them.</p>
+          <div style="display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: var(--bF0F0F4)"><div style="width: 82%; background: var(--b4F46E5)"></div><div style="width: 18%; background: var(--bF5D9A8)"></div></div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 16px; background: var(--bF6F6F9); border-radius: 14px">
+            <p style="margin: 0; flex: 1; min-width: 220px; font-size: 14px; color: var(--t3A3A3C)"><b style="color: var(--t1D1D1F)">2 families not reached.</b> Their numbers may be wrong. Class teachers have been asked to call them.</p>
             <button onClick="{{callList}}" style="min-height: 42px; padding: 0 14px; background: {{clBg}}; color: #FFFFFF; border: 0; border-radius: 12px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{clLabel}}</button>
           </div>
         </sc-if>
       </section>
-      <section class="panel" style="flex: 2 1 300px; min-width: 0; align-items: center; background: #F0F0F4; border: 0">
+      <section class="panel" style="flex: 2 1 300px; min-width: 0; align-items: center; background: var(--bF0F0F4); border: 0">
         <p class="lbl" style="align-self: flex-start">What parents see</p>
-        <div style="width: 100%; max-width: 300px; overflow: hidden; background: #FFFFFF; border-radius: 22px; box-shadow: 0 10px 30px rgba(23,32,66,.12)">
-          <div style="padding: 16px; background: #D70015; color: #FFFFFF">
-            <p style="margin: 0; font-size: 13px; font-weight: 600; color: #FFEFEE">Emergency alert from the school</p>
+        <div style="width: 100%; max-width: 300px; overflow: hidden; background: var(--bFFFFFF); border-radius: 22px; box-shadow: 0 10px 30px rgba(23,32,66,.12)">
+          <div style="padding: 16px; background: var(--bD70015); color: #FFFFFF">
+            <p style="margin: 0; font-size: 13px; font-weight: 600; color: var(--tFFEFEE)">Emergency alert from the school</p>
             <p style="margin: 6px 0 0; font-size: 18px; line-height: 1.25; font-weight: 600">{{msg.title}}</p>
           </div>
           <div style="display: flex; flex-direction: column; gap: 10px; padding: 14px">
             <p style="margin: 0; font-size: 13px; line-height: 1.5">{{msg.en}}</p>
-            <span style="display: flex; align-items: center; justify-content: center; min-height: 42px; background: #1D1D1F; color: #FFFFFF; border-radius: 12px; font-size: 14px; font-weight: 600">I have seen this</span>
+            <span style="display: flex; align-items: center; justify-content: center; min-height: 42px; background: var(--b1D1D1F); color: #FFFFFF; border-radius: 12px; font-size: 14px; font-weight: 600">I have seen this</span>
           </div>
         </div>
-        <a href="XAlert.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; font-weight: 600; color: #4F46E5">Open the parent screen</a>
+        <a href="XAlert.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; font-weight: 600; color: var(--t4F46E5)">Open the parent screen</a>
       </section>
     </div>
     <section class="panel" style="gap: 6px">
       <p class="lbl">Recent alerts</p>
-      <div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid #F0F0F4; font-size: 14px"><span><b>Early dismissal at 11 am</b> · heat</span><span style="color: #636366">21 Oct · 94% seen</span></div>
-      <div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid #F0F0F4; font-size: 14px"><span><b>Bus route 4 running 30 minutes late</b> · route 4 only</span><span style="color: #636366">2 Oct · 100% seen</span></div>
+      <div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid var(--lF0F0F4); font-size: 14px"><span><b>Early dismissal at 11 am</b> · heat</span><span style="color: var(--t636366)">21 Oct · 94% seen</span></div>
+      <div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid var(--lF0F0F4); font-size: 14px"><span><b>Bus route 4 running 30 minutes late</b> · route 4 only</span><span style="color: var(--t636366)">2 Oct · 100% seen</span></div>
     </section>
   </main>
 </div>
@@ -113,7 +115,7 @@ class Component extends DCLogic {
       ['Money'], ['Fees', 'AdminFees'], ['Fee setup', 'AFeeSetup'],
       ['Operations'], ['Students and families', 'AFamilies'], ['Meals', 'AMeals'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
       ['Settings'], ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
-    ].map(([label, f]) => ({ label, isHead: !f, isLink: !!f, href: f ? f + '.dc.html' : '', bg: label === 'Emergency alert' ? '#EEF0FF' : 'transparent', fg: label === 'Emergency alert' ? '#4F46E5' : '#3A3A3C', weight: label === 'Emergency alert' ? '600' : '500' }));
+    ].map(([label, f]) => ({ label, isHead: !f, isLink: !!f, href: f ? f + '.dc.html' : '', bg: label === 'Emergency alert' ? 'var(--bEEF0FF)' : 'transparent', fg: label === 'Emergency alert' ? 'var(--t4F46E5)' : 'var(--t3A3A3C)', weight: label === 'Emergency alert' ? '600' : '500' }));
     const st = this.state;
     const msgs = {
       'School closed': { title: 'School closed tomorrow, Tuesday 17 November', en: 'Because of heavy rain and waterlogging on roads near the school, classes are cancelled tomorrow. Homework will be posted in the app by 9 am.', bn: 'ভারী বৃষ্টি ও জলাবদ্ধতার কারণে আগামীকাল ক্লাস বন্ধ থাকবে। বাড়ির কাজ সকাল ৯টার মধ্যে অ্যাপে দেওয়া হবে।' },
@@ -123,7 +125,7 @@ class Component extends DCLogic {
       'Bus delay': { title: 'Bus route 4 running 30 minutes late', en: 'Bus route 4 is running about 30 minutes late because of traffic. Live location is in the app under Bus.', bn: 'যানজটের কারণে ৪ নম্বর রুটের বাস প্রায় ৩০ মিনিট দেরিতে চলছে। অ্যাপে বাসের অবস্থান দেখুন।' }
     };
     const counts = { 'Whole school': '1,240 families', 'One class': '126 families', 'One section': '42 families', 'One bus route': '58 families' };
-    const chip = (list, key) => list.map((label) => ({ label, bg: label === st[key] ? '#1D1D1F' : '#FFFFFF', fg: label === st[key] ? '#FFFFFF' : '#1D1D1F', pick: () => this.setState({ [key]: label, step: 'edit' }) }));
+    const chip = (list, key) => list.map((label) => ({ label, bg: label === st[key] ? 'var(--t1D1D1F)' : 'var(--bFFFFFF)', fg: label === st[key] ? 'var(--bFFFFFF)' : 'var(--t1D1D1F)', pick: () => this.setState({ [key]: label, step: 'edit' }) }));
     return {
       menu,
       types: chip(Object.keys(msgs), 'type'), aud: chip(Object.keys(counts), 'aud'),
@@ -131,7 +133,7 @@ class Component extends DCLogic {
       editing: st.step !== 'sent', sent: st.step === 'sent', confirm: st.step === 'confirm', notConfirm: st.step === 'edit',
       ask: () => this.setState({ step: 'confirm' }), cancel: () => this.setState({ step: 'edit' }), send: () => this.setState({ step: 'sent' }),
       reset: () => this.setState({ step: 'edit', called: false }),
-      clLabel: st.called ? 'Teachers notified' : 'Send call list to teachers', clBg: st.called ? '#1E7B34' : '#4F46E5',
+      clLabel: st.called ? 'Teachers notified' : 'Send call list to teachers', clBg: st.called ? 'var(--b1E7B34)' : 'var(--b4F46E5)',
       callList: () => this.setState({ called: true }),
       noop: () => {}
     };

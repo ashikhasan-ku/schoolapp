@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin: Transport</title>
+<link rel="stylesheet" href="./theme.css">
 <script src="./support.js"></script>
 <script src="./prefs.js"></script>
 <script src="./motion.js"></script>
@@ -14,40 +15,41 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&amp;family=Hind+Siliguri:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
-.panel{display:flex;flex-direction:column;gap:14px;padding:22px;background:#FFFFFF;border:0;box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.04);border-radius:20px}
+.panel{display:flex;flex-direction:column;gap:14px;padding:22px;background:var(--bFFFFFF);border:0;box-shadow:var(--sd-card);border-radius:20px}
 .chip{display:inline-block;padding:4px 9px;border-radius:9px;font-size: 13px;font-weight:600}
-.kid{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;border-top:1px solid #F0F0F4;font-size:14px}
-.tr{display:grid;grid-template-columns:90px minmax(0,1.4fr) 70px 70px 70px 70px minmax(0,1.3fr) minmax(0,1.6fr);gap:10px;align-items:center;padding:11px 4px;border-top:1px solid #F0F0F4;font-size:13px}
-.th{font-size: 13px;font-weight:600;color:#636366}
-.kpi{flex:1 1 150px;padding:14px 16px;background:#F6F6F9;border-radius:14px}
-html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:#4F46E5!important}
+.kid{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;border-top:1px solid var(--lF0F0F4);font-size:14px}
+.tr{display:grid;grid-template-columns:90px minmax(0,1.4fr) 70px 70px 70px 70px minmax(0,1.3fr) minmax(0,1.6fr);gap:10px;align-items:center;padding:11px 4px;border-top:1px solid var(--lF0F0F4);font-size:13px}
+.th{font-size: 13px;font-weight:600;color:var(--t636366)}
+.kpi{flex:1 1 150px;padding:14px 16px;background:var(--bF6F6F9);border-radius:14px}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:var(--l4F46E5)!important}
 </style>
 </helmet>
-<div style="min-height: 1500px; display: flex; flex-wrap: wrap; align-items: stretch; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
-  <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: #FFFFFF; border-right: 1px solid #E5E5EA">
-    <div style="display: flex; align-items: center; gap: 10px; padding: 0 10px; margin-bottom: 14px"><svg role="img" aria-label="Sunnydale School crest" width="30" height="34" viewBox="0 0 64 72" style="flex-shrink: 0; filter: drop-shadow(0 6px 14px rgba(55,48,163,0.28))"><defs><linearGradient id="sdgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"></stop><stop offset="1" stop-color="#312E81"></stop></linearGradient></defs><path d="M32 2L60 10V34C60 52 47 64 32 70C17 64 4 52 4 34V10Z" fill="url(#sdgd)"></path><path d="M32 6.5L55.5 13.2V34C55.5 49 45 59.5 32 65C19 59.5 8.5 49 8.5 34V13.2Z" fill="none" stroke="#FCD34D" stroke-opacity="0.85" stroke-width="1.4"></path><g stroke="#FCD34D" stroke-width="2.4" stroke-linecap="round"><path d="M32 17v4.5M20.5 22.5l2.8 3.2M43.5 22.5l-2.8 3.2M15.5 31.5h4.2M44.3 31.5h4.2"></path></g><path d="M22.5 36a9.5 9.5 0 0 1 19 0Z" fill="#FCD34D"></path><path d="M14 37.5C22 34.5 28 35.5 32 39.5C36 35.5 42 34.5 50 37.5V50C42 47 36 48 32 52C28 48 22 47 14 50Z" fill="#FFFFFF"></path><path d="M32 39.5V52" stroke="#C7D2FE" stroke-width="1.4"></path></svg><span><span style="display: block; font-size: 16px; font-weight: 600; letter-spacing: -0.01em">Sunnydale School</span><span style="display: block; font-size: 12px; color: #636366">School admin</span></span></div>
+<div style="min-height: 1500px; display: flex; flex-wrap: wrap; align-items: stretch; background: var(--bF6F6F9); color: var(--t1D1D1F); font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
+  <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: var(--bFFFFFF); border-right: 1px solid var(--lE5E5EA)">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 10px; margin-bottom: 14px"><svg role="img" aria-label="Sunnydale School crest" width="30" height="34" viewBox="0 0 64 72" style="flex-shrink: 0; filter: drop-shadow(0 6px 14px rgba(55,48,163,0.28))"><defs><linearGradient id="sdgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"></stop><stop offset="1" stop-color="#312E81"></stop></linearGradient></defs><path d="M32 2L60 10V34C60 52 47 64 32 70C17 64 4 52 4 34V10Z" fill="url(#sdgd)"></path><path d="M32 6.5L55.5 13.2V34C55.5 49 45 59.5 32 65C19 59.5 8.5 49 8.5 34V13.2Z" fill="none" stroke="var(--tFCD34D)" stroke-opacity="0.85" stroke-width="1.4"></path><g stroke="var(--tFCD34D)" stroke-width="2.4" stroke-linecap="round"><path d="M32 17v4.5M20.5 22.5l2.8 3.2M43.5 22.5l-2.8 3.2M15.5 31.5h4.2M44.3 31.5h4.2"></path></g><path d="M22.5 36a9.5 9.5 0 0 1 19 0Z" fill="#FCD34D"></path><path d="M14 37.5C22 34.5 28 35.5 32 39.5C36 35.5 42 34.5 50 37.5V50C42 47 36 48 32 52C28 48 22 47 14 50Z" fill="#FFFFFF"></path><path d="M32 39.5V52" stroke="var(--tC7D2FE)" stroke-width="1.4"></path></svg><span><span style="display: block; font-size: 16px; font-weight: 600; letter-spacing: -0.01em">Sunnydale School</span><span style="display: block; font-size: 12px; color: var(--t636366)">School admin</span></span></div>
     <sc-for list="{{menu}}" as="m" hint-placeholder-count="25">
-      <sc-if value="{{m.isHead}}" hint-placeholder-val="{{ false }}"><p style="margin: 14px 0 4px; padding: 0 12px; font-size: 12px; font-weight: 600; color: #636366">{{m.label}}</p></sc-if><sc-if value="{{m.isLink}}" hint-placeholder-val="{{ true }}"><a href="{{m.href}}" style="display: flex; align-items: center; min-height: 36px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: {{m.weight}}; text-decoration: none">{{m.label}}</a></sc-if>
+      <sc-if value="{{m.isHead}}" hint-placeholder-val="{{ false }}"><p style="margin: 14px 0 4px; padding: 0 12px; font-size: 12px; font-weight: 600; color: var(--t636366)">{{m.label}}</p></sc-if><sc-if value="{{m.isLink}}" hint-placeholder-val="{{ true }}"><a href="{{m.href}}" style="display: flex; align-items: center; min-height: 36px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: {{m.weight}}; text-decoration: none">{{m.label}}</a></sc-if>
     </sc-for>
+    <button type="button" data-theme-toggle="1" style="display: flex; align-items: center; gap: 10px; min-height: 40px; margin-top: 16px; padding: 0 12px; background: var(--bEDEDF2); color: var(--t1D1D1F); border: 0; border-radius: 10px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg><span data-theme-label="1">Dark mode</span></button>
   </nav>
 
   <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px clamp(16px, 3vw, 36px); display: flex; flex-direction: column; gap: 20px">
     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
       <div>
         <h1 style="margin: 0; font-size: 30px; font-weight: 700">Transport</h1>
-        <p style="margin: 4px 0 0; font-size: 15px; color: #636366">Afternoon trips · Live from the driver’s phone once the trip starts in staff mode</p>
+        <p style="margin: 4px 0 0; font-size: 15px; color: var(--t636366)">Afternoon trips · Live from the driver’s phone once the trip starts in staff mode</p>
       </div>
-      <button style="min-height: 44px; padding: 0 18px; background: #FFFFFF; color: #4F46E5; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Edit routes and stops</button>
+      <button style="min-height: 44px; padding: 0 18px; background: var(--bFFFFFF); color: var(--t4F46E5); border: 1px solid var(--lD1D1D6); border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Edit routes and stops</button>
     </div>
 
     <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
       <section class="panel" style="flex: 1 1 340px; gap: 8px">
         <sc-for list="{{buses}}" as="b" hint-placeholder-count="5">
           <button onClick="{{b.pick}}" style="display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 10px 14px; background: {{b.bg}}; border: 2px solid {{b.line}}; border-radius: 14px; font: inherit; text-align: left; cursor: pointer">
-            <span aria-hidden="true" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: #E8F6EC; color: #1E7B34; border-radius: 12px; font-size: 15px; font-weight: 600">{{b.no}}</span>
+            <span aria-hidden="true" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: var(--bE8F6EC); color: var(--t1E7B34); border-radius: 12px; font-size: 15px; font-weight: 600">{{b.no}}</span>
             <span style="flex: 1">
-              <span style="display: block; font-size: 15px; font-weight: 600; color: #1D1D1F">{{b.route}}</span>
-              <span style="display: block; font-size: 13px; color: #636366">{{b.kids}} students · {{b.att}}</span>
+              <span style="display: block; font-size: 15px; font-weight: 600; color: var(--t1D1D1F)">{{b.route}}</span>
+              <span style="display: block; font-size: 13px; color: var(--t636366)">{{b.kids}} students · {{b.att}}</span>
             </span>
             <span class="chip" style="background: {{b.cbg}}; color: {{b.cfg}}">{{b.status}}</span>
           </button>
@@ -58,7 +60,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 12px">
           <div>
             <h2 style="margin: 0; font-size: 18px; font-weight: 600">Bus {{bus.no}} · Who is on board</h2>
-            <p style="margin: 3px 0 0; font-size: 13px; color: #636366">Marked by the bus attendant · {{bus.onboard}}</p>
+            <p style="margin: 3px 0 0; font-size: 13px; color: var(--t636366)">Marked by the bus attendant · {{bus.onboard}}</p>
           </div>
         </div>
         <sc-for list="{{bus.list}}" as="k" hint-placeholder-count="5">
@@ -73,18 +75,18 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
       <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
         <div>
           <h2 style="margin: 0; font-size: 20px; font-weight: 600">Trip log and delays</h2>
-          <p style="margin: 3px 0 0; font-size: 13px; color: #636366">Every trip the driver starts and ends in staff mode · last 5 school days, 10 to 16 Nov</p>
+          <p style="margin: 3px 0 0; font-size: 13px; color: var(--t636366)">Every trip the driver starts and ends in staff mode · last 5 school days, 10 to 16 Nov</p>
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 6px">
-          <sc-for list="{{logFilters}}" as="f" hint-placeholder-count="3"><button onClick="{{f.pick}}" style="min-height: 40px; padding: 0 14px; background: {{f.bg}}; color: {{f.fg}}; border: 1px solid #D1D1D6; border-radius: 18px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{f.label}}</button></sc-for>
-          <button style="min-height: 36px; padding: 0 12px; background: #FFFFFF; color: #4F46E5; border: 1px solid #D1D1D6; border-radius: 18px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Download report</button>
+          <sc-for list="{{logFilters}}" as="f" hint-placeholder-count="3"><button onClick="{{f.pick}}" style="min-height: 40px; padding: 0 14px; background: {{f.bg}}; color: {{f.fg}}; border: 1px solid var(--lD1D1D6); border-radius: 18px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{f.label}}</button></sc-for>
+          <button style="min-height: 36px; padding: 0 12px; background: var(--bFFFFFF); color: var(--t4F46E5); border: 1px solid var(--lD1D1D6); border-radius: 18px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Download report</button>
         </div>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 10px">
-        <div class="kpi"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #636366">Trips</p><p style="margin: 2px 0 0; font-size: 24px; font-weight: 700">50</p></div>
-        <div class="kpi"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #636366">On time</p><p style="margin: 2px 0 0; font-size: 24px; font-weight: 700; color: #1E7B34">80%</p></div>
-        <div class="kpi"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #636366">Average delay when late</p><p style="margin: 2px 0 0; font-size: 24px; font-weight: 700; color: #A34700">12 min</p></div>
-        <div class="kpi"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #636366">Not started in the app</p><p style="margin: 2px 0 0; font-size: 24px; font-weight: 700; color: #D70015">1</p></div>
+        <div class="kpi"><p style="margin: 0; font-size: 13px; font-weight: 600; color: var(--t636366)">Trips</p><p style="margin: 2px 0 0; font-size: 24px; font-weight: 700">50</p></div>
+        <div class="kpi"><p style="margin: 0; font-size: 13px; font-weight: 600; color: var(--t636366)">On time</p><p style="margin: 2px 0 0; font-size: 24px; font-weight: 700; color: var(--t1E7B34)">80%</p></div>
+        <div class="kpi"><p style="margin: 0; font-size: 13px; font-weight: 600; color: var(--t636366)">Average delay when late</p><p style="margin: 2px 0 0; font-size: 24px; font-weight: 700; color: var(--tA34700)">12 min</p></div>
+        <div class="kpi"><p style="margin: 0; font-size: 13px; font-weight: 600; color: var(--t636366)">Not started in the app</p><p style="margin: 2px 0 0; font-size: 24px; font-weight: 700; color: var(--tD70015)">1</p></div>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
         <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 10px">
@@ -92,14 +94,14 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
           <sc-for list="{{routeRates}}" as="r" hint-placeholder-count="5">
             <div style="display: grid; grid-template-columns: 130px minmax(0, 1fr) 44px; gap: 10px; align-items: center; font-size: 13px">
               <span style="font-weight: 500">{{r.name}}</span>
-              <span aria-hidden="true" style="height: 8px; background: #F0F0F4; border-radius: 4px; overflow: hidden"><span style="display: block; width: {{r.pct}}%; height: 8px; background: {{r.bar}}"></span></span>
+              <span aria-hidden="true" style="height: 8px; background: var(--bF0F0F4); border-radius: 4px; overflow: hidden"><span style="display: block; width: {{r.pct}}%; height: 8px; background: {{r.bar}}"></span></span>
               <span style="font-weight: 600; text-align: right">{{r.pct}}%</span>
             </div>
           </sc-for>
         </div>
-        <div style="flex: 1 1 300px; padding: 14px 16px; background: #EEF0FF; border-radius: 14px">
-          <p style="margin: 0; font-size: 13px; font-weight: 600; color: #4F46E5">What the log shows</p>
-          <p style="margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: #3730A3">East route (Bus 2) was late on 4 of 5 home trips, by 10 to 18 minutes, always in afternoon traffic. Moving its start to 2:50 pm would likely fix most of it. Parents on that route already get an automatic delay alert.</p>
+        <div style="flex: 1 1 300px; padding: 14px 16px; background: var(--bEEF0FF); border-radius: 14px">
+          <p style="margin: 0; font-size: 13px; font-weight: 600; color: var(--t4F46E5)">What the log shows</p>
+          <p style="margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: var(--t3730A3)">East route (Bus 2) was late on 4 of 5 home trips, by 10 to 18 minutes, always in afternoon traffic. Moving its start to 2:50 pm would likely fix most of it. Parents on that route already get an automatic delay alert.</p>
         </div>
       </div>
       <div>
@@ -111,11 +113,11 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
             <span>{{x.plan}}</span><span>{{x.start}}</span><span>{{x.end}}</span>
             <span style="font-weight: 600; color: {{x.lateFg}}">{{x.late}}</span>
             <span><span class="chip" style="background: {{x.cbg}}; color: {{x.cfg}}">{{x.status}}</span></span>
-            <span style="color: #636366">{{x.why}}</span>
+            <span style="color: var(--t636366)">{{x.why}}</span>
           </div>
         </sc-for>
       </div>
-      <p style="margin: 0; font-size: 13px; color: #636366">A trip counts as late when it starts 5 or more minutes after the planned time. Late and problem trips also appear on the dashboard.</p>
+      <p style="margin: 0; font-size: 13px; color: var(--t636366)">A trip counts as late when it starts 5 or more minutes after the planned time. Late and problem trips also appear on the dashboard.</p>
     </section>
   </main>
 </div>
@@ -132,11 +134,11 @@ class Component extends DCLogic {
       ['Money'], ['Fees', 'AdminFees'], ['Fee setup', 'AFeeSetup'],
       ['Operations'], ['Students and families', 'AFamilies'], ['Meals', 'AMeals'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
       ['Settings'], ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
-    ].map(([label, f]) => ({ label, isHead: !f, isLink: !!f, href: f ? f + '.dc.html' : '', bg: label === active ? '#EEF0FF' : 'transparent', fg: label === active ? '#4F46E5' : '#3A3A3C', weight: label === active ? '600' : '500' }));
-    const ok = { cbg: '#E8F6EC', cfg: '#1B6B30' };
-    const late = { cbg: '#FFF4E5', cfg: '#8A3B00' };
-    const miss = { cbg: '#FFEFEE', cfg: '#B3261E' };
-    const skip = { cbg: '#F0F0F4', cfg: '#3A3A3C' };
+    ].map(([label, f]) => ({ label, isHead: !f, isLink: !!f, href: f ? f + '.dc.html' : '', bg: label === active ? 'var(--bEEF0FF)' : 'transparent', fg: label === active ? 'var(--t4F46E5)' : 'var(--t3A3A3C)', weight: label === active ? '600' : '500' }));
+    const ok = { cbg: 'var(--bE8F6EC)', cfg: 'var(--t1B6B30)' };
+    const late = { cbg: 'var(--bFFF4E5)', cfg: 'var(--t8A3B00)' };
+    const miss = { cbg: 'var(--bFFEFEE)', cfg: 'var(--tB3261E)' };
+    const skip = { cbg: 'var(--bF0F0F4)', cfg: 'var(--t3A3A3C)' };
     const data = [
       { no: '1', route: 'North route', kids: 34, att: 'Ms. Rokeya', status: 'On time', ...ok, onboard: '34 of 34 on board', list: [{ name: 'Mahir Chowdhury', state: 'On board 2:58', ...ok }, { name: 'Nusrat Jahan', state: 'On board 2:59', ...ok }], alert: 'All students on board. Next stop in 4 minutes.' },
       { no: '2', route: 'East route', kids: 29, att: 'Mr. Selim', status: '10 min late', ...late, onboard: '29 of 29 on board', list: [{ name: 'Nabil Hasan', state: 'On board 3:06', ...ok }, { name: 'Fahim Uddin', state: 'On board 3:07', ...ok }], alert: 'The driver reported traffic at 3:10 pm. Parents on this route were told automatically.' },
@@ -148,9 +150,9 @@ class Component extends DCLogic {
       ], alert: 'No missing students. Arif Karim is not riding today: his father changed the plan in the app at 1:40 pm, before the 2:05 pm cut-off, and the gate expects him.' },
       { no: '5', route: 'West route', kids: 31, att: 'Ms. Shirin', status: 'Signal lost', ...miss, onboard: '31 of 31 on board', list: [{ name: 'Samira Akter', state: 'On board 2:59', ...ok }], alert: 'The driver’s phone lost signal 3 minutes ago. Parents see the last known location and when it was updated.' }
     ];
-    data.forEach((b) => { const bad = b.status === '1 missing' || b.status === 'Signal lost'; const late2 = b.status.includes('late'); b.alertBg = bad ? '#FFEFEE' : late2 ? '#FFF4E5' : '#E8F6EC'; b.alertFg = bad ? '#B3261E' : late2 ? '#8A3B00' : '#1B6B30'; });
+    data.forEach((b) => { const bad = b.status === '1 missing' || b.status === 'Signal lost'; const late2 = b.status.includes('late'); b.alertBg = bad ? 'var(--bFFEFEE)' : late2 ? 'var(--bFFF4E5)' : 'var(--bE8F6EC)'; b.alertFg = bad ? 'var(--tB3261E)' : late2 ? 'var(--t8A3B00)' : 'var(--t1B6B30)'; });
     const bus = data[this.state.sel];
-    const prob = { cbg: '#FFEFEE', cfg: '#B3261E' };
+    const prob = { cbg: 'var(--bFFEFEE)', cfg: 'var(--tB3261E)' };
     const tripData = [
       ['Today', 'Bus 2', 'Home', '3:00', '3:10', 'On the way', '10 min', 'Late', late, 'Traffic, reported by the driver'],
       ['Today', 'Bus 4', 'Home', '3:05', '3:05', 'On the way', '—', 'On time', ok, ''],
@@ -161,16 +163,16 @@ class Component extends DCLogic {
       ['Sun 15', 'Bus 4', 'Home', '3:05', '3:15', '4:02', '10 min', 'Late', late, 'Exam duty, parents told in advance'],
       ['Thu 12', 'Bus 5', 'Home', '3:00', 'Not started', '—', '?', 'Not in app', prob, 'Driver forgot to start the trip. No live map for parents for 25 minutes. Transport manager called.'],
       ['Thu 12', 'Bus 2', 'Home', '3:00', '3:14', '4:12', '14 min', 'Late', late, 'Traffic, reported by the driver']
-    ].map(([day, b, kind, plan, start, end, lateBy, status, look, why]) => ({ day, bus: b, kind, plan, start, end, late: lateBy, status, ...look, why: why || '—', lateFg: lateBy === '—' ? '#636366' : '#A34700' }));
+    ].map(([day, b, kind, plan, start, end, lateBy, status, look, why]) => ({ day, bus: b, kind, plan, start, end, late: lateBy, status, ...look, why: why || '—', lateFg: lateBy === '—' ? 'var(--t636366)' : 'var(--tA34700)' }));
     const lf = this.state.logFilter;
     const keep = { 'All': () => true, 'Late': (x) => x.status === 'Late', 'Problems': (x) => x.status === 'Signal lost' || x.status === 'Not in app' }[lf];
-    const routeRates = [['North · Bus 1', 100], ['East · Bus 2', 50], ['Park Lane · Bus 3', 90], ['Route 4 · Bus 4', 80], ['West · Bus 5', 80]].map(([name, pct]) => ({ name, pct, bar: pct >= 85 ? '#1E7B34' : pct >= 70 ? '#A35F00' : '#D70015' }));
+    const routeRates = [['North · Bus 1', 100], ['East · Bus 2', 50], ['Park Lane · Bus 3', 90], ['Route 4 · Bus 4', 80], ['West · Bus 5', 80]].map(([name, pct]) => ({ name, pct, bar: pct >= 85 ? 'var(--b1E7B34)' : pct >= 70 ? 'var(--bA35F00)' : 'var(--bD70015)' }));
     return {
       menu,
       trips: tripData.filter(keep), routeRates,
-      logFilters: ['All', 'Late', 'Problems'].map((label) => ({ label, bg: label === lf ? '#1D1D1F' : '#FFFFFF', fg: label === lf ? '#FFFFFF' : '#1D1D1F', pick: () => this.setState({ logFilter: label }) })),
+      logFilters: ['All', 'Late', 'Problems'].map((label) => ({ label, bg: label === lf ? 'var(--b1D1D1F)' : 'var(--bFFFFFF)', fg: label === lf ? '#FFFFFF' : 'var(--t1D1D1F)', pick: () => this.setState({ logFilter: label }) })),
       bus,
-      buses: data.map((b, i) => ({ ...b, bg: i === this.state.sel ? '#F5F5FF' : '#FFFFFF', line: i === this.state.sel ? '#4F46E5' : '#E5E5EA', pick: () => this.setState({ sel: i }) }))
+      buses: data.map((b, i) => ({ ...b, bg: i === this.state.sel ? 'var(--bF5F5FF)' : 'var(--bFFFFFF)', line: i === this.state.sel ? 'var(--l4F46E5)' : 'var(--lE5E5EA)', pick: () => this.setState({ sel: i }) }))
     };
   }
 }

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Parent mode: Language and alerts</title>
+<link rel="stylesheet" href="./theme.css">
 <script src="./support.js"></script>
 <script src="./prefs.js"></script>
 <script src="./motion.js"></script>
@@ -15,56 +16,62 @@
 body{margin:0}
 .scroll>*{flex-shrink:0}
 .lbl{margin:0;font-size:14px;font-weight:600}
-html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:#4F46E5!important}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:var(--l4F46E5)!important}
+.seg{background:transparent;color:var(--t1D1D1F)}.seg[aria-pressed=true]{background:var(--bFFFFFF);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 </style>
 </helmet>
-<div style="width: 390px; height: 1040px; box-sizing: border-box; display: flex; flex-direction: column; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
+<div style="width: 390px; height: 1040px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--bF6F6F9); color: var(--t1D1D1F); font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
   <div class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 18px 18px 24px; display: flex; flex-direction: column; gap: 14px">
     <div style="display: flex; align-items: center; gap: 8px">
-      <a href="XHome.dc.html" aria-label="Back to home" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: -10px; color: #1D1D1F">
+      <a href="XHome.dc.html" aria-label="Back to home" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: -10px; color: var(--t1D1D1F)">
         <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>
       </a>
       <h1 style="margin: 0; font-size: 28px; font-weight: 700">Language and alerts</h1>
     </div>
 
-    <section style="display: flex; flex-direction: column; gap: 12px; padding: 18px; background: #FFFFFF; border: 0; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04); border-radius: 20px">
+    <section style="display: flex; flex-direction: column; gap: 12px; padding: 18px; background: var(--bFFFFFF); border: 0; box-shadow: var(--sd-card); border-radius: 20px">
       <p class="lbl">Language · ভাষা</p>
-      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px; background: #EDEDF2; border-radius: 14px">
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px; background: var(--bEDEDF2); border-radius: 14px">
         <sc-for list="{{langs}}" as="l" hint-placeholder-count="2">
-          <button data-lang-set="{{l.key}}" onClick="{{l.pick}}" style="min-height: 44px; background: {{l.bg}}; color: #1D1D1F; border: 0; border-radius: 11px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{l.label}}</button>
+          <button data-lang-set="{{l.key}}" onClick="{{l.pick}}" style="min-height: 44px; background: {{l.bg}}; color: var(--t1D1D1F); border: 0; border-radius: 11px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{l.label}}</button>
         </sc-for>
+      </div>
+      <p class="lbl">Appearance</p>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px; background: var(--bEDEDF2); border-radius: 14px">
+        <button type="button" data-theme-set="light" class="seg" style="min-height: 44px; border: 0; border-radius: 11px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Light</button>
+        <button type="button" data-theme-set="dark" class="seg" style="min-height: 44px; border: 0; border-radius: 11px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Dark</button>
       </div>
       <p class="lbl">Text size</p>
-      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px; background: #EDEDF2; border-radius: 14px">
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px; background: var(--bEDEDF2); border-radius: 14px">
         <sc-for list="{{sizes}}" as="s" hint-placeholder-count="2">
-          <button onClick="{{s.pick}}" style="min-height: 44px; background: {{s.bg}}; color: #1D1D1F; border: 0; border-radius: 11px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{s.label}}</button>
+          <button onClick="{{s.pick}}" style="min-height: 44px; background: {{s.bg}}; color: var(--t1D1D1F); border: 0; border-radius: 11px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{s.label}}</button>
         </sc-for>
       </div>
-      <div style="padding: 14px; background: #E8F6EC; border-radius: 14px">
-        <p style="margin: 0; font-size: 13px; font-weight: 600; color: #1B6B30">Preview</p>
-        <p style="margin: 4px 0 0; font-size: {{titleSize}}px; font-weight: 600; color: #1B6B30">{{previewTitle}}</p>
-        <p style="margin: 2px 0 0; font-size: {{bodySize}}px; color: #1B6B30">{{previewBody}}</p>
+      <div style="padding: 14px; background: var(--bE8F6EC); border-radius: 14px">
+        <p style="margin: 0; font-size: 13px; font-weight: 600; color: var(--t1B6B30)">Preview</p>
+        <p style="margin: 4px 0 0; font-size: {{titleSize}}px; font-weight: 600; color: var(--t1B6B30)">{{previewTitle}}</p>
+        <p style="margin: 2px 0 0; font-size: {{bodySize}}px; color: var(--t1B6B30)">{{previewBody}}</p>
       </div>
     </section>
 
-    <section style="display: flex; flex-direction: column; gap: 4px; padding: 14px 18px; background: #FFFFFF; border: 0; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04); border-radius: 20px">
+    <section style="display: flex; flex-direction: column; gap: 4px; padding: 14px 18px; background: var(--bFFFFFF); border: 0; box-shadow: var(--sd-card); border-radius: 20px">
       <p class="lbl" style="padding: 4px 0 6px">Tell me about</p>
       <sc-for list="{{alerts}}" as="a" hint-placeholder-count="5">
-        <button onClick="{{a.toggle}}" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0; background: transparent; border: 0; border-top: 1px solid #F0F0F4; font: inherit; text-align: left; cursor: pointer">
-          <span style="flex: 1"><span style="display: block; font-size: 15px; font-weight: 600; color: #1D1D1F">{{a.label}}</span><span style="display: block; font-size: 13px; color: #636366">{{a.sub}}</span></span>
-          <span aria-hidden="true" style="width: 48px; height: 28px; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: {{a.knob}}; background: {{a.track}}; border-radius: 14px"><span style="width: 22px; height: 22px; background: #FFFFFF; border-radius: 50%"></span></span>
+        <button onClick="{{a.toggle}}" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0; background: transparent; border: 0; border-top: 1px solid var(--lF0F0F4); font: inherit; text-align: left; cursor: pointer">
+          <span style="flex: 1"><span style="display: block; font-size: 15px; font-weight: 600; color: var(--t1D1D1F)">{{a.label}}</span><span style="display: block; font-size: 13px; color: var(--t636366)">{{a.sub}}</span></span>
+          <span aria-hidden="true" style="width: 48px; height: 28px; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: {{a.knob}}; background: {{a.track}}; border-radius: 14px"><span style="width: 22px; height: 22px; background: var(--bFFFFFF); border-radius: 50%"></span></span>
         </button>
       </sc-for>
     </section>
 
-    <section style="display: flex; flex-direction: column; gap: 10px; padding: 18px; background: #FFFFFF; border: 0; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04); border-radius: 20px">
+    <section style="display: flex; flex-direction: column; gap: 10px; padding: 18px; background: var(--bFFFFFF); border: 0; box-shadow: var(--sd-card); border-radius: 20px">
       <p class="lbl">Family on this account</p>
-      <p style="margin: 0; font-size: 14px; color: #3A3A3C">Nadia Rahman (mother) · Karim Rahman (father)</p>
-      <button style="min-height: 46px; background: #EEF0FF; color: #4F46E5; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Add a guardian</button>
+      <p style="margin: 0; font-size: 14px; color: var(--t3A3A3C)">Nadia Rahman (mother) · Karim Rahman (father)</p>
+      <button style="min-height: 46px; background: var(--bEEF0FF); color: var(--t4F46E5); border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Add a guardian</button>
     </section>
   </div>
 
-  <nav aria-label="Main" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 8px 4px 14px; background: rgba(250,250,252,0.94); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-top: 0.5px solid rgba(60,60,67,0.2)">
+  <nav aria-label="Main" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 8px 4px 14px; background: var(--sd-bar); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-top: 0.5px solid var(--sd-bar-line)">
     <sc-for list="{{tabs}}" as="tab" hint-placeholder-count="5">
       <a href="{{tab.href}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 54px; color: {{tab.color}}; font-size: 13px; font-weight: 600; text-decoration: none">
         <span style="display: flex; align-items: center; justify-content: center; width: 56px; height: 30px; background: {{tab.pill}}; border-radius: 15px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{tab.d}}"></path></svg></span>
@@ -85,12 +92,12 @@ class Component extends DCLogic {
       { label: 'Calendar', href: 'XEvents.dc.html', d: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4' },
       { label: 'Fees', href: 'XPay.dc.html', d: 'M3 7h18v12H3zM3 11h18M7 15h3' },
       { label: 'Services', href: 'XServices.dc.html', d: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z' }
-    ].map((t) => ({ ...t, color: t.label === active ? '#4F46E5' : '#636366', pill: 'transparent' }));
+    ].map((t) => ({ ...t, color: t.label === active ? 'var(--t4F46E5)' : 'var(--t636366)', pill: 'transparent' }));
     const langs = [{ key: 'en', label: 'English' }, { key: 'bn', label: 'বাংলা' }].map((l) => ({
-      ...l, bg: l.key === this.state.lang ? '#FFFFFF' : 'transparent', pick: () => this.setState({ lang: l.key })
+      ...l, bg: l.key === this.state.lang ? 'var(--bFFFFFF)' : 'transparent', pick: () => this.setState({ lang: l.key })
     }));
     const sizes = [{ key: false, label: 'Normal' }, { key: true, label: 'Large' }].map((s) => ({
-      ...s, bg: s.key === this.state.large ? '#FFFFFF' : 'transparent', pick: () => this.setState({ large: s.key })
+      ...s, bg: s.key === this.state.large ? 'var(--bFFFFFF)' : 'transparent', pick: () => this.setState({ large: s.key })
     }));
     const off = this.state.off;
     const alerts = [
@@ -101,7 +108,7 @@ class Component extends DCLogic {
       { label: 'SMS backup', sub: 'Urgent alerts by SMS too' }
     ].map((a) => {
       const on = !off.includes(a.label);
-      return { ...a, track: on ? '#1E7B34' : '#E3E3E8', knob: on ? 'flex-end' : 'flex-start', toggle: () => this.setState({ off: on ? [...off, a.label] : off.filter((x) => x !== a.label) }) };
+      return { ...a, track: on ? 'var(--b1E7B34)' : 'var(--bE3E3E8)', knob: on ? 'flex-end' : 'flex-start', toggle: () => this.setState({ off: on ? [...off, a.label] : off.filter((x) => x !== a.label) }) };
     });
     const bn = this.state.lang === 'bn';
     return {

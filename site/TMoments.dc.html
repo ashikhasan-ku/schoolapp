@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=390">
 <title>Staff mode: Class notice and diary</title>
+<link rel="stylesheet" href="./theme.css">
 <script src="./support.js"></script>
 <script src="./prefs.js"></script>
 <script src="./motion.js"></script>
@@ -16,58 +17,58 @@
 body{margin:0}
 .scroll>*{flex-shrink:0}
 .lbl{margin:0;font-size:14px;font-weight:600}
-html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:#4F46E5!important}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:var(--l4F46E5)!important}
 </style>
 </helmet>
-<div style="width: 390px; height: 100vh; height: 100dvh; box-sizing: border-box; display: flex; flex-direction: column; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
+<div style="width: 390px; height: 100vh; height: 100dvh; box-sizing: border-box; display: flex; flex-direction: column; background: var(--bF6F6F9); color: var(--t1D1D1F); font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
   <div class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 22px 18px; display: flex; flex-direction: column; gap: 12px">
     <div style="display: flex; align-items: center; gap: 8px">
-      <a href="TeacherToday.dc.html" aria-label="Back to today" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: -10px; color: #1D1D1F">
+      <a href="TeacherToday.dc.html" aria-label="Back to today" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: -10px; color: var(--t1D1D1F)">
         <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>
       </a>
       <h1 style="margin: 0; font-size: 28px; font-weight: 700">Class notice and diary</h1>
     </div>
 
-    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px; background: #EDEDF2; border-radius: 14px">
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px; background: var(--bEDEDF2); border-radius: 14px">
       <sc-for list="{{modes}}" as="m" hint-placeholder-count="2">
-        <button onClick="{{m.pick}}" style="min-height: 42px; background: {{m.bg}}; color: #1D1D1F; border: 0; border-radius: 11px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{m.label}}</button>
+        <button onClick="{{m.pick}}" style="min-height: 42px; background: {{m.bg}}; color: var(--t1D1D1F); border: 0; border-radius: 11px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{m.label}}</button>
       </sc-for>
     </div>
 
     <sc-if value="{{isNotice}}" hint-placeholder-val="{{ true }}">
-      <div style="display: flex; flex-direction: column; gap: 12px; padding: 16px; background: #FFFFFF; border: 0; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04); border-radius: 18px">
+      <div style="display: flex; flex-direction: column; gap: 12px; padding: 16px; background: var(--bFFFFFF); border: 0; box-shadow: var(--sd-card); border-radius: 18px">
         <p class="lbl">Notice to Class IV-B parents · 42 families</p>
         <label style="display: flex; flex-direction: column; gap: 6px"><span class="lbl">Title</span>
-          <input value="{{nTitle}}" onChange="{{setTitle}}" style="min-height: 46px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 15px">
+          <input value="{{nTitle}}" onChange="{{setTitle}}" style="min-height: 46px; box-sizing: border-box; padding: 0 12px; border: 1px solid var(--lD1D1D6); border-radius: 12px; font: inherit; font-size: 15px">
         </label>
         <label style="display: flex; flex-direction: column; gap: 6px"><span class="lbl">Message</span>
-          <textarea rows="4" value="{{nBody}}" onChange="{{setBody}}" style="box-sizing: border-box; padding: 12px; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 15px; line-height: 1.5"></textarea>
+          <textarea rows="4" value="{{nBody}}" onChange="{{setBody}}" style="box-sizing: border-box; padding: 12px; border: 1px solid var(--lD1D1D6); border-radius: 12px; font: inherit; font-size: 15px; line-height: 1.5"></textarea>
         </label>
         <div style="display: flex; flex-wrap: wrap; gap: 6px">
-          <sc-for list="{{quick}}" as="q" hint-placeholder-count="3"><button onClick="{{q.pick}}" style="min-height: 40px; padding: 0 10px; background: #F6F6F9; color: #4F46E5; border: 1px solid #D1D1D6; border-radius: 17px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{q.label}}</button></sc-for>
+          <sc-for list="{{quick}}" as="q" hint-placeholder-count="3"><button onClick="{{q.pick}}" style="min-height: 40px; padding: 0 10px; background: var(--bF6F6F9); color: var(--t4F46E5); border: 1px solid var(--lD1D1D6); border-radius: 17px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{q.label}}</button></sc-for>
         </div>
         <button onClick="{{postNotice}}" style="min-height: 50px; background: {{noticeBg}}; color: #FFFFFF; border: 0; border-radius: 14px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{noticeLabel}}</button>
-        <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #636366">Goes straight to IV-B parents, in English and Bangla, and you see who has read it. Whole-school notices and class photos are posted by the office.</p>
+        <p style="margin: 0; font-size: 13px; line-height: 1.45; color: var(--t636366)">Goes straight to IV-B parents, in English and Bangla, and you see who has read it. Whole-school notices and class photos are posted by the office.</p>
       </div>
     </sc-if>
 
     <sc-if value="{{isDiary}}" hint-placeholder-val="{{ false }}">
-      <div style="display: flex; flex-direction: column; gap: 12px; padding: 16px; background: #FFFFFF; border: 0; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04); border-radius: 18px">
+      <div style="display: flex; flex-direction: column; gap: 12px; padding: 16px; background: var(--bFFFFFF); border: 0; box-shadow: var(--sd-card); border-radius: 18px">
         <p class="lbl">Today’s diary · Class IV-B</p>
-        <textarea aria-label="Diary note" rows="5" style="box-sizing: border-box; padding: 12px; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 15px; line-height: 1.5">We started fractions in maths. Please bring an empty bottle for science on Thursday.</textarea>
+        <textarea aria-label="Diary note" rows="5" style="box-sizing: border-box; padding: 12px; border: 1px solid var(--lD1D1D6); border-radius: 12px; font: inherit; font-size: 15px; line-height: 1.5">We started fractions in maths. Please bring an empty bottle for science on Thursday.</textarea>
         <p class="lbl">Quick add</p>
         <div style="display: flex; flex-wrap: wrap; gap: 8px">
-          <span style="padding: 8px 12px; background: #EEF0FF; color: #3730A3; border-radius: 16px; font-size: 13px; font-weight: 600">Bring sports uniform</span>
-          <span style="padding: 8px 12px; background: #EEF0FF; color: #3730A3; border-radius: 16px; font-size: 13px; font-weight: 600">Library day</span>
-          <span style="padding: 8px 12px; background: #EEF0FF; color: #3730A3; border-radius: 16px; font-size: 13px; font-weight: 600">Test tomorrow</span>
+          <span style="padding: 8px 12px; background: var(--bEEF0FF); color: var(--t3730A3); border-radius: 16px; font-size: 13px; font-weight: 600">Bring sports uniform</span>
+          <span style="padding: 8px 12px; background: var(--bEEF0FF); color: var(--t3730A3); border-radius: 16px; font-size: 13px; font-weight: 600">Library day</span>
+          <span style="padding: 8px 12px; background: var(--bEEF0FF); color: var(--t3730A3); border-radius: 16px; font-size: 13px; font-weight: 600">Test tomorrow</span>
         </div>
         <button onClick="{{post}}" style="min-height: 50px; background: {{postBg}}; color: #FFFFFF; border: 0; border-radius: 14px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{diaryLabel}}</button>
       </div>
     </sc-if>
-    <p style="margin: 0; font-size: 13px; color: #636366; text-align: center">Parents of 42 students in IV-B will see this on their Home screen.</p>
+    <p style="margin: 0; font-size: 13px; color: var(--t636366); text-align: center">Parents of 42 students in IV-B will see this on their Home screen.</p>
   </div>
 
-  <nav aria-label="Main" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 8px 6px 12px; background: rgba(250,250,252,0.94); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-top: 0.5px solid rgba(60,60,67,0.2)">
+  <nav aria-label="Main" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 8px 6px 12px; background: var(--sd-bar); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-top: 0.5px solid var(--sd-bar-line)">
     <sc-for list="{{tabs}}" as="tab" hint-placeholder-count="4">
       <a href="{{tab.href}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 52px; color: {{tab.color}}; font-size: 13px; font-weight: 500; text-decoration: none">
         <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{tab.d}}"></path></svg>
@@ -87,8 +88,8 @@ class Component extends DCLogic {
       { label: 'Attendance', href: 'TeacherAttendance.dc.html', d: 'M4 5h16v14H4zM8 12l3 3 5-6' },
       { label: 'Messages', href: 'TMessages.dc.html', d: 'M4 5h16v11H9l-5 4z' },
       { label: 'Homework', href: 'TeacherHomework.dc.html', d: 'M6 3h9l4 4v14H6zM9 12h7M9 16h7' }
-    ].map((t) => ({ ...t, color: t.label === active ? '#4F46E5' : '#636366' }));
-    const modes = ['Class notice', 'Diary note'].map((label) => ({ label, bg: label === this.state.mode ? '#FFFFFF' : 'transparent', pick: () => this.setState({ mode: label, posted: false }) }));
+    ].map((t) => ({ ...t, color: t.label === active ? 'var(--t4F46E5)' : 'var(--t636366)' }));
+    const modes = ['Class notice', 'Diary note'].map((label) => ({ label, bg: label === this.state.mode ? 'var(--bFFFFFF)' : 'transparent', pick: () => this.setState({ mode: label, posted: false }) }));
     const p = this.state.posted;
     return {
       tabs, modes,
@@ -99,7 +100,7 @@ class Component extends DCLogic {
       setBody: (e) => this.setState({ nBody: e.target.value, posted: false }),
       quick: [['Test tomorrow', 'Class test tomorrow', 'There is a short class test tomorrow. Please help your child revise today’s lesson.'], ['Bring an item', 'Please bring an empty bottle', 'Please send an empty plastic bottle on Thursday for the science activity.'], ['Library day', 'Library day on Wednesday', 'Please send back library books on Wednesday.']].map(([label, title, body]) => ({ label, pick: () => this.setState({ nTitle: title, nBody: body, posted: false }) })),
       noticeLabel: p ? 'Posted to IV-B parents' : 'Post to Class IV-B',
-      noticeBg: p ? '#1E7B34' : '#4F46E5',
+      noticeBg: p ? 'var(--b1E7B34)' : 'var(--b4F46E5)',
       postNotice: () => this.setState({ posted: true }),
       diaryLabel: p ? 'Diary sent to parents' : 'Send diary note',
       post: () => this.setState({ posted: true })

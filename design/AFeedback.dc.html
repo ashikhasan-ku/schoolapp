@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Admin: Parent feedback</title>
+<link rel="stylesheet" href="./theme.css">
 <script src="./support.js"></script>
 <script src="./prefs.js"></script>
 <script src="./motion.js"></script>
@@ -13,30 +14,31 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&amp;family=Hind+Siliguri:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
-.panel{display:flex;flex-direction:column;gap:14px;padding:22px;background:#FFFFFF;border:0;box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.04);border-radius:20px}
+.panel{display:flex;flex-direction:column;gap:14px;padding:22px;background:var(--bFFFFFF);border:0;box-shadow:var(--sd-card);border-radius:20px}
 .chip{display:inline-block;padding:4px 9px;border-radius:9px;font-size: 13px;font-weight:600}
-select{min-height:42px;padding:0 10px;border:1px solid #D1D1D6;border-radius:10px;background:#FFFFFF;font:inherit;font-size:14px;color:#1D1D1F}
-html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:#4F46E5!important}
+select{min-height:42px;padding:0 10px;border:1px solid var(--lD1D1D6);border-radius:10px;background:var(--bFFFFFF);font:inherit;font-size:14px;color:var(--t1D1D1F)}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:var(--l4F46E5)!important}
 </style>
 </helmet>
-<div style="min-height: 900px; display: flex; flex-wrap: wrap; align-items: stretch; background: #F6F6F9; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
-  <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: #FFFFFF; border-right: 1px solid #E5E5EA">
-    <div style="display: flex; align-items: center; gap: 10px; padding: 0 10px; margin-bottom: 14px"><svg role="img" aria-label="Sunnydale School crest" width="30" height="34" viewBox="0 0 64 72" style="flex-shrink: 0; filter: drop-shadow(0 6px 14px rgba(55,48,163,0.28))"><defs><linearGradient id="sdgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"></stop><stop offset="1" stop-color="#312E81"></stop></linearGradient></defs><path d="M32 2L60 10V34C60 52 47 64 32 70C17 64 4 52 4 34V10Z" fill="url(#sdgd)"></path><path d="M32 6.5L55.5 13.2V34C55.5 49 45 59.5 32 65C19 59.5 8.5 49 8.5 34V13.2Z" fill="none" stroke="#FCD34D" stroke-opacity="0.85" stroke-width="1.4"></path><g stroke="#FCD34D" stroke-width="2.4" stroke-linecap="round"><path d="M32 17v4.5M20.5 22.5l2.8 3.2M43.5 22.5l-2.8 3.2M15.5 31.5h4.2M44.3 31.5h4.2"></path></g><path d="M22.5 36a9.5 9.5 0 0 1 19 0Z" fill="#FCD34D"></path><path d="M14 37.5C22 34.5 28 35.5 32 39.5C36 35.5 42 34.5 50 37.5V50C42 47 36 48 32 52C28 48 22 47 14 50Z" fill="#FFFFFF"></path><path d="M32 39.5V52" stroke="#C7D2FE" stroke-width="1.4"></path></svg><span><span style="display: block; font-size: 16px; font-weight: 600; letter-spacing: -0.01em">Sunnydale School</span><span style="display: block; font-size: 12px; color: #636366">School admin</span></span></div>
+<div style="min-height: 900px; display: flex; flex-wrap: wrap; align-items: stretch; background: var(--bF6F6F9); color: var(--t1D1D1F); font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
+  <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: var(--bFFFFFF); border-right: 1px solid var(--lE5E5EA)">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 10px; margin-bottom: 14px"><svg role="img" aria-label="Sunnydale School crest" width="30" height="34" viewBox="0 0 64 72" style="flex-shrink: 0; filter: drop-shadow(0 6px 14px rgba(55,48,163,0.28))"><defs><linearGradient id="sdgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"></stop><stop offset="1" stop-color="#312E81"></stop></linearGradient></defs><path d="M32 2L60 10V34C60 52 47 64 32 70C17 64 4 52 4 34V10Z" fill="url(#sdgd)"></path><path d="M32 6.5L55.5 13.2V34C55.5 49 45 59.5 32 65C19 59.5 8.5 49 8.5 34V13.2Z" fill="none" stroke="var(--tFCD34D)" stroke-opacity="0.85" stroke-width="1.4"></path><g stroke="var(--tFCD34D)" stroke-width="2.4" stroke-linecap="round"><path d="M32 17v4.5M20.5 22.5l2.8 3.2M43.5 22.5l-2.8 3.2M15.5 31.5h4.2M44.3 31.5h4.2"></path></g><path d="M22.5 36a9.5 9.5 0 0 1 19 0Z" fill="#FCD34D"></path><path d="M14 37.5C22 34.5 28 35.5 32 39.5C36 35.5 42 34.5 50 37.5V50C42 47 36 48 32 52C28 48 22 47 14 50Z" fill="#FFFFFF"></path><path d="M32 39.5V52" stroke="var(--tC7D2FE)" stroke-width="1.4"></path></svg><span><span style="display: block; font-size: 16px; font-weight: 600; letter-spacing: -0.01em">Sunnydale School</span><span style="display: block; font-size: 12px; color: var(--t636366)">School admin</span></span></div>
     <sc-for list="{{menu}}" as="m" hint-placeholder-count="25">
-      <sc-if value="{{m.isHead}}" hint-placeholder-val="{{ false }}"><p style="margin: 14px 0 4px; padding: 0 12px; font-size: 12px; font-weight: 600; color: #636366">{{m.label}}</p></sc-if><sc-if value="{{m.isLink}}" hint-placeholder-val="{{ true }}"><a href="{{m.href}}" style="display: flex; align-items: center; min-height: 36px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: {{m.weight}}; text-decoration: none">{{m.label}}</a></sc-if>
+      <sc-if value="{{m.isHead}}" hint-placeholder-val="{{ false }}"><p style="margin: 14px 0 4px; padding: 0 12px; font-size: 12px; font-weight: 600; color: var(--t636366)">{{m.label}}</p></sc-if><sc-if value="{{m.isLink}}" hint-placeholder-val="{{ true }}"><a href="{{m.href}}" style="display: flex; align-items: center; min-height: 36px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: {{m.weight}}; text-decoration: none">{{m.label}}</a></sc-if>
     </sc-for>
+    <button type="button" data-theme-toggle="1" style="display: flex; align-items: center; gap: 10px; min-height: 40px; margin-top: 16px; padding: 0 12px; background: var(--bEDEDF2); color: var(--t1D1D1F); border: 0; border-radius: 10px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg><span data-theme-label="1">Dark mode</span></button>
   </nav>
 
   <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px clamp(16px, 3vw, 36px); display: flex; flex-direction: column; gap: 18px">
     <div>
       <h1 style="margin: 0; font-size: 30px; font-weight: 700">Parent feedback</h1>
-      <p style="margin: 4px 0 0; font-size: 15px; color: #636366">Every message goes to the right team. Reply once and the parent sees it in their app.</p>
+      <p style="margin: 4px 0 0; font-size: 15px; color: var(--t636366)">Every message goes to the right team. Reply once and the parent sees it in their app.</p>
     </div>
 
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px">
-      <div style="padding: 18px; background: #FFFFFF; border: 0; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04); border-radius: 16px"><p style="margin: 0; font-size: 13px; font-weight: 500; color: #636366">New this week</p><p style="margin: 6px 0 0; font-size: 26px; font-weight: 700">23</p></div>
-      <div style="padding: 18px; background: #FFF4E5; border-radius: 16px"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #8A3B00">Waiting for a reply</p><p style="margin: 6px 0 0; font-size: 26px; font-weight: 700; color: #8A3B00">{{waiting}}</p></div>
-      <div style="padding: 18px; background: #E8F6EC; border-radius: 16px"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #1B6B30">Average reply time</p><p style="margin: 6px 0 0; font-size: 26px; font-weight: 700; color: #1B6B30">5 hours</p></div>
+      <div style="padding: 18px; background: var(--bFFFFFF); border: 0; box-shadow: var(--sd-card); border-radius: 16px"><p style="margin: 0; font-size: 13px; font-weight: 500; color: var(--t636366)">New this week</p><p style="margin: 6px 0 0; font-size: 26px; font-weight: 700">23</p></div>
+      <div style="padding: 18px; background: var(--bFFF4E5); border-radius: 16px"><p style="margin: 0; font-size: 13px; font-weight: 600; color: var(--t8A3B00)">Waiting for a reply</p><p style="margin: 6px 0 0; font-size: 26px; font-weight: 700; color: var(--t8A3B00)">{{waiting}}</p></div>
+      <div style="padding: 18px; background: var(--bE8F6EC); border-radius: 16px"><p style="margin: 0; font-size: 13px; font-weight: 600; color: var(--t1B6B30)">Average reply time</p><p style="margin: 6px 0 0; font-size: 26px; font-weight: 700; color: var(--t1B6B30)">5 hours</p></div>
     </div>
 
     <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
@@ -51,32 +53,32 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
         </div>
         <sc-for list="{{items}}" as="f" hint-placeholder-count="5">
           <button onClick="{{f.pick}}" style="display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; background: {{f.bg}}; border: 2px solid {{f.line}}; border-radius: 14px; font: inherit; text-align: left; cursor: pointer">
-            <span style="display: flex; justify-content: space-between; gap: 8px; width: 100%"><span style="font-size: 13px; font-weight: 600; color: #636366">{{f.cat}} · {{f.date}}</span><span class="chip" style="background: {{f.sbg}}; color: {{f.sfg}}">{{f.status}}</span></span>
-            <span style="font-size: 14px; font-weight: 600; color: #1D1D1F">{{f.text}}</span>
-            <span style="font-size: 13px; color: #636366">{{f.who}}</span>
+            <span style="display: flex; justify-content: space-between; gap: 8px; width: 100%"><span style="font-size: 13px; font-weight: 600; color: var(--t636366)">{{f.cat}} · {{f.date}}</span><span class="chip" style="background: {{f.sbg}}; color: {{f.sfg}}">{{f.status}}</span></span>
+            <span style="font-size: 14px; font-weight: 600; color: var(--t1D1D1F)">{{f.text}}</span>
+            <span style="font-size: 13px; color: var(--t636366)">{{f.who}}</span>
           </button>
         </sc-for>
-        <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 16px; text-align: center; font-size: 14px; color: #636366">Nothing matches these filters.</p></sc-if>
+        <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 16px; text-align: center; font-size: 14px; color: var(--t636366)">Nothing matches these filters.</p></sc-if>
       </section>
 
       <section class="panel" style="flex: 1.3 1 400px">
         <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px">
           <div>
-            <p style="margin: 0; font-size: 13px; font-weight: 600; color: #4F46E5">{{cur.cat}} · sent to {{cur.team}}</p>
+            <p style="margin: 0; font-size: 13px; font-weight: 600; color: var(--t4F46E5)">{{cur.cat}} · sent to {{cur.team}}</p>
             <h2 style="margin: 4px 0 0; font-size: 20px; font-weight: 600">{{cur.text}}</h2>
-            <p style="margin: 4px 0 0; font-size: 13px; color: #636366">{{cur.who}} · {{cur.date}} · {{cur.ref}}</p>
+            <p style="margin: 4px 0 0; font-size: 13px; color: var(--t636366)">{{cur.who}} · {{cur.date}} · {{cur.ref}}</p>
           </div>
           <span class="chip" style="background: {{cur.sbg}}; color: {{cur.sfg}}">{{cur.status}}</span>
         </div>
-        <p style="margin: 0; padding: 12px 14px; background: #F6F6F9; border-radius: 12px; font-size: 14px; line-height: 1.5; color: #3A3A3C">{{cur.detail}}</p>
+        <p style="margin: 0; padding: 12px 14px; background: var(--bF6F6F9); border-radius: 12px; font-size: 14px; line-height: 1.5; color: var(--t3A3A3C)">{{cur.detail}}</p>
         <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Reply to the parent
-          <textarea rows="3" style="box-sizing: border-box; padding: 12px; border: 1px solid #D1D1D6; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 400; line-height: 1.5" value="{{cur.draft}}" onChange="{{noop}}"></textarea>
+          <textarea rows="3" style="box-sizing: border-box; padding: 12px; border: 1px solid var(--lD1D1D6); border-radius: 12px; font: inherit; font-size: 14px; font-weight: 400; line-height: 1.5" value="{{cur.draft}}" onChange="{{noop}}"></textarea>
         </label>
         <div style="display: flex; flex-wrap: wrap; gap: 8px">
-          <button onClick="{{markProgress}}" style="min-height: 44px; padding: 0 16px; background: #FFFFFF; color: #8A3B00; border: 1px solid #F5D9A8; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Reply · keep open</button>
-          <button onClick="{{resolve}}" style="min-height: 44px; padding: 0 16px; background: #1E7B34; color: #FFFFFF; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Reply and resolve</button>
+          <button onClick="{{markProgress}}" style="min-height: 44px; padding: 0 16px; background: var(--bFFFFFF); color: var(--t8A3B00); border: 1px solid var(--lF5D9A8); border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Reply · keep open</button>
+          <button onClick="{{resolve}}" style="min-height: 44px; padding: 0 16px; background: var(--b1E7B34); color: #FFFFFF; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Reply and resolve</button>
         </div>
-        <p style="margin: 0; font-size: 13px; color: #636366">The parent gets a notification and sees your reply under “Your feedback”.</p>
+        <p style="margin: 0; font-size: 13px; color: var(--t636366)">The parent gets a notification and sees your reply under “Your feedback”.</p>
       </section>
     </div>
   </main>
@@ -94,7 +96,7 @@ class Component extends DCLogic {
       ['Money'], ['Fees', 'AdminFees'], ['Fee setup', 'AFeeSetup'],
       ['Operations'], ['Students and families', 'AFamilies'], ['Meals', 'AMeals'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
       ['Settings'], ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
-    ].map(([label, f]) => ({ label, isHead: !f, isLink: !!f, href: f ? f + '.dc.html' : '', bg: label === active ? '#EEF0FF' : 'transparent', fg: label === active ? '#4F46E5' : '#3A3A3C', weight: label === active ? '600' : '500' }));
+    ].map(([label, f]) => ({ label, isHead: !f, isLink: !!f, href: f ? f + '.dc.html' : '', bg: label === active ? 'var(--bEEF0FF)' : 'transparent', fg: label === active ? 'var(--t4F46E5)' : 'var(--t3A3A3C)', weight: label === active ? '600' : '500' }));
     const teams = { 'Meals and canteen': 'kitchen team', 'Transport': 'transport desk', 'Teaching and classes': 'academic office', 'Fees and payments': 'accounts office', 'Safety and health': 'school office', 'This app': 'app provider’s support team', 'Something else': 'school office' };
     const base = [
       { ref: 'FB-2041', cat: 'Meals and canteen', date: 'Today', status: 'New', who: 'Nadia Rahman · mother of Aanya, IV-B', text: 'Allergy or food need', detail: 'Aanya is fine with eggs, but her brother Rayan in VII-A should not have peanuts. Please note this for both children.', draft: 'Thank you. We have added a no-peanut note for Rayan. The kitchen team will check it daily.' },
@@ -103,10 +105,10 @@ class Component extends DCLogic {
       { ref: 'FB-2017', cat: 'Meals and canteen', date: '10 Nov', status: 'Resolved', who: 'Nadia Rahman · mother of Aanya, IV-B', text: 'Lunch was cold on Monday', detail: 'Lunch was cold when it reached the class.', draft: 'Sorry about that. We now serve Class IV first, at 12:30 pm sharp.' },
       { ref: 'FB-2009', cat: 'This app', date: '2 Nov', status: 'New', who: 'Rumana Hasan · mother of Tahmid, IV-B', text: 'Please add a dark mode', detail: 'The app is bright at night.', draft: 'Thanks for the idea. We have shared it with the app team.' }
     ];
-    const look = { New: { sbg: '#EEF0FF', sfg: '#3730A3' }, 'In progress': { sbg: '#FFF4E5', sfg: '#8A3B00' }, Resolved: { sbg: '#E8F6EC', sfg: '#1B6B30' } };
+    const look = { New: { sbg: 'var(--bEEF0FF)', sfg: 'var(--t3730A3)' }, 'In progress': { sbg: 'var(--bFFF4E5)', sfg: 'var(--t8A3B00)' }, Resolved: { sbg: 'var(--bE8F6EC)', sfg: 'var(--t1B6B30)' } };
     const all = base.map((f) => { const status = this.state.st[f.ref] || f.status; return { ...f, status, team: teams[f.cat], ...look[status] }; });
     const items = all.filter((f) => (this.state.cat === 'All topics' || f.cat === this.state.cat) && (this.state.status === 'All' || f.status === this.state.status))
-      .map((f) => ({ ...f, bg: f.ref === this.state.sel ? '#F5F5FF' : '#FFFFFF', line: f.ref === this.state.sel ? '#4F46E5' : '#E5E5EA', pick: () => this.setState({ sel: f.ref }) }));
+      .map((f) => ({ ...f, bg: f.ref === this.state.sel ? 'var(--bF5F5FF)' : 'var(--bFFFFFF)', line: f.ref === this.state.sel ? 'var(--l4F46E5)' : 'var(--lE5E5EA)', pick: () => this.setState({ sel: f.ref }) }));
     const cur = all.find((f) => f.ref === this.state.sel) || all[0];
     const setSt = (v) => this.setState({ st: { ...this.state.st, [cur.ref]: v } });
     return {
