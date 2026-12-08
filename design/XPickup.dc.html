@@ -76,7 +76,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
       <div style="display: flex; justify-content: space-between; align-items: center"><p class="lbl">Approved to collect</p><a href="XSettings.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; font-weight: 600; color: var(--t4F46E5)">Add a person</a></div>
       <sc-for list="{{people}}" as="p" hint-placeholder-count="4">
         <div style="display: flex; align-items: center; gap: 12px; min-height: 58px; border-top: 1px solid var(--lF0F0F4)">
-          <span style="flex-shrink: 0; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; background: {{p.bg}}; color: {{p.fg}}; border-radius: 50%; font-size: 13px; font-weight: 600">{{p.ini}}</span>
+          <span aria-hidden="true" data-avatar="{{p.name}}" style="flex-shrink: 0; width: 38px; height: 38px; border-radius: 50%; background-color: var(--bF0F0F4)"></span>
           <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 600">{{p.name}}</span><span style="display: block; font-size: 13px; color: var(--t636366)">{{p.sub}}</span></span>
           <span style="padding: 4px 9px; background: {{p.sBg}}; color: {{p.sFg}}; border-radius: 20px; font-size: 13px; font-weight: 600">{{p.state}}</span>
         </div>

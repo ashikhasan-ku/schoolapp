@@ -60,6 +60,7 @@ Attendance comes from the school’s fingerprint or ID card scanners, so people 
 - About ten colours: indigo accent, red for urgent, green for done, neutrals. `tools/palette.py` points every colour token in `design/theme.css` at one of these.
 - Flat, full-width white sections with a sticky app bar instead of floating cards (`tools/flatten.py` marks them; the look is in `theme.css`).
 - Material Symbols (Rounded) icons, filled on the current tab. `tools/material_icons.py`.
+- Illustrated profile pictures that blink, instead of initials: `design/avatars/`, made by `tools/make_avatars.py`. Screens mark a picture with `data-avatar="Full Name"`; `prefs.js` fills it in. Offices use an icon.
 
 ## Going back to an earlier version
 

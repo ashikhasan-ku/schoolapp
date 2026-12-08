@@ -25,7 +25,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
       <p style="margin: 0; padding-top: 4px; font-size: 13px; color: var(--t636366)">Quiet hours from 4 pm.</p>
       <sc-for list="{{threads}}" as="m" hint-placeholder-count="4">
         <button data-sec="1" onClick="{{m.open}}" style="display: flex; gap: 12px; align-items: center; padding: 14px; background: var(--bFFFFFF); border: 0; box-shadow: var(--sd-card); border-radius: 18px; font: inherit; text-align: left; cursor: pointer">
-          <span aria-hidden="true" style="flex-shrink: 0; width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; background: {{m.bg}}; color: {{m.fg}}; border-radius: 50%; font-size: 15px; font-weight: 600">{{m.initial}}</span>
+          <span aria-hidden="true" data-avatar="{{m.name}}" style="flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%; background-color: var(--bF0F0F4)"></span>
           <span style="flex: 1; min-width: 0">
             <span style="display: flex; justify-content: space-between; gap: 8px"><span style="font-size: 15px; font-weight: 600; color: var(--t1D1D1F)">{{m.name}}</span><span style="font-size: 13px; color: var(--t636366)">{{m.time}}</span></span>
             <span style="display: block; font-size: 13px; font-weight: 400; color: {{m.fg}}">{{m.role}}</span>

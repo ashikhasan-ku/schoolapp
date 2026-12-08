@@ -38,6 +38,7 @@ def main():
     shutil.copy(DESIGN / "prefs.js", SITE / "prefs.js")
     shutil.copy(DESIGN / "theme.css", SITE / "theme.css")
     shutil.copytree(DESIGN / "photos", SITE / "photos")
+    shutil.copytree(DESIGN / "avatars", SITE / "avatars")
 
     screens = (TOOLS / "screens.js").read_text()
     phone = set(re.findall(r"\['(\w+)'", screens.split("admin:")[0]))

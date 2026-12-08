@@ -35,7 +35,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
 
     <sc-for list="{{threads}}" as="m" hint-placeholder-count="5">
       <a data-sec="1" href="{{m.href}}" style="display: flex; gap: 12px; align-items: center; padding: 12px 14px; background: var(--bFFFFFF); border: 0; box-shadow: var(--sd-card); border-radius: 18px; color: inherit; text-decoration: none">
-        <span aria-hidden="true" style="flex-shrink: 0; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: {{m.bg}}; color: {{m.fg}}; border-radius: 50%; font-size: 15px; font-weight: 600">{{m.initial}}</span>
+        <span aria-hidden="true" data-avatar="{{m.name}}" style="flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%; background-color: var(--bF0F0F4)"></span>
         <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
           <span style="display: flex; justify-content: space-between; gap: 8px">
             <span style="font-size: 15px; font-weight: 600">{{m.name}}</span>

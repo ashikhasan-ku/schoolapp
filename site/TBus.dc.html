@@ -26,7 +26,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
       <sc-for list="{{roles}}" as="c" hint-placeholder-count="2"><button onClick="{{c.pick}}" style="min-height: 36px; padding: 0 12px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid var(--lD1D1D6); border-radius: 18px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{c.label}}</button></sc-for>
     </div>
     <section data-sec="1" aria-label="Your profile" style="display: flex; align-items: center; gap: 12px; padding: 14px; background: var(--bFFFFFF); border: 0; box-shadow: var(--sd-card); border-radius: 18px">
-      <span aria-hidden="true" style="flex-shrink: 0; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: var(--bE8F6EC); color: var(--t1B6B30); border-radius: 50%; font-size: 15px; font-weight: 600">{{me.ini}}</span>
+      <span aria-hidden="true" data-avatar="{{me.name}}" style="flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%; background-color: var(--bF0F0F4)"></span>
       <span style="flex: 1; min-width: 0">
         <span style="display: block; font-size: 15px; font-weight: 600">{{me.name}}</span>
         <span style="display: block; font-size: 13px; color: var(--t636366)">{{me.role}} · staff mode · Sunnydale School</span>
@@ -62,7 +62,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
     </div>
     <sc-for list="{{kids}}" as="k" hint-placeholder-count="6">
       <div data-sec="1" style="display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 8px 12px; background: var(--bFFFFFF); border: 0; box-shadow: var(--sd-card); border-radius: 14px">
-        <span style="flex-shrink: 0; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; background: {{k.avBg}}; color: {{k.avFg}}; border-radius: 50%; font-size: 13px; font-weight: 600">{{k.ini}}</span>
+        <span aria-hidden="true" data-avatar="{{k.name}}" style="flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; background-color: var(--bF0F0F4); box-shadow: 0 0 0 2px var(--bFFFFFF), 0 0 0 4px {{k.avBg}}"></span>
         <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 600">{{k.name}}</span><span style="display: block; font-size: 13px; color: var(--t636366)">{{k.stop}}</span></span>
         <sc-if value="{{k.canAct}}" hint-placeholder-val="{{ true }}">
           <button onClick="{{k.act}}" style="min-height: 38px; padding: 0 12px; background: {{k.btnBg}}; color: {{k.btnFg}}; border: 1px solid var(--lD1D1D6); border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{k.btn}}</button>

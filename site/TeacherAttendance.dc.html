@@ -46,7 +46,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
       <sc-for list="{{students}}" as="s" hint-placeholder-count="12">
         <button onClick="{{s.toggle}}" aria-pressed="{{s.pressed}}" style="display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 6px 10px; background: {{s.bg}}; color: var(--t1D1D1F); border: 2px solid {{s.line}}; border-radius: 12px; font: inherit; text-align: left; cursor: pointer">
-          <span style="flex-shrink: 0; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: {{s.avBg}}; color: {{s.avFg}}; border-radius: 50%; font-size: 13px; font-weight: 600">{{s.ini}}</span>
+          <span aria-hidden="true" data-avatar="{{s.first}}" style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background-color: var(--bF0F0F4); box-shadow: 0 0 0 2px var(--bFFFFFF), 0 0 0 4px {{s.avBg}}"></span>
           <span style="min-width: 0">
             <span style="display: block; font-size: 13px; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{s.first}}</span>
             <span style="display: block; font-size: 13px; font-weight: 400; color: {{s.stFg}}">{{s.status}}</span>

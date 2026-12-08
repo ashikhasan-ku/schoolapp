@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" width="160" height="120" role="img" aria-label="Rice, dal and fish curry">
+<style>.s{animation:st 3s ease-in-out infinite;opacity:0}.s2{animation-delay:1s}.s3{animation-delay:2s}
+@keyframes st{0%{transform:translateY(6px);opacity:0}40%{opacity:.7}100%{transform:translateY(-14px);opacity:0}}
+@media (prefers-reduced-motion: reduce){.s{animation:none;opacity:.5}}</style>
+<rect width="160" height="120" fill="#F6EFE4"/>
+<path d="M0 86H160V120H0Z" fill="#E9DCC6"/>
+<g fill="none" stroke="#9CA3AF" stroke-width="3" stroke-linecap="round">
+<path class="s" d="M62 30q-5-7 0-14q5-7 0-14"/><path class="s s2" d="M80 28q-5-7 0-14q5-7 0-14"/><path class="s s3" d="M98 30q-5-7 0-14q5-7 0-14"/></g>
+<ellipse cx="80" cy="78" rx="62" ry="24" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+<ellipse cx="80" cy="76" rx="48" ry="17" fill="#F8FAFC"/>
+<ellipse cx="64" cy="72" rx="20" ry="10" fill="#FFFFFF" stroke="#E5E7EB"/>
+<g fill="#F3F4F6"><circle cx="58" cy="70" r="2"/><circle cx="64" cy="68" r="2"/><circle cx="70" cy="71" r="2"/><circle cx="62" cy="74" r="2"/></g>
+<ellipse cx="97" cy="70" rx="13" ry="7" fill="#EAB308"/><ellipse cx="97" cy="69" rx="10" ry="5" fill="#FACC15"/>
+<path d="M82 82C90 76 108 76 116 82C108 88 90 88 82 82Z" fill="#C2410C"/><path d="M90 82C96 79 104 79 110 82" stroke="#FDBA74" stroke-width="2" fill="none"/>
+<circle cx="52" cy="84" r="3" fill="#22C55E"/><circle cx="57" cy="86" r="2.5" fill="#16A34A"/>
+</svg>

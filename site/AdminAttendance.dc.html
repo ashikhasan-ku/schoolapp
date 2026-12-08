@@ -125,7 +125,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
             <sc-for list="{{students}}" as="s" hint-placeholder-count="16">
               <div class="tile" style="background: {{s.bg}}; border: 2px solid {{s.line}}">
                 <button onClick="{{s.toggle}}" aria-pressed="{{s.isAbs}}" style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 0; background: transparent; border: 0; font: inherit; text-align: left; cursor: pointer; color: var(--t1D1D1F)">
-                  <span class="av" style="background: {{s.avBg}}; color: {{s.avFg}}">{{s.ini}}</span>
+                  <span class="av" aria-hidden="true" data-avatar="{{s.name}}" style="flex-shrink: 0; border-radius: 50%; background-color: var(--bF0F0F4); box-shadow: 0 0 0 2px var(--bFFFFFF), 0 0 0 4px {{s.avBg}}"></span>
                   <span style="min-width: 0">
                     <span style="display: block; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{s.name}}</span>
                     <span style="display: block; font-size: 14px; font-weight: 600; color: {{s.stFg}}">Roll {{s.roll}} · {{s.status}}</span>

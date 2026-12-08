@@ -70,7 +70,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
         <p style="margin: 0; font-size: 15px; line-height: 1.5; color: var(--t636366)">{{t.p3}}</p>
         <sc-for list="{{found}}" as="c" hint-placeholder-count="2">
           <div style="display: flex; align-items: center; gap: 12px; padding: 14px; background: var(--bFFFFFF); border: 0; box-shadow: var(--sd-card); border-radius: 16px">
-            <span style="flex-shrink: 0; width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; background: {{c.bg}}; color: {{c.fg}}; border-radius: 50%; font-size: 15px; font-weight: 600">{{c.ini}}</span>
+            <span aria-hidden="true" data-avatar="{{c.name}}" style="flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%; background-color: var(--bF0F0F4)"></span>
             <span style="flex: 1"><span style="display: block; font-size: 15px; font-weight: 600">{{c.name}}</span><span style="display: block; font-size: 13px; color: var(--t636366)">{{c.sub}}</span></span>
             <svg aria-hidden="true" width="22" height="22" viewBox="0 -960 960 960" fill="var(--t1E7B34)"><path d="m378-332 363-363q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L399-267q-9 9-21 9t-21-9L175-449q-9-9-8.5-21.5T176-492q9-9 21.5-9t21.5 9l159 160Z"></path></svg>
           </div>

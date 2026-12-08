@@ -141,7 +141,24 @@
   };
 
   /* ---------- Toggles anywhere on a screen ---------- */
+  // Profile pictures: <span data-avatar="Full Name"> gets avatars/full-name.svg (see tools/make_avatars.py)
+  var AVATARS = ['aanya-rahman', 'abdul-karim', 'accounts-office', 'arif-karim', 'class-iv-b-updates', 'fahim-uddin', 'farhana-islam', 'farzana-ahmed', 'imran-hossain', 'ishrat-jahan', 'jamal-mia', 'karim-hossain', 'karim-rahman', 'labiba-sultana', 'mahir-chowdhury', 'maliha-akter', 'nadia-rahman', 'nafis-ahmed', 'nusrat-jahan', 'rafiq-hasan', 'rafsan-kabir', 'rayan-rahman', 'riya-das', 'rupa-akter', 'sadman-sakib', 'salma-begum', 'samira-islam', 'school-office', 'shahed-rahim', 'tahmid-hasan', 'tasnim-ahmed', 'tasnim-ara', 'transport-desk', 'unknown', 'zayan-ahmed'];
+  function paintAvatars() {
+    var els = document.querySelectorAll('[data-avatar]');
+    for (var i = 0; i < els.length; i++) {
+      var raw = els[i].getAttribute('data-avatar') || '';
+      if (raw.indexOf('{{') >= 0 || els[i].getAttribute('data-av-done') === raw) continue;
+      var name = raw.replace(/^(Ms|Mr|Mrs)\. /, '').split(' · ')[0];
+      var slug = name.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-+|-+$/g, '');
+      if (AVATARS.indexOf(slug) < 0) slug = 'unknown';
+      els[i].style.backgroundImage = 'url(avatars/' + slug + '.svg)';
+      els[i].style.backgroundSize = 'cover';
+      els[i].style.backgroundPosition = 'center';
+      els[i].setAttribute('data-av-done', raw);
+    }
+  }
   function paintToggles() {
+    paintAvatars();
     var a = document.querySelectorAll('[data-lang-toggle]');
     for (var i = 0; i < a.length; i++) { var want = lang === 'bn' ? 'English' : 'বাংলা'; if (a[i].textContent !== want) a[i].textContent = want; var al = lang === 'bn' ? 'Switch to English' : 'বাংলায় দেখুন'; if (a[i].getAttribute('aria-label') !== al) a[i].setAttribute('aria-label', al); }
     var s = document.querySelectorAll('[data-lang-set]');
@@ -175,7 +192,8 @@
         else if (m.addedNodes.length && !(m.target.closest && m.target.closest('[data-lang-toggle],[data-theme-label]'))) again = true;
       });
       if (again) { working = true; paintToggles(); working = false; if (PARENT && lang === 'bn') walk(document.body); }
-    }).observe(document.body, { subtree: true, childList: true, characterData: true });
+      if (muts.some(function (m) { return m.type === 'attributes'; })) paintAvatars();
+    }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['data-avatar'] });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

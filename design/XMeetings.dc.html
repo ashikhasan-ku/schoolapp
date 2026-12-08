@@ -32,7 +32,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
         <div style="display: flex; flex-direction: column; gap: 8px; margin-top: -4px">
           <sc-for list="{{teachers}}" as="t" hint-placeholder-count="2">
             <button onClick="{{t.pick}}" style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 12px; background: {{t.bg}}; border: 2px solid {{t.line}}; border-radius: 12px; font: inherit; text-align: left; cursor: pointer">
-              <span aria-hidden="true" style="width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; background: var(--bFDF2F8); color: var(--tBE185D); border-radius: 50%; font-weight: 600">{{t.initial}}</span>
+              <span aria-hidden="true" data-avatar="{{t.name}}" style="flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; background-color: var(--bF0F0F4)"></span>
               <span><span style="display: block; font-size: 15px; font-weight: 600; color: var(--t1D1D1F)">{{t.name}}</span><span style="display: block; font-size: 13px; color: var(--t636366)">{{t.role}}</span></span>
             </button>
           </sc-for>
