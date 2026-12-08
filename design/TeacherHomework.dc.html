@@ -18,25 +18,21 @@ body{margin:0}
 html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:normal}h1,h2,h3{}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:var(--l4F46E5)!important}
 </style>
 </helmet>
-<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--bF6F6F9); color: var(--t1D1D1F); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Hind Siliguri', 'Helvetica Neue', Arial, sans-serif">
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--bF6F6F9); color: var(--t1D1D1F); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Hind Siliguri', 'Helvetica Neue', Arial, sans-serif">
   <div data-flat="1" class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 22px 20px; display: flex; flex-direction: column; gap: 14px">
     <div data-bar="1"><h1 style="margin: 0; font-size: 18px; font-weight: 700">Post homework</h1></div>
 
-    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 400">Class
-      <select style="min-height: 46px; padding: 0 10px; background: var(--bFFFFFF); border: 1px solid var(--lD1D1D6); border-radius: 10px; font: inherit; font-size: 15px; font-weight: 400">
-        <option>Class IV, Section B</option>
-        <option>Class IV, Section A</option>
-        <option>Class V, Section A</option>
-      </select>
-    </label>
+    <div style="display: flex; flex-direction: column; gap: 6px; font-size: 15px">Class
+      <button type="button" class="sd-pick" aria-haspopup="dialog" onClick="{{openCls}}"><span>{{cls}}</span><svg aria-hidden="true" width="24" height="24" viewBox="0 -960 960 960" fill="var(--t636366)"><path d="M464-376 306-533q-2-2-3.5-4.76-1.5-2.77-1.5-5.92 0-6.32 4.13-10.82 4.12-4.5 10.87-4.5h328q6.75 0 10.88 4.64 4.12 4.63 4.12 10.81 0 1.55-5 10.55L496-376q-3 3-7.06 5t-8.94 2q-4.87 0-8.94-2-4.06-2-7.06-5Z"></path></svg></button>
+    </div>
 
     <label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 400">Homework
       <textarea rows="4" style="box-sizing: border-box; padding: 12px; background: var(--bFFFFFF); border: 1px solid var(--lD1D1D6); border-radius: 10px; font: inherit; font-size: 15px; font-weight: 400; line-height: 1.5">Maths textbook page 43, exercises 6 to 10.</textarea>
     </label>
 
-    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 400">Due date
-      <input value="Sunday, 22 November" style="min-height: 46px; box-sizing: border-box; padding: 0 12px; background: var(--bFFFFFF); border: 1px solid var(--lD1D1D6); border-radius: 10px; font: inherit; font-size: 15px; font-weight: 400">
-    </label>
+    <div style="display: flex; flex-direction: column; gap: 6px; font-size: 15px">Due date
+      <button type="button" class="sd-pick" aria-haspopup="dialog" onClick="{{openDue}}"><span>{{due}}</span><svg aria-hidden="true" width="22" height="22" viewBox="0 -960 960 960" fill="var(--t636366)"><path d="M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Zm300 230q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-188.5-11.5Q280-423 280-440t11.5-28.5Q303-480 320-480t28.5 11.5Q360-457 360-440t-11.5 28.5Q337-400 320-400t-28.5-11.5ZM640-400q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-188.5-11.5Q280-263 280-280t11.5-28.5Q303-320 320-320t28.5 11.5Q360-297 360-280t-11.5 28.5Q337-240 320-240t-28.5-11.5ZM640-240q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z"></path></svg></button>
+    </div>
 
     <button style="min-height: 46px; background: transparent; box-shadow: inset 0 0 0 1px var(--l4F46E5); color: var(--t4F46E5); border: 0; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Attach worksheet</button>
     <button onClick="{{post}}" style="min-height: 50px; background: var(--b4F46E5); color: #FFFFFF; border: 0; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{postLabel}}</button>
@@ -60,12 +56,34 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
       </a>
     </sc-for>
   </nav>
+  <sc-if value="{{sheetOpen}}" hint-placeholder-val="{{ false }}">
+    <div class="sd-sheet-bg">
+      <button type="button" class="sd-scrim" aria-label="Close" onClick="{{closeSheet}}"></button>
+      <div class="sd-sheet" role="dialog" aria-label="{{sheetTitle}}">
+        <div class="sd-grab"></div>
+        <h2>{{sheetTitle}}</h2>
+        <sc-for list="{{sheetOpts}}" as="o" hint-placeholder-count="4">
+          <button type="button" class="sd-opt" role="option" aria-selected="{{o.sel}}" onClick="{{o.pick}}"><span>{{o.v}}</span><svg aria-hidden="true" width="22" height="22" viewBox="0 -960 960 960" fill="{{o.chk}}"><path d="m378-332 363-363q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L399-267q-9 9-21 9t-21-9L175-449q-9-9-8.5-21.5T176-492q9-9 21.5-9t21.5 9l159 160Z"></path></svg></button>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-  state = { posted: false };
+  state = { posted: false, cls: 'Class IV, Section B', due: 'Sunday, 22 November', sheet: null };
   renderVals() {
+    const sheets = {
+      cls: { key: 'cls', title: 'Class', opts: ['Class IV, Section B', 'Class IV, Section A', 'Class V, Section A'], cur: this.state.cls },
+      due: { key: 'due', title: 'Due date', opts: ['Thursday, 19 November', 'Sunday, 22 November', 'Monday, 23 November', 'Tuesday, 24 November'], cur: this.state.due }
+    };
+    const sh = sheets[this.state.sheet];
+    const sheetVals = {
+      sheetOpen: !!sh, sheetTitle: sh ? sh.title : '',
+      sheetOpts: sh ? sh.opts.map((v) => ({ v, sel: v === sh.cur ? 'true' : 'false', chk: v === sh.cur ? 'var(--t4F46E5)' : 'transparent', pick: () => this.setState({ [sh.key]: v, sheet: null, ...(sh.extra || {}) }) })) : [],
+      closeSheet: () => this.setState({ sheet: null })
+    };
     const active = 'Homework';
     const tabs = [
       { label: 'Today', href: 'TeacherToday.dc.html', d: 'M220-180h150v-220q0-12.75 8.63-21.38Q387.25-430 400-430h160q12.75 0 21.38 8.62Q590-412.75 590-400v220h150v-390L480-765 220-570v390Zm-60 0v-390q0-14.25 6.38-27 6.37-12.75 17.62-21l260-195q15.68-12 35.84-12Q500-825 516-813l260 195q11.25 8.25 17.63 21 6.37 12.75 6.37 27v390q0 24.75-17.62 42.37Q764.75-120 740-120H560q-12.75 0-21.37-8.63Q530-137.25 530-150v-220H430v220q0 12.75-8.62 21.37Q412.75-120 400-120H220q-24.75 0-42.37-17.63Q160-155.25 160-180Zm320-293Z', df: 'M160-180v-390q0-14.25 6.38-27 6.37-12.75 17.62-21l260-195q15.68-12 35.84-12Q500-825 516-813l260 195q11.25 8.25 17.63 21 6.37 12.75 6.37 27v390q0 24.75-17.62 42.37Q764.75-120 740-120H590q-12.75 0-21.37-8.63Q560-137.25 560-150v-220q0-12.75-8.62-21.38Q542.75-400 530-400H430q-12.75 0-21.37 8.62Q400-382.75 400-370v220q0 12.75-8.62 21.37Q382.75-120 370-120H220q-24.75 0-42.37-17.63Q160-155.25 160-180Z' },
@@ -80,6 +98,8 @@ class Component extends DCLogic {
         { subject: 'Science', due: 'Thu 19 Nov', task: 'Draw and label the water cycle', by: 'School office', done: 12 },
         { subject: 'Bangla', due: 'today', task: 'Read pages 24 to 26 aloud', by: 'Ms. Sadia Noor', done: 38 }
       ].map((h) => ({ ...h, pct: Math.round(h.done / 42 * 100) })),
+      ...sheetVals, cls: this.state.cls, due: this.state.due,
+      openCls: () => this.setState({ sheet: 'cls' }), openDue: () => this.setState({ sheet: 'due' }),
       postLabel: this.state.posted ? 'Posted to parents' : 'Post homework',
       post: () => this.setState({ posted: true })
     };

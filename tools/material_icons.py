@@ -31,6 +31,7 @@ STATIC = {  # old inline path -> Material name
     'M3 7h18v12H3zM3 11h18M7 15h3': 'payments', 'M6 3h9l4 4v14H6zM9 12h7M9 16h7': 'description',
     'M12 5v14M5 12h14': 'add', 'M12 3l8 3v6c0 5-3.5 8-8 9c-4.5-1-8-4-8-9V6z': 'shield',
     'M11 18a7 7 0 1 0 0-14a7 7 0 0 0 0 14zM20 20l-4-4': 'search',
+    'M12 8v5M12 17h.01M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0': 'error',
 }
 WARN = 'M12 8v5M12 16v.5M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6A2 2 0 0 0 22 18L13.7 3.9a2 2'  # prefix match
 DYNAMIC = {
@@ -94,6 +95,8 @@ def process(path):
             return m.group(0)
         return f"d: '{mpath(name)}', df: '{mpath(name, True)}'"
     t = re.sub(r"\bd: '([^']+)'", dyn, t)
+    t = t.replace("icon: 'M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 1 0 1 6'", "icon: '" + mpath('sync') + "'")
+    t = re.sub(r"icon: 'M12 8v5M12 16v\.5M10\.3 3\.9[^']*'", "icon: '" + mpath('warning') + "'", t)
     # current tab shows the filled icon
     t = t.replace("].map((t) => ({ ...t, badge:", "].map((t) => ({ ...t, d: t.label === active ? t.df : t.d, badge:")
     if t != o:
@@ -103,5 +106,5 @@ def process(path):
 
 
 if __name__ == '__main__':
-    files = [f for f in sorted(glob.glob(str(DESIGN / '*.dc.html'))) if Path(f).name.startswith(('X', 'Parent', 'T'))]
+    files = [f for f in sorted(glob.glob(str(DESIGN / '*.dc.html'))) if Path(f).name.startswith(('X', 'Parent', 'T', 'A'))]
     print(sum(process(f) for f in files), 'screens updated')

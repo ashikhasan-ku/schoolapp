@@ -16,3 +16,27 @@ html[data-theme=dark] img{opacity:.92}
 .scroll[data-flat]>[data-sec]{margin-left:0!important;margin-right:0!important;border-radius:0!important;box-shadow:none!important;border-left:0!important;border-right:0!important;border-top:0!important;border-bottom:0!important;padding-left:16px!important;padding-right:16px!important;background:var(--bFFFFFF)!important}
 .scroll[data-flat]>[data-sec]+[data-sec]{margin-top:-7px!important}
 .scroll[data-flat] [data-sec] [data-sec]{box-shadow:none!important;border:1px solid var(--lE5E5EA)!important}
+/* Bottom sheet picker (phone). A tap row opens a list sliding up from the bottom */
+.sd-pick{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:50px;box-sizing:border-box;padding:0 12px 0 14px;background:var(--bFFFFFF);border:1px solid var(--lD1D1D6);border-radius:10px;font:inherit;font-size:15px;color:var(--t1D1D1F);text-align:left;cursor:pointer}
+.sd-sheet-bg{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(0,0,0,.36);animation:sd-fade .2s ease-out}
+.sd-scrim{position:absolute;inset:0;width:100%;height:100%;padding:0;background:transparent;border:0;cursor:pointer}
+.sd-sheet{position:relative;box-sizing:border-box;max-height:80%;overflow-y:auto;padding:8px 16px 28px;background:var(--bFFFFFF);border-radius:16px 16px 0 0;animation:sd-up .3s cubic-bezier(.2,.8,.2,1)}
+.sd-grab{width:36px;height:5px;margin:0 auto 12px;border-radius:3px;background:var(--bD1D1D6)}
+.sd-sheet h2{margin:0 0 6px;font-size:18px;font-weight:700}
+.sd-opt{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;padding:0;background:transparent;border:0;border-top:1px solid var(--lE5E5EA);font:inherit;font-size:15px;color:var(--t1D1D1F);text-align:left;cursor:pointer}
+@keyframes sd-up{from{transform:translateY(100%)}to{transform:none}}
+@keyframes sd-fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.sd-sheet-bg,.sd-sheet{animation:none}}
+/* Demo controls: hidden until the presenter taps the Demo chip (prefs.js) */
+html:not(.sd-demo-on) [data-demo]{display:none!important}
+.sd-demo-chip{position:fixed;left:8px;bottom:84px;z-index:40;min-height:36px;padding:0 12px;background:rgba(29,29,31,.72);color:#FFFFFF;border:0;border-radius:16px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font:600 12px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;cursor:pointer;opacity:.85}
+.sd-demo-chip[aria-pressed=true]{background:#4F46E5;opacity:1}
+/* Offline banner (prefs.js) */
+.sd-offline{position:fixed;left:0;right:0;top:0;z-index:50;padding:10px 16px;background:#3A3A3C;color:#FFFFFF;font:400 13px/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Hind Siliguri',sans-serif;text-align:center;transform:translateY(-100%);transition:transform .25s ease}
+.sd-offline.on{transform:none}
+@media (prefers-reduced-motion: reduce){.sd-offline{transition:none}}
+/* Admin: flat panels with a hairline instead of floating cards */
+html.sd-admin{--sd-card:0 0 0 1px var(--lE5E5EA)}
+html.sd-admin body{background:var(--bF6F6F9)}
+html.sd-admin .sd-demo-chip{top:auto;left:auto;bottom:16px;right:16px}
+html.sd-in-viewer .sd-demo-chip{display:none}

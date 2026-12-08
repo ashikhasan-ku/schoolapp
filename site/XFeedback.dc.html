@@ -22,7 +22,7 @@ select,textarea{box-sizing:border-box;border:1px solid var(--lD1D1D6);border-rad
 html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:normal}h1,h2,h3{}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:var(--l4F46E5)!important}
 </style>
 </helmet>
-<div style="width: 390px; height: 100vh; height: 100dvh; box-sizing: border-box; display: flex; flex-direction: column; background: var(--bF6F6F9); color: var(--t1D1D1F); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Hind Siliguri', 'Helvetica Neue', Arial, sans-serif">
+<div style="position: relative; width: 390px; height: 100vh; height: 100dvh; box-sizing: border-box; display: flex; flex-direction: column; background: var(--bF6F6F9); color: var(--t1D1D1F); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Hind Siliguri', 'Helvetica Neue', Arial, sans-serif">
   <div data-flat="1" class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 18px 18px 24px; display: flex; flex-direction: column; gap: 14px">
     <div data-bar="1" style="display: flex; align-items: center; gap: 8px">
       <a href="XServices.dc.html" aria-label="Back to services" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: -10px; color: var(--t1D1D1F)">
@@ -35,16 +35,14 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
 
     <sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
       <section data-sec="1" class="card" style="display: flex; flex-direction: column; gap: 14px; padding: 18px">
-        <label style="display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; flex-direction: column; gap: 8px">
           <span class="lbl">What is it about?</span>
-          <select onChange="{{setCat}}" style="min-height: 50px; padding: 0 12px">
-            <sc-for list="{{cats}}" as="c" hint-placeholder-count="7"><option value="{{c.v}}" selected="{{c.sel}}">{{c.v}}</option></sc-for>
-          </select>
-        </label>
-        <label style="display: flex; flex-direction: column; gap: 8px">
+          <button type="button" class="sd-pick" aria-haspopup="dialog" onClick="{{openCat}}"><span>{{catLabel}}</span><svg aria-hidden="true" width="24" height="24" viewBox="0 -960 960 960" fill="var(--t636366)"><path d="M464-376 306-533q-2-2-3.5-4.76-1.5-2.77-1.5-5.92 0-6.32 4.13-10.82 4.12-4.5 10.87-4.5h328q6.75 0 10.88 4.64 4.12 4.63 4.12 10.81 0 1.55-5 10.55L496-376q-3 3-7.06 5t-8.94 2q-4.87 0-8.94-2-4.06-2-7.06-5Z"></path></svg></button>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
           <span class="lbl">Which child?</span>
-          <select style="min-height: 50px; padding: 0 12px"><option>Aanya Rahman · IV-B</option><option>Rayan Rahman · VII-A</option><option>Both children</option></select>
-        </label>
+          <button type="button" class="sd-pick" aria-haspopup="dialog" onClick="{{openChild}}"><span>{{child}}</span><svg aria-hidden="true" width="24" height="24" viewBox="0 -960 960 960" fill="var(--t636366)"><path d="M464-376 306-533q-2-2-3.5-4.76-1.5-2.77-1.5-5.92 0-6.32 4.13-10.82 4.12-4.5 10.87-4.5h328q6.75 0 10.88 4.64 4.12 4.63 4.12 10.81 0 1.55-5 10.55L496-376q-3 3-7.06 5t-8.94 2q-4.87 0-8.94-2-4.06-2-7.06-5Z"></path></svg></button>
+        </div>
         <div style="display: flex; flex-direction: column; gap: 8px">
           <span class="lbl">Quick choices</span>
           <div style="display: flex; flex-wrap: wrap; gap: 8px">
@@ -96,11 +94,23 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
       </a>
     </sc-for>
   </nav>
+  <sc-if value="{{sheetOpen}}" hint-placeholder-val="{{ false }}">
+    <div class="sd-sheet-bg">
+      <button type="button" class="sd-scrim" aria-label="Close" onClick="{{closeSheet}}"></button>
+      <div class="sd-sheet" role="dialog" aria-label="{{sheetTitle}}">
+        <div class="sd-grab"></div>
+        <h2>{{sheetTitle}}</h2>
+        <sc-for list="{{sheetOpts}}" as="o" hint-placeholder-count="4">
+          <button type="button" class="sd-opt" role="option" aria-selected="{{o.sel}}" onClick="{{o.pick}}"><span>{{o.v}}</span><svg aria-hidden="true" width="22" height="22" viewBox="0 -960 960 960" fill="{{o.chk}}"><path d="m378-332 363-363q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L399-267q-9 9-21 9t-21-9L175-449q-9-9-8.5-21.5T176-492q9-9 21.5-9t21.5 9l159 160Z"></path></svg></button>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1200}}'>
 class Component extends DCLogic {
-  state = { cat: 'Meals and canteen', q: null, sent: false };
+  state = { cat: 'Meals and canteen', child: 'Aanya Rahman · IV-B', q: null, sent: false, sheet: null };
   renderVals() {
     const active = 'Services';
     const tabs = [
@@ -120,6 +130,17 @@ class Component extends DCLogic {
       'Something else': { team: 'school office', q: ['General question', 'Compliment'] }
     };
     const cat = this.state.cat;
+
+    const sheets = {
+      cat: { key: 'cat', title: 'What is it about?', opts: Object.keys(map), cur: this.state.cat, extra: { q: null } },
+      child: { key: 'child', title: 'Which child?', opts: ['Aanya Rahman · IV-B', 'Rayan Rahman · VII-A', 'Both children'], cur: this.state.child }
+    };
+    const sh = sheets[this.state.sheet];
+    const sheetVals = {
+      sheetOpen: !!sh, sheetTitle: sh ? sh.title : '',
+      sheetOpts: sh ? sh.opts.map((v) => ({ v, sel: v === sh.cur ? 'true' : 'false', chk: v === sh.cur ? 'var(--t4F46E5)' : 'transparent', pick: () => this.setState({ [sh.key]: v, sheet: null, ...(sh.extra || {}) }) })) : [],
+      closeSheet: () => this.setState({ sheet: null })
+    };
     const look = {
       Resolved: { bg: 'var(--bE8F6EC)', fg: 'var(--t1B6B30)' },
       'In progress': { bg: 'var(--bFFF4E5)', fg: 'var(--t8A3B00)' },
@@ -131,9 +152,9 @@ class Component extends DCLogic {
       { cat: 'This app', date: '2 Nov', status: 'Received', text: 'Please add a dark mode', hasReply: false }
     ].map((h) => ({ ...h, ...look[h.status] }));
     return {
-      tabs, history,
-      cats: Object.keys(map).map((v) => ({ v, sel: v === cat })),
-      setCat: (e) => this.setState({ cat: e.target.value, q: null }),
+      tabs, history, ...sheetVals,
+      catLabel: cat, child: this.state.child,
+      openCat: () => this.setState({ sheet: 'cat' }), openChild: () => this.setState({ sheet: 'child' }),
       quick: map[cat].q.map((t) => ({ t, bg: t === this.state.q ? 'var(--b1D1D1F)' : 'var(--bFFFFFF)', fg: t === this.state.q ? '#FFFFFF' : 'var(--t1D1D1F)', pick: () => this.setState({ q: t }) })),
       team: map[cat].team,
       notSent: !this.state.sent, sent: this.state.sent,

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Parent mode: Notifications</title>
+<link rel="stylesheet" href="./theme.css">
+<script src="./support.js"></script>
+<script src="./prefs.js"></script>
+<script src="./motion.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.scroll>*{flex-shrink:0}
+.lbl{margin:0;font-size: 15px;font-weight:600}
+.nrow{width:100%;display:flex;align-items:flex-start;gap:12px;padding:12px 16px;box-sizing:border-box;background:var(--bFFFFFF);border:0;border-top:1px solid var(--lE5E5EA);font:inherit;color:var(--t1D1D1F);text-align:left;text-decoration:none;cursor:pointer}
+.nrow:first-child{border-top:0}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:normal}h1,h2,h3{}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:var(--l4F46E5)!important}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--bF6F6F9); color: var(--t1D1D1F); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Hind Siliguri', 'Helvetica Neue', Arial, sans-serif">
+  <div data-flat="1" class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; display: flex; flex-direction: column">
+    <div data-bar="1">
+      <a href="XHome.dc.html" aria-label="Back to Home" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--t1D1D1F)"><svg aria-hidden="true" width="24" height="24" viewBox="0 -960 960 960" fill="currentColor"><path d="m274-450 227 227q9 9 9 21t-9 21q-9 9-21 9t-21-9L181-459q-5-5-7-10t-2-11q0-6 2-11t7-10l278-278q9-9 21-9t21 9q9 9 9 21t-9 21L274-510h496q13 0 21.5 8.5T800-480q0 13-8.5 21.5T770-450H274Z"></path></svg></a>
+      <h1 style="flex: 1; margin: 0; font-size: 18px; font-weight: 700">Notifications</h1>
+      <sc-if value="{{hasUnread}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{readAll}}" style="min-height: 44px; margin-right: -8px; padding: 0 8px; background: transparent; color: var(--t4F46E5); border: 0; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Mark all as read</button></sc-if>
+    </div>
+
+    <div role="tablist" aria-label="Show" style="display: flex; gap: 8px; padding: 12px 16px 4px">
+      <sc-for list="{{filters}}" as="f" hint-placeholder-count="2">
+        <button type="button" role="tab" aria-selected="{{f.on}}" onClick="{{f.pick}}" style="min-height: 36px; padding: 0 16px; background: {{f.bg}}; color: {{f.fg}}; border: 0; box-shadow: {{f.ring}}; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{f.label}}</button>
+      </sc-for>
+    </div>
+
+    <sc-if value="{{hasItems}}" hint-placeholder-val="{{ true }}">
+      <section data-sec="1" aria-label="Notifications" style="padding: 0">
+        <sc-for list="{{items}}" as="n" hint-placeholder-count="5">
+          <a class="nrow" href="{{n.href}}" onClick="{{n.open}}" style="background: {{n.bg}}">
+            <sc-if value="{{n.person}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" data-avatar="{{n.person}}" style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; background-color: var(--bF0F0F4)"></span></sc-if>
+            <sc-if value="{{n.noPerson}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="flex-shrink: 0; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: {{n.ibg}}; color: {{n.ifg}}"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor"><path d="{{n.d}}"></path></svg></span></sc-if>
+            <span style="flex: 1; min-width: 0">
+              <span style="display: block; font-size: 15px; font-weight: {{n.w}}">{{n.title}}</span>
+              <span style="display: block; font-size: 13px; color: var(--t636366)">{{n.sub}}</span>
+              <span style="display: block; margin-top: 2px; font-size: 13px; color: {{n.timeFg}}">{{n.time}}</span>
+            </span>
+            <span aria-hidden="true" style="flex-shrink: 0; width: 10px; height: 10px; margin-top: 6px; border-radius: 50%; background: {{n.dot}}"></span>
+          </a>
+        </sc-for>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 64px 32px; text-align: center">
+        <span style="display: flex; width: 64px; height: 64px; align-items: center; justify-content: center; border-radius: 50%; background: var(--bF0F0F4); color: var(--t636366)"><svg aria-hidden="true" width="32" height="32" viewBox="0 -960 960 960" fill="currentColor"><path d="M190-200q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h50v-304q0-84 49.5-150.5T420-798v-22q0-25 17.5-42.5T480-880q25 0 42.5 17.5T540-820v22q81 17 130.5 83.5T720-564v304h50q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm290-302Zm0 422q-33 0-56.5-23.5T400-160h160q0 33-23.5 56.5T480-80ZM300-260h360v-304q0-75-52.5-127.5T480-744q-75 0-127.5 52.5T300-564v304Z"></path></svg></span>
+        <p style="margin: 8px 0 0; font-size: 18px; font-weight: 700">You’re all caught up</p>
+        <p style="margin: 0; font-size: 15px; color: var(--t636366)">New updates from the school will show here.</p>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { filter: 'All', read: (() => { try { return JSON.parse(localStorage.getItem('sd-read') || '[]'); } catch (e) { return []; } })() };
+  renderVals() {
+    const all = [
+      { id: 'alert', href: 'XAlert.dc.html', title: 'School closed tomorrow', sub: 'Emergency alert from the Principal’s office', time: '4:10 pm', d: 'M92-120q-9 0-15.5-4T66-135q-4-7-4.5-14.5T66-165l388-670q5-8 11.5-11.5T480-850q8 0 14.5 3.5T506-835l388 670q5 8 4.5 15.5T894-135q-4 7-10.5 11t-15.5 4H92Zm52-60h672L480-760 144-180Zm361.5-65.5Q514-254 514-267t-8.5-21.5Q497-297 484-297t-21.5 8.5Q454-280 454-267t8.5 21.5Q471-237 484-237t21.5-8.5Zm0-111Q514-365 514-378v-164q0-13-8.5-21.5T484-572q-13 0-21.5 8.5T454-542v164q0 13 8.5 21.5T484-348q13 0 21.5-8.5ZM480-470Z', red: true, unread: true },
+      { id: 'pickup', href: 'XPickup.dc.html', person: 'Salma Begum', title: 'Aanya was picked up', sub: 'By Salma Begum at the main gate', time: '3:15 pm', unread: false },
+      { id: 'reply', href: 'XChat.dc.html', person: 'Farzana Ahmed', title: 'Ms. Farzana Ahmed replied', sub: 'Aanya did very well in today’s maths quiz.', time: '3:12 pm', unread: true },
+      { id: 'photos', href: 'XPhotos.dc.html', title: '6 new class photos', sub: 'Science fair practice · Class IV-B', time: '2:30 pm', d: 'm506-413-56-72q-5-6-12-5.5t-12 6.5l-63 83q-5 8-1.1 16 3.89 8 13.1 8h331q9.21 0 13.1-8 3.9-8-1.1-16l-97-131q-5-6-12-6t-12 6l-91 119ZM260-200q-24 0-42-18t-18-42v-560q0-24 18-42t42-18h560q24 0 42 18t18 42v560q0 24-18 42t-42 18H260Zm0-60h560v-560H260v560ZM140-80q-24 0-42-18t-18-42v-590q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v590h590q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32Q742.75-80 730-80H140Zm120-740v560-560Z', unread: true },
+      { id: 'fee', href: 'XPay.dc.html', title: 'November fee is due', sub: 'BDT 7,800 for Aanya · due 30 Nov', time: 'Yesterday', d: 'M540-420q-50 0-85-35t-35-85q0-50 35-85t85-35q50 0 85 35t35 85q0 50-35 85t-85 35ZM220-280q-24.75 0-42.37-17.63Q160-315.25 160-340v-400q0-24.75 17.63-42.38Q195.25-800 220-800h640q24.75 0 42.38 17.62Q920-764.75 920-740v400q0 24.75-17.62 42.37Q884.75-280 860-280H220Zm100-60h440q0-42 29-71t71-29v-200q-42 0-71-29t-29-71H320q0 42-29 71t-71 29v200q42 0 71 29t29 71Zm450 180H100q-24.75 0-42.37-17.63Q40-195.25 40-220v-430q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v430h670q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5ZM220-340v-400 400Z', unread: false },
+      { id: 'hw', href: 'XHomework.dc.html', title: '2 homework due Thursday', sub: 'Maths and science · Class IV-B', time: 'Yesterday', d: 'M248-300q53.57 0 104.28 12.5Q403-275 452-250v-427q-45-30-97.62-46.5Q301.76-740 248-740q-38 0-74.5 9.5T100-707v434q31-14 70.5-20.5T248-300Zm264 50q50-25 98-37.5T712-300q38 0 78.5 6t69.5 16v-429q-34-17-71.82-25-37.82-8-76.18-8-54 0-104.5 16.5T512-677v427Zm-44.5 77.5Q461-174 456-178q-47-29-99.85-45-52.84-16-108.15-16-36.54 0-71.77 9T106-208q-23.1 11-44.55-3Q40-225 40-251v-463q0-15 7-27.5T68-761q42-20 87.39-29.5 45.4-9.5 92.61-9.5 63 0 122.5 17T482-731q51-35 109.5-52T712-800q46.87 0 91.93 9.5Q849-781 891-761q14 7 21.5 19.5T920-714v463q0 27.89-22.5 42.45Q875-194 853-208q-34-14-69.23-22.5Q748.54-239 712-239q-54.27 0-106.14 16Q554-207 508-178q-5 4-11.5 5.5T482-171q-8 0-14.5-1.5ZM276-489Zm284-119q0-5.52 4.02-11.34 4.03-5.82 8.98-7.66 30-11 61.34-17 31.33-6 65.91-6 21.61 0 42.68 2.5T784-640q6 2 11 7.4 5 5.39 5 12.13 0 11.47-7.5 17.47-7.5 6-18.5 3-16.8-5-35.4-7.5Q720-610 700-610q-29 0-56 5.5T591-588q-14 5-22.5-.5T560-608Zm0 220q0-5.81 4.02-11.94 4.03-6.12 8.98-8.06 30-11 61.34-16.5 31.33-5.5 65.91-5.5 21.61 0 42.68 2.5T784-420q6 2 11 7.4 5 5.39 5 12.13 0 11.47-7.5 17.47-7.5 6-18.5 3-16.8-5-35.4-7.5Q720-390 700-390q-29 0-56 5t-53 16q-14 5-22.5 0t-8.5-19Zm0-110q0-5.52 4.02-11.34 4.03-5.82 8.98-7.66 30-11 61.34-17 31.33-6 65.91-6 21.61 0 42.68 2.5T784-530q6 2 11 7.4 5 5.39 5 12.13 0 11.47-7.5 17.47-7.5 6-18.5 3-16.8-5-35.4-7.5Q720-500 700-500q-29 0-56 5.5T591-478q-14 5-22.5-.5T560-498Z', unread: false },
+      { id: 'notice', href: 'ParentNotices.dc.html', title: 'Exam routine published', sub: 'Half-yearly exams begin on 22 November', time: 'Yesterday', d: 'M850-450h-90q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h90q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5ZM677-274q8-10 19.83-12 11.82-2 22.17 6l73 54q10 8 12 19.83 2 11.82-6 22.17-8 10-19.83 12-11.82 2-22.17-6l-73-54q-10-8-12-19.83-2-11.82 6-22.17Zm115-460-70 53q-10.35 8-22.17 6Q688-677 680-687q-8-10-6-22t12-20l70-53q10.35-8 22.17-6Q790-786 798-776q8 10 6 22t-12 20ZM210-360h-70q-24.75 0-42.37-17.63Q80-395.25 80-420v-120q0-24.75 17.63-42.38Q115.25-600 140-600h180l155-93q15-9 30-.06 15 8.93 15 26.06v374q0 17.13-15 26.06-15 8.94-30-.06l-155-93h-50v130q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37v-130Zm250 14v-268l-124 74H140v120h196l124 74Zm100 0v-268q27 24 43.5 58.5T620-480q0 41-16.5 75.5T560-346ZM300-480Z', unread: false }
+    ];
+    const read = this.state.read;
+    const mark = (ids) => {
+      const next = Array.from(new Set(read.concat(ids)));
+      try { localStorage.setItem('sd-read', JSON.stringify(next)); } catch (e) {}
+      this.setState({ read: next });
+    };
+    const list = all.map((n) => {
+      const unread = n.unread && read.indexOf(n.id) < 0;
+      return {
+        ...n, unread, person: n.person || '', noPerson: !n.person, w: unread ? 600 : 400,
+        bg: unread ? 'var(--bF5F5FF)' : 'var(--bFFFFFF)', dot: unread ? 'var(--b4F46E5)' : 'transparent',
+        timeFg: unread ? 'var(--t4F46E5)' : 'var(--t636366)',
+        ibg: n.red ? 'var(--bFFEFEE)' : 'var(--bF0F0F4)', ifg: n.red ? 'var(--tD70015)' : 'var(--t636366)',
+        open: () => mark([n.id])
+      };
+    });
+    const unreadCount = list.filter((n) => n.unread).length;
+    const items = this.state.filter === 'Unread' ? list.filter((n) => n.unread) : list;
+    return {
+      items, hasItems: items.length > 0, empty: items.length === 0, hasUnread: unreadCount > 0,
+      readAll: () => mark(all.map((n) => n.id)),
+      filters: ['All', 'Unread'].map((label) => {
+        const on = label === this.state.filter;
+        const text = label === 'Unread' && unreadCount ? 'Unread · ' + unreadCount : label;
+        return { label: text, on: on ? 'true' : 'false', bg: on ? 'var(--b1D1D1F)' : 'var(--bFFFFFF)', fg: on ? '#FFFFFF' : 'var(--t1D1D1F)', ring: on ? 'none' : 'inset 0 0 0 1px var(--lD1D1D6)', pick: () => this.setState({ filter: label }) };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

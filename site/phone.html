@@ -50,6 +50,7 @@ html[data-theme=dark] .home-ind{background:#F5F5F7}
   <div class="tabs"><a id="t-parent" href="phone.html?app=parent&s=XLogin">Parent mode</a><a id="t-teacher" href="phone.html?app=teacher&s=TLogin">Staff mode</a></div>
   <div class="prefs">
     <b>Appearance</b><div class="seg2"><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></div>
+    <b>Demo controls</b><div class="seg2"><button type="button" data-demo-set="0">Hidden</button><button type="button" data-demo-set="1">Shown</button></div>
     <b>Language (parent screens)</b><div class="seg2"><button type="button" data-lang-set="en">English</button><button type="button" data-lang-set="bn">বাংলা</button></div>
   </div>
   <h1 id="title"></h1>
@@ -86,8 +87,12 @@ f.src = s + '.dc.html';
 // Fit the phone to any screen: scale down on short or narrow windows
 function fit() { const m = document.querySelector('main'); const k = Math.min(1, (m.clientHeight - 32) / 912, (m.clientWidth - 32) / 414); document.getElementById('device').style.transform = 'scale(' + k + ')'; }
 addEventListener('resize', fit); fit();
+function paintDemo() { var on = false; try { on = localStorage.getItem('sd-demo') === '1'; } catch (e) {} document.querySelectorAll('[data-demo-set]').forEach(function (b) { b.setAttribute('aria-pressed', (b.dataset.demoSet === '1') === on ? 'true' : 'false'); }); }
+paintDemo();
 // Apply theme and language changes to the phone screen straight away
 document.addEventListener('click', function (e) {
+  var dm = e.target.closest('[data-demo-set]');
+  if (dm) { var v = dm.dataset.demoSet === '1'; try { localStorage.setItem('sd-demo', v ? '1' : '0'); if (f.contentWindow.sdSetDemo) f.contentWindow.sdSetDemo(v); } catch (err) {} paintDemo(); return; }
   var b = e.target.closest('[data-theme-set],[data-lang-set]'); if (!b) return;
   try { var w = f.contentWindow; if (b.dataset.themeSet && w.sdSetTheme) w.sdSetTheme(b.dataset.themeSet); if (b.dataset.langSet && w.sdSetLang) w.sdSetLang(b.dataset.langSet); } catch (err) {}
 });

@@ -26,9 +26,8 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
     <a href="XPay.dc.html" aria-label="Back to pay fees" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: -10px; color: var(--t1D1D1F)">
       <svg aria-hidden="true" width="22" height="22" viewBox="0 -960 960 960" fill="currentColor"><path d="m274-450 227 227q9 9 9 21t-9 21q-9 9-21 9t-21-9L181-459q-5-5-7-10t-2-11q0-6 2-11t7-10l278-278q9-9 21-9t21 9q9 9 9 21t-9 21L274-510h496q13 0 21.5 8.5T800-480q0 13-8.5 21.5T770-450H274Z"></path></svg>
     </a>
-    <p style="margin: 0; font-size: 13px; font-weight: 400; color: var(--t636366)">Tap to preview both results</p>
   </div>
-  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px; background: var(--bEDEDF2); border-radius: 14px">
+  <div data-demo="1" aria-label="Preview result" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px; background: var(--bEDEDF2); border-radius: 14px">
     <sc-for list="{{states}}" as="s" hint-placeholder-count="2">
       <button onClick="{{s.pick}}" style="min-height: 42px; background: {{s.bg}}; color: var(--t1D1D1F); border: 0; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{s.label}}</button>
     </sc-for>

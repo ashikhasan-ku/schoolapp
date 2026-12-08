@@ -61,6 +61,12 @@ Attendance comes from the school’s fingerprint or ID card scanners, so people 
 - Flat, full-width white sections with a sticky app bar instead of floating cards (`tools/flatten.py` marks them; the look is in `theme.css`).
 - Material Symbols (Rounded) icons, filled on the current tab. `tools/material_icons.py`.
 - Illustrated profile pictures that blink, instead of initials: `design/avatars/`, made by `tools/make_avatars.py`. Screens mark a picture with `data-avatar="Full Name"`; `prefs.js` fills it in. Offices use an icon.
+- Notifications inbox (`XNotifications`) behind the bell; read state is kept in the browser (`sd-read`) and the bell count follows it.
+- Bottom-sheet pickers replace dropdowns on phone forms (`.sd-sheet` in `theme.css`).
+- Demo-only controls (trip stage, payment result, staff bus role, admin gate scan) carry `data-demo` and stay hidden until the presenter taps the Demo chip, or sets "Demo controls" in the phone viewer.
+- An offline banner appears when the device loses its connection.
+- Bangla covers parent screens in full sentences (`tools/bn_more.json` is merged into `prefs.js`); a line that can't be fully translated stays in English rather than mixing languages.
+- Admin: flat panels with a hairline, smaller corners, Material icons in the menu.
 
 ## Going back to an earlier version
 

@@ -25,9 +25,9 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
       <a href="XChat.dc.html" aria-label="New message" style="width: 44px; height: 44px; margin-right: -8px; display: flex; align-items: center; justify-content: center; color: var(--t1D1D1F)"><svg aria-hidden="true" width="24" height="24" viewBox="0 -960 960 960" fill="currentColor"><path d="M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h333q15 0 22.5 9.32t7.5 20.5q0 11.18-7.68 20.68-7.69 9.5-22.32 9.5H180v600h600v-336q0-15 9.32-22.5t20.5-7.5q11.18 0 20.68 7.5T840-516v336q0 24-18 42t-42 18H180Zm300-360Zm-120 90v-115q0-12.44 5-23.72T378-548l364-364q9-9 20-13t22-4q11 0 22.32 4.5Q817.63-920 827-911l83 84q8.61 8.96 13.3 19.78 4.7 10.83 4.7 22.02 0 11.2-4.5 22.7T910-742L548-378q-8 8-19.28 13-11.28 5-23.72 5H390q-12.75 0-21.37-8.63Q360-377.25 360-390Zm508-395-84-84 84 84ZM420-420h85l253-253-43-42-43-42-252 251v86Zm295-295-43-42 43 42 43 42-43-42Z"></path></svg></a>
     </div>
 
-    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 4px; background: var(--bEDEDF2); border-radius: 16px">
+    <div role="tablist" aria-label="Show" style="display: flex; gap: 8px; padding-top: 12px">
       <sc-for list="{{tabsTop}}" as="t" hint-placeholder-count="3">
-        <button onClick="{{t.pick}}" style="min-height: 42px; background: {{t.bg}}; color: var(--t1D1D1F); border: 0; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{t.label}}</button>
+        <button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="min-height: 36px; padding: 0 16px; background: {{t.bg}}; color: {{t.fg}}; border: 0; box-shadow: {{t.ring}}; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{t.label}}</button>
       </sc-for>
     </div>
     <p style="margin: 0; font-size: 13px; color: var(--t636366)">Teachers reply 8 am – 4 pm on school days.</p>
@@ -83,7 +83,9 @@ class Component extends DCLogic {
     ];
     const tabsTop = ['All', 'Teachers', 'School'].map((label) => ({
       label,
-      bg: label === this.state.tab ? 'var(--bFFFFFF)' : 'transparent',
+      on: label === this.state.tab ? 'true' : 'false',
+      bg: label === this.state.tab ? 'var(--b1D1D1F)' : 'var(--bFFFFFF)', fg: label === this.state.tab ? '#FFFFFF' : 'var(--t1D1D1F)',
+      ring: label === this.state.tab ? 'none' : 'inset 0 0 0 1px var(--lD1D1D6)',
       pick: () => this.setState({ tab: label })
     }));
     const shown = (this.state.tab === 'All' ? all : all.filter((m) => m.type === this.state.tab))
