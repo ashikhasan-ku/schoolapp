@@ -24,6 +24,10 @@
   if (PARENT && lang === 'bn') root.setAttribute('lang', 'bn');
 
   var DICT = {
+    'Today': 'আজ', 'Arrived': 'এসেছে', 'School closed tomorrow': 'আগামীকাল স্কুল বন্ধ', 'Science fair trip': 'বিজ্ঞান মেলার ভ্রমণ',
+    '6 class photos': 'ক্লাসের ৬টি ছবি', '2 homework due': '২টি বাড়ির কাজ বাকি', '1 homework due': '১টি বাড়ির কাজ বাকি', 'Maths and science · Thursday': 'গণিত ও বিজ্ঞান · বৃহস্পতিবার',
+    'English · Wednesday': 'ইংরেজি · বুধবার', 'Science fair practice · 2:30 pm': 'বিজ্ঞান মেলার অনুশীলন · দুপুর ২:৩০', 'Your answer needed · by 17 Nov': 'আপনার উত্তর দরকার · ১৭ নভেম্বরের মধ্যে',
+    'November fee · due 30 Nov': 'নভেম্বরের ফি · শেষ তারিখ ৩০ নভেম্বর',
     'Home': 'হোম', 'Messages': 'বার্তা', 'Calendar': 'ক্যালেন্ডার', 'Fees': 'ফি', 'Services': 'সেবা',
     'Read': 'পড়ুন', 'Today at school': 'আজ স্কুলে', 'Gate scan': 'গেটে স্ক্যান', 'Homework': 'বাড়ির কাজ', 'Picked up': 'নেওয়া হয়েছে', 'Bus home': 'বাসে বাড়ি',
     'Today’s lunch': 'আজকের দুপুরের খাবার', 'Sunday’s lunch': 'রবিবারের দুপুরের খাবার', 'Rice, dal and fish curry': 'ভাত, ডাল ও মাছের তরকারি', 'Snack: Fruit cup': 'নাশতা: ফলের কাপ',
@@ -75,7 +79,7 @@
   var DAYS = { Monday: 'সোমবার', Tuesday: 'মঙ্গলবার', Wednesday: 'বুধবার', Thursday: 'বৃহস্পতিবার', Friday: 'শুক্রবার', Saturday: 'শনিবার', Sunday: 'রবিবার' };
   var RULES = [
     [/^Good morning, (.+)$/, 'শুভ সকাল, $1'], [/^Good afternoon, (.+)$/, 'শুভ অপরাহ্ন, $1'], [/^Good evening, (.+)$/, 'শুভ সন্ধ্যা, $1'],
-    [/^(\w+) was picked up by (.+)$/, '$2 $1-কে নিয়ে গেছেন'], [/^Picked up safely at (.+)$/, '$1-এ নিরাপদে নেওয়া হয়েছে'], [/^On Bus (\d+), home at (.+)$/, 'বাস $1-এ, বাড়ি পৌঁছাবে $2'],
+    [/^(\w+) was picked up by (.+)$/, '$2 $1-কে নিয়ে গেছেন'], [/^Picked up by (\w+) at (.+)$/, '$2-এ $1 নিয়ে গেছেন'], [/^Picked up safely at (.+)$/, '$1-এ নিরাপদে নেওয়া হয়েছে'], [/^On Bus (\d+), home at (.+)$/, 'বাস $1-এ, বাড়ি পৌঁছাবে $2'],
     [/^Today for (.+)$/, 'আজ $1-এর জন্য'], [/^(\d+) due$/, '$1টি বাকি'], [/^(\d+) of (\d+) done$/, '$2টির মধ্যে $1টি শেষ'], [/^Posted by the school office$/, 'পোস্ট করেছে স্কুল অফিস'],
     [/^Posted by (.+)$/, 'পোস্ট করেছেন $1'], [/^Pay (BDT [\d,]+) by card$/, 'কার্ডে $1 দিন'], [/^Pay (BDT [\d,]+) by internet banking$/, 'ইন্টারনেট ব্যাংকিংয়ে $1 দিন'],
     [/^Pay (BDT [\d,]+)$/, '$1 দিন'], [/^No service called “(.+)”$/, '“$1” নামে কোনো সেবা নেই'], [/^Salma, (.+)$/, 'সালমা, $1'], [/^Left (.+)$/, 'ছেড়েছে $1'], [/^Stop (\d) · (.+)$/, 'স্টপ $1 · $2'], [/^Your stop · (.+)$/, 'আপনার স্টপ · $1']

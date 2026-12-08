@@ -12,23 +12,23 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&amp;family=Hind+Siliguri:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
 .scroll>*{flex-shrink:0}
 .bn{font-family:'Hind Siliguri',sans-serif}
-html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:var(--l4F46E5)!important}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:normal}h1,h2,h3{}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:var(--l4F46E5)!important}
 </style>
 </helmet>
-<div style="width: 390px; height: 100vh; height: 100dvh; box-sizing: border-box; display: flex; flex-direction: column; background: var(--bF6F6F9); color: var(--t1D1D1F); font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
+<div style="width: 390px; height: 100vh; height: 100dvh; box-sizing: border-box; display: flex; flex-direction: column; background: var(--bF6F6F9); color: var(--t1D1D1F); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Hind Siliguri', 'Helvetica Neue', Arial, sans-serif">
   <header style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: var(--bFFFFFF); border-bottom: 1px solid var(--lE5E5EA)">
     <a href="XMessages.dc.html" aria-label="Back to messages" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--t1D1D1F); border-radius: 12px">
-      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 -960 960 960" fill="currentColor"><path d="m274-450 227 227q9 9 9 21t-9 21q-9 9-21 9t-21-9L181-459q-5-5-7-10t-2-11q0-6 2-11t7-10l278-278q9-9 21-9t21 9q9 9 9 21t-9 21L274-510h496q13 0 21.5 8.5T800-480q0 13-8.5 21.5T770-450H274Z"></path></svg>
     </a>
     <span aria-hidden="true" style="width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; background: var(--bEEF0FF); color: var(--t4F46E5); border-radius: 50%; font-weight: 600">F</span>
     <div style="flex: 1; min-width: 0">
-      <p style="margin: 0; font-size: 16px; font-weight: 600">Ms. Farzana Ahmed</p>
-      <p style="margin: 1px 0 0; font-size: 13px; color: var(--t1E7B34); font-weight: 500">Class teacher · Replies 8 am–4 pm</p>
+      <p style="margin: 0; font-size: 15px; font-weight: 600">Ms. Farzana Ahmed</p>
+      <p style="margin: 1px 0 0; font-size: 13px; color: var(--t1E7B34); font-weight: 400">Class teacher · Replies 8 am–4 pm</p>
     </div>
   </header>
 
@@ -36,27 +36,27 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
 
     <div style="align-self: flex-start; max-width: 82%; display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; background: var(--bFFFFFF); border: 0; box-shadow: var(--sd-card); border-radius: 18px 18px 18px 6px">
       <sc-if value="{{showBn}}" hint-placeholder-val="{{ false }}">
-        <p class="bn" style="margin: 0; font-size: 16px; line-height: 1.55">আজকের গণিত কুইজে আনিয়া খুব ভালো করেছে। এই সপ্তাহে বাসায় ভগ্নাংশ অনুশীলনে তাকে একটু সাহায্য করবেন।</p>
+        <p class="bn" style="margin: 0; font-size: 15px; line-height: 1.55">আজকের গণিত কুইজে আনিয়া খুব ভালো করেছে। এই সপ্তাহে বাসায় ভগ্নাংশ অনুশীলনে তাকে একটু সাহায্য করবেন।</p>
       </sc-if>
       <sc-if value="{{showEn}}" hint-placeholder-val="{{ true }}">
         <p style="margin: 0; font-size: 15px; line-height: 1.5">Aanya did very well in today’s maths quiz. Please help her practise fractions at home this week.</p>
       </sc-if>
       <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
-        <button onClick="{{toggleLang}}" style="min-height: 40px; padding: 0 10px; background: var(--bEEF0FF); color: var(--t4F46E5); border: 0; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{langLabel}}</button>
+        <button onClick="{{toggleLang}}" style="min-height: 40px; padding: 0 10px; background: transparent; box-shadow: inset 0 0 0 1px var(--l4F46E5); color: var(--t4F46E5); border: 0; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{langLabel}}</button>
         <span style="font-size: 13px; color: var(--t636366)">3:12 pm</span>
       </div>
     </div>
 
     <div style="align-self: flex-end; max-width: 82%; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--b4F46E5); color: #FFFFFF; border-radius: 18px 18px 6px 18px">
       <span aria-hidden="true" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: var(--bFFFFFF); color: var(--t4F46E5); border-radius: 50%">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"></path></svg>
+        <svg width="14" height="14" viewBox="0 -960 960 960" fill="currentColor"><path d="M320-258v-450q0-14 9-22t21-8q4 0 8 1t8 3l354 226q7 5 10.5 11t3.5 14q0 8-3.5 14T720-458L366-232q-4 2-8 3t-8 1q-12 0-21-8t-9-22Zm60-225Zm0 171 269-171-269-171v342Z"></path></svg>
       </span>
       <span aria-hidden="true" style="display: flex; align-items: center; gap: 3px">
         <sc-for list="{{wave}}" as="h" hint-placeholder-count="16">
           <span style="width: 3px; height: {{h}}px; background: var(--bD1D1D6); border-radius: 2px"></span>
         </sc-for>
       </span>
-      <span style="font-size: 13px; font-weight: 500">Voice · 0:18</span>
+      <span style="font-size: 13px; font-weight: 400">Voice · 0:18</span>
     </div>
 
     <div style="align-self: flex-start; max-width: 82%; padding: 12px 14px; background: var(--bFFFFFF); border: 0; box-shadow: var(--sd-card); border-radius: 18px 18px 18px 6px">
@@ -80,14 +80,14 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
     </div>
     <div style="display: flex; align-items: center; gap: 8px">
       <button aria-label="Attach a photo or file" style="width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; background: var(--bF6F6F9); color: var(--t636366); border: 0; border-radius: 14px; cursor: pointer">
-        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 7l-6.5 6.5a2 2 0 0 0 3 3L18 10a4 4 0 0 0-6-6l-6.5 6.5a6 6 0 0 0 9 9L20 14"></path></svg>
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 -960 960 960" fill="currentColor"><path d="M728-326q0 103-72.18 174.5-72.17 71.5-175 71.5Q378-80 305.5-151.5T233-326v-380q0-72.5 51.5-123.25T408-880q72 0 123.5 50.75T583-706v360q0 42-30 72t-72.5 30q-42.5 0-72.5-29.67-30-29.68-30-72.33v-340q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v340q0 17 12.5 29.5t30.64 12.5q18.14 0 30-12.5T523-346v-360q0-48-33.5-81t-81.71-33q-48.21 0-81.5 33.06T293-706v380q0 78 54.97 132T481-140q77.92 0 132.46-54Q668-248 668-326v-360q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v360Z"></path></svg>
       </button>
       <label style="flex: 1; display: flex">
         <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Message</span>
         <input placeholder="Type a message" style="flex: 1; min-width: 0; min-height: 46px; box-sizing: border-box; padding: 0 14px; background: var(--bF6F6F9); border: 0; box-shadow: var(--sd-card); border-radius: 14px; font: inherit; font-size: 15px">
       </label>
       <button aria-label="Hold to record a voice message" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; background: var(--b4F46E5); color: #FFFFFF; border: 0; border-radius: 50%; cursor: pointer">
-        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 -960 960 960" fill="currentColor"><path d="M408-453.92q-29-30.91-29-75.08v-251q0-41.67 29.44-70.83Q437.88-880 479.94-880t71.56 29.17Q581-821.67 581-780v251q0 44.17-29 75.08Q523-423 480-423t-72-30.92ZM480-651Zm-30 501v-106q-96-11-166.5-77.5T202-498q-2-12.85 6.59-21.93 8.6-9.07 21.5-9.07 12.91 0 21.41 9t10.5 22q12 81 74.71 132.5Q399.42-314 479.65-314q81.35 0 143.85-51.5T698-498q2-13 10.68-22 8.67-9 21.5-9 12.82 0 21.32 9.07 8.5 9.08 6.5 21.93-11 97-81 164t-167 78v106q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37Zm59.5-346.5Q521-510 521-529v-251q0-17-11.79-28.5T480-820q-17.42 0-29.21 11.5T439-780v251q0 19 11.5 32.5T480-483q18 0 29.5-13.5Z"></path></svg>
       </button>
     </div>
   </div>

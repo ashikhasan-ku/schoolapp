@@ -17,7 +17,7 @@
       var e = els[i];
       if (e.offsetHeight < 40) continue;
       var cs = getComputedStyle(e);
-      if (cs.boxShadow.indexOf('0.5px') >= 0 || e.classList.contains('card') || e.classList.contains('panel')) out.push(e);
+      if (cs.boxShadow.indexOf('0.5px') >= 0 || e.hasAttribute('data-sec') || e.classList.contains('card') || e.classList.contains('panel')) out.push(e);
     }
     return out;
   }

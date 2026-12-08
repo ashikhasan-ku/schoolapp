@@ -11,71 +11,68 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&amp;family=Hind+Siliguri:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
 .scroll>*{flex-shrink:0}
-html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:var(--l4F46E5)!important}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:normal}h1,h2,h3{}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:var(--l4F46E5)!important}
 </style>
 </helmet>
-<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--bF6F6F9); color: var(--t1D1D1F); font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
-  <div class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 22px 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--bF6F6F9); color: var(--t1D1D1F); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Hind Siliguri', 'Helvetica Neue', Arial, sans-serif">
+  <div data-flat="1" class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 22px 18px; display: flex; flex-direction: column; gap: 12px">
+    <div data-bar="1"><div style="min-width: 0"><h1 style="margin: 0; font-size: 18px; font-weight: 700">Route 4 · home trip</h1><p style="margin: 0; font-size: 13px; color: var(--t636366)">Bus DHA-11-2045 · with {{partner}}</p></div></div>
     <div style="display: flex; flex-wrap: wrap; gap: 6px">
       <sc-for list="{{roles}}" as="c" hint-placeholder-count="2"><button onClick="{{c.pick}}" style="min-height: 36px; padding: 0 12px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid var(--lD1D1D6); border-radius: 18px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{c.label}}</button></sc-for>
     </div>
-    <section aria-label="Your profile" style="display: flex; align-items: center; gap: 12px; padding: 14px; background: var(--bFFFFFF); border: 0; box-shadow: var(--sd-card); border-radius: 18px">
+    <section data-sec="1" aria-label="Your profile" style="display: flex; align-items: center; gap: 12px; padding: 14px; background: var(--bFFFFFF); border: 0; box-shadow: var(--sd-card); border-radius: 18px">
       <span aria-hidden="true" style="flex-shrink: 0; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: var(--bE8F6EC); color: var(--t1B6B30); border-radius: 50%; font-size: 15px; font-weight: 600">{{me.ini}}</span>
       <span style="flex: 1; min-width: 0">
-        <span style="display: block; font-size: 16px; font-weight: 600">{{me.name}}</span>
+        <span style="display: block; font-size: 15px; font-weight: 600">{{me.name}}</span>
         <span style="display: block; font-size: 13px; color: var(--t636366)">{{me.role}} · staff mode · Sunnydale School</span>
       </span>
-      <a href="TLogin.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; background: var(--bEEF0FF); color: var(--t4F46E5); border-radius: 22px; font-size: 13px; font-weight: 600; text-decoration: none">Switch mode</a>
+      <a href="TLogin.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; background: transparent; box-shadow: inset 0 0 0 1px var(--l4F46E5); color: var(--t4F46E5); border-radius: 22px; font-size: 13px; font-weight: 600; text-decoration: none">Switch mode</a>
     </section>
-    <div>
-      <h1 style="margin: 0; font-size: 28px; font-weight: 700">Route 4 · home trip</h1>
-      <p style="margin: 2px 0 0; font-size: 13px; color: var(--t636366)">Bus DHA-11-2045 · with {{partner}}</p>
-    </div>
-    <div style="display: flex; flex-direction: column; gap: 0; padding: 4px 14px; background: var(--bFFFFFF); border: 0; box-shadow: var(--sd-card); border-radius: 16px">
-      <p style="margin: 8px 0 2px; font-size: 13px; font-weight: 600; color: var(--t636366)">Today’s trips · Mon 16 Nov</p>
+    <div data-sec="1" style="display: flex; flex-direction: column; gap: 0; padding: 4px 14px; background: var(--bFFFFFF); border: 0; box-shadow: var(--sd-card); border-radius: 16px">
+      <p style="margin: 8px 0 2px; font-size: 13px; font-weight: 400; color: var(--t636366)">Today’s trips · Mon 16 Nov</p>
       <div style="display: flex; justify-content: space-between; gap: 8px; min-height: 40px; align-items: center; border-bottom: 1px solid var(--lF0F0F4); font-size: 13px"><span><b>Morning</b> · plan 7:00</span><span style="font-weight: 600; color: var(--tA34700)">7:06–7:52 · 6 min late</span></div>
       <div style="display: flex; justify-content: space-between; gap: 8px; min-height: 40px; align-items: center; font-size: 13px"><span><b>Home</b> · plan 3:05</span><span style="font-weight: 600; color: {{homeFg}}">{{homeLine}}</span></div>
     </div>
 
     <section style="display: flex; flex-direction: column; gap: 10px; padding: 16px; background: {{tripBg}}; color: #FFFFFF; border-radius: 18px">
-      <p style="margin: 0; font-size: 13px; font-weight: 600; color: {{tripSub}}">{{tripState}}</p>
-      <p style="margin: 0; font-size: 20px; font-weight: 600">{{tripHead}}</p>
+      <p style="margin: 0; font-size: 13px; font-weight: 400; color: {{tripSub}}">{{tripState}}</p>
+      <p style="margin: 0; font-size: 18px; font-weight: 700">{{tripHead}}</p>
       <sc-if value="{{isDriver}}" hint-placeholder-val="{{ true }}">
-        <button onClick="{{tripBtn}}" style="min-height: 50px; background: var(--bFFFFFF); color: var(--t1D1D1F); border: 0; border-radius: 12px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{tripLabel}}</button>
+        <button onClick="{{tripBtn}}" style="min-height: 50px; background: var(--bFFFFFF); color: var(--t1D1D1F); border: 0; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{tripLabel}}</button>
         <sc-if value="{{canDelay}}" hint-placeholder-val="{{ true }}">
-          <button onClick="{{delayBtn}}" style="min-height: 44px; background: transparent; color: #FFFFFF; border: 1px solid var(--l9FC6FF); border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{delayLabel}}</button>
+          <button onClick="{{delayBtn}}" style="min-height: 44px; background: transparent; color: #FFFFFF; border: 1px solid var(--l9FC6FF); border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{delayLabel}}</button>
         </sc-if>
         <sc-if value="{{delayed}}" hint-placeholder-val="{{ false }}">
           <p style="margin: 0; font-size: 13px; line-height: 1.45; color: var(--tEEF0FF)">Delay reported: heavy traffic on Gulshan Avenue, about 10 minutes. Parents on Route 4 and the transport office were told.</p>
         </sc-if>
       </sc-if>
       <sc-if value="{{isAtt}}" hint-placeholder-val="{{ false }}">
-        <p style="margin: 0; font-size: 13px; line-height: 1.45; color: var(--tEEF0FF)">The driver starts the trip. Live location goes to parents and the transport manager.</p>
+        <p style="margin: 0; font-size: 13px; line-height: 1.45; color: var(--tEEF0FF)">Live location is on.</p>
       </sc-if>
     </section>
 
     <div style="display: flex; justify-content: space-between; align-items: center">
-      <p style="margin: 0; font-size: 16px; font-weight: 600">Students · {{onCount}} of {{riding}} on board</p>
+      <p style="margin: 0; font-size: 15px; font-weight: 600">Students · {{onCount}} of {{riding}} on board</p>
       <span style="font-size: 13px; color: var(--t636366)">{{hint}}</span>
     </div>
     <sc-for list="{{kids}}" as="k" hint-placeholder-count="6">
-      <div style="display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 8px 12px; background: var(--bFFFFFF); border: 0; box-shadow: var(--sd-card); border-radius: 14px">
+      <div data-sec="1" style="display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 8px 12px; background: var(--bFFFFFF); border: 0; box-shadow: var(--sd-card); border-radius: 14px">
         <span style="flex-shrink: 0; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; background: {{k.avBg}}; color: {{k.avFg}}; border-radius: 50%; font-size: 13px; font-weight: 600">{{k.ini}}</span>
-        <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 14px; font-weight: 600">{{k.name}}</span><span style="display: block; font-size: 13px; color: var(--t636366)">{{k.stop}}</span></span>
+        <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 600">{{k.name}}</span><span style="display: block; font-size: 13px; color: var(--t636366)">{{k.stop}}</span></span>
         <sc-if value="{{k.canAct}}" hint-placeholder-val="{{ true }}">
-          <button onClick="{{k.act}}" style="min-height: 38px; padding: 0 12px; background: {{k.btnBg}}; color: {{k.btnFg}}; border: 1px solid var(--lD1D1D6); border-radius: 10px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{k.btn}}</button>
+          <button onClick="{{k.act}}" style="min-height: 38px; padding: 0 12px; background: {{k.btnBg}}; color: {{k.btnFg}}; border: 1px solid var(--lD1D1D6); border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{k.btn}}</button>
         </sc-if>
         <sc-if value="{{k.readOnly}}" hint-placeholder-val="{{ false }}">
-          <span style="font-size: 13px; font-weight: 600; color: {{k.stFg}}">{{k.status}}</span>
+          <span style="font-size: 13px; font-weight: 400; color: {{k.stFg}}">{{k.status}}</span>
         </sc-if>
       </div>
     </sc-for>
-    <a href="tel:+8800000000000" style="display: flex; align-items: center; justify-content: center; min-height: 48px; background: var(--bFFFFFF); color: var(--tD70015); border: 1px solid var(--lF7C5C1); border-radius: 14px; font-size: 14px; font-weight: 600; text-decoration: none">Call the transport office</a>
-    <p style="margin: 0; font-size: 13px; line-height: 1.5; color: var(--t636366)">Each drop-off tells the parent at once. A student not on board when the bus leaves alerts the transport manager.</p>
+    <a data-sec="1" href="tel:+8800000000000" style="display: flex; align-items: center; justify-content: center; min-height: 48px; background: var(--bFFFFFF); color: var(--tD70015); border: 1px solid var(--lF7C5C1); border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none">Call the transport office</a>
+    <p style="margin: 0; font-size: 13px; line-height: 1.5; color: var(--t636366)">Parents get an alert at each drop-off.</p>
   </div>
 </div>
 </x-dc>

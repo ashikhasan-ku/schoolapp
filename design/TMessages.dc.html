@@ -11,28 +11,25 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&amp;family=Hind+Siliguri:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
 .scroll>*{flex-shrink:0}
-html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:var(--l4F46E5)!important}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:normal}h1,h2,h3{}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:var(--l4F46E5)!important}
 </style>
 </helmet>
-<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--bF6F6F9); color: var(--t1D1D1F); font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--bF6F6F9); color: var(--t1D1D1F); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Hind Siliguri', 'Helvetica Neue', Arial, sans-serif">
   <sc-if value="{{isList}}" hint-placeholder-val="{{ true }}">
-    <div class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 22px 18px; display: flex; flex-direction: column; gap: 12px">
-      <h1 style="margin: 0; font-size: 28px; font-weight: 700">Parent messages</h1>
-      <div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; background: var(--bE8F6EC); border-radius: 14px">
-        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--t1E7B34)" stroke-width="1.8" stroke-linecap="round"><path d="M12 7v5l3 3M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0"></path></svg>
-        <p style="margin: 0; font-size: 13px; line-height: 1.45; color: var(--t1B6B30)">Quiet hours start at 4 pm. Messages after that wait until morning, and parents are told when you will reply.</p>
-      </div>
+    <div data-flat="1" class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 22px 18px; display: flex; flex-direction: column; gap: 12px">
+      <div data-bar="1"><h1 style="margin: 0; font-size: 18px; font-weight: 700">Parent messages</h1></div>
+      <p style="margin: 0; padding-top: 4px; font-size: 13px; color: var(--t636366)">Quiet hours from 4 pm.</p>
       <sc-for list="{{threads}}" as="m" hint-placeholder-count="4">
-        <button onClick="{{m.open}}" style="display: flex; gap: 12px; align-items: center; padding: 14px; background: var(--bFFFFFF); border: 0; box-shadow: var(--sd-card); border-radius: 18px; font: inherit; text-align: left; cursor: pointer">
-          <span aria-hidden="true" style="flex-shrink: 0; width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; background: {{m.bg}}; color: {{m.fg}}; border-radius: 50%; font-size: 16px; font-weight: 600">{{m.initial}}</span>
+        <button data-sec="1" onClick="{{m.open}}" style="display: flex; gap: 12px; align-items: center; padding: 14px; background: var(--bFFFFFF); border: 0; box-shadow: var(--sd-card); border-radius: 18px; font: inherit; text-align: left; cursor: pointer">
+          <span aria-hidden="true" style="flex-shrink: 0; width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; background: {{m.bg}}; color: {{m.fg}}; border-radius: 50%; font-size: 15px; font-weight: 600">{{m.initial}}</span>
           <span style="flex: 1; min-width: 0">
             <span style="display: flex; justify-content: space-between; gap: 8px"><span style="font-size: 15px; font-weight: 600; color: var(--t1D1D1F)">{{m.name}}</span><span style="font-size: 13px; color: var(--t636366)">{{m.time}}</span></span>
-            <span style="display: block; font-size: 13px; font-weight: 500; color: {{m.fg}}">{{m.role}}</span>
-            <span style="display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 14px; color: var(--t636366)">{{m.preview}}</span>
+            <span style="display: block; font-size: 13px; font-weight: 400; color: {{m.fg}}">{{m.role}}</span>
+            <span style="display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 15px; color: var(--t636366)">{{m.preview}}</span>
           </span>
           <sc-if value="{{m.unread}}" hint-placeholder-val="{{ false }}"><span style="flex-shrink: 0; width: 10px; height: 10px; background: var(--b4F46E5); border-radius: 50%"></span></sc-if>
         </button>
@@ -43,10 +40,10 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
   <sc-if value="{{isThread}}" hint-placeholder-val="{{ false }}">
     <header style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: var(--bFFFFFF); border-bottom: 1px solid var(--lE5E5EA)">
       <button onClick="{{back}}" aria-label="Back to messages" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: transparent; border: 0; color: var(--t1D1D1F); cursor: pointer">
-        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 -960 960 960" fill="currentColor"><path d="m274-450 227 227q9 9 9 21t-9 21q-9 9-21 9t-21-9L181-459q-5-5-7-10t-2-11q0-6 2-11t7-10l278-278q9-9 21-9t21 9q9 9 9 21t-9 21L274-510h496q13 0 21.5 8.5T800-480q0 13-8.5 21.5T770-450H274Z"></path></svg>
       </button>
       <div style="flex: 1">
-        <p style="margin: 0; font-size: 16px; font-weight: 600">Nadia Rahman</p>
+        <p style="margin: 0; font-size: 15px; font-weight: 600">Nadia Rahman</p>
         <p style="margin: 1px 0 0; font-size: 13px; color: var(--t636366)">Mother of Aanya · IV-B</p>
       </div>
     </header>
@@ -55,13 +52,13 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
         <p style="margin: 0; font-size: 15px; line-height: 1.5">Aanya did very well in today’s maths quiz. Please help her practise fractions at home this week.</p>
         <p style="margin: 6px 0 0; font-size: 13px; color: var(--tE0E7FF); text-align: right">3:12 pm · Seen</p>
       </div>
-      <div style="align-self: flex-start; max-width: 82%; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; padding: 10px 14px; background: var(--bFFFFFF); border: 0; box-shadow: var(--sd-card); border-radius: 18px 18px 18px 6px">
+      <div data-sec="1" style="align-self: flex-start; max-width: 82%; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; padding: 10px 14px; background: var(--bFFFFFF); border: 0; box-shadow: var(--sd-card); border-radius: 18px 18px 18px 6px">
         <div style="display: flex; align-items: center; gap: 10px">
-          <span aria-hidden="true" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: var(--b4F46E5); color: #FFFFFF; border-radius: 50%"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"></path></svg></span>
+          <span aria-hidden="true" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: var(--b4F46E5); color: #FFFFFF; border-radius: 50%"><svg width="14" height="14" viewBox="0 -960 960 960" fill="currentColor"><path d="M320-258v-450q0-14 9-22t21-8q4 0 8 1t8 3l354 226q7 5 10.5 11t3.5 14q0 8-3.5 14T720-458L366-232q-4 2-8 3t-8 1q-12 0-21-8t-9-22Zm60-225Zm0 171 269-171-269-171v342Z"></path></svg></span>
           <span aria-hidden="true" style="display: flex; align-items: center; gap: 3px">
             <sc-for list="{{wave}}" as="h" hint-placeholder-count="12"><span style="width: 3px; height: {{h}}px; background: var(--bAEAEB2); border-radius: 2px"></span></sc-for>
           </span>
-          <span style="font-size: 13px; font-weight: 500; color: var(--t636366)">0:18</span>
+          <span style="font-size: 13px; font-weight: 400; color: var(--t636366)">0:18</span>
         </div>
         <p style="margin: 0; padding-top: 8px; border-top: 1px solid var(--lF0F0F4); font-size: 13px; line-height: 1.45; color: var(--t3A3A3C)"><b>Voice to text:</b> Thank you, madam. Can you send some practice sheets?</p>
       </div>
@@ -84,7 +81,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
           <input placeholder="Type a reply" style="flex: 1; min-width: 0; min-height: 46px; box-sizing: border-box; padding: 0 14px; background: var(--bF6F6F9); border: 0; box-shadow: var(--sd-card); border-radius: 14px; font: inherit; font-size: 15px">
         </label>
         <button aria-label="Record a voice reply" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: var(--b4F46E5); color: #FFFFFF; border: 0; border-radius: 50%; cursor: pointer">
-          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 -960 960 960" fill="currentColor"><path d="M408-453.92q-29-30.91-29-75.08v-251q0-41.67 29.44-70.83Q437.88-880 479.94-880t71.56 29.17Q581-821.67 581-780v251q0 44.17-29 75.08Q523-423 480-423t-72-30.92ZM480-651Zm-30 501v-106q-96-11-166.5-77.5T202-498q-2-12.85 6.59-21.93 8.6-9.07 21.5-9.07 12.91 0 21.41 9t10.5 22q12 81 74.71 132.5Q399.42-314 479.65-314q81.35 0 143.85-51.5T698-498q2-13 10.68-22 8.67-9 21.5-9 12.82 0 21.32 9.07 8.5 9.08 6.5 21.93-11 97-81 164t-167 78v106q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37Zm59.5-346.5Q521-510 521-529v-251q0-17-11.79-28.5T480-820q-17.42 0-29.21 11.5T439-780v251q0 19 11.5 32.5T480-483q18 0 29.5-13.5Z"></path></svg>
         </button>
       </div>
     </div>
@@ -92,8 +89,8 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
 
   <nav aria-label="Main" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 8px 6px 12px; background: var(--sd-bar); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-top: 0.5px solid var(--sd-bar-line)">
     <sc-for list="{{tabs}}" as="tab" hint-placeholder-count="4">
-      <a href="{{tab.href}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 52px; color: {{tab.color}}; font-size: 13px; font-weight: 500; text-decoration: none">
-        <span style="position: relative; display: flex"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{tab.d}}"></path></svg><sc-if value="{{tab.hasBadge}}" hint-placeholder-val="{{ false }}"><span class="tbadge" style="position: absolute; top: -6px; left: 13px; min-width: 18px; height: 18px; box-sizing: border-box; padding: 0 5px; display: flex; align-items: center; justify-content: center; background: #FF3B30; color: #FFFFFF; border-radius: 9px; box-shadow: 0 0 0 2px var(--bFFFFFF); font-size: 11px; font-weight: 700; line-height: 1">{{tab.badge}}</span></sc-if></span>
+      <a href="{{tab.href}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 52px; color: {{tab.color}}; font-size: 13px; font-weight: 600; text-decoration: none">
+        <span style="position: relative; display: flex"><svg aria-hidden="true" width="22" height="22" viewBox="0 -960 960 960" fill="currentColor"><path d="{{tab.d}}"></path></svg><sc-if value="{{tab.hasBadge}}" hint-placeholder-val="{{ false }}"><span class="tbadge" style="position: absolute; top: -6px; left: 13px; min-width: 18px; height: 18px; box-sizing: border-box; padding: 0 5px; display: flex; align-items: center; justify-content: center; background: #FF3B30; color: #FFFFFF; border-radius: 9px; box-shadow: 0 0 0 2px var(--bFFFFFF); font-size: 13px; font-weight: 600; line-height: 1">{{tab.badge}}</span></sc-if></span>
         {{tab.label}}
       </a>
     </sc-for>
@@ -106,17 +103,17 @@ class Component extends DCLogic {
   renderVals() {
     const active = 'Messages';
     const tabs = [
-      { label: 'Today', href: 'TeacherToday.dc.html', d: 'M3 11l9-8 9 8M5 10v10h14V10' },
-      { label: 'Attendance', href: 'TeacherAttendance.dc.html', d: 'M4 5h16v14H4zM8 12l3 3 5-6' },
-      { label: 'Messages', href: 'TMessages.dc.html', d: 'M4 5h16v11H9l-5 4z' },
-      { label: 'Homework', href: 'TeacherHomework.dc.html', d: 'M6 3h9l4 4v14H6zM9 12h7M9 16h7' }
-    ].map((t) => ({ ...t, badge: {"Messages": "2"}[t.label] || '', hasBadge: !!{"Messages": "2"}[t.label], color: t.label === active ? 'var(--t4F46E5)' : 'var(--t636366)' }));
+      { label: 'Today', href: 'TeacherToday.dc.html', d: 'M220-180h150v-220q0-12.75 8.63-21.38Q387.25-430 400-430h160q12.75 0 21.38 8.62Q590-412.75 590-400v220h150v-390L480-765 220-570v390Zm-60 0v-390q0-14.25 6.38-27 6.37-12.75 17.62-21l260-195q15.68-12 35.84-12Q500-825 516-813l260 195q11.25 8.25 17.63 21 6.37 12.75 6.37 27v390q0 24.75-17.62 42.37Q764.75-120 740-120H560q-12.75 0-21.37-8.63Q530-137.25 530-150v-220H430v220q0 12.75-8.62 21.37Q412.75-120 400-120H220q-24.75 0-42.37-17.63Q160-155.25 160-180Zm320-293Z', df: 'M160-180v-390q0-14.25 6.38-27 6.37-12.75 17.62-21l260-195q15.68-12 35.84-12Q500-825 516-813l260 195q11.25 8.25 17.63 21 6.37 12.75 6.37 27v390q0 24.75-17.62 42.37Q764.75-120 740-120H590q-12.75 0-21.37-8.63Q560-137.25 560-150v-220q0-12.75-8.62-21.38Q542.75-400 530-400H430q-12.75 0-21.37 8.62Q400-382.75 400-370v220q0 12.75-8.62 21.37Q382.75-120 370-120H220q-24.75 0-42.37-17.63Q160-155.25 160-180Z' },
+      { label: 'Attendance', href: 'TeacherAttendance.dc.html', d: 'M132-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h696q24 0 42 18t18 42v600q0 24-18 42t-42 18H132Zm0-60h696v-600H132v600Zm228-100q17 0 28.5-11.5T400-320q0-17-11.5-28.5T360-360H240q-17 0-28.5 11.5T200-320q0 17 11.5 28.5T240-280h120Zm222-193-29-29q-12-12-28-11.5T497-501q-11 12-11.5 28t11.5 28l64 64q9 9 21 9t21-9l149-149q12-12 12-28t-12-28q-12-12-28.5-12T695-586L582-473Zm-222 33q17 0 28.5-11.5T400-480q0-17-11.5-28.5T360-520H240q-17 0-28.5 11.5T200-480q0 17 11.5 28.5T240-440h120Zm0-160q17 0 28.5-11.5T400-640q0-17-11.5-28.5T360-680H240q-17 0-28.5 11.5T200-640q0 17 11.5 28.5T240-600h120ZM132-180v-600 600Z', df: 'M132-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h696q24 0 42 18t18 42v600q0 24-18 42t-42 18H132Zm228-160q17 0 28.5-11.5T400-320q0-17-11.5-28.5T360-360H240q-17 0-28.5 11.5T200-320q0 17 11.5 28.5T240-280h120Zm222-193-29-29q-12-12-28-11.5T497-501q-11 12-11.5 28t11.5 28l64 64q9 9 21 9t21-9l149-149q12-12 12-28t-12-28q-12-12-28.5-12T695-586L582-473Zm-222 33q17 0 28.5-11.5T400-480q0-17-11.5-28.5T360-520H240q-17 0-28.5 11.5T200-480q0 17 11.5 28.5T240-440h120Zm0-160q17 0 28.5-11.5T400-640q0-17-11.5-28.5T360-680H240q-17 0-28.5 11.5T200-640q0 17 11.5 28.5T240-600h120Z' },
+      { label: 'Messages', href: 'TMessages.dc.html', d: 'M240-240 131-131q-14 14-32.5 6.34Q80-132.31 80-152v-668q0-24 18-42t42-18h680q24 0 42 18t18 42v520q0 24-18 42t-42 18H240Zm-26-60h606v-520H140v600l74-80Zm-74 0v-520 520Zm130-99h253q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H270q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5Zm0-130h420q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H270q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5Zm0-130h420q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H270q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5Z', df: 'M240-240 131-131q-14 14-32.5 6.34Q80-132.31 80-152v-668q0-24 18-42t42-18h680q24 0 42 18t18 42v520q0 24-18 42t-42 18H240Zm30-159h253q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H270q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5Zm0-130h420q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H270q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5Zm0-130h420q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H270q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5Z' },
+      { label: 'Homework', href: 'TeacherHomework.dc.html', d: 'M180-120q-24.75 0-42.37-17.63Q120-155.25 120-180v-600q0-24.75 17.63-42.38Q155.25-840 180-840h205q5-35 32-57.5t63-22.5q36 0 63 22.5t32 57.5h205q24.75 0 42.38 17.62Q840-804.75 840-780v600q0 24.75-17.62 42.37Q804.75-120 780-120H180Zm0-60h600v-600H180v600Zm130-100h213q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H310q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5Zm0-170h340q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H310q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5Zm0-170h340q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H310q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5Zm194.5-187.5Q515-818 515-832t-10.5-24.5Q494-867 480-867t-24.5 10.5Q445-846 445-832t10.5 24.5Q466-797 480-797t24.5-10.5ZM180-180v-600 600Z', df: 'M180-120q-24.75 0-42.37-17.63Q120-155.25 120-180v-600q0-24.75 17.63-42.38Q155.25-840 180-840h205q5-35 32-57.5t63-22.5q36 0 63 22.5t32 57.5h205q24.75 0 42.38 17.62Q840-804.75 840-780v600q0 24.75-17.62 42.37Q804.75-120 780-120H180Zm130-160h213q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H310q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5Zm0-170h340q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H310q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5Zm0-170h340q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H310q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5Zm194.5-187.5Q515-818 515-832t-10.5-24.5Q494-867 480-867t-24.5 10.5Q445-846 445-832t10.5 24.5Q466-797 480-797t24.5-10.5Z' }
+    ].map((t) => ({ ...t, d: t.label === active ? t.df : t.d, badge: {"Messages": "2"}[t.label] || '', hasBadge: !!{"Messages": "2"}[t.label], color: t.label === active ? 'var(--t4F46E5)' : 'var(--t636366)' }));
     const open = () => this.setState({ open: true });
     const threads = [
-      { name: 'Nadia Rahman', role: 'Mother of Aanya · IV-B', initial: 'N', bg: 'var(--bEEF0FF)', fg: 'var(--t4F46E5)', preview: 'Voice message · 0:18', time: '6:05 pm', unread: true, open },
-      { name: 'Karim Hossain', role: 'Father of Arif · IV-A', initial: 'K', bg: 'var(--bE8F6EC)', fg: 'var(--t1E7B34)', preview: 'Can Arif sit in the front row?', time: '4:40 pm', unread: true, open },
-      { name: 'School office', role: 'Admin', initial: 'O', bg: 'var(--bFFF4E5)', fg: 'var(--tA34700)', preview: 'Please submit Science marks by Friday', time: 'Mon', unread: false, open },
-      { name: 'Farhana Islam', role: 'Mother of Samira · IV-B', initial: 'F', bg: 'var(--bFFEFEE)', fg: 'var(--tD70015)', preview: 'Thank you for the update', time: 'Sun', unread: false, open }
+      { name: 'Nadia Rahman', role: 'Mother of Aanya · IV-B', initial: 'N', bg: 'var(--bF0F0F4)', fg: 'var(--t636366)', preview: 'Voice message · 0:18', time: '6:05 pm', unread: true, open },
+      { name: 'Karim Hossain', role: 'Father of Arif · IV-A', initial: 'K', bg: 'var(--bF0F0F4)', fg: 'var(--t636366)', preview: 'Can Arif sit in the front row?', time: '4:40 pm', unread: true, open },
+      { name: 'School office', role: 'Admin', initial: 'O', bg: 'var(--bF0F0F4)', fg: 'var(--t636366)', preview: 'Please submit Science marks by Friday', time: 'Mon', unread: false, open },
+      { name: 'Farhana Islam', role: 'Mother of Samira · IV-B', initial: 'F', bg: 'var(--bF0F0F4)', fg: 'var(--t636366)', preview: 'Thank you for the update', time: 'Sun', unread: false, open }
     ];
     const quickText = ['I will send them tomorrow', 'Thank you for letting me know', 'Can we talk by phone?'];
     return {

@@ -54,6 +54,13 @@ Attendance comes from the school’s fingerprint or ID card scanners, so people 
 - Parents open the album from the Home feed (`XPhotos`): grid, full-screen viewer, "Say thanks".
 - Unread counts match the sample data: parent tabs Messages 3 · Calendar 1 · Fees 1, bell 3; staff Messages 2; admin menu Communication 2 · Attendance 4 · Fees 6 · Students and families 1 · Feedback 3 · Approvals 2.
 
+## App look (Dec 2026)
+
+- Three type sizes: phone 18 / 15 / 13, admin 20 / 14 / 12, plus one display size (28) for big numbers. Device font (SF, Segoe UI, Roboto); Hind Siliguri for Bangla. `tools/type_scale.py`.
+- About ten colours: indigo accent, red for urgent, green for done, neutrals. `tools/palette.py` points every colour token in `design/theme.css` at one of these.
+- Flat, full-width white sections with a sticky app bar instead of floating cards (`tools/flatten.py` marks them; the look is in `theme.css`).
+- Material Symbols (Rounded) icons, filled on the current tab. `tools/material_icons.py`.
+
 ## Going back to an earlier version
 
 The version before the one-app changes is kept on the branch `v1-before-changes`.

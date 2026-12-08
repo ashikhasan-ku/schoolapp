@@ -12,50 +12,51 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&amp;family=Hind+Siliguri:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
 .scroll>*{flex-shrink:0}
-.lbl{margin:0;font-size:14px;font-weight:600}
+.lbl{margin:0;font-size: 15px;font-weight:600}
 .ph{display:block;width:100%;height:100%;object-fit:cover}
 .tile{position:relative;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--bEDEDF2);cursor:pointer;aspect-ratio:1}
 .viewer{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;background:#000;color:#FFFFFF;animation:vin .22s ease-out}
 @keyframes vin{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){.viewer{animation:none}}
-html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:var(--l4F46E5)!important}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:normal}h1,h2,h3{}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:var(--l4F46E5)!important}
 </style>
 </helmet>
-<div style="position: relative; width: 390px; height: 100vh; height: 100dvh; box-sizing: border-box; display: flex; flex-direction: column; background: var(--bF6F6F9); color: var(--t1D1D1F); font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
-  <div class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 18px 18px 24px; display: flex; flex-direction: column; gap: 14px">
-    <a href="XHome.dc.html" aria-label="Back to Home" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 2px; min-height: 44px; margin: -8px 0 -6px -6px; padding: 0 6px; color: var(--t4F46E5); font-size: 17px; font-weight: 400; text-decoration: none"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>Home</a>
-    <h1 style="margin: 0; font-size: 28px; font-weight: 700">Our science fair practice</h1>
-    <p style="margin: -6px 0 0; font-size: 14px; color: var(--t636366)">Class IV-B · today 2:30 pm · 6 photos from the school office</p>
+<div style="position: relative; width: 390px; height: 100vh; height: 100dvh; box-sizing: border-box; display: flex; flex-direction: column; background: var(--bF6F6F9); color: var(--t1D1D1F); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Hind Siliguri', 'Helvetica Neue', Arial, sans-serif">
+  <div data-flat="1" class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 18px 18px 24px; display: flex; flex-direction: column; gap: 14px">
+    <div data-bar="1">
+      <a href="XHome.dc.html" aria-label="Back to Home" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--t1D1D1F)"><svg aria-hidden="true" width="24" height="24" viewBox="0 -960 960 960" fill="currentColor"><path d="m274-450 227 227q9 9 9 21t-9 21q-9 9-21 9t-21-9L181-459q-5-5-7-10t-2-11q0-6 2-11t7-10l278-278q9-9 21-9t21 9q9 9 9 21t-9 21L274-510h496q13 0 21.5 8.5T800-480q0 13-8.5 21.5T770-450H274Z"></path></svg></a>
+      <div style="min-width: 0"><h1 style="margin: 0; font-size: 18px; font-weight: 700">Our science fair practice</h1><p style="margin: 0; font-size: 13px; color: var(--t636366)">Class IV-B · 6 photos</p></div>
+    </div>
     <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px">
       <sc-for list="{{photos}}" as="p" hint-placeholder-count="6">
         <button type="button" class="tile" onClick="{{p.open}}" aria-label="Open photo {{p.n}}: {{p.alt}}"><div aria-hidden="true" style="display: block; width: 100%; height: 100%; background: center / cover no-repeat url({{p.src}}); "></div></button>
       </sc-for>
     </div>
-    <div style="display: flex; gap: 10px; align-items: flex-start; padding: 14px; background: var(--bFFFFFF); box-shadow: var(--sd-card); border-radius: 16px">
-      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--t4F46E5)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M12 3l8 3v6c0 5-3.5 8-8 9c-4.5-1-8-4-8-9V6z"></path></svg>
-      <p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--t636366)">Only families in Class IV-B can see these photos. Saving and sharing are turned off to protect the children.</p>
+    <div data-sec="1" style="display: flex; gap: 10px; align-items: flex-start; padding: 14px; background: var(--bFFFFFF); box-shadow: var(--sd-card); border-radius: 16px">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 -960 960 960" style="flex-shrink: 0" fill="var(--t4F46E5)"><path d="M470.12-85q-4.56-1-9.12-3-139-47-220-168.5t-81-266.61V-719q0-19.26 10.88-34.66Q181.75-769.07 199-776l260-97q11-4 21-4t21 4l260 97q17.25 6.93 28.13 22.34Q800-738.26 800-719v195.89Q800-378 719-256.5T499-88q-4.56 2-9.12 3T480-84q-5.32 0-9.88-1Zm9.88-58q115-38 187.5-143.5T740-523v-196l-260-98-260 98v196q0 131 72.5 236.5T480-143Zm0-337Z"></path></svg>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; color: var(--t636366)">Only Class IV-B families can see these. Saving is off.</p>
     </div>
-    <div style="display: flex; align-items: center; gap: 12px; padding: 14px; background: var(--bFFFFFF); box-shadow: var(--sd-card); border-radius: 16px">
+    <div data-sec="1" style="display: flex; align-items: center; gap: 12px; padding: 14px; background: var(--bFFFFFF); box-shadow: var(--sd-card); border-radius: 16px">
       <button type="button" onClick="{{like}}" aria-pressed="{{liked}}" style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; background: {{likeBg}}; color: {{likeFg}}; border: 0; border-radius: 22px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="{{likeFill}}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"></path></svg>{{likeLabel}}</button>
-      <span style="font-size: 14px; color: var(--t636366)">{{likeMeta}}</span>
+      <span style="font-size: 15px; color: var(--t636366)">{{likeMeta}}</span>
     </div>
   </div>
   <sc-if value="{{viewing}}" hint-placeholder-val="{{ false }}">
     <div class="viewer" role="dialog" aria-label="Photo {{cur.n}} of 6">
       <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 12px 8px">
-        <button type="button" onClick="{{close}}" style="min-height: 44px; padding: 0 10px; background: transparent; color: #FFFFFF; border: 0; font: inherit; font-size: 17px; cursor: pointer">Done</button>
+        <button type="button" onClick="{{close}}" style="min-height: 44px; padding: 0 10px; background: transparent; color: #FFFFFF; border: 0; font: inherit; font-size: 18px; cursor: pointer">Done</button>
         <span style="font-size: 15px; font-weight: 600">{{cur.n}} of 6</span>
         <span style="width: 64px"></span>
       </div>
       <div style="flex: 1; display: flex; align-items: center"><div role="img" aria-label="{{cur.alt}}" style="display: block; width: 100%; height: 100%; background: center / cover no-repeat url({{cur.src}}); aspect-ratio: 3 / 2; height: auto"></div></div>
       <p style="margin: 0; padding: 0 20px 10px; font-size: 15px; line-height: 1.45; color: #E5E5EA">{{cur.alt}}</p>
       <div style="display: flex; justify-content: space-between; padding: 6px 16px 26px">
-        <button type="button" onClick="{{prev}}" aria-label="Previous photo" style="width: 48px; height: 48px; background: rgba(255,255,255,0.14); color: #FFFFFF; border: 0; border-radius: 24px; font-size: 22px; cursor: pointer">‹</button>
-        <button type="button" onClick="{{next}}" aria-label="Next photo" style="width: 48px; height: 48px; background: rgba(255,255,255,0.14); color: #FFFFFF; border: 0; border-radius: 24px; font-size: 22px; cursor: pointer">›</button>
+        <button type="button" onClick="{{prev}}" aria-label="Previous photo" style="width: 48px; height: 48px; background: rgba(255,255,255,0.14); color: #FFFFFF; border: 0; border-radius: 24px; font-size: 18px; cursor: pointer">‹</button>
+        <button type="button" onClick="{{next}}" aria-label="Next photo" style="width: 48px; height: 48px; background: rgba(255,255,255,0.14); color: #FFFFFF; border: 0; border-radius: 24px; font-size: 18px; cursor: pointer">›</button>
       </div>
     </div>
   </sc-if>

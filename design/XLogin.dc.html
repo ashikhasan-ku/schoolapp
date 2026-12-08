@@ -11,71 +11,71 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&amp;family=Hind+Siliguri:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
 .scroll>*{flex-shrink:0}
-.box{width:44px;height:54px;display:flex;align-items:center;justify-content:center;background:var(--bFFFFFF);border:2px solid var(--lD1D1D6);border-radius:12px;font-size:22px;font-weight:700}
-html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:var(--l4F46E5)!important}
+.box{width:44px;height:54px;display:flex;align-items:center;justify-content:center;background:var(--bFFFFFF);border:2px solid var(--lD1D1D6);border-radius:12px;font-size: 18px;font-weight:700}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:normal}h1,h2,h3{}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:var(--l4F46E5)!important}
 .splash{position:absolute;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 80% at 50% 0%,#4F46E5 0%,#3730A3 55%,#1E1B4B 100%);animation:sp-out .45s 1.5s cubic-bezier(.4,0,.2,1) forwards}.splash-in{display:flex;flex-direction:column;align-items:center;animation:sp-in .7s cubic-bezier(.2,.8,.2,1) both}@keyframes sp-in{from{opacity:0;transform:scale(.92) translateY(8px)}to{opacity:1;transform:none}}@keyframes sp-out{to{opacity:0;visibility:hidden;transform:scale(1.03)}}@media (prefers-reduced-motion:reduce){.splash{display:none}}
 </style>
 </helmet>
 <div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--bF6F6F9); color: var(--t1D1D1F); font-family: {{font}}">
-  <div class="splash" aria-hidden="true"><div class="splash-in"><svg role="img" aria-label="Sunnydale School crest" width="96" height="108" viewBox="0 0 64 72" style="flex-shrink: 0; filter: drop-shadow(0 6px 14px rgba(55,48,163,0.28))"><defs><linearGradient id="sdgb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"></stop><stop offset="1" stop-color="#312E81"></stop></linearGradient></defs><path d="M32 2L60 10V34C60 52 47 64 32 70C17 64 4 52 4 34V10Z" fill="url(#sdgb)"></path><path d="M32 6.5L55.5 13.2V34C55.5 49 45 59.5 32 65C19 59.5 8.5 49 8.5 34V13.2Z" fill="none" stroke="var(--tFCD34D)" stroke-opacity="0.85" stroke-width="1.4"></path><g stroke="var(--tFCD34D)" stroke-width="2.4" stroke-linecap="round"><path d="M32 17v4.5M20.5 22.5l2.8 3.2M43.5 22.5l-2.8 3.2M15.5 31.5h4.2M44.3 31.5h4.2"></path></g><path d="M22.5 36a9.5 9.5 0 0 1 19 0Z" fill="#FCD34D"></path><path d="M14 37.5C22 34.5 28 35.5 32 39.5C36 35.5 42 34.5 50 37.5V50C42 47 36 48 32 52C28 48 22 47 14 50Z" fill="#FFFFFF"></path><path d="M32 39.5V52" stroke="var(--tC7D2FE)" stroke-width="1.4"></path></svg><p style="margin: 18px 0 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: #FFFFFF">Sunnydale School</p><p style="margin: 6px 0 0; font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.75)">Learning with care since 1998</p></div><p style="position: absolute; bottom: 34px; left: 0; right: 0; margin: 0; text-align: center; font-size: 12px; color: rgba(255,255,255,0.55)">Your school app</p></div>
+  <div class="splash" aria-hidden="true"><div class="splash-in"><svg role="img" aria-label="Sunnydale School crest" width="96" height="108" viewBox="0 0 64 72" style="flex-shrink: 0; filter: drop-shadow(0 6px 14px rgba(55,48,163,0.28))"><defs><linearGradient id="sdgb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"></stop><stop offset="1" stop-color="#312E81"></stop></linearGradient></defs><path d="M32 2L60 10V34C60 52 47 64 32 70C17 64 4 52 4 34V10Z" fill="url(#sdgb)"></path><path d="M32 6.5L55.5 13.2V34C55.5 49 45 59.5 32 65C19 59.5 8.5 49 8.5 34V13.2Z" fill="none" stroke="var(--tFCD34D)" stroke-opacity="0.85" stroke-width="1.4"></path><g stroke="var(--tFCD34D)" stroke-width="2.4" stroke-linecap="round"><path d="M32 17v4.5M20.5 22.5l2.8 3.2M43.5 22.5l-2.8 3.2M15.5 31.5h4.2M44.3 31.5h4.2"></path></g><path d="M22.5 36a9.5 9.5 0 0 1 19 0Z" fill="#FCD34D"></path><path d="M14 37.5C22 34.5 28 35.5 32 39.5C36 35.5 42 34.5 50 37.5V50C42 47 36 48 32 52C28 48 22 47 14 50Z" fill="#FFFFFF"></path><path d="M32 39.5V52" stroke="var(--tC7D2FE)" stroke-width="1.4"></path></svg><p style="margin: 18px 0 0; font-size: 28px; font-weight: 700; color: #FFFFFF">Sunnydale School</p><p style="margin: 6px 0 0; font-size: 15px; font-weight: 400; color: rgba(255,255,255,0.75)">Learning with care since 1998</p></div><p style="position: absolute; bottom: 34px; left: 0; right: 0; margin: 0; text-align: center; font-size: 13px; color: rgba(255,255,255,0.55)">Your school app</p></div>
 
   <div class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 22px 22px 28px; display: flex; flex-direction: column; gap: 18px">
     <div style="display: flex; justify-content: space-between; align-items: center">
       <sc-if value="{{canBack}}" hint-placeholder-val="{{ false }}">
-        <button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: var(--bFFFFFF); border: 0; box-shadow: var(--sd-card); border-radius: 50%; color: var(--t1D1D1F); cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button>
+        <button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: var(--bFFFFFF); border: 0; box-shadow: var(--sd-card); border-radius: 50%; color: var(--t1D1D1F); cursor: pointer"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor"><path d="m274-450 227 227q9 9 9 21t-9 21q-9 9-21 9t-21-9L181-459q-5-5-7-10t-2-11q0-6 2-11t7-10l278-278q9-9 21-9t21 9q9 9 9 21t-9 21L274-510h496q13 0 21.5 8.5T800-480q0 13-8.5 21.5T770-450H274Z"></path></svg></button>
       </sc-if>
-      <button onClick="{{lang}}" style="min-height: 38px; padding: 0 14px; background: var(--bFFFFFF); border: 0; box-shadow: var(--sd-card); border-radius: 20px; font: inherit; font-family: 'Hind Siliguri', -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif; font-size: 14px; font-weight: 600; color: var(--t4F46E5); cursor: pointer">{{t.langBtn}}</button>
+      <button onClick="{{lang}}" style="min-height: 38px; padding: 0 14px; background: var(--bFFFFFF); border: 0; box-shadow: var(--sd-card); border-radius: 20px; font: inherit; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Hind Siliguri', 'Helvetica Neue', Arial, sans-serif; font-size: 15px; font-weight: 600; color: var(--t4F46E5); cursor: pointer">{{t.langBtn}}</button>
     </div>
 
     <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 18px; text-align: center">
       <svg role="img" aria-label="Sunnydale School crest" width="64" height="72" viewBox="0 0 64 72" style="flex-shrink: 0; filter: drop-shadow(0 6px 14px rgba(55,48,163,0.28))"><defs><linearGradient id="sdga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"></stop><stop offset="1" stop-color="#312E81"></stop></linearGradient></defs><path d="M32 2L60 10V34C60 52 47 64 32 70C17 64 4 52 4 34V10Z" fill="url(#sdga)"></path><path d="M32 6.5L55.5 13.2V34C55.5 49 45 59.5 32 65C19 59.5 8.5 49 8.5 34V13.2Z" fill="none" stroke="var(--tFCD34D)" stroke-opacity="0.85" stroke-width="1.4"></path><g stroke="var(--tFCD34D)" stroke-width="2.4" stroke-linecap="round"><path d="M32 17v4.5M20.5 22.5l2.8 3.2M43.5 22.5l-2.8 3.2M15.5 31.5h4.2M44.3 31.5h4.2"></path></g><path d="M22.5 36a9.5 9.5 0 0 1 19 0Z" fill="#FCD34D"></path><path d="M14 37.5C22 34.5 28 35.5 32 39.5C36 35.5 42 34.5 50 37.5V50C42 47 36 48 32 52C28 48 22 47 14 50Z" fill="#FFFFFF"></path><path d="M32 39.5V52" stroke="var(--tC7D2FE)" stroke-width="1.4"></path></svg>
-      <p style="margin: 0; font-size: 14px; font-weight: 600; color: var(--t636366)">{{t.app}}</p>
+      <p style="margin: 0; font-size: 15px; font-weight: 600; color: var(--t636366)">{{t.app}}</p>
     </div>
 
     <sc-if value="{{s1}}" hint-placeholder-val="{{ true }}">
       <div style="display: flex; flex-direction: column; gap: 14px">
-        <h1 style="margin: 0; font-size: 26px; line-height: 1.25; font-weight: 700">{{t.h1}}</h1>
+        <h1 style="margin: 0; font-size: 18px; line-height: 1.25; font-weight: 700">{{t.h1}}</h1>
         <p style="margin: 0; font-size: 15px; line-height: 1.5; color: var(--t636366)">{{t.p1}}</p>
-        <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">{{t.phoneLabel}}
+        <label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600">{{t.phoneLabel}}
           <span style="display: flex; align-items: center; min-height: 56px; background: var(--bFFFFFF); border: 2px solid var(--l4F46E5); border-radius: 14px; overflow: hidden">
-            <span style="display: flex; align-items: center; height: 56px; padding: 0 14px; background: var(--bF6F6F9); font-size: 17px; font-weight: 600">+880</span>
-            <input value="1712 345 678" inputmode="tel" style="flex: 1; min-width: 0; height: 52px; padding: 0 14px; border: 0; outline: none; background: transparent; font: inherit; font-size: 18px; font-weight: 600; letter-spacing: 0.04em; color: var(--t1D1D1F)">
+            <span style="display: flex; align-items: center; height: 56px; padding: 0 14px; background: var(--bF6F6F9); font-size: 18px; font-weight: 700">+880</span>
+            <input value="1712 345 678" inputmode="tel" style="flex: 1; min-width: 0; height: 52px; padding: 0 14px; border: 0; outline: none; background: transparent; font: inherit; font-size: 18px; font-weight: 700; letter-spacing: 0.04em; color: var(--t1D1D1F)">
           </span>
         </label>
-        <button onClick="{{send}}" style="min-height: 54px; background: var(--b4F46E5); color: #FFFFFF; border: 0; border-radius: 14px; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer">{{t.send}}</button>
+        <button onClick="{{send}}" style="min-height: 54px; background: var(--b4F46E5); color: #FFFFFF; border: 0; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{t.send}}</button>
         <p style="margin: 0; font-size: 13px; line-height: 1.5; color: var(--t636366); text-align: center">{{t.note}}</p>
       </div>
     </sc-if>
 
     <sc-if value="{{s2}}" hint-placeholder-val="{{ false }}">
       <div style="display: flex; flex-direction: column; gap: 14px">
-        <h1 style="margin: 0; font-size: 26px; line-height: 1.25; font-weight: 700">{{t.h2}}</h1>
+        <h1 style="margin: 0; font-size: 18px; line-height: 1.25; font-weight: 700">{{t.h2}}</h1>
         <p style="margin: 0; font-size: 15px; line-height: 1.5; color: var(--t636366)">{{t.p2}} <b style="color: var(--t1D1D1F)">+880 1712 345 678</b></p>
         <div style="display: flex; justify-content: space-between; gap: 6px">
           <sc-for list="{{digits}}" as="d" hint-placeholder-count="6"><span class="box" style="border-color: {{d.line}}">{{d.v}}</span></sc-for>
         </div>
-        <p style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--t1E7B34)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"></path></svg>{{t.auto}}</p>
-        <button onClick="{{verify}}" style="min-height: 54px; background: var(--b4F46E5); color: #FFFFFF; border: 0; border-radius: 14px; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer">{{t.verify}}</button>
+        <p style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 400; color: var(--t1E7B34)"><svg width="16" height="16" viewBox="0 -960 960 960" fill="currentColor"><path d="m378-332 363-363q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L399-267q-9 9-21 9t-21-9L175-449q-9-9-8.5-21.5T176-492q9-9 21.5-9t21.5 9l159 160Z"></path></svg>{{t.auto}}</p>
+        <button onClick="{{verify}}" style="min-height: 54px; background: var(--b4F46E5); color: #FFFFFF; border: 0; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{t.verify}}</button>
         <p style="margin: 0; font-size: 13px; color: var(--t636366); text-align: center">{{t.resend}}</p>
       </div>
     </sc-if>
 
     <sc-if value="{{s3}}" hint-placeholder-val="{{ false }}">
       <div style="display: flex; flex-direction: column; gap: 14px">
-        <h1 style="margin: 0; font-size: 26px; line-height: 1.25; font-weight: 700">{{t.h3}}</h1>
+        <h1 style="margin: 0; font-size: 18px; line-height: 1.25; font-weight: 700">{{t.h3}}</h1>
         <p style="margin: 0; font-size: 15px; line-height: 1.5; color: var(--t636366)">{{t.p3}}</p>
         <sc-for list="{{found}}" as="c" hint-placeholder-count="2">
           <div style="display: flex; align-items: center; gap: 12px; padding: 14px; background: var(--bFFFFFF); border: 0; box-shadow: var(--sd-card); border-radius: 16px">
-            <span style="flex-shrink: 0; width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; background: {{c.bg}}; color: {{c.fg}}; border-radius: 50%; font-size: 16px; font-weight: 600">{{c.ini}}</span>
-            <span style="flex: 1"><span style="display: block; font-size: 16px; font-weight: 600">{{c.name}}</span><span style="display: block; font-size: 13px; color: var(--t636366)">{{c.sub}}</span></span>
-            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--t1E7B34)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"></path></svg>
+            <span style="flex-shrink: 0; width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; background: {{c.bg}}; color: {{c.fg}}; border-radius: 50%; font-size: 15px; font-weight: 600">{{c.ini}}</span>
+            <span style="flex: 1"><span style="display: block; font-size: 15px; font-weight: 600">{{c.name}}</span><span style="display: block; font-size: 13px; color: var(--t636366)">{{c.sub}}</span></span>
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 -960 960 960" fill="var(--t1E7B34)"><path d="m378-332 363-363q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L399-267q-9 9-21 9t-21-9L175-449q-9-9-8.5-21.5T176-492q9-9 21.5-9t21.5 9l159 160Z"></path></svg>
           </div>
         </sc-for>
-        <a href="XHome.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 54px; background: var(--b4F46E5); color: #FFFFFF; border-radius: 14px; font-size: 16px; font-weight: 600; text-decoration: none">{{t.go}}</a>
+        <a href="XHome.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 54px; background: var(--b4F46E5); color: #FFFFFF; border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none">{{t.go}}</a>
         <p style="margin: 0; font-size: 13px; line-height: 1.5; color: var(--t636366); text-align: center">{{t.stay}}</p>
       </div>
     </sc-if>
@@ -92,7 +92,7 @@ class Component extends DCLogic {
     const code = '482915';
     return {
       t, s1: st.step === 1, s2: st.step === 2, s3: st.step === 3, canBack: st.step > 1, noBack: st.step === 1,
-      font: st.bn ? "'Hind Siliguri', -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif" : "-apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif",
+      font: st.bn ? "'Hind Siliguri', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Hind Siliguri', 'Helvetica Neue', Arial, sans-serif" : "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Hind Siliguri', 'Helvetica Neue', Arial, sans-serif",
       digits: code.split('').map((v) => ({ v, line: 'var(--l1E7B34)' })),
       found: [{ ini: 'AR', name: 'Aanya Rahman', sub: 'Class IV-B · Roll 07', bg: 'var(--bFFEFEE)', fg: 'var(--tD70015)' }, { ini: 'RR', name: 'Rayan Rahman', sub: 'Class VII-A · Roll 15', bg: 'var(--bE6F4FA)', fg: 'var(--t0071A4)' }],
       lang: () => this.setState({ bn: !st.bn }),

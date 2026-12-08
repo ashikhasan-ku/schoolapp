@@ -11,32 +11,32 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&amp;family=Hind+Siliguri:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
 .panel{display:flex;flex-direction:column;gap:14px;padding:22px;background:var(--bFFFFFF);border:0;box-shadow:var(--sd-card);border-radius:20px}
-.chip{display:inline-block;padding:4px 9px;border-radius:9px;font-size: 13px;font-weight:600}
-.kid{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;border-top:1px solid var(--lF0F0F4);font-size:14px}
-.tr{display:grid;grid-template-columns:90px minmax(0,1.4fr) 70px 70px 70px 70px minmax(0,1.3fr) minmax(0,1.6fr);gap:10px;align-items:center;padding:11px 4px;border-top:1px solid var(--lF0F0F4);font-size:13px}
-.th{font-size: 13px;font-weight:600;color:var(--t636366)}
+.chip{display:inline-block;padding:4px 9px;border-radius:9px;font-size: 14px;font-weight:600}
+.kid{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;border-top:1px solid var(--lF0F0F4);font-size: 14px}
+.tr{display:grid;grid-template-columns:90px minmax(0,1.4fr) 70px 70px 70px 70px minmax(0,1.3fr) minmax(0,1.6fr);gap:10px;align-items:center;padding:11px 4px;border-top:1px solid var(--lF0F0F4);font-size: 14px}
+.th{font-size: 12px;font-weight:400;color:var(--t636366)}
 .kpi{flex:1 1 150px;padding:14px 16px;background:var(--bF6F6F9);border-radius:14px}
-html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss03'}h1,h2,h3{letter-spacing:-0.022em}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:var(--l4F46E5)!important}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:normal}h1,h2,h3{}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:var(--l4F46E5)!important}
 </style>
 </helmet>
-<div style="min-height: 1500px; display: flex; flex-wrap: wrap; align-items: stretch; background: var(--bF6F6F9); color: var(--t1D1D1F); font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Hind Siliguri', system-ui, sans-serif">
+<div style="min-height: 1500px; display: flex; flex-wrap: wrap; align-items: stretch; background: var(--bF6F6F9); color: var(--t1D1D1F); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Hind Siliguri', 'Helvetica Neue', Arial, sans-serif">
   <nav aria-label="Admin menu" style="flex: 1 1 240px; box-sizing: border-box; padding: 28px 18px; display: flex; flex-direction: column; gap: 2px; background: var(--bFFFFFF); border-right: 1px solid var(--lE5E5EA)">
-    <div style="display: flex; align-items: center; gap: 10px; padding: 0 10px; margin-bottom: 14px"><svg role="img" aria-label="Sunnydale School crest" width="30" height="34" viewBox="0 0 64 72" style="flex-shrink: 0; filter: drop-shadow(0 6px 14px rgba(55,48,163,0.28))"><defs><linearGradient id="sdgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"></stop><stop offset="1" stop-color="#312E81"></stop></linearGradient></defs><path d="M32 2L60 10V34C60 52 47 64 32 70C17 64 4 52 4 34V10Z" fill="url(#sdgd)"></path><path d="M32 6.5L55.5 13.2V34C55.5 49 45 59.5 32 65C19 59.5 8.5 49 8.5 34V13.2Z" fill="none" stroke="var(--tFCD34D)" stroke-opacity="0.85" stroke-width="1.4"></path><g stroke="var(--tFCD34D)" stroke-width="2.4" stroke-linecap="round"><path d="M32 17v4.5M20.5 22.5l2.8 3.2M43.5 22.5l-2.8 3.2M15.5 31.5h4.2M44.3 31.5h4.2"></path></g><path d="M22.5 36a9.5 9.5 0 0 1 19 0Z" fill="#FCD34D"></path><path d="M14 37.5C22 34.5 28 35.5 32 39.5C36 35.5 42 34.5 50 37.5V50C42 47 36 48 32 52C28 48 22 47 14 50Z" fill="#FFFFFF"></path><path d="M32 39.5V52" stroke="var(--tC7D2FE)" stroke-width="1.4"></path></svg><span><span style="display: block; font-size: 16px; font-weight: 600; letter-spacing: -0.01em">Sunnydale School</span><span style="display: block; font-size: 12px; color: var(--t636366)">School admin</span></span></div>
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 10px; margin-bottom: 14px"><svg role="img" aria-label="Sunnydale School crest" width="30" height="34" viewBox="0 0 64 72" style="flex-shrink: 0; filter: drop-shadow(0 6px 14px rgba(55,48,163,0.28))"><defs><linearGradient id="sdgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"></stop><stop offset="1" stop-color="#312E81"></stop></linearGradient></defs><path d="M32 2L60 10V34C60 52 47 64 32 70C17 64 4 52 4 34V10Z" fill="url(#sdgd)"></path><path d="M32 6.5L55.5 13.2V34C55.5 49 45 59.5 32 65C19 59.5 8.5 49 8.5 34V13.2Z" fill="none" stroke="var(--tFCD34D)" stroke-opacity="0.85" stroke-width="1.4"></path><g stroke="var(--tFCD34D)" stroke-width="2.4" stroke-linecap="round"><path d="M32 17v4.5M20.5 22.5l2.8 3.2M43.5 22.5l-2.8 3.2M15.5 31.5h4.2M44.3 31.5h4.2"></path></g><path d="M22.5 36a9.5 9.5 0 0 1 19 0Z" fill="#FCD34D"></path><path d="M14 37.5C22 34.5 28 35.5 32 39.5C36 35.5 42 34.5 50 37.5V50C42 47 36 48 32 52C28 48 22 47 14 50Z" fill="#FFFFFF"></path><path d="M32 39.5V52" stroke="var(--tC7D2FE)" stroke-width="1.4"></path></svg><span><span style="display: block; font-size: 14px; font-weight: 600;">Sunnydale School</span><span style="display: block; font-size: 12px; color: var(--t636366)">School admin</span></span></div>
     <sc-for list="{{menu}}" as="m" hint-placeholder-count="25">
-      <sc-if value="{{m.isHead}}" hint-placeholder-val="{{ false }}"><p style="margin: 14px 0 4px; padding: 0 12px; font-size: 12px; font-weight: 600; color: var(--t636366)">{{m.label}}</p></sc-if><sc-if value="{{m.isLink}}" hint-placeholder-val="{{ true }}"><a href="{{m.href}}" style="display: flex; align-items: center; min-height: 36px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: {{m.weight}}; text-decoration: none"><span style="flex: 1">{{m.label}}</span><sc-if value="{{m.hasCount}}" hint-placeholder-val="{{ false }}"><span style="min-width: 22px; height: 20px; box-sizing: border-box; padding: 0 7px; display: inline-flex; align-items: center; justify-content: center; background: {{m.cbg}}; color: {{m.cfg}}; border-radius: 10px; font-size: 12px; font-weight: 600">{{m.count}}</span></sc-if></a></sc-if>
+      <sc-if value="{{m.isHead}}" hint-placeholder-val="{{ false }}"><p style="margin: 14px 0 4px; padding: 0 12px; font-size: 12px; font-weight: 400; color: var(--t636366)">{{m.label}}</p></sc-if><sc-if value="{{m.isLink}}" hint-placeholder-val="{{ true }}"><a href="{{m.href}}" style="display: flex; align-items: center; min-height: 36px; padding: 0 12px; background: {{m.bg}}; color: {{m.fg}}; border-radius: 10px; font-size: 14px; font-weight: {{m.weight}}; text-decoration: none"><span style="flex: 1">{{m.label}}</span><sc-if value="{{m.hasCount}}" hint-placeholder-val="{{ false }}"><span style="min-width: 22px; height: 20px; box-sizing: border-box; padding: 0 7px; display: inline-flex; align-items: center; justify-content: center; background: {{m.cbg}}; color: {{m.cfg}}; border-radius: 10px; font-size: 12px; font-weight: 600">{{m.count}}</span></sc-if></a></sc-if>
     </sc-for>
-    <button type="button" data-theme-toggle="1" style="display: flex; align-items: center; gap: 10px; min-height: 40px; margin-top: 16px; padding: 0 12px; background: var(--bEDEDF2); color: var(--t1D1D1F); border: 0; border-radius: 10px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg><span data-theme-label="1">Dark mode</span></button>
+    <button type="button" data-theme-toggle="1" style="display: flex; align-items: center; gap: 10px; min-height: 40px; margin-top: 16px; padding: 0 12px; background: var(--bEDEDF2); color: var(--t1D1D1F); border: 0; border-radius: 10px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg><span data-theme-label="1">Dark mode</span></button>
   </nav>
 
   <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px clamp(16px, 3vw, 36px); display: flex; flex-direction: column; gap: 20px">
     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
       <div>
-        <h1 style="margin: 0; font-size: 30px; font-weight: 700">Transport</h1>
-        <p style="margin: 4px 0 0; font-size: 15px; color: var(--t636366)">Afternoon trips · Live from the driver’s phone once the trip starts in staff mode</p>
+        <h1 style="margin: 0; font-size: 20px; font-weight: 700">Transport</h1>
+        <p style="margin: 4px 0 0; font-size: 14px; color: var(--t636366)">Afternoon trips · Live from the driver’s phone once the trip starts in staff mode</p>
       </div>
       <button style="min-height: 44px; padding: 0 18px; background: var(--bFFFFFF); color: var(--t4F46E5); border: 1px solid var(--lD1D1D6); border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Edit routes and stops</button>
     </div>
@@ -45,10 +45,10 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
       <section class="panel" style="flex: 1 1 340px; gap: 8px">
         <sc-for list="{{buses}}" as="b" hint-placeholder-count="5">
           <button onClick="{{b.pick}}" style="display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 10px 14px; background: {{b.bg}}; border: 2px solid {{b.line}}; border-radius: 14px; font: inherit; text-align: left; cursor: pointer">
-            <span aria-hidden="true" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: var(--bE8F6EC); color: var(--t1E7B34); border-radius: 12px; font-size: 15px; font-weight: 600">{{b.no}}</span>
+            <span aria-hidden="true" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: var(--bE8F6EC); color: var(--t1E7B34); border-radius: 12px; font-size: 14px; font-weight: 600">{{b.no}}</span>
             <span style="flex: 1">
-              <span style="display: block; font-size: 15px; font-weight: 600; color: var(--t1D1D1F)">{{b.route}}</span>
-              <span style="display: block; font-size: 13px; color: var(--t636366)">{{b.kids}} students · {{b.att}}</span>
+              <span style="display: block; font-size: 14px; font-weight: 600; color: var(--t1D1D1F)">{{b.route}}</span>
+              <span style="display: block; font-size: 12px; color: var(--t636366)">{{b.kids}} students · {{b.att}}</span>
             </span>
             <span class="chip" style="background: {{b.cbg}}; color: {{b.cfg}}">{{b.status}}</span>
           </button>
@@ -58,56 +58,56 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
       <section class="panel" style="flex: 1 1 380px; gap: 0">
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 12px">
           <div>
-            <h2 style="margin: 0; font-size: 18px; font-weight: 600">Bus {{bus.no}} · Who is on board</h2>
-            <p style="margin: 3px 0 0; font-size: 13px; color: var(--t636366)">Marked by the bus attendant · {{bus.onboard}}</p>
+            <h2 style="margin: 0; font-size: 20px; font-weight: 700">Bus {{bus.no}} · Who is on board</h2>
+            <p style="margin: 3px 0 0; font-size: 12px; color: var(--t636366)">Marked by the bus attendant · {{bus.onboard}}</p>
           </div>
         </div>
         <sc-for list="{{bus.list}}" as="k" hint-placeholder-count="5">
-          <div class="kid"><span style="font-weight: 500">{{k.name}}</span><span class="chip" style="background: {{k.cbg}}; color: {{k.cfg}}">{{k.state}}</span></div>
+          <div class="kid"><span style="font-weight: 400">{{k.name}}</span><span class="chip" style="background: {{k.cbg}}; color: {{k.cfg}}">{{k.state}}</span></div>
         </sc-for>
         <div style="display: flex; gap: 10px; margin-top: 12px; padding: 12px 14px; background: {{bus.alertBg}}; border-radius: 12px">
-          <p style="margin: 0; font-size: 13px; line-height: 1.45; color: {{bus.alertFg}}">{{bus.alert}}</p>
+          <p style="margin: 0; font-size: 14px; line-height: 1.45; color: {{bus.alertFg}}">{{bus.alert}}</p>
         </div>
       </section>
     </div>
     <section class="panel">
       <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
         <div>
-          <h2 style="margin: 0; font-size: 20px; font-weight: 600">Trip log and delays</h2>
-          <p style="margin: 3px 0 0; font-size: 13px; color: var(--t636366)">Every trip the driver starts and ends in staff mode · last 5 school days, 10 to 16 Nov</p>
+          <h2 style="margin: 0; font-size: 20px; font-weight: 700">Trip log and delays</h2>
+          <p style="margin: 3px 0 0; font-size: 12px; color: var(--t636366)">Every trip the driver starts and ends in staff mode · last 5 school days, 10 to 16 Nov</p>
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 6px">
-          <sc-for list="{{logFilters}}" as="f" hint-placeholder-count="3"><button onClick="{{f.pick}}" style="min-height: 40px; padding: 0 14px; background: {{f.bg}}; color: {{f.fg}}; border: 1px solid var(--lD1D1D6); border-radius: 18px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{f.label}}</button></sc-for>
-          <button style="min-height: 36px; padding: 0 12px; background: var(--bFFFFFF); color: var(--t4F46E5); border: 1px solid var(--lD1D1D6); border-radius: 18px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Download report</button>
+          <sc-for list="{{logFilters}}" as="f" hint-placeholder-count="3"><button onClick="{{f.pick}}" style="min-height: 40px; padding: 0 14px; background: {{f.bg}}; color: {{f.fg}}; border: 1px solid var(--lD1D1D6); border-radius: 18px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{f.label}}</button></sc-for>
+          <button style="min-height: 36px; padding: 0 12px; background: var(--bFFFFFF); color: var(--t4F46E5); border: 1px solid var(--lD1D1D6); border-radius: 18px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Download report</button>
         </div>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 10px">
-        <div class="kpi"><p style="margin: 0; font-size: 13px; font-weight: 600; color: var(--t636366)">Trips</p><p style="margin: 2px 0 0; font-size: 24px; font-weight: 700">50</p></div>
-        <div class="kpi"><p style="margin: 0; font-size: 13px; font-weight: 600; color: var(--t636366)">On time</p><p style="margin: 2px 0 0; font-size: 24px; font-weight: 700; color: var(--t1E7B34)">80%</p></div>
-        <div class="kpi"><p style="margin: 0; font-size: 13px; font-weight: 600; color: var(--t636366)">Average delay when late</p><p style="margin: 2px 0 0; font-size: 24px; font-weight: 700; color: var(--tA34700)">12 min</p></div>
-        <div class="kpi"><p style="margin: 0; font-size: 13px; font-weight: 600; color: var(--t636366)">Not started in the app</p><p style="margin: 2px 0 0; font-size: 24px; font-weight: 700; color: var(--tD70015)">1</p></div>
+        <div class="kpi"><p style="margin: 0; font-size: 12px; font-weight: 400; color: var(--t636366)">Trips</p><p style="margin: 2px 0 0; font-size: 28px; font-weight: 700">50</p></div>
+        <div class="kpi"><p style="margin: 0; font-size: 12px; font-weight: 400; color: var(--t636366)">On time</p><p style="margin: 2px 0 0; font-size: 28px; font-weight: 700; color: var(--t1E7B34)">80%</p></div>
+        <div class="kpi"><p style="margin: 0; font-size: 12px; font-weight: 400; color: var(--t636366)">Average delay when late</p><p style="margin: 2px 0 0; font-size: 28px; font-weight: 700; color: var(--tA34700)">12 min</p></div>
+        <div class="kpi"><p style="margin: 0; font-size: 12px; font-weight: 400; color: var(--t636366)">Not started in the app</p><p style="margin: 2px 0 0; font-size: 28px; font-weight: 700; color: var(--tD70015)">1</p></div>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
         <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 10px">
-          <p style="margin: 0; font-size: 13px; font-weight: 600">On-time rate by route</p>
+          <p style="margin: 0; font-size: 14px; font-weight: 600">On-time rate by route</p>
           <sc-for list="{{routeRates}}" as="r" hint-placeholder-count="5">
-            <div style="display: grid; grid-template-columns: 130px minmax(0, 1fr) 44px; gap: 10px; align-items: center; font-size: 13px">
-              <span style="font-weight: 500">{{r.name}}</span>
+            <div style="display: grid; grid-template-columns: 130px minmax(0, 1fr) 44px; gap: 10px; align-items: center; font-size: 14px">
+              <span style="font-weight: 400">{{r.name}}</span>
               <span aria-hidden="true" style="height: 8px; background: var(--bF0F0F4); border-radius: 4px; overflow: hidden"><span style="display: block; width: {{r.pct}}%; height: 8px; background: {{r.bar}}"></span></span>
               <span style="font-weight: 600; text-align: right">{{r.pct}}%</span>
             </div>
           </sc-for>
         </div>
         <div style="flex: 1 1 300px; padding: 14px 16px; background: var(--bEEF0FF); border-radius: 14px">
-          <p style="margin: 0; font-size: 13px; font-weight: 600; color: var(--t4F46E5)">What the log shows</p>
-          <p style="margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: var(--t3730A3)">East route (Bus 2) was late on 4 of 5 home trips, by 10 to 18 minutes, always in afternoon traffic. Moving its start to 2:50 pm would likely fix most of it. Parents on that route already get an automatic delay alert.</p>
+          <p style="margin: 0; font-size: 14px; font-weight: 600; color: var(--t4F46E5)">What the log shows</p>
+          <p style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--t3730A3)">East route (Bus 2) was late on 4 of 5 home trips, by 10 to 18 minutes, always in afternoon traffic. Moving its start to 2:50 pm would likely fix most of it. Parents on that route already get an automatic delay alert.</p>
         </div>
       </div>
       <div>
         <div class="tr" style="border-top: 0"><span class="th">Day</span><span class="th">Bus · trip</span><span class="th">Planned</span><span class="th">Started</span><span class="th">Ended</span><span class="th">Late by</span><span class="th">Status</span><span class="th">Reason</span></div>
         <sc-for list="{{trips}}" as="x" hint-placeholder-count="9">
           <div class="tr">
-            <span style="font-weight: 500">{{x.day}}</span>
+            <span style="font-weight: 400">{{x.day}}</span>
             <span><b>{{x.bus}}</b> · {{x.kind}}</span>
             <span>{{x.plan}}</span><span>{{x.start}}</span><span>{{x.end}}</span>
             <span style="font-weight: 600; color: {{x.lateFg}}">{{x.late}}</span>
@@ -116,7 +116,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
           </div>
         </sc-for>
       </div>
-      <p style="margin: 0; font-size: 13px; color: var(--t636366)">A trip counts as late when it starts 5 or more minutes after the planned time. Late and problem trips also appear on the dashboard.</p>
+      <p style="margin: 0; font-size: 12px; color: var(--t636366)">A trip counts as late when it starts 5 or more minutes after the planned time. Late and problem trips also appear on the dashboard.</p>
     </section>
   </main>
 </div>
