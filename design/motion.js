@@ -54,7 +54,7 @@
     '@media (prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-old(root),::view-transition-new(root){animation:none!important;transition:none!important}}'
   ].join('\n');
   var style = document.createElement('style');
-  style.textContent = css + (reduce ? '' : '\nhtml:not(.m-ready) body>*:not(x-dc):not(script):not(style){opacity:0}');
+  style.textContent = css + (reduce ? '' : '\nhtml:not(.m-ready) body>*:not(x-dc):not(script):not(style):not(.sd-splash){opacity:0}');
   if (!reduce) setTimeout(function () { document.documentElement.classList.add('m-ready'); }, 1500);
   (document.head || document.documentElement).appendChild(style);
   if (reduce) return;

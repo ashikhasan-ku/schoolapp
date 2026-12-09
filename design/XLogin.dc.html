@@ -7,8 +7,17 @@
 <script src="./support.js"></script>
 <script src="./prefs.js"></script>
 <script src="./motion.js"></script>
+<style>
+/* Startup splash: plain HTML outside the app, so it shows at once and lasts 2 seconds */
+.sd-splash{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 80% at 50% 0%,#4F46E5 0%,#3730A3 55%,#1E1B4B 100%);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Hind Siliguri',sans-serif;animation:sd-sp-out .35s 1.65s cubic-bezier(.4,0,.2,1) forwards}
+.sd-splash .splash-in{display:flex;flex-direction:column;align-items:center;animation:sd-sp-in .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sd-sp-in{from{opacity:0;transform:scale(.92) translateY(8px)}to{opacity:1;transform:none}}
+@keyframes sd-sp-out{to{opacity:0;visibility:hidden;transform:scale(1.03)}}
+@media (prefers-reduced-motion:reduce){.sd-splash{animation:sd-sp-fade .3s 1.7s forwards}.sd-splash .splash-in{animation:none}@keyframes sd-sp-fade{to{opacity:0;visibility:hidden}}}
+</style>
 </head>
 <body>
+<div class="sd-splash" aria-hidden="true"><div class="splash-in"><svg role="img" aria-label="Sunnydale School crest" width="96" height="108" viewBox="0 0 64 72" style="flex-shrink: 0; filter: drop-shadow(0 6px 14px rgba(55,48,163,0.28))"><defs><linearGradient id="sdgb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"></stop><stop offset="1" stop-color="#312E81"></stop></linearGradient></defs><path d="M32 2L60 10V34C60 52 47 64 32 70C17 64 4 52 4 34V10Z" fill="url(#sdgb)"></path><path d="M32 6.5L55.5 13.2V34C55.5 49 45 59.5 32 65C19 59.5 8.5 49 8.5 34V13.2Z" fill="none" stroke="var(--tFCD34D)" stroke-opacity="0.85" stroke-width="1.4"></path><g stroke="var(--tFCD34D)" stroke-width="2.4" stroke-linecap="round"><path d="M32 17v4.5M20.5 22.5l2.8 3.2M43.5 22.5l-2.8 3.2M15.5 31.5h4.2M44.3 31.5h4.2"></path></g><path d="M22.5 36a9.5 9.5 0 0 1 19 0Z" fill="#FCD34D"></path><path d="M14 37.5C22 34.5 28 35.5 32 39.5C36 35.5 42 34.5 50 37.5V50C42 47 36 48 32 52C28 48 22 47 14 50Z" fill="#FFFFFF"></path><path d="M32 39.5V52" stroke="var(--tC7D2FE)" stroke-width="1.4"></path></svg><p style="margin: 18px 0 0; font-size: 28px; font-weight: 700; color: #FFFFFF">Sunnydale School</p><p style="margin: 6px 0 0; font-size: 15px; font-weight: 400; color: rgba(255,255,255,0.75)">Learning with care since 1998</p></div><p style="position: absolute; bottom: 34px; left: 0; right: 0; margin: 0; text-align: center; font-size: 13px; color: rgba(255,255,255,0.55)">Your school app</p></div>
 <x-dc>
 <helmet>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
@@ -17,12 +26,10 @@ body{margin:0}
 .scroll>*{flex-shrink:0}
 .box{width:44px;height:54px;display:flex;align-items:center;justify-content:center;background:var(--bFFFFFF);border:2px solid var(--lD1D1D6);border-radius:12px;font-size: 18px;font-weight:700}
 html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:normal}h1,h2,h3{}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:var(--l4F46E5)!important}
-.splash{position:absolute;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 80% at 50% 0%,#4F46E5 0%,#3730A3 55%,#1E1B4B 100%);animation:sp-out .45s 1.5s cubic-bezier(.4,0,.2,1) forwards}.splash-in{display:flex;flex-direction:column;align-items:center;animation:sp-in .7s cubic-bezier(.2,.8,.2,1) both}@keyframes sp-in{from{opacity:0;transform:scale(.92) translateY(8px)}to{opacity:1;transform:none}}@keyframes sp-out{to{opacity:0;visibility:hidden;transform:scale(1.03)}}@media (prefers-reduced-motion:reduce){.splash{display:none}}
+
 </style>
 </helmet>
 <div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--bF6F6F9); color: var(--t1D1D1F); font-family: {{font}}">
-  <div class="splash" aria-hidden="true"><div class="splash-in"><svg role="img" aria-label="Sunnydale School crest" width="96" height="108" viewBox="0 0 64 72" style="flex-shrink: 0; filter: drop-shadow(0 6px 14px rgba(55,48,163,0.28))"><defs><linearGradient id="sdgb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"></stop><stop offset="1" stop-color="#312E81"></stop></linearGradient></defs><path d="M32 2L60 10V34C60 52 47 64 32 70C17 64 4 52 4 34V10Z" fill="url(#sdgb)"></path><path d="M32 6.5L55.5 13.2V34C55.5 49 45 59.5 32 65C19 59.5 8.5 49 8.5 34V13.2Z" fill="none" stroke="var(--tFCD34D)" stroke-opacity="0.85" stroke-width="1.4"></path><g stroke="var(--tFCD34D)" stroke-width="2.4" stroke-linecap="round"><path d="M32 17v4.5M20.5 22.5l2.8 3.2M43.5 22.5l-2.8 3.2M15.5 31.5h4.2M44.3 31.5h4.2"></path></g><path d="M22.5 36a9.5 9.5 0 0 1 19 0Z" fill="#FCD34D"></path><path d="M14 37.5C22 34.5 28 35.5 32 39.5C36 35.5 42 34.5 50 37.5V50C42 47 36 48 32 52C28 48 22 47 14 50Z" fill="#FFFFFF"></path><path d="M32 39.5V52" stroke="var(--tC7D2FE)" stroke-width="1.4"></path></svg><p style="margin: 18px 0 0; font-size: 28px; font-weight: 700; color: #FFFFFF">Sunnydale School</p><p style="margin: 6px 0 0; font-size: 15px; font-weight: 400; color: rgba(255,255,255,0.75)">Learning with care since 1998</p></div><p style="position: absolute; bottom: 34px; left: 0; right: 0; margin: 0; text-align: center; font-size: 13px; color: rgba(255,255,255,0.55)">Your school app</p></div>
-
   <div class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 22px 22px 28px; display: flex; flex-direction: column; gap: 18px">
     <div style="display: flex; justify-content: space-between; align-items: center">
       <sc-if value="{{canBack}}" hint-placeholder-val="{{ false }}">

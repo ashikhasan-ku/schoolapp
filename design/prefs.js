@@ -362,7 +362,7 @@
     return s.replace(t, out);
   }
   var ORIG = new WeakMap(), MINE = new WeakMap(), working = false;
-  function skip(el) { return !el || el.closest('script,style,svg,[data-lang-toggle],[data-theme-label],[data-no-i18n],.m-toast,.splash') || /^(SCRIPT|STYLE|TEXTAREA)$/.test(el.tagName); }
+  function skip(el) { return !el || el.closest('script,style,svg,[data-lang-toggle],[data-theme-label],[data-no-i18n],.m-toast,.splash,.sd-splash') || /^(SCRIPT|STYLE|TEXTAREA)$/.test(el.tagName); }
   function apply(node) {
     if (MINE.get(node) === node.nodeValue) return;
     ORIG.set(node, node.nodeValue);
