@@ -78,7 +78,7 @@ for (const [file, label] of list) {
 }
 function mark() {
   let cur = s;
-  try { cur = f.contentWindow.location.pathname.split('/').pop().replace('.dc.html', ''); } catch (e) {}
+  try { cur = f.contentWindow.location.pathname.split('/').pop().replace(/\.dc(\.html)?$/, ''); } catch (e) {}
   for (const a of nav.children) a.classList.toggle('on', a.dataset.f === cur);
   history.replaceState(null, '', 'phone.html?app=' + app + '&s=' + cur);
 }

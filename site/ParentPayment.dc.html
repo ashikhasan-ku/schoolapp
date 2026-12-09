@@ -19,6 +19,7 @@ body{margin:0}
 .row{display:flex;justify-content:space-between;gap:10px;font-size: 15px}
 html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:normal}h1,h2,h3{}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:var(--l4F46E5)!important}
 @keyframes m-tick{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion: reduce){.m-tickpath{stroke-dashoffset:0!important}}
 </style>
 </helmet>
 <div style="width: 390px; height: 100vh; height: 100dvh; box-sizing: border-box; padding: 18px; display: flex; flex-direction: column; gap: 14px; background: var(--bF6F6F9); color: var(--t1D1D1F); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Hind Siliguri', 'Helvetica Neue', Arial, sans-serif">
@@ -36,7 +37,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
   <sc-if value="{{isPaid}}" hint-placeholder-val="{{ true }}">
     <section class="card" style="display: flex; flex-direction: column; gap: 14px; padding: 24px 20px">
       <div style="width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; background: var(--bE8F6EC); color: var(--t1E7B34); border-radius: 50%">
-        <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-11" style="stroke-dasharray: 24; stroke-dashoffset: 24; animation: m-tick 0.5s 0.25s cubic-bezier(.65,0,.35,1) forwards"></path></svg>
+        <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path class="m-tickpath" d="M5 13l4 4 10-11" style="stroke-dasharray: 24; stroke-dashoffset: 24; animation: m-tick 0.5s 0.25s cubic-bezier(.65,0,.35,1) forwards"></path></svg>
       </div>
       <h1 style="margin: 0; font-size: 18px; font-weight: 700">Payment successful</h1>
       <p style="margin: 0; font-size: 15px; line-height: 1.5; color: var(--t636366)">BDT 7,800 is paid for Aanya’s November fee. A receipt is in the app and was sent by SMS.</p>

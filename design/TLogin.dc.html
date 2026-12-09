@@ -13,7 +13,7 @@
 .sd-splash .splash-in{display:flex;flex-direction:column;align-items:center;animation:sd-sp-in .7s cubic-bezier(.2,.8,.2,1) both}
 @keyframes sd-sp-in{from{opacity:0;transform:scale(.92) translateY(8px)}to{opacity:1;transform:none}}
 @keyframes sd-sp-out{to{opacity:0;visibility:hidden;transform:scale(1.03)}}
-@media (prefers-reduced-motion:reduce){.sd-splash{animation:sd-sp-fade .3s 1.7s forwards}.sd-splash .splash-in{animation:none}@keyframes sd-sp-fade{to{opacity:0;visibility:hidden}}}
+.sd-splash.sd-splash-done{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,visibility 0s linear .35s}
 </style>
 </head>
 <body>

@@ -415,6 +415,13 @@
     }
   }
   // Demo controls (trip stage, payment result, staff role) stay hidden until the presenter taps "Demo"
+  function closeSplash() {
+    var sp = document.querySelector('.sd-splash');
+    if (!sp) return;
+    var wait = Math.max(0, 2000 - (window.performance ? performance.now() : 0));
+    setTimeout(function () { sp.classList.add('sd-splash-done'); }, wait);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', closeSplash); else closeSplash();
   window.sdSetDemo = function (v) {
     set('sd-demo', v ? '1' : '0'); root.classList.toggle('sd-demo-on', !!v);
     var c = document.querySelector('.sd-demo-chip');
@@ -437,7 +444,7 @@
   }
   // Offline banner: shows when the device loses its connection
   function offlineBanner() {
-    if (document.querySelector('.sd-offline')) return;
+    if (document.querySelector('.sd-offline') || !document.querySelector('x-dc,[data-dc-root],.scroll,script[data-dc-script]')) return;
     var d = document.createElement('div');
     d.className = 'sd-offline'; d.setAttribute('role', 'status'); d.setAttribute('aria-live', 'polite');
     d.textContent = 'You’re offline. Showing what was saved.';
