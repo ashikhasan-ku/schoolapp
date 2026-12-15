@@ -73,11 +73,11 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-  state = { posted: false, cls: 'Class IV, Section B', due: 'Sunday, 22 November', sheet: null };
+  state = { posted: false, cls: 'Class IV, Section B', due: 'Sunday, 24 January', sheet: null };
   renderVals() {
     const sheets = {
       cls: { key: 'cls', title: 'Class', opts: ['Class IV, Section B', 'Class IV, Section A', 'Class V, Section A'], cur: this.state.cls },
-      due: { key: 'due', title: 'Due date', opts: ['Thursday, 19 November', 'Sunday, 22 November', 'Monday, 23 November', 'Tuesday, 24 November'], cur: this.state.due }
+      due: { key: 'due', title: 'Due date', opts: ['Thursday, 21 January', 'Sunday, 24 January', 'Monday, 25 January', 'Tuesday, 26 January'], cur: this.state.due }
     };
     const sh = sheets[this.state.sheet];
     const sheetVals = {
@@ -95,8 +95,8 @@ class Component extends DCLogic {
     return {
       tabs,
       posted: [
-        { subject: 'Mathematics', due: 'Thu 19 Nov', task: 'Fractions worksheet, questions 1 to 10', by: 'You', done: 31 },
-        { subject: 'Science', due: 'Thu 19 Nov', task: 'Draw and label the water cycle', by: 'School office', done: 12 },
+        { subject: 'Mathematics', due: 'Thu 21 Jan', task: 'Fractions worksheet, questions 1 to 10', by: 'You', done: 31 },
+        { subject: 'Science', due: 'Thu 21 Jan', task: 'Draw and label the water cycle', by: 'School office', done: 12 },
         { subject: 'Bangla', due: 'today', task: 'Read pages 24 to 26 aloud', by: 'Ms. Sadia Noor', done: 38 }
       ].map((h) => ({ ...h, pct: Math.round(h.done / 42 * 100) })),
       ...sheetVals, cls: this.state.cls, due: this.state.due,

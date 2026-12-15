@@ -24,34 +24,24 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
   <div data-flat="1" class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 18px 18px 24px; display: flex; flex-direction: column; gap: 12px">
     <div data-bar="1">
       <a href="XServices.dc.html" aria-label="Back to Services" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--t1D1D1F)"><svg aria-hidden="true" width="24" height="24" viewBox="0 -960 960 960" fill="currentColor"><path d="m274-450 227 227q9 9 9 21t-9 21q-9 9-21 9t-21-9L181-459q-5-5-7-10t-2-11q0-6 2-11t7-10l278-278q9-9 21-9t21 9q9 9 9 21t-9 21L274-510h496q13 0 21.5 8.5T800-480q0 13-8.5 21.5T770-450H274Z"></path></svg></a>
-      <div style="min-width: 0"><h1 style="margin: 0; font-size: 18px; font-weight: 700">Rayan’s bus home</h1><p style="margin: 0; font-size: 13px; color: var(--t636366)">Bus 4 · driver Abdul Karim</p></div>
+      <div style="min-width: 0"><h1 style="margin: 0; font-size: 18px; font-weight: 700">Rayan’s bus home</h1><p style="margin: 0; font-size: 13px; color: var(--t636366)">Bus 4 · transport staff Jamal Mia</p></div>
     </div>
     <div data-demo="1" role="tablist" aria-label="Preview each stage of the trip" style="display: flex; gap: 2px; padding: 3px; background: var(--bEDEDF2); border-radius: 12px">
       <sc-for list="{{stages}}" as="s" hint-placeholder-count="3"><button onClick="{{s.pick}}" style="flex: 1; min-height: 38px; padding: 0 8px; background: {{s.bg}}; color: {{s.fg}}; border: 0; box-shadow: {{s.shadow}}; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{s.label}}</button></sc-for>
     </div>
 
-    <div data-sec="1" style="position: relative; height: 240px; overflow: hidden; background: var(--bE9EFEA); padding: 0">
-      <svg role="img" aria-label="{{mapLabel}}" width="100%" height="240" viewBox="0 0 354 240" preserveAspectRatio="xMidYMid slice">
-        <path d="M0 70H354M0 150H354M0 215H354M60 0V240M170 0V240M280 0V240" stroke="#FFFFFF" stroke-width="12"></path>
-        <rect x="78" y="88" width="74" height="44" rx="8" fill="var(--bE4E6EE)"></rect>
-        <rect x="188" y="164" width="74" height="36" rx="8" fill="var(--bE4E6EE)"></rect>
-        <path d="M60 215V150H170V70H280V20" fill="none" stroke="{{routeColor}}" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round"></path>
-        <path d="{{doneD}}" fill="none" stroke="var(--t4F46E5)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
-        <rect x="44" y="200" width="32" height="30" rx="8" fill="#1D1D1F"></rect>
-        <path d="M51 222v-9l9-6 9 6v9z" fill="#FFFFFF"></path>
-        <circle cx="170" cy="150" r="7" fill="#FFFFFF" stroke="var(--t4F46E5)" stroke-width="3"></circle>
-        <circle cx="280" cy="70" r="7" fill="#FFFFFF" stroke="var(--t4F46E5)" stroke-width="3"></circle>
-        <circle cx="280" cy="20" r="7" fill="#FFFFFF" stroke="var(--t4F46E5)" stroke-width="3"></circle>
-        <path d="M170 86c-10 0-16-8-16-16a16 16 0 0 1 32 0c0 8-6 16-16 16z" fill="#D70015"></path>
-        <circle cx="170" cy="70" r="6" fill="#FFFFFF"></circle>
-        <g style="transform: translate({{bx}}px, {{by}}px); transition: transform 0.9s cubic-bezier(.4,0,.2,1)">
-          <rect x="-17" y="-16" width="34" height="32" rx="9" fill="{{busFill}}"></rect>
-          <path d="M-10 -8h20v11h-20zM-10 -2h20" stroke="#FFFFFF" stroke-width="2" fill="none"></path>
-          <circle cx="-6" cy="9" r="2" fill="#FFFFFF"></circle><circle cx="6" cy="9" r="2" fill="#FFFFFF"></circle>
-        </g>
+    <div data-sec="1" style="position: relative; height: 270px; overflow: hidden; background: #E9EFEA; padding: 0; border-radius: 20px">
+      <sc-for list="{{tiles}}" as="t" hint-placeholder-count="6"><img alt="" src="{{t.src}}" style="position: absolute; left: calc(50% + {{t.dx}}px); top: {{t.y}}px; width: 256px; height: 256px; max-width: none; pointer-events: none; filter: saturate(.75)"></sc-for>
+      <svg aria-hidden="true" width="700" height="270" viewBox="0 0 700 270" style="position: absolute; left: calc(50% - 350px); top: 0; overflow: visible">
+        <polyline points="{{routePts}}" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></polyline>
+        <polyline points="{{routePts}}" fill="none" stroke="#9AA0B4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+        <polyline points="{{donePts}}" fill="none" stroke="#4F46E5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></polyline>
       </svg>
-      <span style="position: absolute; left: 186px; top: 48px; padding: 4px 8px; background: var(--bFFFFFF); border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--tD70015)">Your stop</span>
-      <span style="position: absolute; left: 12px; top: 12px; padding: 5px 9px; background: {{liveBg}}; color: {{liveFg}}; border-radius: 9px; font-size: 13px; font-weight: 600">{{liveLabel}}</span>
+      <sc-for list="{{pins}}" as="p" hint-placeholder-count="5"><span title="{{p.name}}" style="position: absolute; left: calc(50% + {{p.dx}}px); top: {{p.y}}px; width: {{p.size}}px; height: {{p.size}}px; margin: -{{p.half}}px 0 0 -{{p.half}}px; box-sizing: border-box; background: {{p.fill}}; border: 3px solid {{p.ring}}; border-radius: 50%; box-shadow: 0 1px 3px rgba(0,0,0,.25)"></span></sc-for>
+      <span style="position: absolute; left: calc(50% + {{youDx}}px); top: {{youY}}px; transform: translate(-50%, -150%); padding: 3px 7px; background: #FFFFFF; border-radius: 8px; font-size: 12px; font-weight: 700; color: #D70015; box-shadow: 0 1px 3px rgba(0,0,0,.2)">You</span>
+      <span aria-label="{{mapLabel}}" style="position: absolute; left: calc(50% + {{busDx}}px); top: {{busY}}px; width: 34px; height: 34px; margin: -17px 0 0 -17px; display: flex; align-items: center; justify-content: center; background: {{busFill}}; color: #FFFFFF; border: 2px solid #FFFFFF; border-radius: 11px; box-shadow: 0 4px 12px rgba(30,27,75,.35); transition: left 1s linear, top 1s linear"><svg aria-hidden="true" width="20" height="20" viewBox="0 -960 960 960" fill="currentColor"><path d="M240-120q-17 0-28.5-11.5T200-160v-82q-18-20-29-44.5T160-340v-380q0-83 77-121.5T480-880q172 0 246 37t74 123v380q0 29-11 53.5T760-242v82q0 17-11.5 28.5T720-120h-40q-17 0-28.5-11.5T640-160v-40H320v40q0 17-11.5 28.5T280-120h-40Zm0-440h480v-120H240v120Zm100 240q25 0 42.5-17.5T400-380q0-25-17.5-42.5T340-440q-25 0-42.5 17.5T280-380q0 25 17.5 42.5T340-320Zm280 0q25 0 42.5-17.5T680-380q0-25-17.5-42.5T620-440q-25 0-42.5 17.5T560-380q0 25 17.5 42.5T620-320Z"></path></svg></span>
+      <span style="position: absolute; left: 12px; top: 12px; padding: 5px 9px; background: {{liveBg}}; color: {{liveFg}}; border-radius: 9px; font-size: 13px; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.15)">{{liveLabel}}</span>
+      <span data-no-i18n="1" style="position: absolute; right: 6px; bottom: 4px; padding: 1px 5px; background: rgba(255,255,255,.85); border-radius: 4px; font-size: 10px; color: #3A3A3C">© OpenStreetMap</span>
     </div>
 
     <section data-sec="1" style="display: flex; flex-direction: column; gap: 12px; padding: 18px; background: var(--bFFFFFF); border: 0; box-shadow: var(--sd-card); border-radius: 20px">
@@ -103,7 +93,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
     <sc-if value="{{showDone}}" hint-placeholder-val="{{ false }}">
       <section style="display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; background: var(--bE8F6EC); border-radius: 20px">
         <p style="margin: 0; font-size: 15px; font-weight: 600; color: var(--t1B6B30)">Done. Rayan is off today’s Bus 4 list.</p>
-        <p style="margin: 0; font-size: 13px; line-height: 1.5; color: var(--t1B6B30)">✓ The bus attendant sees “Not riding today”, so no missing-child alert<br>✓ The gate expects {{whoShort}} to collect him<br>✓ His class teacher can see it<br>You will get an alert when he is picked up.</p>
+        <p style="margin: 0; font-size: 13px; line-height: 1.5; color: var(--t1B6B30)">✓ Transport staff Jamal Mia sees “Not riding today” on Bus 4<br>✓ The gate expects {{whoShort}} to collect him<br>✓ His class teacher can see it<br>You will get an alert when he is picked up.</p>
         <button onClick="{{undoSkip}}" style="align-self: flex-start; min-height: 40px; padding: 0 14px; background: var(--bFFFFFF); color: var(--t1B6B30); border: 1px solid var(--lBFE5CB); border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Undo · he will take the bus</button>
       </section>
     </sc-if>
@@ -114,7 +104,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
     </button>
 
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
-      <button style="min-height: 48px; background: var(--b4F46E5); color: #FFFFFF; border: 0; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Call bus attendant</button>
+      <button style="min-height: 48px; background: var(--b4F46E5); color: #FFFFFF; border: 0; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Call transport staff</button>
       <button style="min-height: 48px; background: var(--bFFFFFF); color: var(--t4F46E5); border: 1px solid var(--lD1D1D6); border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Transport desk</button>
     </div>
   </div>
@@ -141,36 +131,56 @@ class Component extends DCLogic {
       { label: 'Fees', href: 'XPay.dc.html', d: 'M540-420q-50 0-85-35t-35-85q0-50 35-85t85-35q50 0 85 35t35 85q0 50-35 85t-85 35ZM220-280q-24.75 0-42.37-17.63Q160-315.25 160-340v-400q0-24.75 17.63-42.38Q195.25-800 220-800h640q24.75 0 42.38 17.62Q920-764.75 920-740v400q0 24.75-17.62 42.37Q884.75-280 860-280H220Zm100-60h440q0-42 29-71t71-29v-200q-42 0-71-29t-29-71H320q0 42-29 71t-71 29v200q42 0 71 29t29 71Zm450 180H100q-24.75 0-42.37-17.63Q40-195.25 40-220v-430q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v430h670q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5ZM220-340v-400 400Z', df: 'M100-160q-24.75 0-42.37-17.63Q40-195.25 40-220v-430q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v430h670q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H100Zm120-120q-24.75 0-42.37-17.63Q160-315.25 160-340v-400q0-24.75 17.63-42.38Q195.25-800 220-800h640q24.75 0 42.38 17.62Q920-764.75 920-740v400q0 24.75-17.62 42.37Q884.75-280 860-280H220Zm100-60q0-42-29-71t-71-29v100h100Zm440 0h100v-100q-42 0-71 29t-29 71Zm-220-80q50 0 85-35t35-85q0-50-35-85t-85-35q-50 0-85 35t-35 85q0 50 35 85t85 35ZM220-640q42 0 71-29t29-71H220v100Zm640 0v-100H760q0 42 29 71t71 29Z' },
       { label: 'Services', href: 'XServices.dc.html', d: 'M180-510q-24.75 0-42.37-17.63Q120-545.25 120-570v-210q0-24.75 17.63-42.38Q155.25-840 180-840h210q24.75 0 42.38 17.62Q450-804.75 450-780v210q0 24.75-17.62 42.37Q414.75-510 390-510H180Zm0 390q-24.75 0-42.37-17.63Q120-155.25 120-180v-210q0-24.75 17.63-42.38Q155.25-450 180-450h210q24.75 0 42.38 17.62Q450-414.75 450-390v210q0 24.75-17.62 42.37Q414.75-120 390-120H180Zm390-390q-24.75 0-42.37-17.63Q510-545.25 510-570v-210q0-24.75 17.63-42.38Q545.25-840 570-840h210q24.75 0 42.38 17.62Q840-804.75 840-780v210q0 24.75-17.62 42.37Q804.75-510 780-510H570Zm0 390q-24.75 0-42.37-17.63Q510-155.25 510-180v-210q0-24.75 17.63-42.38Q545.25-450 570-450h210q24.75 0 42.38 17.62Q840-414.75 840-390v210q0 24.75-17.62 42.37Q804.75-120 780-120H570ZM180-570h210v-210H180v210Zm390 0h210v-210H570v210Zm0 390h210v-210H570v210Zm-390 0h210v-210H180v210Zm390-390Zm0 180Zm-180 0Zm0-180Z', df: 'M180-510q-24.75 0-42.37-17.63Q120-545.25 120-570v-210q0-24.75 17.63-42.38Q155.25-840 180-840h210q24.75 0 42.38 17.62Q450-804.75 450-780v210q0 24.75-17.62 42.37Q414.75-510 390-510H180Zm0 390q-24.75 0-42.37-17.63Q120-155.25 120-180v-210q0-24.75 17.63-42.38Q155.25-450 180-450h210q24.75 0 42.38 17.62Q450-414.75 450-390v210q0 24.75-17.62 42.37Q414.75-120 390-120H180Zm390-390q-24.75 0-42.37-17.63Q510-545.25 510-570v-210q0-24.75 17.63-42.38Q545.25-840 570-840h210q24.75 0 42.38 17.62Q840-804.75 840-780v210q0 24.75-17.62 42.37Q804.75-510 780-510H570Zm0 390q-24.75 0-42.37-17.63Q510-155.25 510-180v-210q0-24.75 17.63-42.38Q545.25-450 570-450h210q24.75 0 42.38 17.62Q840-414.75 840-390v210q0 24.75-17.62 42.37Q804.75-120 780-120H570Z' }
     ].map((t) => ({ ...t, d: t.label === active ? t.df : t.d, badge: {"Messages": "3", "Calendar": "1", "Fees": "1"}[t.label] || '', hasBadge: !!{"Messages": "3", "Calendar": "1", "Fees": "1"}[t.label], color: t.label === active ? 'var(--t4F46E5)' : 'var(--t636366)', pill: 'transparent' }));
-    const sg = this.state.stage;
+    const T = window.sdTrip;
+    if (!this._live && T) { this._live = true; const f = () => this.setState({ now: Date.now() }); window.addEventListener('sd-trip', f); setInterval(f, 1000); }
+    const pr = T ? T.progress() : { phase: 'wait', pos: 0 };
+    const MINE = 2;
+    const reached = pr.phase === 'done' || pr.pos >= MINE;
+    const sg = pr.phase === 'wait' ? 'wait' : reached ? 'done' : 'way';
     const way = sg === 'way', done = sg === 'done', wait = sg === 'wait' || this.state.skip === 'done';
-    const stopDefs = [
-      ['School', wait ? 'Leaves 3:05' : 'Left 3:05', 'past'],
-      ['Stop 1 · Road 27, Gulshan', '3:14', way || done ? 'past' : 'next'],
-      ['Your stop · Road 11, Banani', done ? 'Dropped 3:24' : '3:24', 'mine'],
-      ['Stop 3 · Kamal Ataturk Ave', '3:31', 'next'],
-      ['Stop 4 · Mohakhali DOHS', '3:42', 'next']
-    ];
+    const S = T ? T.stops : [];
+    // OpenStreetMap tiles at zoom 15, centred on the route
+    const Z = 15, H = 270, n = 256 * Math.pow(2, Z);
+    const px = (lat, lng) => { const r = lat * Math.PI / 180; return [(lng + 180) / 360 * n, (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n]; };
+    const pts = S.map((q) => px(q.lat, q.lng));
+    const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]);
+    const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2 - 6;
+    const oy = cy - H / 2;
+    const tiles = [];
+    for (let tx = Math.floor((cx - 350) / 256); tx <= Math.floor((cx + 350) / 256); tx++) for (let ty = Math.floor(oy / 256); ty <= Math.floor((oy + H) / 256); ty++) tiles.push({ src: 'https://tile.openstreetmap.org/' + Z + '/' + tx + '/' + ty + '.png', dx: Math.round(tx * 256 - cx), y: Math.round(ty * 256 - oy) });
+    const sx = (q) => (q[0] - cx), sy = (q) => (q[1] - oy);
+    const svgPt = (q) => (sx(q) + 350).toFixed(1) + ',' + sy(q).toFixed(1);
+    const bp = T ? T.point(pr.pos) : { lat: 0, lng: 0 };
+    const busPx = px(bp.lat, bp.lng);
+    const doneList = pts.filter((q, i) => i <= Math.floor(pr.pos)).map(svgPt);
+    if (pr.phase !== 'wait') doneList.push(svgPt(busPx));
+    const pins = pts.map((q, i) => { const mine = i === MINE, passed = pr.phase !== 'wait' && pr.pos >= i; return { name: S[i].name, dx: sx(q).toFixed(1), y: sy(q).toFixed(1), size: mine ? 18 : 14, half: mine ? 9 : 7, fill: mine ? '#D70015' : passed ? '#4F46E5' : '#FFFFFF', ring: mine ? '#FFFFFF' : '#4F46E5' }; });
+    const nowMin = T ? T.minute(pr.pos) : 5;
+    const eta = Math.max(1, Math.round(24 - nowMin));
+    const stopDefs = S.map((q, i) => [i === MINE ? 'Your stop · Road 11, Banani' : q.name, (pr.phase !== 'wait' && pr.pos >= i) ? (i === 0 ? 'Left ' : 'Passed ') + q.time : q.time, i === MINE ? 'mine' : (pr.phase !== 'wait' && pr.pos >= i) ? 'past' : 'next']);
     const stops = stopDefs.map(([name, time, k]) => ({
       name, time,
-      fill: k === 'mine' ? 'var(--bD70015)' : (k === 'past' && !wait) || (k === 'past' && name === 'School' && !wait) ? 'var(--b4F46E5)' : 'var(--bFFFFFF)',
+      fill: k === 'mine' ? 'var(--bD70015)' : k === 'past' ? 'var(--b4F46E5)' : 'var(--bFFFFFF)',
       ring: k === 'mine' ? 'var(--lD70015)' : 'var(--l4F46E5)',
       weight: k === 'mine' ? '800' : '500', timeFg: k === 'mine' ? 'var(--t1D1D1F)' : 'var(--t636366)'
     }));
-    const stageDefs = [['wait', 'Not started'], ['way', 'On the way'], ['done', 'Dropped off']];
+    const stageDefs = [['wait', 'Not started'], ['way', 'On the way'], ['done', 'At your stop']];
+    const LEG = T ? T.leg : 25000;
+    const jump = { wait: () => T && T.reset(), way: () => T && T.start(LEG * 1.3), done: () => T && T.start(LEG * 2 + 500) };
     return {
-      stages: stageDefs.map(([k, label]) => ({ label, bg: k === sg ? 'var(--bFFFFFF)' : 'transparent', fg: 'var(--t1D1D1F)', shadow: k === sg ? '0 1px 3px rgba(0,0,0,0.12), 0 0 0 0.5px rgba(0,0,0,0.04)' : 'none', pick: () => this.setState({ stage: k }) })),
+      stages: stageDefs.map(([k, label]) => ({ label, bg: k === sg ? 'var(--bFFFFFF)' : 'transparent', fg: 'var(--t1D1D1F)', shadow: k === sg ? '0 1px 3px rgba(0,0,0,0.12), 0 0 0 0.5px rgba(0,0,0,0.04)' : 'none', pick: jump[k] })),
       stops,
-      bx: wait ? 60 : way ? 170 : 225, by: wait ? 215 : way ? 112 : 70,
-      doneD: wait ? 'M60 215V215' : way ? 'M60 215V150H170V112' : 'M60 215V150H170V70H225',
-      routeColor: wait ? 'var(--tAEAEB2)' : 'var(--t4F46E5)', busFill: wait ? 'var(--b636366)' : 'var(--b4F46E5)',
-      liveLabel: wait ? 'Not live yet' : way ? '● Live · updated just now' : 'Trip ended for Rayan',
-      liveBg: way ? 'var(--b1E7B34)' : 'var(--bFFFFFF)', liveFg: way ? '#FFFFFF' : 'var(--t636366)',
-      mapLabel: wait ? 'Map: Bus 4 is still at school' : way ? 'Map: Bus 4 is between Stop 1 and your stop' : 'Map: Bus 4 has passed your stop',
-      sub: this.state.skip === 'done' ? 'Plan changed just now' : wait ? 'Rayan has not boarded yet' : way ? 'Rayan boarded at 3:02 pm' : 'Marked by attendant Rupa Akter',
+      tiles, pins, routePts: pts.map(svgPt).join(' '), donePts: doneList.join(' '),
+      busDx: sx(busPx).toFixed(1), busY: sy(busPx).toFixed(1), youDx: sx(pts[MINE] || [0, 0]).toFixed(1), youY: sy(pts[MINE] || [0, 0]).toFixed(1),
+      busFill: wait ? '#636366' : '#4F46E5',
+      liveLabel: wait ? 'Not live yet' : pr.phase === 'way' ? '● Live · updated just now' : 'Trip ended',
+      liveBg: pr.phase === 'way' ? 'var(--b1E7B34)' : 'var(--bFFFFFF)', liveFg: pr.phase === 'way' ? '#FFFFFF' : 'var(--t636366)',
+      mapLabel: wait ? 'Map: Bus 4 is still at school' : way ? 'Map: Bus 4 is on the way to your stop' : 'Map: Bus 4 has reached your stop',
+      sub: this.state.skip === 'done' ? 'Plan changed just now' : wait ? 'Trip not started yet' : way ? 'Bus left school at 3:05 pm' : 'Reached Road 11, Banani',
       subFg: wait ? 'var(--t636366)' : 'var(--t1E7B34)',
-      head: this.state.skip === 'done' ? 'Rayan is not taking the bus today' : wait ? 'Leaves school at 3:05 pm' : way ? 'Arrives in 9 min · 3:24 pm' : 'Rayan was dropped off at 3:24 pm',
-      badge: this.state.skip === 'done' ? 'Not riding' : wait ? 'Not started' : way ? 'On time' : 'Home', badgeBg: wait ? 'var(--bF0F0F4)' : 'var(--bE8F6EC)', badgeFg: wait ? 'var(--t636366)' : 'var(--t1E7B34)',
-      note: wait ? 'Live map starts when the driver starts the trip.' : way ? 'Live from the driver’s phone.' : 'Alert sent at 3:24 pm.',
+      head: this.state.skip === 'done' ? 'Rayan is not taking the bus today' : wait ? 'Leaves school at 3:05 pm' : way ? 'Arrives in ' + eta + ' min · 3:24 pm' : 'Bus 4 reached your stop at 3:24 pm',
+      badge: this.state.skip === 'done' ? 'Not riding' : wait ? 'Not started' : way ? (pr.delayed ? 'About 10 min late' : 'On time') : 'Arrived', badgeBg: wait ? 'var(--bF0F0F4)' : 'var(--bE8F6EC)', badgeFg: wait ? 'var(--t636366)' : 'var(--t1E7B34)',
+      note: wait ? 'The map goes live when the transport staff on Bus 4 taps Start trip.' : way ? 'Live from the transport staff’s phone. Checkpoints are set by the school.' : 'Alert sent at 3:24 pm.',
       showAsk: this.state.skip === 'none' && wait, showForm: this.state.skip === 'form' && wait, showDone: this.state.skip === 'done', showClosed: this.state.skip === 'none' && !wait,
       openSkip: () => this.setState({ skip: 'form' }), closeSkip: () => this.setState({ skip: 'none' }),
       confirmSkip: () => this.setState({ skip: 'done' }), undoSkip: () => this.setState({ skip: 'none' }),

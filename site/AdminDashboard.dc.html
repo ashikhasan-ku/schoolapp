@@ -45,7 +45,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
 
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px">
       <a href="AdminAttendance.dc.html" class="kpi"><p style="font-size: 12px; font-weight: 400; color: var(--t636366)">Attendance today</p><p style="font-size: 28px; font-weight: 700">95%</p><p style="font-size: 12px; color: var(--t636366)">38 of 42 sections marked</p></a>
-      <a href="AdminFees.dc.html" class="kpi"><p style="font-size: 12px; font-weight: 400; color: var(--t636366)">November fees collected</p><p style="font-size: 28px; font-weight: 700">68%</p><p style="font-size: 12px; color: var(--t636366)">6 payments to check</p></a>
+      <a href="AdminFees.dc.html" class="kpi"><p style="font-size: 12px; font-weight: 400; color: var(--t636366)">January fees collected</p><p style="font-size: 28px; font-weight: 700">68%</p><p style="font-size: 12px; color: var(--t636366)">6 payments to check</p></a>
       <a href="AMeals.dc.html" class="kpi"><p style="font-size: 12px; font-weight: 400; color: var(--t636366)">Lunches today</p><p style="font-size: 28px; font-weight: 700">652</p><p style="font-size: 12px; color: var(--t636366)">82% of parents liked this week</p></a>
       <a href="AFeedback.dc.html" class="kpi"><p style="font-size: 12px; font-weight: 400; color: var(--t636366)">Feedback to answer</p><p style="font-size: 28px; font-weight: 700">4</p><p style="font-size: 12px; color: var(--t636366)">Average reply in 5 hours</p></a>
     </div>
@@ -89,7 +89,7 @@ class Component extends DCLogic {
       ['Operations'], ['Students and families', 'AFamilies'], ['Meals', 'AMeals'], ['Transport', 'ATransport'], ['Feedback', 'AFeedback'],
       ['Settings'], ['Approvals', 'AApprovals'], ['Roles and access', 'ARoles'], ['Plan and modules', 'APlan']
     ].map(([label, f]) => ({ label, isHead: !f, isLink: !!f, d: (label === active ? MENU_FILL : MENU_ICONS)[label] || '', count: {"Communication": "2", "Attendance": "4", "Fees": "6", "Feedback": "3", "Approvals": "2", "Students and families": "1"}[label] || '', hasCount: !!{"Communication": "2", "Attendance": "4", "Fees": "6", "Feedback": "3", "Approvals": "2", "Students and families": "1"}[label], cbg: label === active ? 'var(--b4F46E5)' : 'var(--bEDEDF2)', cfg: label === active ? '#FFFFFF' : 'var(--t3A3A3C)', href: f ? f + '.dc.html' : '', bg: label === active ? 'var(--bEEF0FF)' : 'transparent', fg: label === active ? 'var(--t4F46E5)' : 'var(--t3A3A3C)', weight: label === active ? '600' : '400' }));
-    const now = new Date(2026, 10, 16, 9, 20); const h = now.getHours();
+    const now = new Date(2027, 0, 18, 9, 20); const h = now.getHours();
     return {
       menu,
       dateLabel: now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }),
@@ -105,10 +105,10 @@ class Component extends DCLogic {
         { title: 'Bus 4 started its morning trip 6 minutes late', action: 'See trip log', href: 'ATransport.dc.html', dot: '#4F46E5' }
       ],
       upcoming: [
-        { date: '18 Nov', title: 'Science fair trip · IV-B', note: '28 yes so far', href: 'AEvents.dc.html' },
-        { date: '22 Nov', title: 'Half-yearly exams begin', note: 'All classes', href: 'ACalendar.dc.html' },
-        { date: '28 Nov', title: 'Parent-teacher meeting', note: '702 booked', href: 'AEvents.dc.html' },
-        { date: '30 Nov', title: 'November fee due date', note: 'Reminders on', href: 'AFeeSetup.dc.html' }
+        { date: '20 Jan', title: 'Science fair trip · IV-B', note: '28 yes so far', href: 'AEvents.dc.html' },
+        { date: '24 Jan', title: 'Half-yearly exams begin', note: 'All classes', href: 'ACalendar.dc.html' },
+        { date: '30 Jan', title: 'Parent-teacher meeting', note: '702 booked', href: 'AEvents.dc.html' },
+        { date: '31 Jan', title: 'January fee due date', note: 'Reminders on', href: 'AFeeSetup.dc.html' }
       ]
     };
   }

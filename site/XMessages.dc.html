@@ -77,10 +77,10 @@ class Component extends DCLogic {
     ].map((t) => ({ ...t, d: t.label === active ? t.df : t.d, badge: {"Messages": "3", "Calendar": "1", "Fees": "1"}[t.label] || '', hasBadge: !!{"Messages": "3", "Calendar": "1", "Fees": "1"}[t.label], color: t.label === active ? 'var(--t4F46E5)' : 'var(--t636366)', pill: 'transparent' }));
     const all = [
       { type: 'Teachers', name: 'Ms. Farzana Ahmed', role: 'Class teacher · Aanya', initial: 'F', bg: 'var(--bEEF0FF)', fg: 'var(--t4F46E5)', preview: 'Aanya did very well in today’s maths quiz…', time: '3:12 pm', unread: true, count: '2', href: 'XChat.dc.html' },
-      { type: 'School', name: 'Class IV-B updates', role: 'Announcements only', initial: 'IV', bg: 'var(--bFDF2F8)', fg: 'var(--tBE185D)', preview: 'Sports uniform is needed on Thursday', time: '1:40 pm', unread: true, count: '1', href: '#' },
-      { type: 'School', name: 'Accounts office', role: 'Fees and receipts', initial: 'A', bg: 'var(--bFFF4E5)', fg: 'var(--tA34700)', preview: 'Your October receipt is ready to download', time: 'Mon', unread: false, href: '#' },
-      { type: 'Teachers', name: 'Mr. Shahed Rahim', role: 'Class teacher · Rayan', initial: 'S', bg: 'var(--bE8F6EC)', fg: 'var(--t1E7B34)', preview: 'Voice message · 0:24', time: 'Sun', unread: false, href: '#' },
-      { type: 'School', name: 'Transport desk', role: 'Bus 4 · Rayan', initial: 'B', bg: 'var(--bFFEFEE)', fg: 'var(--tD70015)', preview: 'Bus 4 will leave 10 minutes late today', time: 'Sun', unread: false, href: '#' }
+      { type: 'School', name: 'Class IV-B updates', role: 'Announcements only', initial: 'IV', bg: 'var(--bFDF2F8)', fg: 'var(--tBE185D)', preview: 'Sports uniform is needed on Thursday', time: '1:40 pm', unread: true, count: '1', href: 'XChat.dc.html?c=class' },
+      { type: 'School', name: 'Accounts office', role: 'Fees and receipts', initial: 'A', bg: 'var(--bFFF4E5)', fg: 'var(--tA34700)', preview: 'Your December receipt is ready to download', time: 'Mon', unread: false, href: 'XChat.dc.html?c=accounts' },
+      { type: 'Teachers', name: 'Mr. Shahed Rahim', role: 'Class teacher · Rayan', initial: 'S', bg: 'var(--bE8F6EC)', fg: 'var(--t1E7B34)', preview: 'Voice message · 0:24', time: 'Sun', unread: false, href: 'XChat.dc.html?c=shahed' },
+      { type: 'School', name: 'Transport desk', role: 'Bus 4 · Rayan', initial: 'B', bg: 'var(--bFFEFEE)', fg: 'var(--tD70015)', preview: 'Bus 4 will leave 10 minutes late today', time: 'Sun', unread: false, href: 'XChat.dc.html?c=transport' }
     ];
     const tabsTop = ['All', 'Teachers', 'School'].map((label) => ({
       label,

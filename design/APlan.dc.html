@@ -33,7 +33,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
   <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px clamp(16px, 3vw, 36px); display: flex; flex-direction: column; gap: 18px">
     <div>
       <h1 style="margin: 0; font-size: 20px; font-weight: 700">Plan and modules</h1>
-      <p style="margin: 4px 0 0; font-size: 14px; color: var(--t636366)">One app for parents and staff. Modules that are off never appear.</p>
+      <p style="margin: 4px 0 0; font-size: 14px; color: var(--t636366)">One app for parents and staff. Modules that are off never appear. Switch one off and it disappears from the parent app, staff mode and this panel straight away.</p>
     </div>
 
     <div style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; background: var(--bFFF4E5); border-radius: 14px">
@@ -113,7 +113,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1488}}'>
 class Component extends DCLogic {
-  state = { on: { teacher: true, transport: true, pickup: true, meals: true, pay: true } };
+  state = { on: (window.sdModules ? window.sdModules.get() : { teacher: true, transport: true, pickup: true, meals: true, pay: true }) };
   renderVals() {
     const on = this.state.on;
     const active = 'Plan and modules';
@@ -133,10 +133,10 @@ class Component extends DCLogic {
         staff: 'Teachers: attendance exceptions, marks (typed or Excel), homework and diary, class notices, parent messages, leave approvals, meeting slots. No fees or payments.',
         admin: 'Sees everything teachers post. Office can still post homework and take attendance.',
         off: 'teachers have no staff mode. The office posts homework and takes attendance here. Parents can still message the office, but not teachers.' },
-      { k: 'transport', name: 'Transport', what: 'Drivers and attendants use staff mode on the bus.',
-        parents: 'Live bus map · Boarded and dropped-off alerts · Alert 10 minutes before the stop · Skip the bus for a day',
-        staff: 'Driver starts and ends each trip. Attendant marks who boards and gets off.',
-        admin: 'Live buses, who is on board, trip log with delays and on-time rate per route',
+      { k: 'transport', name: 'Transport', what: 'One transport staff per bus uses staff mode to start and end each trip.',
+        parents: 'Live bus map · Alert 10 minutes before the stop · Arrived alert · Skip the bus for a day',
+        staff: 'Transport staff (one per bus) starts and ends each trip. The school sets checkpoints with notes.',
+        admin: 'Live buses, checkpoints and notes per route, trip log with delays and on-time rate per route',
         off: 'no bus screens anywhere. Parents get bus news through notices.' },
       { k: 'pickup', name: 'Safe pickup', what: 'The gate guard uses the gate screen on a tablet.',
         parents: 'Daily gate pass · One-time pickup codes · Picked-up alerts',
@@ -161,7 +161,7 @@ class Component extends DCLogic {
         state: isOn ? 'On' : 'Off', next: isOn ? 'off' : 'on', stateFg: isOn ? 'var(--t1B6B30)' : 'var(--t636366)',
         track: isOn ? 'var(--b1E7B34)' : 'var(--bE3E3E8)', knob: isOn ? 'flex-end' : 'flex-start',
         line: isOn ? 'var(--lE5E5EA)' : 'var(--lE5E5EA)', title: isOn ? 'var(--t1D1D1F)' : 'var(--t636366)', fade: isOn ? '1' : '0.45',
-        toggle: () => this.setState({ on: { ...on, [d.k]: !isOn } })
+        toggle: () => { if (window.sdModules) window.sdModules.set(d.k, !isOn); this.setState({ on: { ...on, [d.k]: !isOn } }); }
       };
     });
     const core = ['Home', 'Attendance', 'Homework', 'Results', 'Routine', 'Notices', 'Class photos', 'Calendar and consent', 'Emergency alerts', 'Messages to the office', 'Fees and receipts', 'Feedback'];
@@ -181,7 +181,7 @@ class Component extends DCLogic {
       menu, mods, usage, parentList,
       parentCount: parentList.length,
       onCount: Object.values(on).filter(Boolean).length,
-      staffRoles: [role('Teachers', on.teacher), role('Bus drivers and attendants', on.transport), role('Gate guard (gate screen)', on.pickup)]
+      staffRoles: [role('Teachers', on.teacher), role('Transport staff (one per bus)', on.transport), role('Gate guard (gate screen)', on.pickup)]
     };
   }
 }

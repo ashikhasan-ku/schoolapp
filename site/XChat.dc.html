@@ -25,10 +25,10 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
     <a href="XMessages.dc.html" aria-label="Back to messages" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--t1D1D1F); border-radius: 12px">
       <svg aria-hidden="true" width="22" height="22" viewBox="0 -960 960 960" fill="currentColor"><path d="m274-450 227 227q9 9 9 21t-9 21q-9 9-21 9t-21-9L181-459q-5-5-7-10t-2-11q0-6 2-11t7-10l278-278q9-9 21-9t21 9q9 9 9 21t-9 21L274-510h496q13 0 21.5 8.5T800-480q0 13-8.5 21.5T770-450H274Z"></path></svg>
     </a>
-    <span aria-hidden="true" data-avatar="Farzana Ahmed" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background-color: var(--bF0F0F4)"></span>
+    <span aria-hidden="true" data-avatar="{{c.av}}" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background-color: var(--bF0F0F4)"></span>
     <div style="flex: 1; min-width: 0">
-      <p style="margin: 0; font-size: 15px; font-weight: 600">Ms. Farzana Ahmed</p>
-      <p style="margin: 1px 0 0; font-size: 13px; color: var(--t1E7B34); font-weight: 400">Class teacher · Replies 8 am–4 pm</p>
+      <p style="margin: 0; font-size: 15px; font-weight: 600">{{c.name}}</p>
+      <p style="margin: 1px 0 0; font-size: 13px; color: var(--t1E7B34); font-weight: 400">{{c.role}}</p>
     </div>
   </header>
 
@@ -36,17 +36,18 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
 
     <div style="align-self: flex-start; max-width: 82%; display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; background: var(--bFFFFFF); border: 0; box-shadow: var(--sd-card); border-radius: 18px 18px 18px 6px">
       <sc-if value="{{showBn}}" hint-placeholder-val="{{ false }}">
-        <p class="bn" style="margin: 0; font-size: 15px; line-height: 1.55">আজকের গণিত কুইজে আনিয়া খুব ভালো করেছে। এই সপ্তাহে বাসায় ভগ্নাংশ অনুশীলনে তাকে একটু সাহায্য করবেন।</p>
+        <p class="bn" style="margin: 0; font-size: 15px; line-height: 1.55">{{c.bn}}</p>
       </sc-if>
       <sc-if value="{{showEn}}" hint-placeholder-val="{{ true }}">
-        <p style="margin: 0; font-size: 15px; line-height: 1.5">Aanya did very well in today’s maths quiz. Please help her practise fractions at home this week.</p>
+        <p style="margin: 0; font-size: 15px; line-height: 1.5">{{c.msg}}</p>
       </sc-if>
       <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
         <button onClick="{{toggleLang}}" style="min-height: 40px; padding: 0 10px; background: transparent; box-shadow: inset 0 0 0 1px var(--l4F46E5); color: var(--t4F46E5); border: 0; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{langLabel}}</button>
-        <span style="font-size: 13px; color: var(--t636366)">3:12 pm</span>
+        <span style="font-size: 13px; color: var(--t636366)">{{c.time}}</span>
       </div>
     </div>
 
+    <sc-if value="{{c.thread}}" hint-placeholder-val="{{ true }}">
     <div style="align-self: flex-end; max-width: 82%; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--b4F46E5); color: #FFFFFF; border-radius: 18px 18px 6px 18px">
       <span aria-hidden="true" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: var(--bFFFFFF); color: var(--t4F46E5); border-radius: 50%">
         <svg width="14" height="14" viewBox="0 -960 960 960" fill="currentColor"><path d="M320-258v-450q0-14 9-22t21-8q4 0 8 1t8 3l354 226q7 5 10.5 11t3.5 14q0 8-3.5 14T720-458L366-232q-4 2-8 3t-8 1q-12 0-21-8t-9-22Zm60-225Zm0 171 269-171-269-171v342Z"></path></svg>
@@ -63,6 +64,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
       <p style="margin: 0; font-size: 15px; line-height: 1.5">Thank you. I will send a practice sheet tomorrow.</p>
       <p style="margin: 6px 0 0; font-size: 13px; color: var(--t636366); text-align: right">3:40 pm</p>
     </div>
+    </sc-if>
 
     <sc-for list="{{sent}}" as="s" hint-placeholder-count="0">
       <div style="align-self: flex-end; max-width: 82%; padding: 12px 14px; background: var(--b4F46E5); color: #FFFFFF; border-radius: 18px 18px 6px 18px">
@@ -72,6 +74,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
     </sc-for>
   </div>
 
+<sc-if value="{{c.canReply}}" hint-placeholder-val="{{ true }}">
   <div style="display: flex; flex-direction: column; gap: 10px; padding: 10px 12px 14px; background: var(--bFFFFFF); border-top: 1px solid var(--lE5E5EA)">
     <div style="display: flex; gap: 8px; overflow-x: auto">
       <sc-for list="{{quick}}" as="q" hint-placeholder-count="3">
@@ -91,14 +94,28 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
       </button>
     </div>
   </div>
+  </sc-if>
+  <sc-if value="{{c.readOnly}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 14px 18px 18px; background: var(--bFFFFFF); border-top: 1px solid var(--lE5E5EA); font-size: 13px; color: var(--t636366); text-align: center">Only the school posts in this channel. To ask something, message the class teacher.</p></sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   state = { bn: false, sent: [] };
   renderVals() {
+    const C = {
+      farzana: { av: 'Farzana Ahmed', name: 'Ms. Farzana Ahmed', role: 'Class teacher · Replies 8 am–4 pm', msg: 'Aanya did very well in today’s maths quiz. Please help her practise fractions at home this week.', bn: 'আজকের গণিত কুইজে আনিয়া খুব ভালো করেছে। এই সপ্তাহে বাসায় ভগ্নাংশ অনুশীলনে সাহায্য করুন।', time: '3:12 pm', thread: true },
+      class: { av: 'Class IV-B updates', name: 'Class IV-B updates', role: 'Announcements only', msg: 'Sports uniform is needed on Thursday for the inter-house relay practice.', bn: 'বৃহস্পতিবার আন্তঃহাউস রিলে অনুশীলনের জন্য খেলার ইউনিফর্ম লাগবে।', time: '1:40 pm', readOnly: true },
+      accounts: { av: 'Accounts office', name: 'Accounts office', role: 'Fees and receipts · Replies 9 am–3 pm', msg: 'Your December receipt is ready to download from Fees and receipts.', bn: 'আপনার ডিসেম্বরের রসিদ ফি ও রসিদ অংশ থেকে ডাউনলোড করা যাবে।', time: 'Mon' },
+      shahed: { av: 'Shahed Rahim', name: 'Mr. Shahed Rahim', role: 'Class teacher · Rayan · Replies 8 am–4 pm', msg: 'Rayan’s science project is due next Sunday. He can bring it in a shoe box.', bn: 'রায়ানের বিজ্ঞান প্রজেক্ট আগামী রবিবার জমা দিতে হবে। জুতার বাক্সে আনতে পারে।', time: 'Sun' },
+      transport: { av: 'Transport desk', name: 'Transport desk', role: 'Bus 4 · Rayan · Replies 7 am–5 pm', msg: 'Bus 4 will leave 10 minutes late today because of road work near Gulshan 2.', bn: 'গুলশান ২-এর কাছে রাস্তার কাজের জন্য আজ বাস ৪ দশ মিনিট দেরিতে ছাড়বে।', time: 'Sun' }
+    };
+    let key = 'farzana';
+    try { key = new URLSearchParams(location.search).get('c') || 'farzana'; } catch (e) {}
+    const c0 = C[key] || C.farzana;
+    const c = { ...c0, thread: !!c0.thread, readOnly: !!c0.readOnly, canReply: !c0.readOnly };
     const quickText = ['Thank you', 'Aanya will be absent tomorrow', 'Can we talk by phone?'];
     return {
+      c,
       showBn: this.state.bn,
       showEn: !this.state.bn,
       langLabel: this.state.bn ? 'Show English' : 'বাংলায় দেখুন',

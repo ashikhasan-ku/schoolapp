@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Staff mode: Bus trip</title>
+<title>Staff mode: Transport staff trip</title>
 <link rel="stylesheet" href="./theme.css">
 <script src="./support.js"></script>
 <script src="./prefs.js"></script>
@@ -16,113 +16,81 @@
 body{margin:0}
 .scroll>*{flex-shrink:0}
 html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:normal}h1,h2,h3{}button,a{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .15s ease,opacity .15s ease}button:active,a:active{transform:scale(.98)}input,textarea,select{font-family:inherit}input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(79,70,229,.2);border-color:var(--l4F46E5)!important}
+.cp{display:flex;gap:12px;align-items:flex-start}
+.cp i{flex-shrink:0;width:14px;height:14px;margin-top:3px;border-radius:50%;box-sizing:border-box}
 </style>
 </helmet>
 <div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--bF6F6F9); color: var(--t1D1D1F); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Hind Siliguri', 'Helvetica Neue', Arial, sans-serif">
-  <div data-flat="1" class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 22px 18px; display: flex; flex-direction: column; gap: 12px">
-    <div data-bar="1"><div style="min-width: 0"><h1 style="margin: 0; font-size: 18px; font-weight: 700">Route 4 · home trip</h1><p style="margin: 0; font-size: 13px; color: var(--t636366)">Bus DHA-11-2045 · with {{partner}}</p></div></div>
-    <div data-demo="1" style="display: flex; flex-wrap: wrap; gap: 6px">
-      <sc-for list="{{roles}}" as="c" hint-placeholder-count="2"><button onClick="{{c.pick}}" style="min-height: 36px; padding: 0 12px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid var(--lD1D1D6); border-radius: 18px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{c.label}}</button></sc-for>
-    </div>
-    <section data-sec="1" aria-label="Your profile" style="display: flex; align-items: center; gap: 12px; padding: 14px; background: var(--bFFFFFF); border: 0; box-shadow: var(--sd-card); border-radius: 18px">
-      <span aria-hidden="true" data-avatar="{{me.name}}" style="flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%; background-color: var(--bF0F0F4)"></span>
-      <span style="flex: 1; min-width: 0">
-        <span style="display: block; font-size: 15px; font-weight: 600">{{me.name}}</span>
-        <span style="display: block; font-size: 13px; color: var(--t636366)">{{me.role}} · staff mode · Sunnydale School</span>
-      </span>
-      <a href="TLogin.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; background: transparent; box-shadow: inset 0 0 0 1px var(--l4F46E5); color: var(--t4F46E5); border-radius: 22px; font-size: 13px; font-weight: 600; text-decoration: none">Switch mode</a>
-    </section>
-    <div data-sec="1" style="display: flex; flex-direction: column; gap: 0; padding: 4px 14px; background: var(--bFFFFFF); border: 0; box-shadow: var(--sd-card); border-radius: 16px">
-      <p style="margin: 8px 0 2px; font-size: 13px; font-weight: 400; color: var(--t636366)">Today’s trips · Mon 16 Nov</p>
-      <div style="display: flex; justify-content: space-between; gap: 8px; min-height: 40px; align-items: center; border-bottom: 1px solid var(--lF0F0F4); font-size: 13px"><span><b>Morning</b> · plan 7:00</span><span style="font-weight: 600; color: var(--tA34700)">7:06–7:52 · 6 min late</span></div>
-      <div style="display: flex; justify-content: space-between; gap: 8px; min-height: 40px; align-items: center; font-size: 13px"><span><b>Home</b> · plan 3:05</span><span style="font-weight: 600; color: {{homeFg}}">{{homeLine}}</span></div>
+  <div data-flat="1" class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 18px 18px 24px; display: flex; flex-direction: column; gap: 12px">
+    <div data-bar="1" style="display: flex; align-items: center; gap: 12px">
+      <span aria-hidden="true" data-avatar="Jamal Mia" style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; background-color: var(--bF0F0F4)"></span>
+      <div style="flex: 1; min-width: 0"><h1 style="margin: 0; font-size: 18px; font-weight: 700">Jamal Mia</h1><p style="margin: 0; font-size: 13px; color: var(--t636366)">Transport staff · Bus 4 · Route 4</p></div>
+      <a href="TLogin.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 4px; color: var(--t4F46E5); font-size: 15px; font-weight: 600; text-decoration: none">Sign out</a>
     </div>
 
-    <section style="display: flex; flex-direction: column; gap: 10px; padding: 16px; background: {{tripBg}}; color: #FFFFFF; border-radius: 18px">
-      <p style="margin: 0; font-size: 13px; font-weight: 400; color: {{tripSub}}">{{tripState}}</p>
-      <p style="margin: 0; font-size: 18px; font-weight: 700">{{tripHead}}</p>
-      <sc-if value="{{isDriver}}" hint-placeholder-val="{{ true }}">
-        <button onClick="{{tripBtn}}" style="min-height: 50px; background: var(--bFFFFFF); color: var(--t1D1D1F); border: 0; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{tripLabel}}</button>
-        <sc-if value="{{canDelay}}" hint-placeholder-val="{{ true }}">
-          <button onClick="{{delayBtn}}" style="min-height: 44px; background: transparent; color: #FFFFFF; border: 1px solid var(--l9FC6FF); border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{delayLabel}}</button>
-        </sc-if>
-        <sc-if value="{{delayed}}" hint-placeholder-val="{{ false }}">
-          <p style="margin: 0; font-size: 13px; line-height: 1.45; color: var(--tEEF0FF)">Delay reported: heavy traffic on Gulshan Avenue, about 10 minutes. Parents on Route 4 and the transport office were told.</p>
-        </sc-if>
-      </sc-if>
-      <sc-if value="{{isAtt}}" hint-placeholder-val="{{ false }}">
-        <p style="margin: 0; font-size: 13px; line-height: 1.45; color: var(--tEEF0FF)">Live location is on.</p>
-      </sc-if>
-    </section>
-
-    <div style="display: flex; justify-content: space-between; align-items: center">
-      <p style="margin: 0; font-size: 15px; font-weight: 600">Students · {{onCount}} of {{riding}} on board</p>
-      <span style="font-size: 13px; color: var(--t636366)">{{hint}}</span>
-    </div>
-    <sc-for list="{{kids}}" as="k" hint-placeholder-count="6">
-      <div data-sec="1" style="display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 8px 12px; background: var(--bFFFFFF); border: 0; box-shadow: var(--sd-card); border-radius: 14px">
-        <span aria-hidden="true" data-avatar="{{k.name}}" style="flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; background-color: var(--bF0F0F4); box-shadow: 0 0 0 2px var(--bFFFFFF), 0 0 0 4px {{k.avBg}}"></span>
-        <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 600">{{k.name}}</span><span style="display: block; font-size: 13px; color: var(--t636366)">{{k.stop}}</span></span>
-        <sc-if value="{{k.canAct}}" hint-placeholder-val="{{ true }}">
-          <button onClick="{{k.act}}" style="min-height: 38px; padding: 0 12px; background: {{k.btnBg}}; color: {{k.btnFg}}; border: 1px solid var(--lD1D1D6); border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{k.btn}}</button>
-        </sc-if>
-        <sc-if value="{{k.readOnly}}" hint-placeholder-val="{{ false }}">
-          <span style="font-size: 13px; font-weight: 400; color: {{k.stFg}}">{{k.status}}</span>
-        </sc-if>
+    <section style="display: flex; flex-direction: column; gap: 14px; padding: 18px; background: {{cardBg}}; color: {{cardFg}}; border-radius: 22px; box-shadow: var(--sd-card)">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px">
+        <div><p style="margin: 0; font-size: 13px; opacity: .85">{{kicker}}</p><p style="margin: 4px 0 0; font-size: 22px; line-height: 1.2; font-weight: 700">{{head}}</p></div>
+        <span style="padding: 6px 10px; background: rgba(255,255,255,.2); border-radius: 10px; font-size: 13px; font-weight: 600; white-space: nowrap">{{badge}}</span>
       </div>
-    </sc-for>
-    <a data-sec="1" href="tel:+8800000000000" style="display: flex; align-items: center; justify-content: center; min-height: 48px; background: var(--bFFFFFF); color: var(--tD70015); border: 1px solid var(--lF7C5C1); border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none">Call the transport office</a>
-    <p style="margin: 0; font-size: 13px; line-height: 1.5; color: var(--t636366)">Parents get an alert at each drop-off.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 1.45; opacity: .9">{{sub}}</p>
+      <button type="button" onClick="{{tripBtn}}" style="min-height: 54px; background: #FFFFFF; color: {{btnFg}}; border: 0; border-radius: 999px; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer">{{tripLabel}}</button>
+    </section>
+
+    <sc-if value="{{running}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: var(--bE8F6EC); border-radius: 14px; color: var(--t1B6B30); font-size: 14px; line-height: 1.4"><span aria-hidden="true" style="width: 10px; height: 10px; flex-shrink: 0; border-radius: 50%; background: var(--b1E7B34)"></span>{{gpsLine}}</div>
+    </sc-if>
+
+    <section data-sec="1" style="display: flex; flex-direction: column; gap: 14px; padding: 18px; background: var(--bFFFFFF); border-radius: 20px; box-shadow: var(--sd-card)">
+      <div><h2 style="margin: 0; font-size: 15px; font-weight: 600">Checkpoints for this trip</h2><p style="margin: 2px 0 0; font-size: 13px; color: var(--t636366)">Set by the transport desk. Notes are reminders for you.</p></div>
+      <sc-for list="{{cps}}" as="c" hint-placeholder-count="5">
+        <div class="cp"><i style="background: {{c.fill}}; border: 3px solid {{c.ring}}"></i><div style="flex: 1; min-width: 0"><div style="display: flex; justify-content: space-between; gap: 8px"><span style="font-size: 15px; font-weight: {{c.weight}}">{{c.name}}</span><span style="font-size: 13px; color: {{c.stFg}}; white-space: nowrap">{{c.status}}</span></div><p style="margin: 2px 0 0; font-size: 13px; line-height: 1.4; color: var(--t636366)">Note: {{c.note}}</p></div></div>
+      </sc-for>
+    </section>
+
+    <sc-if value="{{canDelay}}" hint-placeholder-val="{{ false }}">
+      <button type="button" onClick="{{delayBtn}}" style="min-height: 48px; background: var(--bFFFFFF); color: var(--tD70015); border: 1px solid var(--lD1D1D6); border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Report a delay (traffic, breakdown)</button>
+    </sc-if>
+    <sc-if value="{{delayed}}" hint-placeholder-val="{{ false }}">
+      <p style="margin: 0; padding: 12px 14px; background: var(--bFFF4E5); border-radius: 14px; font-size: 14px; line-height: 1.45; color: var(--t8A3B00)">Delay reported. Parents on Route 4 and the transport desk were told the bus is about 10 minutes late.</p>
+    </sc-if>
+    <p style="margin: 0; font-size: 13px; line-height: 1.5; color: var(--t636366)">One job only: start and end the trip. Parents on this route see the bus move on their map while the trip is on. Who rides today comes from the office list, so nothing to mark on the bus.</p>
   </div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-  state = { role: 'Bus attendant', trip: 'started', delayed: false, st: { 'Rayan Rahman': 'on', 'Labiba Sultana': 'on', 'Nafis Ahmed': 'on', 'Tahmid Hasan': 'off', 'Riya Das': 'on', 'Arif Karim': 'skip' } };
+  state = { now: 0 };
   renderVals() {
-    const s = this.state;
-    const kids = [
-      ['Rayan Rahman', 'VII-A', 'Stop 2 · Road 11, Banani'],
-      ['Labiba Sultana', 'V-C', 'Stop 2 · Road 11, Banani'],
-      ['Nafis Ahmed', 'VII-B', 'Stop 3 · Kamal Ataturk Ave'],
-      ['Tahmid Hasan', 'IV-B', 'Stop 1 · Road 27, Gulshan'],
-      ['Riya Das', 'III-A', 'Stop 4 · Mohakhali DOHS'],
-      ['Arif Karim', 'IV-A', 'Stop 4 · Mohakhali DOHS']
-    ];
-    const att = s.role === 'Bus attendant';
-    const list = kids.map(([name, cls, stop]) => {
-      const v = s.st[name] || 'wait';
-      const next = v === 'wait' ? 'on' : v === 'on' ? 'off' : 'off';
-      return {
-        name: name + ' · ' + cls, stop, ini: name.split(' ').map((w) => w[0]).join(''),
-        avBg: v === 'on' ? 'var(--b4F46E5)' : v === 'off' ? 'var(--bE8F6EC)' : 'var(--bF0F0F4)', stop: v === 'skip' ? 'Not riding today · father collecting at the gate' : stop, avFg: v === 'on' ? '#FFFFFF' : v === 'off' ? 'var(--t1E7B34)' : 'var(--t636366)',
-        canAct: att && v !== 'off' && v !== 'skip', readOnly: !att || v === 'off' || v === 'skip',
-        btn: v === 'wait' ? 'Boarded' : 'Dropped off', btnBg: v === 'wait' ? 'var(--b4F46E5)' : 'var(--bFFFFFF)', btnFg: v === 'wait' ? '#FFFFFF' : 'var(--t4F46E5)',
-        status: v === 'skip' ? 'Not riding' : v === 'on' ? 'On board' : v === 'off' ? 'Dropped · parent told' : (s.trip === 'notstarted' ? 'Waiting' : 'Not on board · office told'), stFg: v === 'skip' ? 'var(--t636366)' : v === 'off' ? 'var(--t1E7B34)' : v === 'on' ? 'var(--t4F46E5)' : 'var(--tD70015)',
-        act: () => this.setState({ st: { ...s.st, [name]: next } })
-      };
+    const T = window.sdTrip;
+    if (!this._live && T) { this._live = true; const f = () => this.setState({ now: Date.now() }); window.addEventListener('sd-trip', f); setInterval(f, 1000); }
+    const pr = T ? T.progress() : { phase: 'wait', pos: 0 };
+    const stops = T ? T.stops : [];
+    const wait = pr.phase === 'wait', done = pr.phase === 'done', running = pr.phase === 'way';
+    const nextIdx = Math.min(stops.length - 1, Math.floor(pr.pos) + 1);
+    const cps = stops.map((s, i) => {
+      const passed = !wait && (done || pr.pos >= i);
+      const isNext = running && i === nextIdx;
+      return { name: s.name, note: s.note, weight: isNext ? '700' : '500',
+        status: passed ? (i === 0 ? 'Left ' + s.time : 'Passed ' + s.time) : isNext ? 'Next · ' + s.time : s.time,
+        stFg: passed ? 'var(--t1E7B34)' : isNext ? 'var(--t4F46E5)' : 'var(--t636366)',
+        fill: passed ? 'var(--b1E7B34)' : 'var(--bFFFFFF)', ring: passed ? 'var(--l1E7B34)' : isNext ? 'var(--l4F46E5)' : 'var(--lD1D1D6)' };
     });
-    const onCount = Object.values(s.st).filter((v) => v === 'on').length;
-    const riding = kids.length - Object.values(s.st).filter((v) => v === 'skip').length;
-    const started = s.trip === 'started', ended = s.trip === 'ended';
+    const nx = stops[nextIdx] || {};
+    const etaMin = running && T ? Math.max(1, Math.round(T.minute(nextIdx) - T.minute(pr.pos))) : 0;
     return {
-      me: att ? { ini: 'RA', name: 'Rupa Akter', role: 'Bus attendant' } : { ini: 'AK', name: 'Abdul Karim', role: 'Bus driver' },
-      partner: att ? 'driver Abdul Karim' : 'attendant Rupa Akter',
-      homeLine: ended ? '3:05–3:52 · on time' : started ? 'Started 3:05 · on the way' : 'Not started',
-      homeFg: ended ? 'var(--t1E7B34)' : started ? 'var(--t4F46E5)' : 'var(--t636366)',
-      canDelay: started && !s.delayed, delayed: started && s.delayed,
-      delayLabel: 'Report a delay',
-      delayBtn: () => this.setState({ delayed: true }),
-      roles: ['Bus attendant', 'Bus driver'].map((label) => ({ label, bg: label === s.role ? 'var(--b1D1D1F)' : 'var(--bFFFFFF)', fg: label === s.role ? '#FFFFFF' : 'var(--t1D1D1F)', pick: () => this.setState({ role: label }) })),
-      kids: list, onCount, riding,
-      isDriver: !att, isAtt: att,
-      hint: att ? 'Tap as students get on and off' : 'The attendant marks students',
-      tripBg: ended ? 'var(--b1E7B34)' : started ? 'var(--b4F46E5)' : 'var(--b1D1D1F)',
-      tripSub: '#FFFFFF',
-      tripState: ended ? 'Trip ended · 3:52 pm' : started ? 'Trip started · 3:05 pm · live location on' : 'Not started',
-      tripHead: ended ? 'All students dropped off' : started ? 'Next stop: Road 11, Banani · about 9 min' : 'Leaves school at 3:05 pm',
-      tripLabel: ended ? 'Trip ended · tap to replay the demo' : started ? 'End trip' : 'Start trip',
-      tripBtn: () => this.setState(ended ? { trip: 'notstarted', delayed: false, st: { 'Arif Karim': 'skip' } } : started ? { trip: 'ended', delayed: false, st: Object.fromEntries(Object.entries(s.st).map(([k, v]) => [k, v === 'on' ? 'off' : v])) } : { trip: 'started' })
+      running, cps,
+      cardBg: done ? 'var(--b1E7B34)' : running ? 'var(--b4F46E5)' : 'var(--b1D1D1F)', cardFg: '#FFFFFF',
+      kicker: done ? 'Trip finished' : running ? 'Trip on · started 3:05 pm' : 'Next trip · today',
+      head: done ? 'All 5 checkpoints done' : running ? 'Next: ' + nx.name : 'Home trip · leaves 3:05 pm',
+      badge: done ? 'Ended' : running ? 'Live' : '6 riding today',
+      sub: done ? 'Parents were told the trip ended. The trip log goes to the transport desk.' : running ? 'About ' + etaMin + ' min to the next checkpoint. Parents see the bus on their map.' : 'Route 4 · Gulshan, Banani, Mohakhali DOHS · 5 checkpoints. Tap Start when the bus leaves the gate.',
+      btnFg: done ? 'var(--t1E7B34)' : running ? 'var(--t4F46E5)' : 'var(--t1D1D1F)',
+      tripLabel: done ? 'Reset for the next demo' : running ? 'End trip' : 'Start trip',
+      tripBtn: () => { if (!T) return; if (done) T.reset(); else if (running) T.end(); else { T.start(0); T.askGps(); } },
+      gpsLine: pr.gps === false ? 'Sharing the route without GPS (location was not allowed). Parents still see the bus move.' : 'Location on. Parents on Route 4 see the bus move live.',
+      canDelay: running && !pr.delayed, delayed: running && !!pr.delayed,
+      delayBtn: () => T && T.patch({ delayed: true })
     };
   }
 }

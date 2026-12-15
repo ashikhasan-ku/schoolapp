@@ -36,7 +36,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
       <div>
         <h1 style="margin: 0; font-size: 20px; font-weight: 700">Fee collection</h1>
-        <p style="margin: 4px 0 0; font-size: 14px; color: var(--t636366)">November 2026 · due 30 Nov · 1,240 families</p>
+        <p style="margin: 4px 0 0; font-size: 14px; color: var(--t636366)">January 2027 · due 31 Jan · 1,240 families</p>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 8px">
         <a href="AFeeSetup.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 16px; background: var(--bFFFFFF); color: var(--t4F46E5); border: 1px solid var(--lD1D1D6); border-radius: 12px; font-size: 14px; font-weight: 600; text-decoration: none">Fee setup</a>
@@ -51,7 +51,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
         <div style="display: flex; height: 12px; margin-top: 12px; border-radius: 6px; overflow: hidden; background: var(--bF0F0F4)"><div style="width: 68%; background: var(--b1E7B34)"></div><div style="width: 2%; background: var(--bA34700)"></div></div>
         <p style="margin-top: 8px; font-size: 12px; color: var(--t636366)"><b style="color: var(--t1E7B34)">68% paid</b> · 2% being checked · 14 days left · last year at this point: 51%</p>
       </div>
-      <div class="kpi" style="flex: 1 1 180px; background: var(--bFFFFFF)"><p style="font-size: 12px; color: var(--t636366)">Late from October</p><p style="margin-top: 4px; font-size: 28px; font-weight: 700; color: var(--tB3261E)">23</p><p style="margin-top: 4px; font-size: 14px; color: var(--tB3261E)">families · BDT 1.8 lakh</p></div>
+      <div class="kpi" style="flex: 1 1 180px; background: var(--bFFFFFF)"><p style="font-size: 12px; color: var(--t636366)">Late from December</p><p style="margin-top: 4px; font-size: 28px; font-weight: 700; color: var(--tB3261E)">23</p><p style="margin-top: 4px; font-size: 14px; color: var(--tB3261E)">families · BDT 1.8 lakh</p></div>
       <div class="kpi" style="flex: 1 1 180px; background: var(--bFFFFFF)"><p style="font-size: 12px; color: var(--t636366)">Payments to check</p><p style="margin-top: 4px; font-size: 28px; font-weight: 700; color: var(--t8A3B00)">{{reviewCount}}</p><p style="margin-top: 4px; font-size: 14px; color: var(--t8A3B00)">interrupted at the bank</p></div>
     </div>
 
@@ -126,12 +126,12 @@ class Component extends DCLogic {
     ].map(([label, f]) => ({ label, isHead: !f, isLink: !!f, d: (label === active ? MENU_FILL : MENU_ICONS)[label] || '', count: {"Communication": "2", "Attendance": "4", "Fees": "6", "Feedback": "3", "Approvals": "2", "Students and families": "1"}[label] || '', hasCount: !!{"Communication": "2", "Attendance": "4", "Fees": "6", "Feedback": "3", "Approvals": "2", "Students and families": "1"}[label], cbg: label === active ? 'var(--b4F46E5)' : 'var(--bEDEDF2)', cfg: label === active ? '#FFFFFF' : 'var(--t3A3A3C)', href: f ? f + '.dc.html' : '', bg: label === active ? 'var(--bEEF0FF)' : 'transparent', fg: label === active ? 'var(--t4F46E5)' : 'var(--t3A3A3C)', weight: label === active ? '600' : '400' }));
     const st = this.state;
     const data = [
-      { name: 'Arif Karim', cls: 'IV-A', amount: '7,800', kind: 'check', note: 'Card · bank ref 88213 · 12 Nov' },
-      { name: 'Labiba Sultana', cls: 'V-C', amount: '8,100', kind: 'check', note: 'Internet banking · 13 Nov' },
-      { name: 'Nafis Ahmed', cls: 'VII-B', amount: '8,600', kind: 'late', note: 'October not paid · 2 reminders sent' },
-      { name: 'Riya Das', cls: 'III-A', amount: '7,200', kind: 'late', note: 'October not paid · opened reminder' },
-      { name: 'Tasnim Ara', cls: 'VIII-A', amount: '8,900', kind: 'due', note: 'Reminder seen 9 Nov' },
-      { name: 'Aanya Rahman', cls: 'IV-B', amount: '7,800', kind: 'paid', note: 'Card · 12 Nov · receipt sent' }
+      { name: 'Arif Karim', cls: 'IV-A', amount: '7,800', kind: 'check', note: 'Card · bank ref 88213 · 14 Jan' },
+      { name: 'Labiba Sultana', cls: 'V-C', amount: '8,100', kind: 'check', note: 'Internet banking · 15 Jan' },
+      { name: 'Nafis Ahmed', cls: 'VII-B', amount: '8,600', kind: 'late', note: 'December not paid · 2 reminders sent' },
+      { name: 'Riya Das', cls: 'III-A', amount: '7,200', kind: 'late', note: 'December not paid · opened reminder' },
+      { name: 'Tasnim Ara', cls: 'VIII-A', amount: '8,900', kind: 'due', note: 'Reminder seen 11 Jan' },
+      { name: 'Aanya Rahman', cls: 'IV-B', amount: '7,800', kind: 'paid', note: 'Card · 14 Jan · receipt sent' }
     ];
     const look = {
       check: ['Bank says paid · check', 'var(--bFFF4E5)', 'var(--t8A3B00)', 'Confirm paid'],
@@ -159,17 +159,17 @@ class Component extends DCLogic {
       filters: Object.keys(fmap).map((label) => ({ label, bg: label === st.filter ? 'var(--b1D1D1F)' : 'var(--bFFFFFF)', fg: label === st.filter ? '#FFFFFF' : 'var(--t1D1D1F)', pick: () => this.setState({ filter: label }) })),
       byClass: pcts.map(([cls, p]) => ({ cls, p, col: p < 60 ? 'var(--tA34700)' : 'var(--t1E7B34)' })),
       seq: [
-        { when: '16 Nov · 14 days before', what: 'App alert to all who have not paid · sent to 412 today', dot: '#1E7B34', line: 'var(--l1E7B34)' },
-        { when: '23 Nov · 7 days before', what: 'App alert to families still unpaid', dot: '#FFFFFF', line: 'var(--l4F46E5)' },
-        { when: '29 Nov · 1 day before', what: 'App alert plus SMS', dot: '#FFFFFF', line: 'var(--l4F46E5)' },
-        { when: '30 Nov · due date', what: 'App alert with a Pay button', dot: '#FFFFFF', line: 'var(--l4F46E5)' },
-        { when: '3 Dec · 3 days late', what: 'SMS, plus a call list for the accounts team', dot: '#FFFFFF', line: 'var(--lA34700)' },
+        { when: '18 Jan · 14 days before', what: 'App alert to all who have not paid · sent to 412 today', dot: '#1E7B34', line: 'var(--l1E7B34)' },
+        { when: '25 Jan · 7 days before', what: 'App alert to families still unpaid', dot: '#FFFFFF', line: 'var(--l4F46E5)' },
+        { when: '31 Jan · 1 day before', what: 'App alert plus SMS', dot: '#FFFFFF', line: 'var(--l4F46E5)' },
+        { when: '31 Jan · due date', what: 'App alert with a Pay button', dot: '#FFFFFF', line: 'var(--l4F46E5)' },
+        { when: '4 Feb · 3 days late', what: 'SMS, plus a call list for the accounts team', dot: '#FFFFFF', line: 'var(--lA34700)' },
         { when: 'Any time', what: 'Paid families stop getting reminders straight away', dot: '#FFFFFF', line: 'var(--lE3E3E8)' }
       ],
       raLabel: st.remindedAll ? 'Sent to 23 late families' : 'Remind all late families',
       raBg: st.remindedAll ? 'var(--b1E7B34)' : 'var(--b4F46E5)',
       remindAll: () => this.setState({ remindedAll: true }),
-      exLabel: st.exported ? 'November report downloaded' : 'Export for accountant',
+      exLabel: st.exported ? 'January report downloaded' : 'Export for accountant',
       exBg: st.exported ? 'var(--b1E7B34)' : 'var(--b4F46E5)',
       exportIt: () => this.setState({ exported: true })
     };

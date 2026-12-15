@@ -23,7 +23,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
   <div data-flat="1" class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 18px 18px 24px; display: flex; flex-direction: column; gap: 14px">
     <div data-bar="1">
       <a href="XServices.dc.html" aria-label="Back to Services" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--t1D1D1F)"><svg aria-hidden="true" width="24" height="24" viewBox="0 -960 960 960" fill="currentColor"><path d="m274-450 227 227q9 9 9 21t-9 21q-9 9-21 9t-21-9L181-459q-5-5-7-10t-2-11q0-6 2-11t7-10l278-278q9-9 21-9t21 9q9 9 9 21t-9 21L274-510h496q13 0 21.5 8.5T800-480q0 13-8.5 21.5T770-450H274Z"></path></svg></a>
-      <div style="min-width: 0"><h1 style="margin: 0; font-size: 18px; font-weight: 700">Parent-teacher meeting</h1><p style="margin: 0; font-size: 13px; color: var(--t636366)">Sat 28 Nov · 15 min each</p></div>
+      <div style="min-width: 0"><h1 style="margin: 0; font-size: 18px; font-weight: 700">Parent-teacher meeting</h1><p style="margin: 0; font-size: 13px; color: var(--t636366)">Sat 30 Jan · 15 min each</p></div>
     </div>
 
     <sc-if value="{{notBooked}}" hint-placeholder-val="{{ true }}">
@@ -122,7 +122,7 @@ class Component extends DCLogic {
       slot: this.state.slot,
       booked: this.state.booked,
       notBooked: !this.state.booked,
-      summary: tdata[this.state.teacher].name + ' · 28 November, ' + this.state.slot + ' · ' + this.state.mode + '.',
+      summary: tdata[this.state.teacher].name + ' · 30 January, ' + this.state.slot + ' · ' + this.state.mode + '.',
       book: () => this.setState({ booked: true }),
       reset: () => this.setState({ booked: false })
     };

@@ -37,7 +37,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
 
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 18px; align-items: start">
       <section class="panel">
-        <p class="lbl">Monthly fee plan · November 2026</p>
+        <p class="lbl">Monthly fee plan · January 2027</p>
         <div style="display: flex; flex-wrap: wrap; gap: 8px">
           <sc-for list="{{classes}}" as="c" hint-placeholder-count="5">
             <button onClick="{{c.pick}}" style="min-height: 40px; padding: 0 14px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid var(--lD1D1D6); border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{c.label}}</button>
@@ -52,7 +52,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
         <button style="align-self: flex-start; min-height: 40px; padding: 0 14px; background: var(--bEEF0FF); color: var(--t4F46E5); border: 0; border-radius: 10px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Add a fee item</button>
         <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
           <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Due date
-            <input value="30 November 2026" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid var(--lD1D1D6); border-radius: 10px; font: inherit; font-size: 14px; font-weight: 400">
+            <input value="31 January 2027" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid var(--lD1D1D6); border-radius: 10px; font: inherit; font-size: 14px; font-weight: 400">
           </label>
           <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Late fee
             <input value="[AS PER SCHOOL POLICY]" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid var(--lD1D1D6); border-radius: 10px; font: inherit; font-size: 14px; font-weight: 400">
@@ -78,7 +78,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
         <section style="display: flex; flex-direction: column; gap: 10px; padding: 20px; background: var(--b1D1D1F); color: #FFFFFF; border-radius: 12px">
           <p style="margin: 0; font-size: 14px; font-weight: 600; color: var(--tD1D1D6)">What parents of {{cls}} will see</p>
           <p style="margin: 0; font-size: 28px; font-weight: 700">BDT {{total}}</p>
-          <p style="margin: 0; font-size: 14px; color: var(--tEEF0FF)">November fee · Due 30 Nov{{instShort}}</p>
+          <p style="margin: 0; font-size: 14px; color: var(--tEEF0FF)">January fee · Due 31 Jan{{instShort}}</p>
           <button onClick="{{publish}}" style="align-self: flex-start; min-height: 46px; margin-top: 6px; padding: 0 20px; background: var(--bFFFFFF); color: var(--t1D1D1F); border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{pubLabel}}</button>
         </section>
       </div>

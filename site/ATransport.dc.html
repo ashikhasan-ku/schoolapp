@@ -37,7 +37,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
       <div>
         <h1 style="margin: 0; font-size: 20px; font-weight: 700">Transport</h1>
-        <p style="margin: 4px 0 0; font-size: 14px; color: var(--t636366)">Afternoon trips · Live from the driver’s phone once the trip starts in staff mode</p>
+        <p style="margin: 4px 0 0; font-size: 14px; color: var(--t636366)">Afternoon trips · Live from the transport staff’s phone once the trip starts in staff mode</p>
       </div>
       <button style="min-height: 44px; padding: 0 18px; background: var(--bFFFFFF); color: var(--t4F46E5); border: 1px solid var(--lD1D1D6); border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Edit routes and stops</button>
     </div>
@@ -60,7 +60,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 12px">
           <div>
             <h2 style="margin: 0; font-size: 20px; font-weight: 700">Bus {{bus.no}} · Who is on board</h2>
-            <p style="margin: 3px 0 0; font-size: 12px; color: var(--t636366)">Marked by the bus attendant · {{bus.onboard}}</p>
+            <p style="margin: 3px 0 0; font-size: 12px; color: var(--t636366)">From today’s office list · {{bus.onboard}}</p>
           </div>
         </div>
         <sc-for list="{{bus.list}}" as="k" hint-placeholder-count="5">
@@ -75,7 +75,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
       <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
         <div>
           <h2 style="margin: 0; font-size: 20px; font-weight: 700">Trip log and delays</h2>
-          <p style="margin: 3px 0 0; font-size: 12px; color: var(--t636366)">Every trip the driver starts and ends in staff mode · last 5 school days, 10 to 16 Nov</p>
+          <p style="margin: 3px 0 0; font-size: 12px; color: var(--t636366)">Every trip the transport staff starts and ends in staff mode · last 5 school days, 12 to 18 Jan</p>
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 6px">
           <sc-for list="{{logFilters}}" as="f" hint-placeholder-count="3"><button onClick="{{f.pick}}" style="min-height: 40px; padding: 0 14px; background: {{f.bg}}; color: {{f.fg}}; border: 1px solid var(--lD1D1D6); border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{f.label}}</button></sc-for>
@@ -145,7 +145,7 @@ class Component extends DCLogic {
       { no: '1', route: 'North route', kids: 34, att: 'Ms. Rokeya', status: 'On time', ...ok, onboard: '34 of 34 on board', list: [{ name: 'Mahir Chowdhury', state: 'On board 2:58', ...ok }, { name: 'Nusrat Jahan', state: 'On board 2:59', ...ok }], alert: 'All students on board. Next stop in 4 minutes.' },
       { no: '2', route: 'East route', kids: 29, att: 'Mr. Selim', status: '10 min late', ...late, onboard: '29 of 29 on board', list: [{ name: 'Nabil Hasan', state: 'On board 3:06', ...ok }, { name: 'Fahim Uddin', state: 'On board 3:07', ...ok }], alert: 'The driver reported traffic at 3:10 pm. Parents on this route were told automatically.' },
       { no: '3', route: 'Park Lane route', kids: 38, att: 'Mr. Habib', status: '1 missing', ...miss, onboard: '37 of 38 on board', list: [{ name: 'Samira Islam', state: 'On board 2:57', ...ok }, { name: 'Ishrat Jahan', state: 'On board 2:56', ...ok }, { name: 'Maliha Akter', state: 'Not on board', ...miss }], alert: 'Maliha Akter is on today’s list, was present in class, is not on board and has not been collected at the gate. Her parents, class teacher and the gate were alerted at 3:06 pm. Bus 3 is waiting.' },
-      { no: '4', route: 'Route 4 · Gulshan, Banani', kids: 6, att: 'Ms. Rupa Akter', status: 'On time', ...ok, onboard: '4 on board · 1 dropped off · 1 not riding today', list: [
+      { no: '4', route: 'Route 4 · Gulshan, Banani', kids: 6, att: 'Jamal Mia', status: 'On time', ...ok, onboard: '4 on board · 1 dropped off · 1 not riding today', list: [
         { name: 'Rayan Rahman', state: 'On board 3:02', ...ok }, { name: 'Labiba Sultana', state: 'On board 3:01', ...ok },
         { name: 'Nafis Ahmed', state: 'On board 3:02', ...ok }, { name: 'Riya Das', state: 'On board 3:03', ...ok },
         { name: 'Tahmid Hasan', state: 'Dropped 3:14', ...ok }, { name: 'Arif Karim', state: 'Not riding today', ...skip }
@@ -156,15 +156,15 @@ class Component extends DCLogic {
     const bus = data[this.state.sel];
     const prob = { cbg: 'var(--bFFEFEE)', cfg: 'var(--tB3261E)' };
     const tripData = [
-      ['Today', 'Bus 2', 'Home', '3:00', '3:10', 'On the way', '10 min', 'Late', late, 'Traffic, reported by the driver'],
+      ['Today', 'Bus 2', 'Home', '3:00', '3:10', 'On the way', '10 min', 'Late', late, 'Traffic, reported by transport staff'],
       ['Today', 'Bus 4', 'Home', '3:05', '3:05', 'On the way', '—', 'On time', ok, ''],
       ['Today', 'Bus 5', 'Home', '3:00', '3:01', 'On the way', '—', 'Signal lost', prob, 'Driver’s phone offline since 3:17'],
       ['Today', 'Bus 4', 'Morning', '7:00', '7:06', '7:52', '6 min', 'Late', late, 'Late start at the depot'],
       ['Today', 'Bus 1', 'Morning', '6:50', '6:50', '7:41', '—', 'On time', ok, ''],
-      ['Sun 15', 'Bus 2', 'Home', '3:00', '3:18', '4:20', '18 min', 'Late', late, 'Traffic, reported by the driver'],
-      ['Sun 15', 'Bus 4', 'Home', '3:05', '3:15', '4:02', '10 min', 'Late', late, 'Exam duty, parents told in advance'],
-      ['Thu 12', 'Bus 5', 'Home', '3:00', 'Not started', '—', '?', 'Not in app', prob, 'Driver forgot to start the trip. No live map for parents for 25 minutes. Transport manager called.'],
-      ['Thu 12', 'Bus 2', 'Home', '3:00', '3:14', '4:12', '14 min', 'Late', late, 'Traffic, reported by the driver']
+      ['Sun 17', 'Bus 2', 'Home', '3:00', '3:18', '4:20', '18 min', 'Late', late, 'Traffic, reported by transport staff'],
+      ['Sun 17', 'Bus 4', 'Home', '3:05', '3:15', '4:02', '10 min', 'Late', late, 'Exam duty, parents told in advance'],
+      ['Thu 14', 'Bus 5', 'Home', '3:00', 'Not started', '—', '?', 'Not in app', prob, 'Driver forgot to start the trip. No live map for parents for 25 minutes. Transport manager called.'],
+      ['Thu 14', 'Bus 2', 'Home', '3:00', '3:14', '4:12', '14 min', 'Late', late, 'Traffic, reported by transport staff']
     ].map(([day, b, kind, plan, start, end, lateBy, status, look, why]) => ({ day, bus: b, kind, plan, start, end, late: lateBy, status, ...look, why: why || '—', lateFg: lateBy === '—' ? 'var(--t636366)' : 'var(--tA34700)' }));
     const lf = this.state.logFilter;
     const keep = { 'All': () => true, 'Late': (x) => x.status === 'Late', 'Problems': (x) => x.status === 'Signal lost' || x.status === 'Not in app' }[lf];

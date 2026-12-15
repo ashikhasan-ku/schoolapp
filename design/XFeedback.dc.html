@@ -146,9 +146,9 @@ class Component extends DCLogic {
       Received: { bg: 'var(--bEEF0FF)', fg: 'var(--t3730A3)' }
     };
     const history = [
-      { cat: 'Meals and canteen', date: '10 Nov', status: 'Resolved', text: 'Lunch was cold on Monday', hasReply: true, who: 'Kitchen team', reply: 'Sorry about that. We now serve Class IV first, at 12:30 pm sharp.' },
-      { cat: 'Transport', date: '6 Nov', status: 'In progress', text: 'Bus 3 often arrives late in the morning', hasReply: true, who: 'Transport desk', reply: 'We are testing a new route from next week.' },
-      { cat: 'This app', date: '2 Nov', status: 'Received', text: 'Please add a dark mode', hasReply: false }
+      { cat: 'Meals and canteen', date: '12 Jan', status: 'Resolved', text: 'Lunch was cold on Monday', hasReply: true, who: 'Kitchen team', reply: 'Sorry about that. We now serve Class IV first, at 12:30 pm sharp.' },
+      { cat: 'Transport', date: '8 Jan', status: 'In progress', text: 'Bus 3 often arrives late in the morning', hasReply: true, who: 'Transport desk', reply: 'We are testing a new route from next week.' },
+      { cat: 'This app', date: '4 Jan', status: 'Received', text: 'Please add a dark mode', hasReply: false }
     ].map((h) => ({ ...h, ...look[h.status] }));
     return {
       tabs, history, ...sheetVals,

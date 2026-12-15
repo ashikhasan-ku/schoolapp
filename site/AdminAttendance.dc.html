@@ -105,7 +105,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
               <p style="margin: 0">Scan before 8:15 am · present</p>
               <p style="margin: 0">8:15 to 9:00 am · late</p>
               <p style="margin: 0">No scan by 9:00 am · absent, and the parent is asked why</p>
-              <a href="#" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--t4F46E5)">Change rules</a>
+              <a href="#" data-note="Late and absent rules (for example, late after 8:15 am) are edited here by the school admin." style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--t4F46E5)">Change rules</a>
             </div>
           </div>
           <p style="margin: 0; font-size: 12px; line-height: 1.5; color: var(--t636366)">No scanners yet? A tablet at the gate can read RFID or QR cards.</p>
@@ -152,7 +152,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
                 <button onClick="{{upPhoto}}" style="min-height: 46px; padding: 0 18px; background: var(--b4F46E5); color: #FFFFFF; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Upload a photo</button>
                 <button onClick="{{upExcel}}" style="min-height: 46px; padding: 0 18px; background: var(--bFFFFFF); color: var(--t4F46E5); border: 1px solid var(--lD1D1D6); border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Upload Excel</button>
               </div>
-              <a href="#" style="font-size: 14px; font-weight: 600; color: var(--t4F46E5)">Download the Excel template</a>
+              <a href="#" data-note="The Excel template downloads here: one row per student, a column per day." style="font-size: 14px; font-weight: 600; color: var(--t4F46E5)">Download the Excel template</a>
             </div>
           </sc-if>
           <sc-if value="{{upDone}}" hint-placeholder-val="{{ false }}">
@@ -265,7 +265,7 @@ class Component extends DCLogic {
     const vals = Object.values(m);
     const nA = vals.filter((v) => v === 'Absent').length;
     const nL = vals.filter((v) => v === 'Late').length;
-    const now = new Date(2026, 10, 16, 9, 20);
+    const now = new Date(2027, 0, 18, 9, 20);
     const dayLabel = st.day === 'Today' ? now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' }) : st.day;
     const teacherDid = st.cls === 'IV' && st.sec === 'B' && st.day === 'Today';
     const sync = st.mode === 'scan'
@@ -279,8 +279,8 @@ class Component extends DCLogic {
       ['Mahir Chowdhury', 'IV-B', 'Today', ''],
       ['Nusrat Jahan', 'IV-A', 'Today', 'Sick · fever since last night'],
       ['Rafsan Kabir', 'V-C', 'Today', ''],
-      ['Aanya Rahman', 'IV-B', 'Tue 3 Nov', ''],
-      ['Ishrat Jahan', 'IV-B', 'Thu 12 Nov', 'Family reason · wedding in Sylhet']
+      ['Aanya Rahman', 'IV-B', 'Tue 5 Jan', ''],
+      ['Ishrat Jahan', 'IV-B', 'Thu 14 Jan', 'Family reason · wedding in Sylhet']
     ];
     const reasons = reasonData.filter(([name, , day]) => !(day === 'Today' && st.dec[name] && st.dec[name].startsWith('Present'))).map(([name, cls, day, why]) => {
       const was = st.asked.includes(name);

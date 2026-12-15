@@ -127,7 +127,7 @@ class Component extends DCLogic {
         { ini: 'NR', name: 'Nadia Rahman', sub: 'Mother · you', state: 'Approved', bg: 'var(--bEEF0FF)', fg: 'var(--t4F46E5)', sBg: 'var(--bE8F6EC)', sFg: 'var(--t1B6B30)' },
         { ini: 'KR', name: 'Karim Rahman', sub: 'Father', state: 'Approved', bg: 'var(--bE6F4FA)', fg: 'var(--t0071A4)', sBg: 'var(--bE8F6EC)', sFg: 'var(--t1B6B30)' },
         { ini: 'RH', name: 'Rafiq Hasan', sub: 'Uncle · daily pass · photo checked', state: 'Approved', bg: 'var(--bFDF2F8)', fg: 'var(--tBE185D)', sBg: 'var(--bE8F6EC)', sFg: 'var(--t1B6B30)' },
-        { ini: 'JM', name: 'Jamal Mia', sub: 'Family driver · added 12 Nov', state: 'School checking', bg: 'var(--bFFF4E5)', fg: 'var(--tA34700)', sBg: 'var(--bFFF4E5)', sFg: 'var(--t8A3B00)' }
+        { ini: 'JM', name: 'Jamal Mia', sub: 'Family driver · added 14 Jan', state: 'School checking', bg: 'var(--bFFF4E5)', fg: 'var(--tA34700)', sBg: 'var(--bFFF4E5)', sFg: 'var(--t8A3B00)' }
       ],
       kids: ['Aanya', 'Rayan'].map((label) => { const on = st.kids.includes(label); return { label, on: on ? 'true' : 'false', bg: on ? 'var(--b1D1D1F)' : 'var(--bFFFFFF)', fg: on ? '#FFFFFF' : 'var(--t1D1D1F)', pick: () => this.setState({ kids: on ? (st.kids.length > 1 ? st.kids.filter((k) => k !== label) : st.kids) : [...st.kids, label] }) }; }),
       rels: ['Relative', 'Family friend', 'Driver', 'Other'].map((label) => ({ label, bg: label === st.rel ? 'var(--b1D1D1F)' : 'var(--bFFFFFF)', fg: label === st.rel ? '#FFFFFF' : 'var(--t1D1D1F)', pick: () => this.setState({ rel: label }) })),
@@ -136,9 +136,9 @@ class Component extends DCLogic {
       create: () => this.setState({ step: 'code', cancelled: false }),
       cancel: () => this.setState({ step: 'closed', cancelled: true }),
       log: [
-        { day: 'Thu 12 Nov', who: 'Picked up by you', time: '3:14 pm' },
-        { day: 'Wed 11 Nov', who: 'Salma Begum · one-time code', time: '3:15 pm' },
-        { day: 'Tue 10 Nov', who: 'School bus, route 4', time: '3:05 pm' }
+        { day: 'Thu 14 Jan', who: 'Picked up by you', time: '3:14 pm' },
+        { day: 'Wed 13 Jan', who: 'Salma Begum · one-time code', time: '3:15 pm' },
+        { day: 'Tue 12 Jan', who: 'School bus, route 4', time: '3:05 pm' }
       ]
     };
   }

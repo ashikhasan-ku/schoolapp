@@ -97,8 +97,8 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
     </div>
     <section class="panel" style="gap: 6px">
       <p class="lbl">Recent alerts</p>
-      <div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid var(--lF0F0F4); font-size: 14px"><span><b>Early dismissal at 11 am</b> · heat</span><span style="color: var(--t636366)">21 Oct · 94% seen</span></div>
-      <div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid var(--lF0F0F4); font-size: 14px"><span><b>Bus route 4 running 30 minutes late</b> · route 4 only</span><span style="color: var(--t636366)">2 Oct · 100% seen</span></div>
+      <div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid var(--lF0F0F4); font-size: 14px"><span><b>Early dismissal at 11 am</b> · heat</span><span style="color: var(--t636366)">23 Dec · 94% seen</span></div>
+      <div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid var(--lF0F0F4); font-size: 14px"><span><b>Bus route 4 running 30 minutes late</b> · route 4 only</span><span style="color: var(--t636366)">4 Dec · 100% seen</span></div>
     </section>
   </main>
 </div>
@@ -119,7 +119,7 @@ class Component extends DCLogic {
     ].map(([label, f]) => ({ label, isHead: !f, isLink: !!f, d: (label === 'Emergency alert' ? MENU_FILL : MENU_ICONS)[label] || '', count: {"Communication": "2", "Attendance": "4", "Fees": "6", "Feedback": "3", "Approvals": "2", "Students and families": "1"}[label] || '', hasCount: !!{"Communication": "2", "Attendance": "4", "Fees": "6", "Feedback": "3", "Approvals": "2", "Students and families": "1"}[label], cbg: label === 'Emergency alert' ? 'var(--b4F46E5)' : 'var(--bEDEDF2)', cfg: label === 'Emergency alert' ? '#FFFFFF' : 'var(--t3A3A3C)', href: f ? f + '.dc.html' : '', bg: label === 'Emergency alert' ? 'var(--bEEF0FF)' : 'transparent', fg: label === 'Emergency alert' ? 'var(--t4F46E5)' : 'var(--t3A3A3C)', weight: label === 'Emergency alert' ? '600' : '500' }));
     const st = this.state;
     const msgs = {
-      'School closed': { title: 'School closed tomorrow, Tuesday 17 November', en: 'Because of heavy rain and waterlogging on roads near the school, classes are cancelled tomorrow. Homework will be posted in the app by 9 am.', bn: 'ভারী বৃষ্টি ও জলাবদ্ধতার কারণে আগামীকাল ক্লাস বন্ধ থাকবে। বাড়ির কাজ সকাল ৯টার মধ্যে অ্যাপে দেওয়া হবে।' },
+      'School closed': { title: 'School closed tomorrow, Tuesday 19 January', en: 'Because of heavy rain and waterlogging on roads near the school, classes are cancelled tomorrow. Homework will be posted in the app by 9 am.', bn: 'ভারী বৃষ্টি ও জলাবদ্ধতার কারণে আগামীকাল ক্লাস বন্ধ থাকবে। বাড়ির কাজ সকাল ৯টার মধ্যে অ্যাপে দেওয়া হবে।' },
       'Early dismissal': { title: 'Early dismissal today at 11:00 am', en: 'Because of extreme heat, school closes at 11:00 am today. Please collect your child or check the bus time in the app.', bn: 'প্রচণ্ড গরমের কারণে আজ সকাল ১১টায় ছুটি হবে। সন্তানকে নিয়ে যান অথবা অ্যাপে বাসের সময় দেখুন।' },
       'Road or traffic': { title: 'Roads blocked near the school this morning', en: 'Roads near the school are blocked. Gates stay open until 9:30 am and late arrivals will not be marked late.', bn: 'স্কুলের কাছের রাস্তা বন্ধ। সকাল ৯:৩০ পর্যন্ত গেট খোলা থাকবে, দেরিতে এলে দেরি ধরা হবে না।' },
       'Health or safety': { title: 'Health notice for Class IV parents', en: 'A few cases of seasonal flu in Class IV. Please keep your child at home if they have a fever. No action needed otherwise.', bn: 'চতুর্থ শ্রেণিতে কয়েকজনের মৌসুমি জ্বর। জ্বর থাকলে সন্তানকে বাড়িতে রাখুন।' },

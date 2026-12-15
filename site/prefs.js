@@ -25,6 +25,16 @@
   if (PARENT && lang === 'bn') root.setAttribute('lang', 'bn');
 
   var DICT = {
+    // January 2027 demo additions
+    'Confirm payment': 'পেমেন্ট নিশ্চিত করুন', 'Cancel': 'বাতিল', 'Confirm and pay': 'নিশ্চিত করে দিন', 'Amount': 'পরিমাণ', 'For': 'কিসের জন্য', 'Paid to': 'যাবে',
+    'Sunnydale School’s bank': 'সানিডেল স্কুলের ব্যাংকে', 'Aanya · January fee': 'আনিয়া · জানুয়ারির ফি',
+    'Next you confirm on your bank’s secure page. We never see your card or bank password.': 'এরপর আপনার ব্যাংকের নিরাপদ পেজে নিশ্চিত করবেন। আমরা আপনার কার্ড বা ব্যাংকের পাসওয়ার্ড দেখি না।',
+    'Pay at the school’s bank or the accounts office. Accounts records it and your receipt appears here.': 'স্কুলের ব্যাংকে বা হিসাব অফিসে ফি দিন। হিসাব অফিস তা লিখে রাখবে, রসিদ এখানে দেখাবে।',
+    'Trip not started yet': 'ট্রিপ এখনো শুরু হয়নি', 'Bus left school at 3:05 pm': 'বাস বিকেল ৩:০৫-এ স্কুল ছেড়েছে', 'Reached Road 11, Banani': 'বনানী রোড ১১-এ পৌঁছেছে',
+    'Bus 4 reached your stop at 3:24 pm': 'বাস ৪ বিকেল ৩:২৪-এ আপনার স্টপে পৌঁছেছে', 'Arrived': 'পৌঁছেছে', 'At your stop': 'আপনার স্টপে', 'Trip ended': 'ট্রিপ শেষ',
+    'Call transport staff': 'পরিবহন কর্মীকে কল', 'Bus 4 · transport staff Jamal Mia': 'বাস ৪ · পরিবহন কর্মী জামাল মিয়া', 'About 10 min late': 'প্রায় ১০ মিনিট দেরি',
+    'The map goes live when the transport staff on Bus 4 taps Start trip.': 'বাস ৪-এর পরিবহন কর্মী ট্রিপ শুরু করলেই ম্যাপ লাইভ হবে।',
+    'Live from the transport staff’s phone. Checkpoints are set by the school.': 'পরিবহন কর্মীর ফোন থেকে লাইভ। চেকপয়েন্ট ঠিক করে স্কুল।',
     // more screens, Dec 2026 (tools/bn_more.json)
     'BDT': '৳',
     '(optional)': '(ঐচ্ছিক)',
@@ -57,9 +67,9 @@
     'Approved to collect': 'নিয়ে যাওয়ার অনুমতি আছে',
     'Art': 'চারুকলা',
     'BDT 1,800 a month · billed separately, with its own receipt': 'মাসে ৳ ১,৮০০ · আলাদা বিল, আলাদা রসিদ',
-    'BDT 7,800 for Aanya · due 30 Nov': 'আনিয়ার জন্য ৳ ৭,৮০০ · শেষ তারিখ ৩০ নভেম্বর',
+    'BDT 7,800 for Aanya · due 31 Jan': 'আনিয়ার জন্য ৳ ৭,৮০০ · শেষ তারিখ ৩১ জানুয়ারি',
     'BDT 7,800 for Class IV. Pay in the app and get your receipt instantly.': 'শ্রেণি IV-এর জন্য ৳ ৭,৮০০। অ্যাপে পরিশোধ করুন, সঙ্গে সঙ্গে রসিদ পাবেন।',
-    'BDT 7,800 is paid for Aanya’s November fee. A receipt is in the app and was sent by SMS.': 'আনিয়ার নভেম্বরের ফি ৳ ৭,৮০০ পরিশোধ হয়েছে। রসিদ অ্যাপে আছে এবং এসএমএসে পাঠানো হয়েছে।',
+    'BDT 7,800 is paid for Aanya’s January fee. A receipt is in the app and was sent by SMS.': 'আনিয়ার জানুয়ারিের ফি ৳ ৭,৮০০ পরিশোধ হয়েছে। রসিদ অ্যাপে আছে এবং এসএমএসে পাঠানো হয়েছে।',
     'Back to home': 'হোমে ফিরে যান',
     'Because of heavy rain and waterlogging on roads near the school, classes are cancelled tomorrow. Homework for tomorrow will be posted in the app by 9 am.': 'স্কুলের কাছের রাস্তায় ভারী বৃষ্টি ও জলাবদ্ধতার কারণে আগামীকাল ক্লাস বন্ধ থাকবে। আগামীকালের বাড়ির কাজ সকাল ৯টার মধ্যে অ্যাপে দেওয়া হবে।',
     'Book': 'বুক করুন',
@@ -73,7 +83,7 @@
     'Can we talk by phone?': 'ফোনে কথা বলা যাবে?',
     'Changes to today’s bus closed at 2:05 pm. Call the transport desk.': 'আজকের বাসে পরিবর্তনের সময় দুপুর ২:০৫-এ শেষ। পরিবহন ডেস্কে ফোন করুন।',
     'Choose your bank next': 'পরের ধাপে ব্যাংক বেছে নিন',
-    'Class IV science fair on 18 November': '১৮ নভেম্বর শ্রেণি IV-এর বিজ্ঞান মেলা',
+    'Class IV science fair on 20 January': '২০ জানুয়ারি শ্রেণি IV-এর বিজ্ঞান মেলা',
     'Class IV-B updates': 'শ্রেণি IV-B-এর খবর',
     'Class IV-B · 6 photos': 'শ্রেণি IV-B · ৬টি ছবি',
     'Class routine': 'ক্লাস রুটিন',
@@ -103,8 +113,8 @@
     'Exam routine': 'পরীক্ষার রুটিন',
     'Exam routine published': 'পরীক্ষার রুটিন প্রকাশিত',
     'Exams': 'পরীক্ষা',
-    'Exams begin on 22 November. Each paper starts at 9 am.': '২২ নভেম্বর পরীক্ষা শুরু। প্রতিটি পরীক্ষা সকাল ৯টায় শুরু।',
-    'Family driver · added 12 Nov': 'পারিবারিক চালক · ১২ নভেম্বর যোগ করা',
+    'Exams begin on 24 January. Each paper starts at 9 am.': '২৪ জানুয়ারি পরীক্ষা শুরু। প্রতিটি পরীক্ষা সকাল ৯টায় শুরু।',
+    'Family driver · added 14 Jan': 'পারিবারিক চালক · ১৪ জানুয়ারি যোগ করা',
     'Family event': 'পারিবারিক অনুষ্ঠান',
     'Family on this account': 'এই অ্যাকাউন্টের পরিবার',
     'Father': 'বাবা',
@@ -117,7 +127,7 @@
     'Got it': 'বুঝেছি',
     'Half-yearly exam routine for Class IV': 'শ্রেণি IV-এর অর্ধবার্ষিক পরীক্ষার রুটিন',
     'Half-yearly exams begin': 'অর্ধবার্ষিক পরীক্ষা শুরু',
-    'Half-yearly exams from 22 November': '২২ নভেম্বর থেকে অর্ধবার্ষিক পরীক্ষা',
+    'Half-yearly exams from 24 January': '২৪ জানুয়ারি থেকে অর্ধবার্ষিক পরীক্ষা',
     'How do you want to meet?': 'কীভাবে দেখা করতে চান?',
     'How was today’s lunch for Aanya?': 'আনিয়ার আজকের দুপুরের খাবার কেমন ছিল?',
     'I have seen this': 'আমি দেখেছি',
@@ -151,9 +161,9 @@
     'Not good': 'ভালো না',
     'Note for the teacher': 'শিক্ষকের জন্য নোট',
     'Notifications': 'বিজ্ঞপ্তি',
-    'November fee is due': 'নভেম্বরের ফি বাকি',
-    'November fee is due by 30 November': 'নভেম্বরের ফি ৩০ নভেম্বরের মধ্যে দিতে হবে',
-    'October lunch plan · BDT 1,800': 'অক্টোবরের খাবারের প্ল্যান · ৳ ১,৮০০',
+    'January fee is due': 'জানুয়ারিের ফি বাকি',
+    'January fee is due by 31 January': 'জানুয়ারিের ফি ৩১ জানুয়ারিের মধ্যে দিতে হবে',
+    'December lunch plan · BDT 1,800': 'ডিসেম্বরের খাবারের প্ল্যান · ৳ ১,৮০০',
     'Only Class IV-B families can see these. Saving is off.': 'শুধু শ্রেণি IV-B-এর পরিবাররা দেখতে পায়। সেভ করা বন্ধ।',
     'Only numbers registered with the school can sign in. New number? Ask the office to update it.': 'স্কুলে নিবন্ধিত নম্বর দিয়েই শুধু সাইন ইন করা যায়। নতুন নম্বর? অফিসকে হালনাগাদ করতে বলুন।',
     'Only people you approve can collect Aanya. You get an alert when she leaves.': 'আপনার অনুমোদিত মানুষরাই আনিয়াকে নিতে পারবেন। ও বের হলে আপনি সতর্কবার্তা পাবেন।',
@@ -170,7 +180,7 @@
     'Please add a dark mode': 'দয়া করে ডার্ক মোড যোগ করুন',
     'Portion too small': 'পরিমাণ খুব কম',
     'Preview': 'নমুনা',
-    'Published 2 October': '২ অক্টোবর প্রকাশিত',
+    'Published 4 December': '৪ ডিসেম্বর প্রকাশিত',
     'Quick choices': 'দ্রুত বাছাই',
     'Reason': 'কারণ',
     'Receipt in the app and by SMS · charge [AS SET BY THE SCHOOL]': 'রসিদ অ্যাপে ও এসএমএসে · চার্জ [স্কুল যেমন নির্ধারণ করে]',
@@ -180,15 +190,15 @@
     'Resolved': 'সমাধান হয়েছে',
     'Routine in Notices': 'রুটিন নোটিশে',
     'SMS backup': 'এসএমএস ব্যাকআপ',
-    'Sat 28 Nov · 15 min each': 'শনি ২৮ নভেম্বর · প্রতিটি ১৫ মিনিট',
+    'Sat 30 Jan · 15 min each': 'শনি ৩০ জানুয়ারি · প্রতিটি ১৫ মিনিট',
     'Say thanks': 'ধন্যবাদ জানান',
     'Thanked': 'ধন্যবাদ জানানো হয়েছে',
     'You and 23 other families': 'আপনি ও আরও ২৩টি পরিবার',
     'School bus, route 4': 'স্কুল বাস, রুট ৪',
     'School checking': 'স্কুল যাচাই করছে',
     'School closed': 'স্কুল বন্ধ',
-    'School closed on 16 December for Victory Day': 'বিজয় দিবস উপলক্ষে ১৬ ডিসেম্বর স্কুল বন্ধ',
-    'School closed tomorrow, Tuesday 17 November': 'আগামীকাল, মঙ্গলবার ১৭ নভেম্বর স্কুল বন্ধ',
+    'School closed on 21 February for Language Day': 'শহীদ দিবস উপলক্ষে ২১ ফেব্রুয়ারি স্কুল বন্ধ',
+    'School closed tomorrow, Tuesday 19 January': 'আগামীকাল, মঙ্গলবার ১৯ জানুয়ারি স্কুল বন্ধ',
     'Science fair practice · Class IV-B': 'বিজ্ঞান মেলার অনুশীলন · শ্রেণি IV-B',
     'Search services': 'সেবা খুঁজুন',
     'See homework': 'বাড়ির কাজ দেখুন',
@@ -196,7 +206,7 @@
     'Send to class teacher': 'শ্রেণি শিক্ষকের কাছে পাঠান',
     'Send to the school': 'স্কুলে পাঠান',
     'Sent by the Principal’s office · 4:10 pm today': 'প্রধান শিক্ষকের অফিস থেকে পাঠানো · আজ বিকেল ৪:১০',
-    'Sick · 9 November': 'অসুস্থ · ৯ নভেম্বর',
+    'Sick · 11 January': 'অসুস্থ · ১১ জানুয়ারি',
     'Snack, 10:30 am': 'নাশতা, সকাল ১০:৩০',
     'Snack:': 'নাশতা:',
     'Social studies': 'সমাজবিজ্ঞান',
@@ -222,9 +232,9 @@
     'Thank you. I will send a practice sheet tomorrow.': 'ধন্যবাদ। আগামীকাল একটি অনুশীলনী পাঠাব।',
     'The right team sees it. You will get a reply here.': 'সংশ্লিষ্ট দল দেখবে। উত্তর এখানেই পাবেন।',
     'This app': 'এই অ্যাপ',
-    'Thu 12 Nov': 'বৃহঃ ১২ নভেম্বর',
-    'Tue 10 Nov': 'মঙ্গল ১০ নভেম্বর',
-    'Wed 11 Nov': 'বুধ ১১ নভেম্বর',
+    'Thu 14 Jan': 'বৃহঃ ১৪ জানুয়ারি',
+    'Tue 12 Jan': 'মঙ্গল ১২ জানুয়ারি',
+    'Wed 13 Jan': 'বুধ ১৩ জানুয়ারি',
     'Time': 'সময়',
     'Today’s update': 'আজকের খবর',
     'Tomorrow': 'আগামীকাল',
@@ -233,7 +243,7 @@
     'Uncle · daily pass · photo checked': 'চাচা · দৈনিক পাস · ছবি যাচাই করা',
     'Urgent alerts by SMS too': 'জরুরি সতর্কবার্তা এসএমএসেও',
     'Use the mobile number you gave the school. No password to remember.': 'স্কুলকে দেওয়া মোবাইল নম্বর ব্যবহার করুন। কোনো পাসওয়ার্ড মনে রাখতে হবে না।',
-    'Victory Day': 'বিজয় দিবস',
+    'Victory Day': 'শহীদ দিবস',
     'Video': 'ভিডিও',
     'View receipt': 'রসিদ দেখুন',
     'Visa card ending 4417': 'Visa কার্ড, শেষ ৪৪১৭',
@@ -249,7 +259,7 @@
     'Worksheet.pdf · 240 KB': 'Worksheet.pdf · ২৪০ KB',
     'Write detailed feedback': 'বিস্তারিত মতামত লিখুন',
     'Yes, she can go': 'হ্যাঁ, ও যেতে পারবে',
-    'Your October receipt is ready to download': 'আপনার অক্টোবরের রসিদ ডাউনলোডের জন্য তৈরি',
+    'Your December receipt is ready to download': 'আপনার ডিসেম্বরের রসিদ ডাউনলোডের জন্য তৈরি',
     'Your feedback': 'আপনার মতামত',
     'Your gate pass': 'আপনার গেট পাস',
     'Your school app': 'আপনার স্কুলের অ্যাপ',
@@ -280,8 +290,8 @@
     'Dark mode': 'ডার্ক মোড',
     'Today': 'আজ', 'Arrived': 'এসেছে', 'School closed tomorrow': 'আগামীকাল স্কুল বন্ধ', 'Science fair trip': 'বিজ্ঞান মেলার ভ্রমণ',
     '6 class photos': 'ক্লাসের ৬টি ছবি', '2 homework due': '২টি বাড়ির কাজ বাকি', '1 homework due': '১টি বাড়ির কাজ বাকি', 'Maths and science · Thursday': 'গণিত ও বিজ্ঞান · বৃহস্পতিবার',
-    'English · Wednesday': 'ইংরেজি · বুধবার', 'Science fair practice · 2:30 pm': 'বিজ্ঞান মেলার অনুশীলন · দুপুর ২:৩০', 'Your answer needed · by 17 Nov': 'আপনার উত্তর দরকার · ১৭ নভেম্বরের মধ্যে',
-    'November fee · due 30 Nov': 'নভেম্বরের ফি · শেষ তারিখ ৩০ নভেম্বর',
+    'English · Wednesday': 'ইংরেজি · বুধবার', 'Science fair practice · 2:30 pm': 'বিজ্ঞান মেলার অনুশীলন · দুপুর ২:৩০', 'Your answer needed · by 19 Jan': 'আপনার উত্তর দরকার · ১৯ জানুয়ারিের মধ্যে',
+    'January fee · due 31 Jan': 'জানুয়ারিের ফি · শেষ তারিখ ৩১ জানুয়ারি',
     'Home': 'হোম', 'Messages': 'বার্তা', 'Calendar': 'ক্যালেন্ডার', 'Fees': 'ফি', 'Services': 'সেবা',
     'Read': 'পড়ুন', 'Today at school': 'আজ স্কুলে', 'Gate scan': 'গেটে স্ক্যান', 'Homework': 'বাড়ির কাজ', 'Picked up': 'নেওয়া হয়েছে', 'Bus home': 'বাসে বাড়ি',
     'Today’s lunch': 'আজকের দুপুরের খাবার', 'Sunday’s lunch': 'রবিবারের দুপুরের খাবার', 'Rice, dal and fish curry': 'ভাত, ডাল ও মাছের তরকারি', 'Snack: Fruit cup': 'নাশতা: ফলের কাপ',
@@ -292,13 +302,13 @@
     'Message from class teacher': 'শ্রেণিশিক্ষকের বার্তা', 'Aanya did very well in today’s maths quiz': 'আজকের গণিত কুইজে আনিয়া খুব ভালো করেছে',
     'Please help her practise fractions at home this week.': 'এই সপ্তাহে বাসায় ভগ্নাংশ অনুশীলনে তাকে সাহায্য করুন।', 'Reply': 'উত্তর দিন',
     'Class photos': 'ক্লাসের ছবি', 'School office': 'স্কুল অফিস', 'Our science fair practice': 'আমাদের বিজ্ঞান মেলার প্রস্তুতি', '12 new photos from today’s class.': 'আজকের ক্লাসের ১২টি নতুন ছবি।',
-    'Your answer needed': 'আপনার উত্তর দরকার', 'Can Aanya join the science fair trip on 18 November?': '১৮ নভেম্বর বিজ্ঞান মেলার ভ্রমণে আনিয়া কি যেতে পারবে?',
-    'Please reply by 17 November.': '১৭ নভেম্বরের মধ্যে উত্তর দিন।', 'Answer yes or no': 'হ্যাঁ বা না জানান', 'Science: draw the water cycle': 'বিজ্ঞান: পানিচক্র আঁকো',
-    'Due Thursday.': 'জমা বৃহস্পতিবার।', 'View homework': 'বাড়ির কাজ দেখুন', 'Notice': 'নোটিশ', 'Half-yearly exams begin on 22 November': '২২ নভেম্বর থেকে অর্ধবার্ষিক পরীক্ষা শুরু',
+    'Your answer needed': 'আপনার উত্তর দরকার', 'Can Aanya join the science fair trip on 20 January?': '২০ জানুয়ারি বিজ্ঞান মেলার ভ্রমণে আনিয়া কি যেতে পারবে?',
+    'Please reply by 19 January.': '১৯ জানুয়ারিের মধ্যে উত্তর দিন।', 'Answer yes or no': 'হ্যাঁ বা না জানান', 'Science: draw the water cycle': 'বিজ্ঞান: পানিচক্র আঁকো',
+    'Due Thursday.': 'জমা বৃহস্পতিবার।', 'View homework': 'বাড়ির কাজ দেখুন', 'Notice': 'নোটিশ', 'Half-yearly exams begin on 24 January': '২৪ জানুয়ারি থেকে অর্ধবার্ষিক পরীক্ষা শুরু',
     'The full exam routine is in Notices.': 'পুরো পরীক্ষার রুটিন নোটিশে আছে।', 'Read notice': 'নোটিশ পড়ুন', 'Yesterday': 'গতকাল',
-    'Emergency alert · 4:10 pm': 'জরুরি সতর্কবার্তা · বিকেল ৪:১০', 'School closed tomorrow, 17 Nov': 'আগামীকাল ১৭ নভেম্বর স্কুল বন্ধ',
+    'Emergency alert · 4:10 pm': 'জরুরি সতর্কবার্তা · বিকেল ৪:১০', 'School closed tomorrow, 19 Jan': 'আগামীকাল ১৯ জানুয়ারি স্কুল বন্ধ',
     'Search fees, bus, বাড়ির কাজ': 'ফি, বাস, বাড়ির কাজ খুঁজুন',
-    'Lunch': 'দুপুরের খাবার', 'Fish curry': 'মাছের তরকারি', 'Maths and science · Thu': 'গণিত ও বিজ্ঞান · বৃহস্পতি', 'November · due 30 Nov': 'নভেম্বর · শেষ তারিখ ৩০ নভেম্বর',
+    'Lunch': 'দুপুরের খাবার', 'Fish curry': 'মাছের তরকারি', 'Maths and science · Thu': 'গণিত ও বিজ্ঞান · বৃহস্পতি', 'January · due 31 Jan': 'জানুয়ারি · শেষ তারিখ ৩১ জানুয়ারি',
     'Salma Begum · one-time code': 'সালমা বেগম · এককালীন কোড', 'Rice and dal · 12:30 pm': 'ভাত ও ডাল · দুপুর ১২:৩০', 'Class test 2 · 412 of 500': 'ক্লাস টেস্ট ২ · ৫০০-এর মধ্যে ৪১২',
     'Pay fees': 'ফি দিন', 'Card or bank, 2 taps': 'কার্ড বা ব্যাংক, ২ ট্যাপে', 'Request leave': 'ছুটির আবেদন', 'Goes to the class teacher': 'শ্রেণিশিক্ষকের কাছে যাবে',
     'Pickup code': 'পিকআপ কোড', 'For someone else today': 'আজ অন্য কেউ নিতে এলে', 'Message teacher': 'শিক্ষককে বার্তা', 'Replies 8 am to 4 pm': 'সকাল ৮টা থেকে বিকেল ৪টায় উত্তর',
@@ -306,7 +316,7 @@
     'Notices': 'নোটিশ', 'Meals': 'খাবার', 'Meetings': 'মিটিং', 'Receipts': 'রসিদ', 'Event fees': 'ইভেন্ট ফি', 'Settings': 'সেটিংস',
     'Try fees, bus, homework or results. You can also search in Bangla.': 'ফি, বাস, বাড়ির কাজ বা ফলাফল লিখে দেখুন।',
     'Present': 'উপস্থিত', 'Absent': 'অনুপস্থিত', 'On leave': 'ছুটিতে', '· Fri and Sat are weekends': '· শুক্র ও শনি সাপ্তাহিক ছুটি',
-    'Absent on Tuesday, 3 November': '৩ নভেম্বর মঙ্গলবার অনুপস্থিত', 'Reason needed': 'কারণ জানান', 'Reason sent': 'কারণ পাঠানো হয়েছে',
+    'Absent on Tuesday, 5 January': '৫ জানুয়ারি মঙ্গলবার অনুপস্থিত', 'Reason needed': 'কারণ জানান', 'Reason sent': 'কারণ পাঠানো হয়েছে',
     'Tell the class teacher why, so the record shows the right reason.': 'শ্রেণিশিক্ষককে কারণ জানান, যাতে রেকর্ডে সঠিক কারণ থাকে।',
     'Sick': 'অসুস্থ', 'Family reason': 'পারিবারিক কারণ', 'Other': 'অন্যান্য', 'Request leave for a future day': 'সামনের কোনো দিনের জন্য ছুটি চান',
     'S': 'র', 'M': 'সো', 'T': 'ম', 'W': 'বু', 'F': 'শু',
@@ -493,4 +503,161 @@
     }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['data-avatar'] });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+
+/*
+  Demo behaviour shared by every screen (January 2027):
+  - Plan modules: switches on Admin > Plan and modules hide their screens, tiles and menu items everywhere.
+  - Back arrows return to the screen you came from (Services, Home or a card).
+  - Links that only exist in the real product show a short note instead of doing nothing.
+  - Admin pages get a menu button on phones.
+  - Bus trip: Transport staff starts a trip in staff mode and the parent's bus map follows it (same browser, demo only).
+*/
+(function () {
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  var root = document.documentElement;
+  var screen = (location.pathname.split('/').pop() || '').replace(/\.dc(\.html)?$/, '').replace('.html', '');
+  var APP = /^(X(?!Guide)|Parent|T|A)/.test(screen) && !/^(Main|FlowMap|XGuide)$/.test(screen);
+
+  var css = document.createElement('style');
+  css.textContent = [
+    '.sd-mod-hide{display:none!important}',
+    'html.sd-off-teacher [data-mod="teacher"],html.sd-off-transport [data-mod="transport"],html.sd-off-pickup [data-mod="pickup"],html.sd-off-meals [data-mod="meals"],html.sd-off-pay [data-mod="pay"]{display:none!important}',
+    'html:not(.sd-off-teacher) [data-mod-off="teacher"],html:not(.sd-off-transport) [data-mod-off="transport"],html:not(.sd-off-pickup) [data-mod-off="pickup"],html:not(.sd-off-meals) [data-mod-off="meals"],html:not(.sd-off-pay) [data-mod-off="pay"]{display:none!important}',
+    '.sd-modwall{position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(246,246,249,.96);font:15px/1.45 -apple-system,BlinkMacSystemFont,Inter,"Hind Siliguri",sans-serif;color:#1D1D1F}',
+    '.sd-modwall div{max-width:320px;padding:22px;background:#fff;border-radius:20px;box-shadow:0 10px 30px rgba(17,17,40,.12);text-align:center}',
+    '.sd-modwall b{display:block;font-size:18px;margin-bottom:6px}.sd-modwall button{margin-top:14px;min-height:46px;padding:0 20px;background:#4F46E5;color:#fff;border:0;border-radius:999px;font:inherit;font-weight:600;cursor:pointer}',
+    '.sd-note{position:fixed;left:50%;bottom:96px;z-index:1000;max-width:calc(100% - 40px);padding:11px 18px;background:rgba(29,29,31,.92);color:#fff;border-radius:16px;font:500 14px/1.35 -apple-system,BlinkMacSystemFont,Inter,"Hind Siliguri",sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.2);transform:translateX(-50%);opacity:0;transition:opacity .2s ease;pointer-events:none;text-align:center}',
+    '.sd-note.show{opacity:1}',
+    '.sd-burger{display:none}',
+    '@media (max-width: 820px){',
+    ' nav[aria-label="Admin menu"]{position:fixed!important;top:0;bottom:0;left:0;z-index:950;width:280px;overflow-y:auto;transform:translateX(-105%);transition:transform .25s ease;box-shadow:none}',
+    ' html.sd-menu-open nav[aria-label="Admin menu"]{transform:none;box-shadow:0 0 40px rgba(0,0,0,.25)}',
+    ' nav[aria-label="Admin menu"] ~ main{flex-basis:100%!important;padding-top:68px!important}',
+    ' .sd-burger{display:flex;position:fixed;top:12px;left:12px;z-index:940;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 10px;background:var(--bFFFFFF,#fff);color:var(--t1D1D1F,#1D1D1F);border:0;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.12);font:600 15px -apple-system,BlinkMacSystemFont,Inter,sans-serif;cursor:pointer}',
+    ' .sd-scrim{position:fixed;inset:0;z-index:945;background:rgba(0,0,0,.3);display:none}',
+    ' html.sd-menu-open .sd-scrim{display:block}',
+    '}'
+  ].join('\n');
+  (document.head || root).appendChild(css);
+
+  /* ---------- Plan modules ---------- */
+  var MODS = { teacher: 'Teacher tools', transport: 'Transport', pickup: 'Safe pickup', meals: 'Meals', pay: 'Online fee payment' };
+  var SCREENS = {
+    transport: ['XBus', 'TBus', 'ATransport'], pickup: ['XPickup', 'APickup'], meals: ['XMeals', 'AMeals'], pay: ['ParentPayment'],
+    teacher: ['XLeave', 'XMeetings', 'TeacherToday', 'TeacherAttendance', 'TeacherHomework', 'TMarks', 'TLeave', 'TMoments', 'TSlots', 'TMessages']
+  };
+  function mods() { var m = {}; try { m = JSON.parse(get('sd-modules') || '{}') || {}; } catch (e) {} for (var k in MODS) if (m[k] !== false) m[k] = true; return m; }
+  window.sdModules = { names: MODS, get: mods, set: function (k, v) { var m = mods(); m[k] = !!v; set('sd-modules', JSON.stringify(m)); applyMods(); } };
+  function applyMods() {
+    var m = mods();
+    for (var k in MODS) root.classList.toggle('sd-off-' + k, !m[k]);
+    var old = document.querySelectorAll('.sd-mod-hide');
+    for (var i = 0; i < old.length; i++) old[i].classList.remove('sd-mod-hide');
+    if (!APP || screen === 'APlan' || !document.body) return;
+    var mine = null;
+    for (var key in SCREENS) {
+      if (m[key]) continue;
+      SCREENS[key].forEach(function (f) {
+        if (f === screen) mine = key;
+        var a = document.querySelectorAll('a[href^="' + f + '.dc"],a[href^="./' + f + '.dc"]');
+        for (var j = 0; j < a.length; j++) a[j].classList.add('sd-mod-hide');
+      });
+    }
+    var wall = document.querySelector('.sd-modwall');
+    if (mine && !wall) {
+      wall = document.createElement('div'); wall.className = 'sd-modwall'; wall.setAttribute('data-no-i18n', '1');
+      wall.innerHTML = '<div><b>' + MODS[mine] + ' is switched off</b>Sunnydale’s plan does not include this module, so nobody sees this screen. Switch it on in Admin › Plan and modules.<br><button type="button">Go back</button></div>';
+      wall.querySelector('button').onclick = function () { if (history.length > 1) history.back(); else location.href = 'XHome.dc.html'; };
+      document.body.appendChild(wall);
+    } else if (!mine && wall) wall.remove();
+  }
+
+  /* ---------- Short notes for demo-only links ---------- */
+  var noteT;
+  window.sdNote = function (text) {
+    var n = document.querySelector('.sd-note');
+    if (!n) { n = document.createElement('div'); n.className = 'sd-note'; n.setAttribute('role', 'status'); document.body.appendChild(n); }
+    n.textContent = text; n.classList.add('show'); clearTimeout(noteT); noteT = setTimeout(function () { n.classList.remove('show'); }, 2600);
+  };
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target : e.target.parentElement;
+    if (!t || !t.closest) return;
+    var dead = t.closest('a[href="#"],a[data-note]');
+    if (dead) { e.preventDefault(); window.sdNote(dead.getAttribute('data-note') || 'This opens in the full product.'); return; }
+    var back = t.closest('a[aria-label^="Back"]');
+    if (back) {
+      try {
+        var r = new URL(document.referrer);
+        if (r.origin === location.origin && r.pathname !== location.pathname && history.length > 1) { e.preventDefault(); history.back(); }
+      } catch (x) {}
+      return;
+    }
+    if (t.closest('.sd-burger')) { root.classList.toggle('sd-menu-open'); return; }
+    if (t.closest('.sd-scrim') || (root.classList.contains('sd-menu-open') && t.closest('nav[aria-label="Admin menu"] a'))) root.classList.remove('sd-menu-open');
+  }, true);
+
+  /* ---------- Admin menu button on phones ---------- */
+  function burger() {
+    if (!document.querySelector('nav[aria-label="Admin menu"]') || document.querySelector('.sd-burger')) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'sd-burger'; b.setAttribute('aria-label', 'Open menu'); b.setAttribute('data-no-i18n', '1');
+    b.innerHTML = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu';
+    var s = document.createElement('div'); s.className = 'sd-scrim';
+    document.body.appendChild(s); document.body.appendChild(b);
+  }
+
+  /* ---------- Bus trip (demo-live) ---------- */
+  var LEG = 25000;
+  var STOPS = [
+    { name: 'School · Gate 2', lat: 23.7936, lng: 90.4136, time: '3:05', m: 5, note: 'Leave by 3:05 pm. The gate guard waves the bus out.' },
+    { name: 'Stop 1 · Road 27, Gulshan', lat: 23.7897, lng: 90.4101, time: '3:14', m: 14, note: 'Wait up to 2 minutes.' },
+    { name: 'Stop 2 · Road 11, Banani', lat: 23.7931, lng: 90.4061, time: '3:24', m: 24, note: 'Narrow lane. Stop at the mosque corner.' },
+    { name: 'Stop 3 · Kamal Ataturk Ave', lat: 23.7903, lng: 90.4031, time: '3:31', m: 31, note: 'Busy road. Use the service lane.' },
+    { name: 'Stop 4 · Mohakhali DOHS', lat: 23.7862, lng: 90.4010, time: '3:42', m: 42, note: 'Last stop. Show the bus pass at the DOHS gate.' }
+  ];
+  function fire() { try { window.dispatchEvent(new Event('sd-trip')); } catch (e) {} }
+  function tget() { try { return JSON.parse(get('sd-trip') || 'null'); } catch (e) { return null; } }
+  function tsave(o) { set('sd-trip', JSON.stringify(o)); fire(); }
+  window.sdTrip = {
+    stops: STOPS, leg: LEG,
+    get: tget,
+    start: function (ago) { tsave({ state: 'running', start: Date.now() - (ago || 0) }); },
+    end: function () { var t = tget() || {}; t.state = 'ended'; tsave(t); },
+    reset: function () { try { localStorage.removeItem('sd-trip'); } catch (e) {} fire(); },
+    patch: function (o) { var t = tget(); if (!t) return; for (var k in o) t[k] = o[k]; tsave(t); },
+    askGps: function () {
+      var self = this;
+      if (!navigator.geolocation) { self.patch({ gps: false }); return; }
+      navigator.geolocation.getCurrentPosition(function () { self.patch({ gps: true }); }, function () { self.patch({ gps: false }); }, { timeout: 8000 });
+    },
+    progress: function () {
+      var t = tget(), n = STOPS.length - 1;
+      if (!t) return { phase: 'wait', pos: 0 };
+      var p = t.state === 'ended' ? n : Math.max(0, Math.min(n, (Date.now() - t.start) / LEG));
+      return { phase: (t.state === 'ended' || p >= n) ? 'done' : 'way', pos: p, gps: t.gps, delayed: t.delayed };
+    },
+    point: function (p) {
+      var i = Math.min(STOPS.length - 2, Math.floor(p)), f = Math.max(0, Math.min(1, p - i)), a = STOPS[i], b = STOPS[i + 1];
+      return { lat: a.lat + (b.lat - a.lat) * f, lng: a.lng + (b.lng - a.lng) * f };
+    },
+    minute: function (p) {
+      var i = Math.min(STOPS.length - 2, Math.floor(p)), f = Math.max(0, Math.min(1, p - i));
+      return STOPS[i].m + (STOPS[i + 1].m - STOPS[i].m) * f;
+    }
+  };
+  window.addEventListener('storage', function (e) {
+    if (e.key === 'sd-trip') fire();
+    if (e.key === 'sd-modules') applyMods();
+  });
+
+  var pending = false;
+  function tick() { pending = false; applyMods(); burger(); }
+  function later() { if (!pending) { pending = true; (window.requestAnimationFrame || setTimeout)(tick); } }
+  function start() {
+    tick();
+    new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) if (ms[i].addedNodes.length) { later(); return; } }).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

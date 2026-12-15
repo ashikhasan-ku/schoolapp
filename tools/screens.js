@@ -7,8 +7,8 @@ window.SCREENS = {
     ['XFeedback', 'Feedback'], ['XBus', 'Bus tracking'], ['XMeetings', 'Book a meeting'], ['XSettings', 'Language and alerts']
   ],
   teacher: [
-    ['TLogin', 'Sign in (teacher who is also a parent)'], ['TeacherToday', 'Today'], ['TeacherAttendance', 'Attendance exceptions'], ['TMessages', 'Messages'], ['TeacherHomework', 'Homework'],
-    ['TMarks', 'Marks entry'], ['TLeave', 'Leave approvals'], ['TMoments', 'Class notice and diary'], ['TSlots', 'Meeting slots'], ['TBus', 'Bus staff: profile and trip']
+    ['TLogin', 'Sign in (teacher or transport staff)'], ['TeacherToday', 'Today'], ['TeacherAttendance', 'Attendance exceptions'], ['TMessages', 'Messages'], ['TeacherHomework', 'Homework'],
+    ['TMarks', 'Marks entry'], ['TLeave', 'Leave approvals'], ['TMoments', 'Class notice and diary'], ['TSlots', 'Meeting slots'], ['TBus', 'Transport staff: next trip (live bus)']
   ],
   admin: [
     ['ALogin', 'Sign in'], ['AdminDashboard', 'Dashboard'], ['AEmergency', 'Emergency alert'], ['XAdminComms', 'Communication'], ['AdminNotices', 'Notices'], ['AMoments', 'Class photos'],

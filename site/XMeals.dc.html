@@ -121,7 +121,7 @@ class Component extends DCLogic {
       { day: 'Wednesday', short: 'Wed', lunch: 'Rice, chicken curry and salad', snack: 'Seasonal fruit', tags: ['Mild spice'] },
       { day: 'Thursday', short: 'Thu', lunch: 'Vegetable pulao with egg', snack: 'Milk and biscuits', tags: ['Contains: egg, milk, wheat'] }
     ];
-    const today = new Date(2026, 10, 16, 12, 0).getDay();
+    const today = new Date(2027, 0, 18, 12, 0).getDay();
     const def = today <= 4 ? today : 0;
     const di = this.state.day == null ? def : this.state.day;
     const days = menu.map((m, i) => ({

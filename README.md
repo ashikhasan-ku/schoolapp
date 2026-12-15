@@ -1,8 +1,15 @@
 # School app concept
 
-A clickable concept for a connected school app: one mobile app (parent mode and staff mode) and a web admin panel. Every screen uses fictional sample data. The demo is pinned to Monday 16 November 2026, so all screens tell the same story.
+A clickable concept for a connected school app: one mobile app (parent mode and staff mode) and a web admin panel. Every screen uses fictional sample data. The demo is pinned to Monday 18 January 2027, so all screens tell the same story.
 
 Live site: https://schoolapp.ashikhasan-work.workers.dev/ (hosted on Cloudflare Workers).
+
+## Demo tips (January 2027)
+
+- **Live bus:** sign in to staff mode as *Transport staff* (Demo › role chip on the sign-in screen), tap **Start trip**, then open the parent **Bus** screen in the same browser. The bus moves along Route 4 on an OpenStreetMap map, checkpoint by checkpoint (about 25 seconds per stop). It is demo-live: both screens share the browser's storage, no server. **Reset for the next demo** clears it.
+- **Modules:** switches on Admin › Plan and modules are remembered in the browser. A module that is off disappears from parent mode, staff mode and the admin menu; opening its screen directly shows a "switched off" card.
+- **Back arrows** return to the screen you came from. Admin pages get a **Menu** button on phone-width screens.
+- The phone frame clock reads 3:20, matching the afternoon story on the parent screens.
 
 ## Folders
 
@@ -21,7 +28,7 @@ Live site: https://schoolapp.ashikhasan-work.workers.dev/ (hosted on Cloudflare 
 ## Screens
 
 - **Parent mode (22):** sign in, home, emergency alert, messages, chat, calendar, pay fees, payment status, fees, services, attendance, homework, results, routine, meals, notices, safe pickup, leave, feedback, bus, meetings, settings.
-- **Staff mode (10):** sign in (a teacher who is also a parent), today, attendance exceptions from the gate scanner, messages, homework, marks (typed or Excel), leave, class notice and diary, meeting slots, bus staff profile and trip (drivers and attendants). Teachers never see fees or payments.
+- **Staff mode (10):** sign in (a teacher who is also a parent), today, attendance exceptions from the gate scanner, messages, homework, marks (typed or Excel), leave, class notice and diary, meeting slots, transport staff trip screen (one per bus: start and end the trip, checkpoint notes). Teachers never see fees or payments.
 - **Admin panel (21):** sign in, dashboard, emergency alert, communication (with the office inbox), notices, class photos, students and families, attendance from gate scanners (with absence reasons), homework, safe pickup, results (Excel import), routine (Excel import) and calendar, events, meals, fee collection, fee setup, transport (with trip log and delays), feedback, approvals, roles and access, plan and modules.
 - **Overview (3):** system overview, how every feature connects, design rules.
 

@@ -151,9 +151,9 @@ class Component extends DCLogic {
     const look = { New: { sbg: 'var(--bFFEFEE)', sfg: 'var(--tB3261E)' }, Replied: { sbg: 'var(--bE8F6EC)', sfg: 'var(--t1B6B30)' } };
     const tdata = [
       { id: 't1', who: 'Rehana Parvin', child: 'mother of Nafis, VII-B', team: 'Transport desk', time: '1:15 pm', text: 'Is there a bus on the half-yearly exam days? Exams end at 12 pm.', draft: 'Yes. During the exams, all buses leave at 12:20 pm. We will send a notice this week.' },
-      { id: 't2', who: 'Nadia Rahman', child: 'mother of Aanya, IV-B', team: 'Accounts office', time: '10:40 am', text: 'Can I get the October receipt as a PDF? My office needs it.', draft: 'Yes. The October receipt is under Fees and receipts in the app. Tap Download to get the PDF.' },
+      { id: 't2', who: 'Nadia Rahman', child: 'mother of Aanya, IV-B', team: 'Accounts office', time: '10:40 am', text: 'Can I get the December receipt as a PDF? My office needs it.', draft: 'Yes. The December receipt is under Fees and receipts in the app. Tap Download to get the PDF.' },
       { id: 't3', who: 'Farhana Islam', child: 'mother of Samira, IV-B', team: 'School office', time: 'Yesterday', text: 'Can I change Samira’s photo consent in the app?', draft: '', reply: 'Not yet in the app. Please sign the new form at the office and we will update it the same day.', replyMeta: 'Office · yesterday 1:20 pm' },
-      { id: 't4', who: 'Sabina Yasmin', child: 'mother of Riya, III-A', team: 'Transport desk', time: 'Sun', text: 'Can Riya’s stop change to Road 11, Banani from next month?', draft: '', reply: 'Yes, from 1 December. We have updated her stop on Bus 4.', replyMeta: 'Transport desk · Sun 2:10 pm' }
+      { id: 't4', who: 'Sabina Yasmin', child: 'mother of Riya, III-A', team: 'Transport desk', time: 'Sun', text: 'Can Riya’s stop change to Road 11, Banani from next month?', draft: '', reply: 'Yes, from 1 February. We have updated her stop on Bus 4.', replyMeta: 'Transport desk · Sun 2:10 pm' }
     ].map((m) => {
       const mine = ts.replied[m.id];
       const done = !!m.reply || !!mine;

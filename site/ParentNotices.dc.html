@@ -80,10 +80,10 @@ class Component extends DCLogic {
     };
     const acked = this.state.acked;
     const all = [
-      { id: 1, tag: 'Exams', date: 'Yesterday', title: 'Half-yearly exam routine for Class IV', body: 'Exams begin on 22 November. Each paper starts at 9 am.', ack: true },
-      { id: 2, tag: 'Fees', date: '5 Nov', title: 'November fee is due by 30 November', body: 'BDT 7,800 for Class IV. Pay in the app and get your receipt instantly.', ack: false },
-      { id: 3, tag: 'Class', date: '4 Nov', title: 'Class IV science fair on 18 November', body: 'Students should bring their project files on the day.', ack: true },
-      { id: 4, tag: 'School', date: '2 Nov', title: 'School closed on 16 December for Victory Day', body: 'Classes continue on the next school day.', ack: false }
+      { id: 1, tag: 'Exams', date: 'Yesterday', title: 'Half-yearly exam routine for Class IV', body: 'Exams begin on 24 January. Each paper starts at 9 am.', ack: true },
+      { id: 2, tag: 'Fees', date: '7 Jan', title: 'January fee is due by 31 January', body: 'BDT 7,800 for Class IV. Pay in the app and get your receipt instantly.', ack: false },
+      { id: 3, tag: 'Class', date: '6 Jan', title: 'Class IV science fair on 20 January', body: 'Students should bring their project files on the day.', ack: true },
+      { id: 4, tag: 'School', date: '4 Jan', title: 'School closed on 21 February for Language Day', body: 'Classes continue on the next school day.', ack: false }
     ].map((n) => {
       const done = acked.includes(n.id);
       return { ...n, ...look[n.tag], needsAck: n.ack && !done, acked: done, line: n.ack && !done ? 'var(--lD1D1D6)' : 'var(--lE5E5EA)', ack: () => this.setState({ acked: [...acked, n.id] }) };

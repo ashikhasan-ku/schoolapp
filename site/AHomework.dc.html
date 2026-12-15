@@ -116,7 +116,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1280}}'>
 class Component extends DCLogic {
-  state = { cls: 'IV', sec: 'B', subject: 'Social studies', due: 'Sun 22 Nov', task: 'Name five places in our district and write one line about each.', remind: true, posted: false, filter: 'All', reminded: [] };
+  state = { cls: 'IV', sec: 'B', subject: 'Social studies', due: 'Sun 24 Jan', task: 'Name five places in our district and write one line about each.', remind: true, posted: false, filter: 'All', reminded: [] };
   renderVals() {
     const st = this.state;
     const active = 'Homework';
@@ -137,12 +137,12 @@ class Component extends DCLogic {
     const office = { src: 'Admin panel', srcBg: 'var(--bFFF4E5)', srcFg: 'var(--t8A3B00)' };
     const teacher = { src: 'Staff mode', srcBg: 'var(--bE8F6EC)', srcFg: 'var(--t1B6B30)' };
     const data = [
-      { id: 'h1', cls: 'IV, all sections', subject: 'Mathematics', task: 'Home study while school is closed: textbook page 42, exercises 1 to 5', due: 'Wed 18 Nov', by: 'School office', ...office, done: 0, total: 126, open: true },
-      { id: 'h2', cls: 'IV-B', subject: 'Mathematics', task: 'Fractions worksheet, questions 1 to 10', due: 'Thu 19 Nov', by: 'Ms. Farzana Ahmed', ...teacher, done: 31, total: 42, open: true },
-      { id: 'h3', cls: 'IV-B', subject: 'Science', task: 'Draw and label the water cycle', due: 'Thu 19 Nov', by: 'School office', ...office, done: 12, total: 42, open: true },
-      { id: 'h4', cls: 'VII-A', subject: 'Science', task: 'Revise chapter 5 for Wednesday’s test', due: 'Wed 18 Nov', by: 'Mr. Shahed Rahim', ...teacher, done: 20, total: 38, open: true },
+      { id: 'h1', cls: 'IV, all sections', subject: 'Mathematics', task: 'Home study while school is closed: textbook page 42, exercises 1 to 5', due: 'Wed 20 Jan', by: 'School office', ...office, done: 0, total: 126, open: true },
+      { id: 'h2', cls: 'IV-B', subject: 'Mathematics', task: 'Fractions worksheet, questions 1 to 10', due: 'Thu 21 Jan', by: 'Ms. Farzana Ahmed', ...teacher, done: 31, total: 42, open: true },
+      { id: 'h3', cls: 'IV-B', subject: 'Science', task: 'Draw and label the water cycle', due: 'Thu 21 Jan', by: 'School office', ...office, done: 12, total: 42, open: true },
+      { id: 'h4', cls: 'VII-A', subject: 'Science', task: 'Revise chapter 5 for Wednesday’s test', due: 'Wed 20 Jan', by: 'Mr. Shahed Rahim', ...teacher, done: 20, total: 38, open: true },
       { id: 'h5', cls: 'IV-B', subject: 'Bangla', task: 'Read pages 24 to 26 aloud', due: 'Today', by: 'Ms. Sadia Noor', ...teacher, done: 38, total: 42, open: true },
-      { id: 'h6', cls: 'IV-A', subject: 'English', task: 'Write five sentences about your family', due: 'Sun 15 Nov · past', by: 'School office', ...office, done: 40, total: 41, open: false }
+      { id: 'h6', cls: 'IV-A', subject: 'English', task: 'Write five sentences about your family', due: 'Sun 17 Jan · past', by: 'School office', ...office, done: 40, total: 41, open: false }
     ];
     if (st.posted) data.unshift({ id: 'new', cls: target, subject: st.subject, task: st.task, due: st.due, by: 'School office · just now', ...office, done: 0, total: families, open: true });
     const show = { 'All': () => true, 'Posted by office': (d) => d.src === 'Admin panel', 'Posted by teachers': (d) => d.src === 'Staff mode' }[st.filter];
@@ -162,7 +162,7 @@ class Component extends DCLogic {
       classes: chip(['III', 'IV', 'V', 'VII', 'VIII'], 'cls'),
       sections: chip(['A', 'B', 'C', 'All sections'], 'sec'),
       subjects: chip(['Bangla', 'English', 'Mathematics', 'Science', 'Social studies'], 'subject'),
-      dues: chip(['Wed 18 Nov', 'Thu 19 Nov', 'Sun 22 Nov'], 'due'),
+      dues: chip(['Wed 20 Jan', 'Thu 21 Jan', 'Sun 24 Jan'], 'due'),
       filters: ['All', 'Posted by office', 'Posted by teachers'].map((label) => ({ label, bg: label === st.filter ? 'var(--b1D1D1F)' : 'var(--bFFFFFF)', fg: label === st.filter ? '#FFFFFF' : 'var(--t1D1D1F)', pick: () => this.setState({ filter: label }) })),
       subject: st.subject, due: st.due, task: st.task,
       setTask: (e) => this.setState({ task: e.target.value, posted: false }),
